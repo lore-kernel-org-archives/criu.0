@@ -1,66 +1,66 @@
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98ABB15574E
-	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 15:09:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.125.188.123
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA2CF9DA
+	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 15:15:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.125.188.122
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1742396978; cv=none; b=cCloR62Kj+kDxoIDxyhMvsktjF0RMyT6iPc4uZBizDp7TAun5llqYwq6Qhs/BM7JunY9/xXzZSyDYGCA8rR0F1ubMadGdZh6nGEKd3hIVawGoWuHC0mroO22YhBz2bz+74DAhd0tV1LvZo+ciFYrikcGRDl92DBhowlGTDRMfUI=
+	t=1742397341; cv=none; b=KR8hBRXRSLuBqE/6nsbd3oh1+2XHZqn+tHHH337CQmvQ9PN9zEjrZcVIlPgWMU0SjEwIua1VSEVgRir8i+s6dXDiSUbJLCZ3jRI6sQLU8nAF8RZWtQGh7PNbOvITiiBq9xeoUfjA/H00FbVoItJPX/6L87QMc+0t1VbpUlG50Ts=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1742396978; c=relaxed/simple;
-	bh=Z8DwlWLeaRzLilOyTh09RfziRSu+3ePODVOYkk6Kpm0=;
+	s=arc-20240116; t=1742397341; c=relaxed/simple;
+	bh=qgsA9dpPP3nktpy+wDsF8tYTvdd2TWPWR1XgE6sNtu4=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=B5tHbnl8Cb8/fCwPK8KgZr8R5vBKYEf2QpWDeGFracAbo8B6vd9KlXpbhKT9U6JKkHZvKfe1+VkO2ZiAnQw3dLRHDaLBykdjDeJ/bClh6UCYIZ/1uBAuHP9mEnzsFgOQxCPKXMNW0bpvuO640n4tRKHxqMLlrfRgw7yKCoLs+BI=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=canonical.com; spf=pass smtp.mailfrom=canonical.com; dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b=YJhxT8go; arc=none smtp.client-ip=185.125.188.123
+	 To:Cc:Content-Type; b=Rt9r6oFMJp5pXLX6xeqcUDd2CZ9OHwimrgqMrhnKIx8y4JmxzcZLmiX2zdr1aFnqXJr9FN17DCBe9RaQE07XZDovHnLQRIrGC0DH2ZkX1rtevMjHQX/dDXBV3icfSBNaxL0jU8qqhF0uHX9lESvHGR/XQv+IPXd9CmalYJqiVos=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=canonical.com; spf=pass smtp.mailfrom=canonical.com; dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b=kUYTqpav; arc=none smtp.client-ip=185.125.188.122
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=canonical.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b="YJhxT8go"
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b="kUYTqpav"
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 5CA0F3F6C9
-	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 15:09:11 +0000 (UTC)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 5777E3FCC9
+	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 15:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20210705; t=1742396951;
-	bh=8aBOIVOtwTJyDKkbjMF2Aak4oYSj8+ED8AjxSctFyBo=;
+	s=20210705; t=1742397336;
+	bh=qgsA9dpPP3nktpy+wDsF8tYTvdd2TWPWR1XgE6sNtu4=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
 	 To:Cc:Content-Type;
-	b=YJhxT8goa6vCdlHbhXakSkl+kmhD1iP0NS61NIv88xzVGHcGfiZn99iGR0ewj6fba
-	 pIiWTdZhTADBuZSTV3uwPu6jpRY3ZRKwdzMRLlTr4eRFOS9vh52vyEFnxLfdkLO2ie
-	 ctFL2Um2//58/SR+tO0ETL4iZzwA6DhgsP70/GmKTRIo/RX1MXUZAfg+eM62EEElUc
-	 C5lBrL9vQHmtdXOZQy8/gLGEmGwpM6JXWs/l/L8uEHZgKvbqQkKlPl2p66VRai3U5F
-	 2WPytgcFDWGwFOXugPCGvWNyccbr1Apwmvg6AjEqOW8yWFWsghjaEOGx4O8utNgoLU
-	 F+SK7Tp8uLkvQ==
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-524048fbb0bso1588332e0c.1
-        for <criu@lists.linux.dev>; Wed, 19 Mar 2025 08:09:11 -0700 (PDT)
+	b=kUYTqpavung5IUy+/BLlGVKJhiW/MKr00Vw0cMy8Woq6AqseGXmo+sb997k7XdC5B
+	 aEwL4HF0sNgEUMaVki5gYnvoxUXyLqn/KMuxrS8NUZpSrDFnZL+zNlSshe19kfbSa0
+	 eCVvhwbp6B4CsNDWDRZEjyw80hAbpxWx5ODQeFNtG3Q0EPgnRlTQHBPXsS3u0MkRSv
+	 UoFXVNVzNcLLzcmd9uudrH4YNV1Wtod82cbfIaEGYBsY0z83Mii8tB2kgtJZKHrVg5
+	 MOw8Qw2gcwfKntj/1oXWkJm77i5PPXtc9PmMm7r5Ud6ZKaBgFK7lyrNjXSHuv8C1ej
+	 XI2L1F/PVg9cg==
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-523ef27785aso1802017e0c.1
+        for <criu@lists.linux.dev>; Wed, 19 Mar 2025 08:15:36 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1742396943; x=1743001743;
+        d=1e100.net; s=20230601; t=1742397335; x=1743002135;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to;
-        bh=8aBOIVOtwTJyDKkbjMF2Aak4oYSj8+ED8AjxSctFyBo=;
-        b=l3l/bfVpA4VGV3PuzBF7pyjw5Pdi6T0EfjClc+ry7QfqnBYNrZTTIftoqLE3gVjUB4
-         8OwRrgY7lCRrC6yDAFfZifTsGjRQQgpQ7Cy1tmLFtmCb9rqb96kwjU+Lf5ATMtvzDFuX
-         6TIRfHiTf65KeBZ/zmVYrfgzmNhS0GAy/TxuxqaOxOBvaagW2NkqatORWxafUBHTU8WZ
-         A7NM62Dxe9J5DDvcRD6ULXIajchBHw13DVOR9D9VOUEEIvHIjWFlmVvmTyadzaAcTtut
-         R5C4mYe0uENvwjwcrCpUY3x1z9OA49OvVPQ4oYlV9yXeeHQOaYEWeLWWRABdegx1b62x
-         kabg==
-X-Forwarded-Encrypted: i=1; AJvYcCUtMcC/bYDIdp600WLiGBY3Ub9VKuG8Y0tnOZr8XYhMWkstj3jdEcE9rLPnRGTJUbF8y6Ar@lists.linux.dev
-X-Gm-Message-State: AOJu0Yw+dZ18CnEkeHg+CzQ7XE6ihnWjLsmBh0e5IoH22RQmyJvaJh8V
-	SmHNG0caVYiyS5LVy5Tf+k4VXZWXnwNsQiKBgcKLMztMpuDA003qz9DUaMFdzXbrbkr5ESzz+d0
-	h/nr5a1Zp3Ln9fshFiJPrZecIMNtKK9PgIg4JenJLDBJ5bTeAt/K/fz+rlKjJBuHRDO1pkst11X
-	rGFUQXu4/9Afa6zEWa45qkmkTupuYAaNpkwx5jC40TVg==
-X-Gm-Gg: ASbGnctt8WU7zf8Fhg/SeOW+R2zYmUOEB4crOW2qsniTcMH+6ln0N2an9iepeIkqKuZ
-	Vw7NLRQYE8Vc3bYzBq2sgxglH1YOXIsEki7IZOl0W9sZfj2XaSTUiqxcftRQBTk9GyFUyQMfvRA
+        bh=qgsA9dpPP3nktpy+wDsF8tYTvdd2TWPWR1XgE6sNtu4=;
+        b=RPHRuSBqA+RKCP9p77taakUHIQji7QmYu46chjEOsZC4zwFiQunZwhoKHdHAtWirGd
+         wieSnzgudkX/8OH45GJ9/u9+XLsY7kFBtH+jdagBP+c6Q+ja+sDuhFn96lKUSykFKLsE
+         Gd0CwwlCInsvNJp0eE2wVWzoEQDgJ3/kKKG1iCirkxL+6kD4A2RxVzNYZfl30tYQLjIQ
+         c66SmGEJG6cZMWYVzTuzwIKVP/alH2N0N0yK2tf5CH7i7j99ER5TKas3H/dRe4EP7PFs
+         ETq35ThXtxjaRYUqTSBES3lDbwkWZUOXHG+doMapCAWN64Lh2B0RuJ7OcGAoMpbIkEkA
+         pnGQ==
+X-Forwarded-Encrypted: i=1; AJvYcCULnK4JH6y73vTcw0k52ma8/763ZNoxlS+Nyg/pBchLxnKUvkaUdieNRbsWj6rYPuCAI7nv@lists.linux.dev
+X-Gm-Message-State: AOJu0YxBhQNECTNFIlpAOeVpMUqu6zt3Bgjbo/+jpOrA127YnNr6kiJM
+	Kbexx6yUXd8nTAoR7/0XtRTh5EceoyidVqpcK3E9qg+Y+WSbjNslpAxhRaFj51OtdY7dE6GeFFK
+	ILG5ELhFssB5Lj+7n3VjQIklq5W0BGfUcik2DDYa3PGGok/4V23tu4VF+RTc8bySrrM/yHulzir
+	zA5fQS8/fWPg6O5ZTo0e1rurKIV11nc5qfqv3jUnQwHw==
+X-Gm-Gg: ASbGncuiKcAd5h+opzsxfDOncV5N3kZhCPw7SM29L9L8aWiEVeUkAvywu/VR8WkKuOt
+	UG2qZFSbP83sgvACpNhlM4dT2SURm2/920VcfFZrhPPL3VJopStBg4v2+NYgYqrjS+WdYACffFg
 	==
-X-Received: by 2002:a05:6122:4710:b0:524:2fe2:46ba with SMTP id 71dfb90a1353d-5258929589emr2290074e0c.11.1742396943251;
-        Wed, 19 Mar 2025 08:09:03 -0700 (PDT)
-X-Google-Smtp-Source: AGHT+IEZZ2JRERhNw6fQtgv1k3Uevcdo+N02hVl/dbQz5Ech6qMnUThFI0UpnwTJfu5OuJvFHJ0IevrcJdPwqxH/+ng=
-X-Received: by 2002:a05:6122:4710:b0:524:2fe2:46ba with SMTP id
- 71dfb90a1353d-5258929589emr2290011e0c.11.1742396942930; Wed, 19 Mar 2025
- 08:09:02 -0700 (PDT)
+X-Received: by 2002:a05:6122:8d5:b0:520:51a4:b81c with SMTP id 71dfb90a1353d-525891bfc08mr2198591e0c.6.1742397333473;
+        Wed, 19 Mar 2025 08:15:33 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGw7muwol2OI7wSYL9a9iCyn+ZyN/NbRnjdL4AIqfECKKb7LsSD6rIVvzulorR8ijKfurSGNQLANVDULXCR0Sg=
+X-Received: by 2002:a05:6122:8d5:b0:520:51a4:b81c with SMTP id
+ 71dfb90a1353d-525891bfc08mr2198425e0c.6.1742397332338; Wed, 19 Mar 2025
+ 08:15:32 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -68,15 +68,16 @@ List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 References: <cover.1730123433.git.lorenzo.stoakes@oracle.com>
- <zihwmp67m2lpuxbfktmztvjdyap7suzd75dowlw4eamu6bhjf3@6euydiqowc7h> <278393de-2729-4ed0-822c-87f33c7ce27e@redhat.com>
-In-Reply-To: <278393de-2729-4ed0-822c-87f33c7ce27e@redhat.com>
+ <zihwmp67m2lpuxbfktmztvjdyap7suzd75dowlw4eamu6bhjf3@6euydiqowc7h>
+ <278393de-2729-4ed0-822c-87f33c7ce27e@redhat.com> <23000b6a-8a58-4c38-a032-ad62637d3fa4@lucifer.local>
+In-Reply-To: <23000b6a-8a58-4c38-a032-ad62637d3fa4@lucifer.local>
 From: Aleksandr Mikhalitsyn <aleksandr.mikhalitsyn@canonical.com>
-Date: Wed, 19 Mar 2025 16:08:51 +0100
-X-Gm-Features: AQ5f1JrrL-o1nzunyhb4dVJT7qp6u8-CUZOYotSFXxMDYx9WLb26b0mVdqfOBmg
-Message-ID: <CAEivzxf8jG3BVb9zdpVy+-q1DNZ1NBDbWUvOUkzni=B=Pvq4Ww@mail.gmail.com>
+Date: Wed, 19 Mar 2025 16:15:21 +0100
+X-Gm-Features: AQ5f1JqxdWeNnEOv-kQ64TqNajnS4hkxmZIQ-2f_7rOqGOdfJG9iC0RXfJ9SbYY
+Message-ID: <CAEivzxeSupJXyCZthc=vGbocJ-AWCq_=q2f_hMKe7pe_83Q86Q@mail.gmail.com>
 Subject: Re: [PATCH v4 0/5] implement lightweight guard pages
-To: David Hildenbrand <david@redhat.com>
-Cc: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, James.Bottomley@hansenpartnership.com, 
+To: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
+Cc: David Hildenbrand <david@redhat.com>, James.Bottomley@hansenpartnership.com, 
 	Liam.Howlett@oracle.com, akpm@linux-foundation.org, arnd@kernel.org, 
 	brauner@kernel.org, chris@zankel.net, deller@gmx.de, hch@infradead.org, 
 	jannh@google.com, jcmvbkbc@gmail.com, jeffxu@chromium.org, 
@@ -89,169 +90,97 @@ Cc: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, James.Bottomley@hansenpartners
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Mar 19, 2025 at 3:53=E2=80=AFPM David Hildenbrand <david@redhat.com=
-> wrote:
+On Wed, Mar 19, 2025 at 4:02=E2=80=AFPM Lorenzo Stoakes
+<lorenzo.stoakes@oracle.com> wrote:
 >
-> On 19.03.25 15:50, Alexander Mikhalitsyn wrote:
-> > On Mon, Oct 28, 2024 at 02:13:26PM +0000, Lorenzo Stoakes wrote:
-> >> Userland library functions such as allocators and threading implementa=
-tions
-> >> often require regions of memory to act as 'guard pages' - mappings whi=
-ch,
-> >> when accessed, result in a fatal signal being sent to the accessing
-> >> process.
-> >>
-> >> The current means by which these are implemented is via a PROT_NONE mm=
-ap()
-> >> mapping, which provides the required semantics however incur an overhe=
-ad of
-> >> a VMA for each such region.
-> >>
-> >> With a great many processes and threads, this can rapidly add up and i=
-ncur
-> >> a significant memory penalty. It also has the added problem of prevent=
-ing
-> >> merges that might otherwise be permitted.
-> >>
-> >> This series takes a different approach - an idea suggested by Vlasimil
-> >> Babka (and before him David Hildenbrand and Jann Horn - perhaps more -=
- the
-> >> provenance becomes a little tricky to ascertain after this - please fo=
-rgive
-> >> any omissions!)  - rather than locating the guard pages at the VMA lay=
-er,
-> >> instead placing them in page tables mapping the required ranges.
-> >>
-> >> Early testing of the prototype version of this code suggests a 5 times
-> >> speed up in memory mapping invocations (in conjunction with use of
-> >> process_madvise()) and a 13% reduction in VMAs on an entirely idle and=
-roid
-> >> system and unoptimised code.
-> >>
-> >> We expect with optimisation and a loaded system with a larger number o=
-f
-> >> guard pages this could significantly increase, but in any case these
-> >> numbers are encouraging.
-> >>
-> >> This way, rather than having separate VMAs specifying which parts of a
-> >> range are guard pages, instead we have a VMA spanning the entire range=
- of
-> >> memory a user is permitted to access and including ranges which are to=
- be
-> >> 'guarded'.
-> >>
-> >> After mapping this, a user can specify which parts of the range should
-> >> result in a fatal signal when accessed.
-> >>
-> >> By restricting the ability to specify guard pages to memory mapped by
-> >> existing VMAs, we can rely on the mappings being torn down when the
-> >> mappings are ultimately unmapped and everything works simply as if the
-> >> memory were not faulted in, from the point of view of the containing V=
-MAs.
-> >>
-> >> This mechanism in effect poisons memory ranges similar to hardware mem=
-ory
-> >> poisoning, only it is an entirely software-controlled form of poisonin=
-g.
-> >>
-> >> The mechanism is implemented via madvise() behaviour - MADV_GUARD_INST=
-ALL
-> >> which installs page table-level guard page markers - and
-> >> MADV_GUARD_REMOVE - which clears them.
-> >>
-> >> Guard markers can be installed across multiple VMAs and any existing
-> >> mappings will be cleared, that is zapped, before installing the guard =
-page
-> >> markers in the page tables.
-> >>
-> >> There is no concept of 'nested' guard markers, multiple attempts to in=
-stall
-> >> guard markers in a range will, after the first attempt, have no effect=
-.
-> >>
-> >> Importantly, removing guard markers over a range that contains both gu=
-ard
-> >> markers and ordinary backed memory has no effect on anything but the g=
-uard
-> >> markers (including leaving huge pages un-split), so a user can safely
-> >> remove guard markers over a range of memory leaving the rest intact.
-> >>
-> >> The actual mechanism by which the page table entries are specified mak=
-es
-> >> use of existing logic - PTE markers, which are used for the userfaultf=
-d
-> >> UFFDIO_POISON mechanism.
-> >>
-> >> Unfortunately PTE_MARKER_POISONED is not suited for the guard page
-> >> mechanism as it results in VM_FAULT_HWPOISON semantics in the fault
-> >> handler, so we add our own specific PTE_MARKER_GUARD and adapt existin=
+> On Wed, Mar 19, 2025 at 03:52:56PM +0100, David Hildenbrand wrote:
+> > On 19.03.25 15:50, Alexander Mikhalitsyn wrote:
+> > > On Mon, Oct 28, 2024 at 02:13:26PM +0000, Lorenzo Stoakes wrote:
+>
+> [snip]
+>
+>
+> > >
+> > > Dear Lorenzo,
+> > > Dear colleagues,
+> > >
+> > > sorry about raising an old thread.
+> > >
+>
+> No worries!
+>
+> > > It looks like this feature is now used in glibc [1]. And we noticed f=
+ailures in CRIU [2]
+> > > CI on Fedora Rawhide userspace. Now a question is how we can properly=
+ detect such
+> > > "guarded" pages from user space. As I can see from MADV_GUARD_INSTALL=
+ implementation,
+> > > it does not modify VMA flags anyhow, but only page tables. It means t=
+hat /proc/<pid>/maps
+> > > and /proc/<pid>/smaps interfaces are useless in this case. (Please, c=
+orrect me if I'm missing
+> > > anything here.)
+>
+> Sorry to hear that.
+
+No problem at all ;)
+
+>
+> > >
+> > > I wonder if you have any ideas / suggestions regarding Checkpoint/Res=
+tore here. We (CRIU devs) are happy
+> > > to develop some patches to bring some uAPI to expose MADV_GUARDs, but=
+ before going into this we decided
+> > > to raise this question in LKML.
+>
+> There's no need.
+>
+> >
+> >
+> > See [1] and [2]
+> >
+> > [1]
+> > https://lkml.kernel.org/r/cover.1740139449.git.lorenzo.stoakes@oracle.c=
+om
+> > [2] https://lwn.net/Articles/1011366/
+>
+> As per David, there is already a feature heading for 6.15 which will allo=
+w
+> this to be exposed by /proc/$pid/pagemap.
+
+Yeah, that's indeed very helpful!
+
+>
+> In addition, I plan to add a 'maybe has guard regions' flag that can be
+> observed in smaps to assist narrowing down which VMAs to check.
+>
+> However unfortunately due to the nature of the feature there is no gettin=
 g
-> >> logic to handle it.
-> >>
-> >> We also extend the generic page walk mechanism to allow for installati=
-on of
-> >> PTEs (carefully restricted to memory management logic only to prevent
-> >> unwanted abuse).
-> >>
-> >> We ensure that zapping performed by MADV_DONTNEED and MADV_FREE do not
-> >> remove guard markers, nor does forking (except when VM_WIPEONFORK is
-> >> specified for a VMA which implies a total removal of memory
-> >> characteristics).
-> >>
-> >> It's important to note that the guard page implementation is emphatica=
-lly
-> >> NOT a security feature, so a user can remove the markers if they wish.=
- We
-> >> simply implement it in such a way as to provide the least surprising
-> >> behaviour.
-> >>
-> >> An extensive set of self-tests are provided which ensure behaviour is =
-as
-> >> expected and additionally self-documents expected behaviour of guard
-> >> ranges.
-> >
-> > Dear Lorenzo,
-> > Dear colleagues,
-> >
-> > sorry about raising an old thread.
-> >
-> > It looks like this feature is now used in glibc [1]. And we noticed fai=
-lures in CRIU [2]
-> > CI on Fedora Rawhide userspace. Now a question is how we can properly d=
-etect such
-> > "guarded" pages from user space. As I can see from MADV_GUARD_INSTALL i=
-mplementation,
-> > it does not modify VMA flags anyhow, but only page tables. It means tha=
-t /proc/<pid>/maps
-> > and /proc/<pid>/smaps interfaces are useless in this case. (Please, cor=
-rect me if I'm missing
-> > anything here.)
-> >
-> > I wonder if you have any ideas / suggestions regarding Checkpoint/Resto=
-re here. We (CRIU devs) are happy
-> > to develop some patches to bring some uAPI to expose MADV_GUARDs, but b=
-efore going into this we decided
-> > to raise this question in LKML.
+> around the need to traverse page tables.
 >
->
-> See [1] and [2]
+> That thread (and LWN article :) go into extensive detail as to why. In
+> essence - it's the basis of its design to express this information at the
+> page table level only, and any attempt to encode this at the VMA level
+> (other than a 'maybe' flag) would eliminate the purpose of the feature.
 
-Hi David,
-
-Huge thanks for such a fast and helpful reply ;)
+Thank you very much for these explanations!
+I'll read the LWN article too.
 
 >
-> [1]
-> https://lkml.kernel.org/r/cover.1740139449.git.lorenzo.stoakes@oracle.com
-> [2] https://lwn.net/Articles/1011366/
->
->
-> --
-> Cheers,
->
-> David / dhildenb
+> Let me know if there's any way I can help!
+
+Keep in contact! ;)
 
 Kind regards,
 Alex
 
 >
+> Cheers, Lorenzo
+>
+> >
+> >
+> > --
+> > Cheers,
+> >
+> > David / dhildenb
+> >
