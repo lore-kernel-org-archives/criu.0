@@ -1,279 +1,349 @@
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F171DC9B4
-	for <criu@lists.linux.dev>; Fri,  7 Feb 2025 12:17:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.180
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D7A1DE884
+	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 14:50:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.125.188.122
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1738930643; cv=none; b=FCixbI60nmAku3OzJewFffzCAayw7gKlU3OUzO7l84k9URSJEHK2hG8MH4HAYK42SMSYWaDDh93AZTgeKtSkwhbeGZphStHMTXIntcyvjhCfThCX6yaYU1ig1QuPqsNbA+epyhOUnYpGjdB5vYF//8bSo45MpmqsC5GcnrY18Lc=
+	t=1742395838; cv=none; b=g7aF/SWCM9VKE56nkXWsWEFsM76prw8zqNpwPkC3E+vQLCZ661IzuYwrdMnntu6nmeFxzUuKdn7xScTqPqHE1dmz4IGhKPICyoofLz7aBvnBZzRGNTRDP5ieSQSuD7YnFiN1y4ahWO3V0PiH4RHs9NoWC1hmzlNaISRJQJoF6eI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1738930643; c=relaxed/simple;
-	bh=fZEcvJf9tEyNE/CUa/YWvWOEzwQSLMlDiM4f7JlX5Dg=;
-	h=Message-ID:Date:MIME-Version:Subject:From:To:Cc:References:
-	 In-Reply-To:Content-Type; b=ZEqh326rtJIziz3/Kd8mstTtMhZCX7RM1isZUPwAJqGR351Bu3HSHb4EEEvWGq+E2JjUC8Jom5EBUcRuS8qXOz8NZtzlfDH53l2n4HMUYd57isZw62E8SecWnqUtRabvVElR5+vZ4SrXcf8QBgCLAfqDjLLaUDZAK4bLbl5bxWk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org; spf=pass smtp.mailfrom=linaro.org; dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.b=PXZc56qr; arc=none smtp.client-ip=209.85.214.180
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	s=arc-20240116; t=1742395838; c=relaxed/simple;
+	bh=VRmXls2VmwWW6MToh9ANlZpv2+BLd8nU5uI/yqd4x+Q=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=NZqCJRK2z/AmxpmDO4iqByshYwNhNblcVC/VE5/Qin5DURttK54UfMCuGd5N6nguGwylgZRZjs3Fu6nfYPLmXKNpa7FEnziiH/AP8IyNjRb4Pr+PRrgvvceGXuq5iDyyTTEOJ77/S8h63aQgby3sLyEo0Ke40tbT/eoI3AW7c8Q=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=canonical.com; spf=pass smtp.mailfrom=canonical.com; dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b=uSUEBiUu; arc=none smtp.client-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.b="PXZc56qr"
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-21f464b9a27so25431855ad.1
-        for <criu@lists.linux.dev>; Fri, 07 Feb 2025 04:17:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1738930641; x=1739535441; darn=lists.linux.dev;
-        h=content-transfer-encoding:in-reply-to:organization:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to;
-        bh=ByzR5ticmSeMb87c75sh8IKx64oNxkmH/aG9AU168Ao=;
-        b=PXZc56qrU+s5GCSvAswL27c4jA7BY9dJe8HV97D+9P8l2EEUh2ZRIN5llPpSnsnc0K
-         PrzG45UyPgmereda/kXZbBlaBjG9XL5Ugu49+c4x0DbPtF+OCbqM5vsg/ZOm12Go0iUr
-         YPEq3du2Ou8kPmYPWOahZ8udYcStQcYKMXsntm/xqLy8oJHv/sTd3QYGIDLDesgoGTXn
-         il6zrlLcYcv8aC83x19aqXPWJaWex/I0dZD6ZG0cB1ZYVHhg2PlKh1DNCM3lk+CcsFS3
-         OPAQ6d7ZJIYQcTkxLRavVBYDTPAE7AI7K6D6k/rKUr6D16KL6lfqWvbons46GoxYM1VU
-         z8Zw==
+	dkim=pass (2048-bit key) header.d=canonical.com header.i=@canonical.com header.b="uSUEBiUu"
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 6BA213FCD5
+	for <criu@lists.linux.dev>; Wed, 19 Mar 2025 14:50:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20210705; t=1742395827;
+	bh=SMXuj2xQPevxWoO0QPAu/DjqgHg0soeU6S5kJSD3kNQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:In-Reply-To;
+	b=uSUEBiUu28v/oqX1wAmKgYNEmt43lIAzv13vHV+q/ogOAtviplNwWfS9edT5IxUzx
+	 iS53rPpbBAaX435HTEblT6yoFnwGP4OmVjgy2RM7+lwb2A4T+GSSrqKnjLpFRRfkLq
+	 WjVAv43DZQQQwXVeV7GNBC4sydmiLJsDxZlvEdoovG4sJ88KrojQTX/rzvK3iVGHHH
+	 q20iWZKsPjyrFpe00HjSS3Ehpmklz/uHT8gVkrBGSE27Rol0cgUvjwUxC3F+2TNFjq
+	 o4fw64eF/zlVRO35jcz5HWktbYj45H5Zq3tq2pteqyKWEeoq5VluejBZVIXp6pm1b9
+	 qK7FzJMsO9bEA==
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-ac38f06c839so148266166b.2
+        for <criu@lists.linux.dev>; Wed, 19 Mar 2025 07:50:27 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1738930641; x=1739535441;
-        h=content-transfer-encoding:in-reply-to:organization:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to;
-        bh=ByzR5ticmSeMb87c75sh8IKx64oNxkmH/aG9AU168Ao=;
-        b=LZNXuFMH/1rmYhtqyplddy4Vve5jTjrXWusXpWWx94d5qBFLo6rgt3HG3ghmNoozHf
-         /SYUKA24XmA1Zg6W0GZfeV9UZvoJj7ttzdXPx3pe+plYXsuq8/KzSppdbxeAGmMrmhMC
-         1tsufgIGcFQ7xXJ12vYeWUu/1HACDQ/Jl4hrQ8eRFp3opCxF+VOx4bUItrbhUug8uoK2
-         xyzpHUzfzgCXp+vlAX8Vc3mnAo06fFI1KW8BdaCps1Vb7lq8sEwXXtAvhNWUW8P+4EgK
-         LZ+QVTDuDc9+7WKqmj7JHYv53XlLm/cc29/kXlUMI87NK/OnbANqU2rHwIlZpHCWgE3M
-         cKUQ==
-X-Forwarded-Encrypted: i=1; AJvYcCVWbL/ka0DRwtW1nBBiAyHptl8lzZI4MI9B1aSArYdVRe2A3hBeJdwx3MFqIFVbfhg3JBC0@lists.linux.dev
-X-Gm-Message-State: AOJu0Yz4EQq2gCxrlXi7uksLSQ7UxfkKufbHsy8AXg4qrDuprqLLxuej
-	7+Kq8UJidroiWjhNL2AIqf17uHYEd09M/3KrVF2xf6YsQbq+Fn26N0qyp5IQHQA=
-X-Gm-Gg: ASbGnctKEjYQ1pbA0sDRb4gINIQKrx6Hkd79HiGYJwjAWpnRfpCrkqGuppX+wGcQKRS
-	tGC1D9I/JpnbqzjzSks7CeG2NrHdQ3K6CvCx6bP33Mo/V1CtgT61BfE5scWL7ohNRawJ7NxIKSq
-	1+NvgHfY7Lwe8mlXpnwGt2VLxWQF8l1OEW584ULrinWbiN6IAiaCreGDlnilsZu4Fs/QLfioC/E
-	KoRrrCBfJqD0s3TLnmfl4+E+4Skgbys6Unv1KhnNlVThJcnNUNaArGTFDOuwoH8PsO0ZyKYdTbz
-	RpHwIJLJBOa9OKKZjDu08LszuBimzmJp/sL1PXGoeG7DJkEJyjkl5uvGdmgArrgdhM7VDRcDFuQ
-	wqUgoaZ5SealpAgAgZQ==
-X-Google-Smtp-Source: AGHT+IGBzvubZIzKJLBiZqEpILa/h8EV/jgyCinCzap3TGDsau680ceswqki+v48O0VT1YBP8MgWRA==
-X-Received: by 2002:a05:6a20:6f09:b0:1e1:9fef:e974 with SMTP id adf61e73a8af0-1ee03a8ea05mr6793162637.24.1738930640536;
-        Fri, 07 Feb 2025 04:17:20 -0800 (PST)
-Received: from ?IPV6:2804:1b3:a7c2:c933:b09d:c14e:5880:90d6? ([2804:1b3:a7c2:c933:b09d:c14e:5880:90d6])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ad51ae35a55sm2949336a12.0.2025.02.07.04.17.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 07 Feb 2025 04:17:19 -0800 (PST)
-Message-ID: <7c7d4da7-2bfa-449f-8a42-58b5eea9cff2@linaro.org>
-Date: Fri, 7 Feb 2025 09:17:16 -0300
+        d=1e100.net; s=20230601; t=1742395824; x=1743000624;
+        h=in-reply-to:content-disposition:mime-version:references:message-id
+         :subject:cc:to:from:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=SMXuj2xQPevxWoO0QPAu/DjqgHg0soeU6S5kJSD3kNQ=;
+        b=ftsKJ3QM69+jaXY3GjjfqASQxkFfqhX2dFvSq0tsfq8DwXBvdZYHNM0+rtTuZsnHtJ
+         9CcnmjHX6s28e0m6778NmDOX9J8e6Br0FEAq+Wq9HDXVxF2M8w1a++TMfgo1WuyYJo52
+         Pf1HYNxq63W49+7trtaB0EFcVTBXtrNNIGCUZjHgieb2w/Hz6bnx6FIWVxJKx0oDwBbn
+         lQVVh/hQxiLX8jbafIrs3QY+i3+wkkTiFsOGBEXVoSltzHV3DTkeAFhGlOV+85ZD0O2Y
+         0MKs4qL6Kr9gu4QkVLnpnWqF3b5+qxZ47LzTYXmqujnjZB1oRhWgxuJ1XbHnawuKscq9
+         GTHw==
+X-Forwarded-Encrypted: i=1; AJvYcCVUHGzgUIjjJl1M+cMs+9eLvYTKBtvanuHvrYnMi5Asf8rs8fEHwGAqJFEYVL+L2jYPxyoN@lists.linux.dev
+X-Gm-Message-State: AOJu0YxBr8yO5LDI7CwMwFNbfwVpJyTI61jD/cV4Sz1gbWU1OYfYb7ef
+	vAxivT7eaxq5GNo2QQQJxRTUESzMjJRRS13CwLssI8mBSrkPumGesAYOPCNG1Sjpvok0B5DmQYk
+	rZe7N3JIsrVuZjQw2BaaxIvGsy4JobJKKlDUWpX5fSWGaKOFBnl0SQJ+qEnxHvtx0++Q=
+X-Gm-Gg: ASbGncvgp9SezDAoRnNP2SweXSwAi3/VeaWo4TzCB7w0Q6eck60CS8qYOLQ8KDGq+96
+	j/+NHm1jFJBhVd05zLMpCQqkMlf8e727mdDxsnjRhBqJNX9+JnGmIFWaqT48eHIm5eYxK/Uw6VI
+	S0deuC78KPEgw2hBcby06LVJybIkhltSkUfIpWGzxNZPISztwshJ22BlQ10/jev/B/NOzdy5e/R
+	c6134u7ZQ2J0+nDlXIdaxA52hmJAtXoOvYOO3g7+OrL6d037cp+l1OwSM0tR0HXGC20NVJXfK/b
+	VvCue35ohHzS4CMOWA3ouxCX/u7oSjG6Q8SRVw==
+X-Received: by 2002:a17:906:6a1e:b0:ac3:1364:2d15 with SMTP id a640c23a62f3a-ac3b7ddffa6mr284153666b.24.1742395824037;
+        Wed, 19 Mar 2025 07:50:24 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHZOIeVTPsdDlRt0H8qhCX7tF05joMtRcj2LbCy2HXABmRQxWZibWCD6ViL8rm2Ti4D18xvfQ==
+X-Received: by 2002:a17:906:6a1e:b0:ac3:1364:2d15 with SMTP id a640c23a62f3a-ac3b7ddffa6mr284150466b.24.1742395823363;
+        Wed, 19 Mar 2025 07:50:23 -0700 (PDT)
+Received: from amikhalitsyn ([188.192.113.77])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-ac3146aed4fsm1014490066b.26.2025.03.19.07.50.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 19 Mar 2025 07:50:22 -0700 (PDT)
+Date: Wed, 19 Mar 2025 15:50:20 +0100
+From: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@canonical.com>
+To: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
+Cc: James.Bottomley@hansenpartnership.com, Liam.Howlett@oracle.com, 
+	akpm@linux-foundation.org, arnd@kernel.org, brauner@kernel.org, chris@zankel.net, 
+	david@redhat.com, deller@gmx.de, hch@infradead.org, jannh@google.com, 
+	jcmvbkbc@gmail.com, jeffxu@chromium.org, jhubbard@nvidia.com, 
+	linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	mattst88@gmail.com, muchun.song@linux.dev, paulmck@kernel.org, 
+	richard.henderson@linaro.org, shuah@kernel.org, sidhartha.kumar@oracle.com, surenb@google.com, 
+	tsbogend@alpha.franken.de, vbabka@suse.cz, willy@infradead.org, criu@lists.linux.dev, 
+	Andrei Vagin <avagin@gmail.com>, Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Subject: Re: [PATCH v4 0/5] implement lightweight guard pages
+Message-ID: <zihwmp67m2lpuxbfktmztvjdyap7suzd75dowlw4eamu6bhjf3@6euydiqowc7h>
+References: <cover.1730123433.git.lorenzo.stoakes@oracle.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/8] Add support for memory sealing
-From: Adhemerval Zanella Netto <adhemerval.zanella@linaro.org>
-To: Andrei Vagin <avagin@google.com>
-Cc: Aleksandr Mikhalitsyn <aleksandr.mikhalitsyn@canonical.com>,
- =?UTF-8?Q?Cristian_Rodr=C3=ADguez?= <cristian@rodriguez.im>,
- Florian Weimer <fweimer@redhat.com>, libc-alpha@sourceware.org,
- Jeff Xu <jeffxu@google.com>, "H . J . Lu" <hjl.tools@gmail.com>,
- rppt@kernel.org, 0x7f454c46@gmail.com, criu@lists.linux.dev
-References: <87zfj2j47n.fsf@oldenburg.str.redhat.com>
- <15cf9325-aba9-4bd8-a297-e5a0b0349e1c@linaro.org>
- <87ed0ej1cl.fsf@oldenburg.str.redhat.com>
- <6cda841a-e6d3-40e7-a2c7-9fdffa193909@linaro.org>
- <878qqmizqh.fsf@oldenburg.str.redhat.com>
- <CAPBLoAdrB9Hu=R25BTMj-sPJ_-xO3rX0bO6AhDGy6J_nHsOaBw@mail.gmail.com>
- <Z6R9zDo2TZBHA4fs@google.com>
- <d7220fff-913f-4fa5-9474-299916676d37@linaro.org>
- <CAEivzxcUJkxqt2oDZ8jZsDhmm=6G18G5F+8Gdde_CR6w8TQpKQ@mail.gmail.com>
- <b7d4a2c8-70da-4eaa-8905-4def3eacae37@linaro.org>
- <Z6VYI9JMIk1h_Jx4@google.com>
- <2d8c8b49-030c-43f7-9c2e-3e56c74243c4@linaro.org>
-Content-Language: en-US
-Organization: Linaro
-In-Reply-To: <2d8c8b49-030c-43f7-9c2e-3e56c74243c4@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1730123433.git.lorenzo.stoakes@oracle.com>
 
+On Mon, Oct 28, 2024 at 02:13:26PM +0000, Lorenzo Stoakes wrote:
+> Userland library functions such as allocators and threading implementations
+> often require regions of memory to act as 'guard pages' - mappings which,
+> when accessed, result in a fatal signal being sent to the accessing
+> process.
+> 
+> The current means by which these are implemented is via a PROT_NONE mmap()
+> mapping, which provides the required semantics however incur an overhead of
+> a VMA for each such region.
+> 
+> With a great many processes and threads, this can rapidly add up and incur
+> a significant memory penalty. It also has the added problem of preventing
+> merges that might otherwise be permitted.
+> 
+> This series takes a different approach - an idea suggested by Vlasimil
+> Babka (and before him David Hildenbrand and Jann Horn - perhaps more - the
+> provenance becomes a little tricky to ascertain after this - please forgive
+> any omissions!)  - rather than locating the guard pages at the VMA layer,
+> instead placing them in page tables mapping the required ranges.
+> 
+> Early testing of the prototype version of this code suggests a 5 times
+> speed up in memory mapping invocations (in conjunction with use of
+> process_madvise()) and a 13% reduction in VMAs on an entirely idle android
+> system and unoptimised code.
+> 
+> We expect with optimisation and a loaded system with a larger number of
+> guard pages this could significantly increase, but in any case these
+> numbers are encouraging.
+> 
+> This way, rather than having separate VMAs specifying which parts of a
+> range are guard pages, instead we have a VMA spanning the entire range of
+> memory a user is permitted to access and including ranges which are to be
+> 'guarded'.
+> 
+> After mapping this, a user can specify which parts of the range should
+> result in a fatal signal when accessed.
+> 
+> By restricting the ability to specify guard pages to memory mapped by
+> existing VMAs, we can rely on the mappings being torn down when the
+> mappings are ultimately unmapped and everything works simply as if the
+> memory were not faulted in, from the point of view of the containing VMAs.
+> 
+> This mechanism in effect poisons memory ranges similar to hardware memory
+> poisoning, only it is an entirely software-controlled form of poisoning.
+> 
+> The mechanism is implemented via madvise() behaviour - MADV_GUARD_INSTALL
+> which installs page table-level guard page markers - and
+> MADV_GUARD_REMOVE - which clears them.
+> 
+> Guard markers can be installed across multiple VMAs and any existing
+> mappings will be cleared, that is zapped, before installing the guard page
+> markers in the page tables.
+> 
+> There is no concept of 'nested' guard markers, multiple attempts to install
+> guard markers in a range will, after the first attempt, have no effect.
+> 
+> Importantly, removing guard markers over a range that contains both guard
+> markers and ordinary backed memory has no effect on anything but the guard
+> markers (including leaving huge pages un-split), so a user can safely
+> remove guard markers over a range of memory leaving the rest intact.
+> 
+> The actual mechanism by which the page table entries are specified makes
+> use of existing logic - PTE markers, which are used for the userfaultfd
+> UFFDIO_POISON mechanism.
+> 
+> Unfortunately PTE_MARKER_POISONED is not suited for the guard page
+> mechanism as it results in VM_FAULT_HWPOISON semantics in the fault
+> handler, so we add our own specific PTE_MARKER_GUARD and adapt existing
+> logic to handle it.
+> 
+> We also extend the generic page walk mechanism to allow for installation of
+> PTEs (carefully restricted to memory management logic only to prevent
+> unwanted abuse).
+> 
+> We ensure that zapping performed by MADV_DONTNEED and MADV_FREE do not
+> remove guard markers, nor does forking (except when VM_WIPEONFORK is
+> specified for a VMA which implies a total removal of memory
+> characteristics).
+> 
+> It's important to note that the guard page implementation is emphatically
+> NOT a security feature, so a user can remove the markers if they wish. We
+> simply implement it in such a way as to provide the least surprising
+> behaviour.
+> 
+> An extensive set of self-tests are provided which ensure behaviour is as
+> expected and additionally self-documents expected behaviour of guard
+> ranges.
 
+Dear Lorenzo,
+Dear colleagues,
 
-On 07/02/25 09:10, Adhemerval Zanella Netto wrote:
-> 
-> 
-> On 06/02/25 21:47, Andrei Vagin wrote:
->> On Thu, Feb 06, 2025 at 04:47:32PM -0300, Adhemerval Zanella Netto wrote:
->>>
->>>
->>> On 06/02/25 15:03, Aleksandr Mikhalitsyn wrote:
->>>> On Thu, Feb 6, 2025 at 3:25 PM Adhemerval Zanella Netto
->>>> <adhemerval.zanella@linaro.org> wrote:
->>>>>
->>>>>
->>>>>
->>>>> On 06/02/25 06:15, Andrei Vagin wrote:
->>>>>> On Mon, Feb 03, 2025 at 11:11:56PM -0300, Cristian Rodríguez wrote:
->>>>>>> On Mon, Feb 3, 2025 at 4:40 PM Florian Weimer <fweimer@redhat.com> wrote:
->>>>>>>>
->>>>>>>> * Adhemerval Zanella Netto:
->>>>>>>>
->>>>>>>>>> CRIU needs to be able to unmap everything that was initially loaded by
->>>>>>>>>> the kernel and glibc.  This will stop working if we use mseal for glibc
->>>>>>>>>> itself.
->>>>>>>>>
->>>>>>>>> So in this case the easiest way it to filter of mseal (with seccomp or
->>>>>>>>> something related) and disable sealing.  I don't have a easy solution.
->>>>>>>>
->>>>>>>> Please test with CRIU and trace and find a way to make them work again
->>>>>>>> if they are broken.
->>>>>>>
->>>>>>> that is a kernel problem afaik..
->>>>>>
->>>>>> Could you please provide more details on why you think that is the
->>>>>> kernel issue?
->>>>>>
->>>>>> btw: this reminds me another discussion about mseal on lkml:
->>>>>> https://lore.kernel.org/lkml/htdv44tqzi4jl2b7dwutsdwnh4tgrxq6xdvumi5wwu3hnh7sgw@tfwlal74ukx6/
->>>>>>
->>>>>>> .why libc has to care about this limitation ?
->>>>>>
->>>>>> CRIU has worked with glibc for many years... It's not just about CRIU;
->>>>>> other projects, such as gVisor and UML, are also likely to be affected.
->>>>>
->>>>> The current proposal is a opt-in feature, but also without a way to disable it
->>>>> (similar to how RELRO is enableD).
->>>>>
->>>>> I don't have much experience on how CRIU or gVisor works internally, but if
->>>>> any requires to change any metadata (munmap, mprotect) of the PT_LOAD elf
->>>>> segments after startup this basically defeats the whole idea of the memory
->>>>> sealing hardening.
->>>>>
->>>>> I don't see a way to support both semantics without some extra kernel support,
->>>>> where either you can mark some process with extra credentials to do the
->>>>> required VMA operations (like process_madvise, etc.) or disable sealing during
->>>>> the snapshot.
->>>>>
->>>>> The mseal usage idea was primarily for program loaders, similar to how
->>>>> mimmutable for OpenBSD; but it seems that some programs also intend to
->>>>> use the syscall directly for some internal hardening (like Chrome). How
->>>>> CRIU/gVisor would handle such scenarios?
->>>>
->>>> Dear friends,
->>>>
->>>> I've quickly read a patchset [PATCH v8 0/8] Add support for memory
->>>> sealing (https://sourceware.org/pipermail/libc-alpha/2025-January/164361.html)
->>>> and noticed that on
->>>> https://sourceware.org/pipermail/libc-alpha/2025-January/164368.html
->>>> it's said:
->>>>> The GNU_PROPERTY_MEMORY_SEAL enforcement depends on whether the kernel
->>>>> supports the mseal syscall and how glibc is configured.  On the default
->>>>> configuration that aims to support older kernel releases, the memory
->>>>> sealing attribute is taken as a hint. If glibc is configured with a
->>>>> minimum kernel of 6.10, where mseal is implied to be supported,
->>>>> sealing is enforced.
->>>>
->>>> => if I understand it right, it makes memory sealing to be enabled by
->>>> default if the kernel supports it even without a linker flag, right?
->>>>
->>>> I don't really understand what "glibc is configured with a minimum
->>>> kernel of 6.10" means from the user perspective.
->>>> I'm not very familiar with glibc internals, so can somebody put some
->>>> light on this, please?
->>>
->>> On glibc has a minimum support kernel version of 3.2; but some 
->>> architectures override it (either because the ABI was added in newer
->>> versions, or due some other reason).
->>>
->>> We also have an option on where you can build glibc assuming it will
->>> always run on a specific kernel version (--enable-kernel=x.y.z).  On 
->>> previous releases we enforced by checking the kernel version at loading
->>> time, but currently glibc only uses to assume that certain syscall are 
->>> always present (so there is no need to use fallbacks or handle ENOSYS).
->>>
->>> So if you build glibc with --enable-kernel=6.10 it means that mseal
->>> is expected to be always usable, ENOSYS is not possible, and thus any
->>> syscall failure is expected to be an error (assuming that we are passing 
->>> valid arguments).
->>>
->>> If --enable-kernel is not used, it means that glibc can run on a kernel 
->>> without mseal, and thus memory sealing can not be applied (we still might 
->>> enforce it, but I think since we do have a way to enforce with  
->>> --enable-kernel there is no urgent need for it).
->>>
->>> In any case, memory sealing will be only applied in the presence
->>> of GNU_PROPERTY_MEMORY_SEAL.
->>
->> But this flag is considered for a binary and its libraries separately.
->> If libc is compiled with GNU_PROPERTY_MEMORY_SEAL, all binaries that
->> load this libc will have sealed mappings, regardless of whether the
->> binary itself has the flag or not.
->>
->> I compiled glibc with the patches and performed a simple experiment:
->>
->> ```
->> [root@bc2868439161 install]# cat test.c
->> int main() {
->> 	return 0;
->> }
->> [root@bc2868439161 install]# gcc -Wl,-dynamic-linker,/mnt/glibc/install/lib/ld-linux-x86-64.so.2 -Wl,-z,nomemory-seal test.c
->> [root@bc2868439161 install]# strace -e mseal,openat,mmap ./a.out
->> mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fda54b59000
->> mseal(0x7fda54b59000, 8192, 0)          = 0
->> openat(AT_FDCWD, "/mnt/glibc/install/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
->> mmap(NULL, 2001, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7fda54b58000
->> openat(AT_FDCWD, "/mnt/glibc/install/lib/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
->> mmap(NULL, 1998928, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7fda5496f000
->> mmap(0x7fda54ace000, 483328, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x15f000) = 0x7fda54ace000
->> mmap(0x7fda54b44000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1d5000) = 0x7fda54b44000
->> mmap(0x7fda54b4a000, 53328, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7fda54b4a000
->> mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fda5496c000
->> mseal(0x7fda5496c000, 12288, 0)         = 0
->> mseal(0x7fda5496f000, 1998928, 0)       = 0
->> mseal(0x7fda54b61000, 163665, 0)        = 0
->> mseal(0x7fda54b89000, 45544, 0)         = 0
->> mseal(0x7fda54b95000, 13096, 0)         = 0
->> +++ exited with 0 +++
->> ```
->>
->> The test binary was compiled without the GNU_PROPERTY_MEMORY_SEAL flag.
->> However, we can see that all glibc mappings have been sealed. The
->> initial mapping is sealed even before libc.so is loaded, likely because
->> ld.so also has the GNU_PROPERTY_MEMORY_SEAL flag.
-> 
-> Yes, this is controlled by a new configure flags [1], which is enabled by
-> default.  With --disable-default-memory-seal you can disable sealing for
-> glibc itself.
-> 
-> [1] https://patchwork.sourceware.org/project/glibc/patch/20250129172550.1119706-8-adhemerval.zanella@linaro.org/
-> 
->>
->> For operation, CRIU needs to be able to unmap all its mappings, which is
->> essential for restoring process address spaces.  This means we need to
->> compile CRIU so that its process doesn't have any sealed mappings.
->>
->> The same requirement applies to gVisor and UML, which both use stub
->> processes to manage guest address spaces.  Basically, the main process
->> forks a new process, unmaps all existing mappings in the forked process,
->> and then populates it with guest mappings.
-> 
-> The main problem here is memory sealing idea is hardening mechanism to prevent
-> exactly this kind of operation.  And this does not help also if the program
-> uses mseal directly, like Chrome and maybe other intends to do. How do intend
-> to work with these scenarios?
-> 
-> On previous iterations of this patch I have a tunable to disable sealing,
-> where GNU_PROPERTY_MEMORY_SEAL is simple ignored.  I removed because this
-> is way a bypass the security hardening, and it also does help on fork case.
-> 
-> I still think we need some kernel help here, where a process can configure
-> itself (with a prctl or something related) to make a fork() process not
-> inherit the sealing bit to proper fix it without making this hardening
-> a opt-out feature (which I defeats the whole idea).  
-> 
-> Ideally it would require a new clone flag, and most likely a new fork symbol,
-> to avoid concurrent issues (where multiple thread sets a global state).
+sorry about raising an old thread.
 
-I am assuming here that restore can happen at any time, in a API like manner
-(I am not sure if I understand how CRIU/UMP/gVisor works in all cases).
+It looks like this feature is now used in glibc [1]. And we noticed failures in CRIU [2]
+CI on Fedora Rawhide userspace. Now a question is how we can properly detect such 
+"guarded" pages from user space. As I can see from MADV_GUARD_INSTALL implementation,
+it does not modify VMA flags anyhow, but only page tables. It means that /proc/<pid>/maps
+and /proc/<pid>/smaps interfaces are useless in this case. (Please, correct me if I'm missing
+anything here.)
 
-If the idea is to just have a wrapper binary that is linked against a glibc
-to just do the restore maybe a simple solution like filtering mseal syscall
-(so it act a noop) might work better.
+I wonder if you have any ideas / suggestions regarding Checkpoint/Restore here. We (CRIU devs) are happy
+to develop some patches to bring some uAPI to expose MADV_GUARDs, but before going into this we decided
+to raise this question in LKML.
+
++CC criu@lists.linux.dev
++CC Andrei Vagin <avagin@gmail.com>
++CC Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+
+Kind regards,
+Alex
+
+[1] https://github.com/bminor/glibc/commit/a6fbe36b7f31292981422692236465ab56670ea9
+[2] https://github.com/checkpoint-restore/criu/pull/2625
+
+> 
+> Suggested-by: Vlastimil Babka <vbabka@suse.cz>
+> Suggested-by: Jann Horn <jannh@google.com>
+> Suggested-by: David Hildenbrand <david@redhat.com>
+> 
+> v4
+> * Use restart_syscall() to implement -ERESTARTNOINTR to ensure correctly
+>   handled by kernel - tested this code path and confirmed it works
+>   correctly. Thanks to Vlastimil for pointing this issue out!
+> * Updated the vector_madvise() handler to not unnecessarily invoke
+>   cond_resched() as suggested by Vlastimil.
+> * Updated guard page tests to add a test for a vector operation which
+>   overwrites existing mappings. Tested this against the -ERESTARTNOINTR
+>   case and confirmed working.
+> * Improved page walk logic further, refactoring handling logic as suggested
+>   by Vlastimil.
+> * Moved MAX_MADVISE_GUARD_RETRIES to mm/madvise.c as suggested by Vlastimil.
+> 
+> v3
+> * Cleaned up mm/pagewalk.c logic a bit to make things clearer, as suggested
+>   by Vlastiml.
+> * Explicitly avoid splitting THP on PTE installation, as suggested by
+>   Vlastimil. Note this has no impact on the guard pages logic, which has
+>   page table entry handlers at PUD, PMD and PTE level.
+> * Added WARN_ON_ONCE() to mm/hugetlb.c path where we don't expect a guard
+>   marker, as suggested by Vlastimil.
+> * Reverted change to is_poisoned_swp_entry() to exclude guard pages which
+>   has the effect of MADV_FREE _not_ clearing guard pages. After discussion
+>   with Vlastimil, it became apparent that the ability to 'cancel' the
+>   freeing operation by writing to the mapping after having issued an
+>   MADV_FREE would mean that we would risk unexpected behaviour should the
+>   guard pages be removed, so we now do not remove markers here at all.
+> * Added comment to PTE_MARKER_GUARD to highlight that memory tagged with
+>   the marker behaves as if it were a region mapped PROT_NONE, as
+>   highlighted by David.
+> * Rename poison -> install, unpoison -> remove (i.e. MADV_GUARD_INSTALL /
+>   MADV_GUARD_REMOVE over MADV_GUARD_POISON / MADV_GUARD_REMOVE) at the
+>   request of David and John who both find the poison analogy
+>   confusing/overloaded.
+> * After a lot of discussion, replace the looping behaviour should page
+>   faults race with guard page installation with a modest reattempt followed
+>   by returning -ERESTARTNOINTR to have the operation abort and re-enter,
+>   relieving lock contention and avoiding the possibility of allowing a
+>   malicious sandboxed process to impact the mmap lock or stall the overall
+>   process more than necessary, as suggested by Jann and Vlastimil having
+>   raised the issue.
+> * Adjusted the page table walker so a populated huge PUD or PMD is
+>   correctly treated as being populated, necessitating a zap. In v2 we
+>   incorrectly skipped over these, which would cause the logic to wrongly
+>   proceed as if nothing were populated and the install succeeded.
+>   Instead, explicitly check to see if a huge page - if so, do not split but
+>   rather abort the operation and let zap take care of things.
+> * Updated the guard remove logic to not unnecessarily split huge pages
+>   either.
+> * Added a debug check to assert that the number of installed PTEs matches
+>   expectation, accounting for any existing guard pages.
+> * Adapted vector_madvise() used by the process_madvise() system call to
+>   handle -ERESTARTNOINTR correctly.
+> https://lore.kernel.org/all/cover.1729699916.git.lorenzo.stoakes@oracle.com/
+> 
+> v2
+> * The macros in kselftest_harness.h seem to be broken - __EXPECT() is
+>   terminated by '} while (0); OPTIONAL_HANDLER(_assert)' meaning it is not
+>   safe in single line if / else or for /which blocks, however working
+>   around this results in checkpatch producing invalid warnings, as reported
+>   by Shuah.
+> * Fixing these macros is out of scope for this series, so compromise and
+>   instead rewrite test blocks so as to use multiple lines by separating out
+>   a decl in most cases. This has the side effect of, for the most part,
+>   making things more readable.
+> * Heavily document the use of the volatile keyword - we can't avoid
+>   checkpatch complaining about this, so we explain it, as reported by
+>   Shuah.
+> * Updated commit message to highlight that we skip tests we lack
+>   permissions for, as reported by Shuah.
+> * Replaced a perror() with ksft_exit_fail_perror(), as reported by Shuah.
+> * Added user friendly messages to cases where tests are skipped due to lack
+>   of permissions, as reported by Shuah.
+> * Update the tool header to include the new MADV_GUARD_POISON/UNPOISON
+>   defines and directly include asm-generic/mman.h to get the
+>   platform-neutral versions to ensure we import them.
+> * Finally fixed Vlastimil's email address in Suggested-by tags from suze to
+>   suse, as reported by Vlastimil.
+> * Added linux-api to cc list, as reported by Vlastimil.
+> https://lore.kernel.org/all/cover.1729440856.git.lorenzo.stoakes@oracle.com/
+> 
+> v1
+> * Un-RFC'd as appears no major objections to approach but rather debate on
+>   implementation.
+> * Fixed issue with arches which need mmu_context.h and
+>   tlbfush.h. header imports in pagewalker logic to be able to use
+>   update_mmu_cache() as reported by the kernel test bot.
+> * Added comments in page walker logic to clarify who can use
+>   ops->install_pte and why as well as adding a check_ops_valid() helper
+>   function, as suggested by Christoph.
+> * Pass false in full parameter in pte_clear_not_present_full() as suggested
+>   by Jann.
+> * Stopped erroneously requiring a write lock for the poison operation as
+>   suggested by Jann and Suren.
+> * Moved anon_vma_prepare() to the start of madvise_guard_poison() to be
+>   consistent with how this is used elsewhere in the kernel as suggested by
+>   Jann.
+> * Avoid returning -EAGAIN if we are raced on page faults, just keep looping
+>   and duck out if a fatal signal is pending or a conditional reschedule is
+>   needed, as suggested by Jann.
+> * Avoid needlessly splitting huge PUDs and PMDs by specifying
+>   ACTION_CONTINUE, as suggested by Jann.
+> https://lore.kernel.org/all/cover.1729196871.git.lorenzo.stoakes@oracle.com/
+> 
+> RFC
+> https://lore.kernel.org/all/cover.1727440966.git.lorenzo.stoakes@oracle.com/
+> 
+> Lorenzo Stoakes (5):
+>   mm: pagewalk: add the ability to install PTEs
+>   mm: add PTE_MARKER_GUARD PTE marker
+>   mm: madvise: implement lightweight guard page mechanism
+>   tools: testing: update tools UAPI header for mman-common.h
+>   selftests/mm: add self tests for guard page feature
+> 
+>  arch/alpha/include/uapi/asm/mman.h           |    3 +
+>  arch/mips/include/uapi/asm/mman.h            |    3 +
+>  arch/parisc/include/uapi/asm/mman.h          |    3 +
+>  arch/xtensa/include/uapi/asm/mman.h          |    3 +
+>  include/linux/mm_inline.h                    |    2 +-
+>  include/linux/pagewalk.h                     |   18 +-
+>  include/linux/swapops.h                      |   24 +-
+>  include/uapi/asm-generic/mman-common.h       |    3 +
+>  mm/hugetlb.c                                 |    4 +
+>  mm/internal.h                                |    6 +
+>  mm/madvise.c                                 |  239 ++++
+>  mm/memory.c                                  |   18 +-
+>  mm/mprotect.c                                |    6 +-
+>  mm/mseal.c                                   |    1 +
+>  mm/pagewalk.c                                |  246 +++-
+>  tools/include/uapi/asm-generic/mman-common.h |    3 +
+>  tools/testing/selftests/mm/.gitignore        |    1 +
+>  tools/testing/selftests/mm/Makefile          |    1 +
+>  tools/testing/selftests/mm/guard-pages.c     | 1243 ++++++++++++++++++
+>  19 files changed, 1751 insertions(+), 76 deletions(-)
+>  create mode 100644 tools/testing/selftests/mm/guard-pages.c
+> 
+> --
+> 2.47.0
