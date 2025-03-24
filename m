@@ -1,55 +1,55 @@
-Received: from mail-oi1-f201.google.com (mail-oi1-f201.google.com [209.85.167.201])
+Received: from mail-io1-f74.google.com (mail-io1-f74.google.com [209.85.166.74])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619FE2054EB
-	for <criu@lists.linux.dev>; Mon, 24 Mar 2025 06:53:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF37D205AAA
+	for <criu@lists.linux.dev>; Mon, 24 Mar 2025 06:53:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.166.74
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1742799217; cv=none; b=gco96Pqgn68veBl8QBKxRZwa907XMN9gGS1wZB1wRJLsGFMM2dqQiO6OFodfNC+5qDfjX78OdYPaOIXUpwn3fhvYe5O2/6STA2q4jxapb1XHZlvj1FvvObAtsIpgPVEgQBrG29qoRU7E/5pH0Ibhy5eOzWydtOSe8ByT+uEdboM=
+	t=1742799217; cv=none; b=RQgTOHrs/52twdCEmP5mY8HZ9YkbWOES1lsn8KWyk1YgtsBVFckVpwKIpgy4DYXw7OvKy7n4GvdA1YavxsJXz2k9Aoyj7Kv4i9zjDysm+jiu++uyqAeC2xW4zIex2AwaCCVwL9AYywsN+QA7qsKQAzMht+RAoas1d5GF8yadTmM=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1742799217; c=relaxed/simple;
-	bh=6Iry22bjOWQ1AjPaz9MRQqCkIqRJczbOa9UlGPD4ElM=;
+	bh=a/655ARJD96yOrrJq8qv2chSeO2igeF+EpgPoB34Lko=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=lTXhBl+EMVzhB9szHCCYuUzTmA/7HK8HODPSeHivXvM+aRYhyJEr1LKp4t2IadA7xWp40Oat6O7b4OcgfqvQgGH7J08y3rIcBWlw6lkRikV/jXcYBK82N/Ja7ufnecovNA8iLBw/OZjMJbck55BDH0HfA16wb7im0J9sBLY4uVU=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=bOraHGlB; arc=none smtp.client-ip=209.85.167.201
+	 To:Cc:Content-Type; b=IbKqRAAr/cnzgPI4oBb1gcMgK+YmolLheeYbDeHgmlLMHdWcIbykj1aHdO6YH/QY65GVLwoNk1+6AiY62OM/ZOLdQwfbt47mAQS6Kjo14C9s06NU5WkjKgfc4bdCcAEd59PI6jCw0FZ8+on/Lv14t+B1S/pk6Qt3WgWxln3twuc=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=2DC5C+pK; arc=none smtp.client-ip=209.85.166.74
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="bOraHGlB"
-Received: by mail-oi1-f201.google.com with SMTP id 5614622812f47-3fab1478893so1052834b6e.2
-        for <criu@lists.linux.dev>; Sun, 23 Mar 2025 23:53:34 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="2DC5C+pK"
+Received: by mail-io1-f74.google.com with SMTP id ca18e2360f4ac-85b3888569bso394000639f.1
+        for <criu@lists.linux.dev>; Sun, 23 Mar 2025 23:53:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1742799213; x=1743404013; darn=lists.linux.dev;
+        d=google.com; s=20230601; t=1742799214; x=1743404014; darn=lists.linux.dev;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:from:to:cc:subject:date:message-id:reply-to;
-        bh=mHKQPGagMOpPzVXkQrg+YdchEGJ0YJ8P2M6qhZ6IcLg=;
-        b=bOraHGlBJ5NoAxr6a+e/sn3TC4L/JLaZhLMhjsVmKlEl1YA+AvK4dBYOlPkEzqXxs5
-         9uxt4RPGYWF1lB5lnAF17G2F3+/7NWWSIYFBdPXU69n3TROH3e/kFIX3Ii/PEkZKB4jl
-         UoNdPLO2QbJkp9wCT4WW14sQmu48g7b9TtFuonPHuWNRpSH7sAH2v2a7AtOuXVTFUUx8
-         yeDGlwmj21UMbPi7+EfkgjzAq+4LNp607DxfrRY9Pbk9XDQxJmIAS0knic9VSsmd/b8w
-         kuGhCcqRTqbETGgbdp9et0IfteYJdxPYWaWUn2W6yTbxkG99F3C+9T1fOxWtV++h9BJF
-         5foQ==
+        bh=ffy3DLCEfKN3in8d5zlc7vx3iwgfrqHuCXTxXTm84ts=;
+        b=2DC5C+pKIDFq8Oq7iNbocB9r9MaPpEqEDPRQCUHWEP3UHInbs4g8X8miVl44037g7h
+         U7zDFVe6rPEf/Q2Nqyx3P0cuUP/d3bPM9SCQiZb5oXwTmNOn8aVFuTitMVeThnx9cY/z
+         O37ffmfguxmpRTXcvc5EB5W7n1vir1pmatLZxiyQnHU2fBh6itKymVFmF+P5rIKPqj0F
+         umwbpTuzcvm8ji1lpw29lNzJGr4VCz0hAhp6jXY6cu68oQZTop1ZSbkPYfxIva7zcUrK
+         h1AADGXd+WGZX9ziTXIlHo/pR8nt8V7aFeYy2Q25YEdy+dxJ2jD3J7I6ldSX4/rYTOdf
+         q3lA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1742799213; x=1743404013;
+        d=1e100.net; s=20230601; t=1742799214; x=1743404014;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=mHKQPGagMOpPzVXkQrg+YdchEGJ0YJ8P2M6qhZ6IcLg=;
-        b=nLrB24v7QXlsXd8iyhN7WMLUcTPPaR5hsKbVaRHLXByw5TZ40R3fiD4ZGJsfwZ7Xve
-         XVkhFKIOCeqOjhnIz2hJNg7BXc/O3KnpzZE7K+GnkAzdR2hbPtiC5QMmNc76/llUrAeu
-         iloj2Mf9nNPpXQI8OVaF3Cz0lUShQtWRe/5hiWtxJynEdVF1ckh2GpXBlYIl/wRQD+eQ
-         GihyZD8Da/obsMHR0emLdzL15fP1wYHPfke4xaJTh/kOJauJA5ktBvqX6NKDe5KZL9xi
-         OlugUQa19aJRD0tThVoWw1Ngi15bMD4FYCibsUcn2XLFPrlkPPkLoKuXxazR6UKg15K6
-         qJ/A==
-X-Forwarded-Encrypted: i=1; AJvYcCV8tsaueGeciEu/y5M+mWHn13NGODM2Z6W1BMVVTAh/vVvfVzJ8eln+wFuAtsPyKqA/2QYt@lists.linux.dev
-X-Gm-Message-State: AOJu0Yx+3VzIgilD1ppGsSCD5KXt0HbJ6oOmfjtEKLp5aGrk5gnG7e6A
-	clMHwtd2mIvJelUaasInpPuN+fbJSOKz5m1MKLVoqZ1UxwqLhtSHQYuNw7Ac3RveajPW+qXobHA
-	3yQ==
-X-Google-Smtp-Source: AGHT+IHdUZdDUihniNDxIj7Y5cXrzFf0YBkU/hlZx14R7lVEo/UwEmOdH9bM8gXluf4n8aUSHGMsn5H0BYM=
-X-Received: from oabry11.prod.google.com ([2002:a05:6871:208b:b0:2ae:bdb:eb0])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:2813:b0:72b:919a:fa96
- with SMTP id 46e09a7af769-72c0ae465f1mr8859493a34.5.1742799213422; Sun, 23
- Mar 2025 23:53:33 -0700 (PDT)
-Date: Mon, 24 Mar 2025 06:53:27 +0000
+        bh=ffy3DLCEfKN3in8d5zlc7vx3iwgfrqHuCXTxXTm84ts=;
+        b=mNBSmijSvykq16IIvWvjl9bXOy7ZcI8/UFOPEPjZtSHoPy1RgESYTishKoOzy9IQuo
+         e9Vj2nUiFSNAvHLB7HyAldmeBxbTplsqih2gBf9vWTtQ9c4x39uwtnSEfx2vIkpn9nX9
+         /iMExKjYAJtDmee++wemZUMRL5doNty3RWf9kpEURtUaZSk8o5JsuTkxX7t9O3SxnevG
+         1pLslwpBVttFljZr9fSQ7uhqki3blhfDHEvgg7Dg1rWJUMKajr1MkID0ka7fkrPfey6p
+         ZJteTSl8oRj2oogA0onq3ZltuDS0N1XwZUVNeMAc6UsEAGjXK5+NrwUd+6Xj5QqZRMfV
+         odHw==
+X-Forwarded-Encrypted: i=1; AJvYcCWTgQ4JlFBbsojVk/AEASAGXCGFFfMcmPe19G5qEALJvF4/jUEdYU6Gg8BxZTY8Jt/9GrLi@lists.linux.dev
+X-Gm-Message-State: AOJu0YwEKTumrAsUCzCe3iMgn1URX6JN19mq2PpneXFshQN+KMqApE+f
+	WUOjjK/2rcjpPwILNF/jODhZ5zH8kVdl62D4TIY6qjvbuu53oSyJ1niaX+SQb0JpgcYbVfUznxg
+	WcA==
+X-Google-Smtp-Source: AGHT+IFwtFlPb7SBpjbVuF+q5bn8QiiRzWt4tMIZGVuP7apCHzJYW7HGlUxBgl+wR+Dv2VtTkkVMvH9ZZQw=
+X-Received: from iobbw19.prod.google.com ([2002:a05:6602:3993:b0:85b:40c7:ce65])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a6b:7b07:0:b0:85b:5511:e47f
+ with SMTP id ca18e2360f4ac-85e1ef9251emr1427245839f.3.1742799214336; Sun, 23
+ Mar 2025 23:53:34 -0700 (PDT)
+Date: Mon, 24 Mar 2025 06:53:28 +0000
 In-Reply-To: <20250324065328.107678-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -59,8 +59,8 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20250324065328.107678-1-avagin@google.com>
 X-Mailer: git-send-email 2.49.0.395.g12beb8f557-goog
-Message-ID: <20250324065328.107678-3-avagin@google.com>
-Subject: [PATCH 2/3] tools headers UAPI: Sync linux/fs.h with the kernel sources
+Message-ID: <20250324065328.107678-4-avagin@google.com>
+Subject: [PATCH 3/3] selftests/mm: add PAGEMAP_SCAN guard region test
 From: Andrei Vagin <avagin@google.com>
 To: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -71,59 +71,87 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Andrei Vagin <avagin@gmail.com>
 
-Required for a new PAGEMAP_SCAN test to verify guard region reporting.
+Add a selftest to verify the PAGEMAP_SCAN ioctl correctly reports guard
+regions using the newly introduced PAGE_IS_GUARD flag.
 
 Signed-off-by: Andrei Vagin <avagin@gmail.com>
 ---
- tools/include/uapi/linux/fs.h | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ tools/testing/selftests/mm/guard-regions.c | 57 ++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
-diff --git a/tools/include/uapi/linux/fs.h b/tools/include/uapi/linux/fs.h
-index 8a27bc5c7a7f..24ddf7bc4f25 100644
---- a/tools/include/uapi/linux/fs.h
-+++ b/tools/include/uapi/linux/fs.h
-@@ -40,6 +40,15 @@
- #define BLOCK_SIZE_BITS 10
- #define BLOCK_SIZE (1<<BLOCK_SIZE_BITS)
+diff --git a/tools/testing/selftests/mm/guard-regions.c b/tools/testing/selftests/mm/guard-regions.c
+index 0c7183e8b661..c99f3da8bfb7 100644
+--- a/tools/testing/selftests/mm/guard-regions.c
++++ b/tools/testing/selftests/mm/guard-regions.c
+@@ -8,6 +8,7 @@
+ #include <fcntl.h>
+ #include <linux/limits.h>
+ #include <linux/userfaultfd.h>
++#include <linux/fs.h>
+ #include <setjmp.h>
+ #include <signal.h>
+ #include <stdbool.h>
+@@ -2079,4 +2080,60 @@ TEST_F(guard_regions, pagemap)
+ 	ASSERT_EQ(munmap(ptr, 10 * page_size), 0);
+ }
  
-+/* flags for integrity meta */
-+#define IO_INTEGRITY_CHK_GUARD		(1U << 0) /* enforce guard check */
-+#define IO_INTEGRITY_CHK_REFTAG		(1U << 1) /* enforce ref check */
-+#define IO_INTEGRITY_CHK_APPTAG		(1U << 2) /* enforce app check */
++/*
++ * Assert that PAGEMAP_SCAN correctly reports guard region ranges.
++ */
++TEST_F(guard_regions, pagemap_scan)
++{
++	const unsigned long page_size = self->page_size;
++	struct page_region pm_regs[10];
++	struct pm_scan_arg pm_scan_args = {
++		.size = sizeof(struct pm_scan_arg),
++		.category_anyof_mask = PAGE_IS_GUARD,
++		.return_mask = PAGE_IS_GUARD,
++		.vec = (long)&pm_regs,
++		.vec_len = ARRAY_SIZE(pm_regs),
++	};
++	int proc_fd, i;
++	char *ptr;
 +
-+#define IO_INTEGRITY_VALID_FLAGS (IO_INTEGRITY_CHK_GUARD | \
-+				  IO_INTEGRITY_CHK_REFTAG | \
-+				  IO_INTEGRITY_CHK_APPTAG)
++	proc_fd = open("/proc/self/pagemap", O_RDONLY);
++	ASSERT_NE(proc_fd, -1);
 +
- #define SEEK_SET	0	/* seek relative to beginning of file */
- #define SEEK_CUR	1	/* seek relative to current file position */
- #define SEEK_END	2	/* seek relative to end of file */
-@@ -329,9 +338,16 @@ typedef int __bitwise __kernel_rwf_t;
- /* per-IO negation of O_APPEND */
- #define RWF_NOAPPEND	((__force __kernel_rwf_t)0x00000020)
- 
-+/* Atomic Write */
-+#define RWF_ATOMIC	((__force __kernel_rwf_t)0x00000040)
++	ptr = mmap_(self, variant, NULL, 10 * page_size,
++		    PROT_READ | PROT_WRITE, 0, 0);
++	ASSERT_NE(ptr, MAP_FAILED);
 +
-+/* buffered IO that drops the cache after reading or writing data */
-+#define RWF_DONTCACHE	((__force __kernel_rwf_t)0x00000080)
++	pm_scan_args.start = (long)ptr;
++	pm_scan_args.end = (long)ptr + 10 * page_size;
++	ASSERT_EQ(ioctl(proc_fd, PAGEMAP_SCAN, &pm_scan_args), 0);
++	ASSERT_EQ(pm_scan_args.walk_end, (long)ptr + 10 * page_size);
 +
- /* mask of flags supported by the kernel */
- #define RWF_SUPPORTED	(RWF_HIPRI | RWF_DSYNC | RWF_SYNC | RWF_NOWAIT |\
--			 RWF_APPEND | RWF_NOAPPEND)
-+			 RWF_APPEND | RWF_NOAPPEND | RWF_ATOMIC |\
-+			 RWF_DONTCACHE)
- 
- #define PROCFS_IOCTL_MAGIC 'f'
- 
-@@ -347,6 +363,7 @@ typedef int __bitwise __kernel_rwf_t;
- #define PAGE_IS_PFNZERO		(1 << 5)
- #define PAGE_IS_HUGE		(1 << 6)
- #define PAGE_IS_SOFT_DIRTY	(1 << 7)
-+#define PAGE_IS_GUARD		(1 << 8)
- 
- /*
-  * struct page_region - Page region with flags
++	/* Install a guard region in every other page. */
++	for (i = 0; i < 10; i += 2) {
++		char *ptr_p = &ptr[i * page_size];
++
++		ASSERT_EQ(syscall(__NR_madvise, ptr_p, page_size, MADV_GUARD_INSTALL), 0);
++	}
++
++	/*
++	 * Assert ioctl() returns the count of located regions, where each
++	 * region spans every other page within the range of 10 pages.
++	 */
++	ASSERT_EQ(ioctl(proc_fd, PAGEMAP_SCAN, &pm_scan_args), 5);
++	ASSERT_EQ(pm_scan_args.walk_end, (long)ptr + 10 * page_size);
++
++	/* Re-read from pagemap, and assert guard regions are detected. */
++	for (i = 0; i < 5; i++) {
++		long ptr_p = (long)&ptr[2 * i * page_size];
++
++		ASSERT_EQ(pm_regs[i].start, ptr_p);
++		ASSERT_EQ(pm_regs[i].end, ptr_p + page_size);
++		ASSERT_EQ(pm_regs[i].categories, PAGE_IS_GUARD);
++	}
++
++	ASSERT_EQ(close(proc_fd), 0);
++	ASSERT_EQ(munmap(ptr, 10 * page_size), 0);
++}
++
+ TEST_HARNESS_MAIN
 -- 
 2.49.0.395.g12beb8f557-goog
 
