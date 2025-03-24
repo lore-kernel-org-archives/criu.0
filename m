@@ -1,103 +1,148 @@
-Received: from mail-oa1-f73.google.com (mail-oa1-f73.google.com [209.85.160.73])
+Received: from mail-io1-f73.google.com (mail-io1-f73.google.com [209.85.166.73])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF38204C2C
-	for <criu@lists.linux.dev>; Mon, 24 Mar 2025 06:53:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.73
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415D5204F73
+	for <criu@lists.linux.dev>; Mon, 24 Mar 2025 06:53:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.166.73
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1742799215; cv=none; b=lN2vuE9LmtM4aGu+60okfJvXmj+c/Ly/EJu+8fOOIscwlxhpf/o1wjQATSl1UZLrBPzC3WqdgMEaSO2tKIsHbGkJCklF6fNfrmUutHH9Nvaq9xInZNfIdwjl14E+A3gqQertpHkC4Pj+UvQg/zlIvjknUujeuvJXZEpxtLi3wQQ=
+	t=1742799215; cv=none; b=ohWIEOc2a+79JqjUbk/934Jlb0WtOUH5dEBIZV6mz5wSXMrtKjFWneVk9e3QLz0iCpDZQeiY2uDOBL2h85snvZhHzM51k6dZB6PVpFDnOFQUxP7+6glC9lD9Xrk5PQ5Iw56B521F1QBLeso885IUTrPNafSLF9ZADvDEIohTwXg=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1742799215; c=relaxed/simple;
-	bh=BBod9XlyyDQ8D6adGtugfu8HDKv7/m/WFoETZ5Ucj84=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=uA3s52YksRz+akzpRJgphelLlnG2ar0Pp7ZP4RRP95DK5Wkim9NfdR6ulTiXTahU/VDLV2+z/O+ufzwYVmab4O2r2TMLP7GOTaX3I6ZSbA26lRM+l8Uy1PIwqe0O7K1ym4EIP6Nd2mZgR4iRFU2Yw0Igiq1TMTvTprpNBJMiah8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=2PtjmPKP; arc=none smtp.client-ip=209.85.160.73
+	bh=nrkJk9DKEGt/dov8Gi4x/jNgwqImygJxo/xULmqLdas=;
+	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
+	 To:Cc:Content-Type; b=OXg2CkNraroguGsDzdYehqGAPlFTB8JV+gxZKRryBwbGMyNzWiF7o2+xzqEcGm/j1SuCCYaink9Jg8KkxqvnmJinSb7x3Ku9zrYAfDDhGDdBnOJdumOmi3YH7ZFwwGxm4OHly7pXvun65EMYS1StmUZXmeC8XOHfxXiLtKrsjek=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=KVmEv0oM; arc=none smtp.client-ip=209.85.166.73
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="2PtjmPKP"
-Received: by mail-oa1-f73.google.com with SMTP id 586e51a60fabf-2c2339b26fcso2685171fac.3
-        for <criu@lists.linux.dev>; Sun, 23 Mar 2025 23:53:31 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="KVmEv0oM"
+Received: by mail-io1-f73.google.com with SMTP id ca18e2360f4ac-85dac327403so762290939f.2
+        for <criu@lists.linux.dev>; Sun, 23 Mar 2025 23:53:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1742799211; x=1743404011; darn=lists.linux.dev;
-        h=cc:to:from:subject:message-id:mime-version:date:from:to:cc:subject
-         :date:message-id:reply-to;
-        bh=Ij8NrI5xZ43JBAGEthvNKWDZxxjZlhI2ViPlC5qM+Ac=;
-        b=2PtjmPKPVcg87+3Paokw9tLDmpbIgpp1Uv7eNLNH+PZeEO0LggLXQwKxWme4Vv0zlE
-         UH6FIOVbuzPBKWCOTeKqQxrSBuKtbW7KXzw3aVGUoQNEUEAxeGcriXgVWePvMd5y+czU
-         eXb7goZdWSrL+6lVDBAZXUoDxvplfTAbL+axh6XAIHshg1NJOqAxztNUXKh1lZxiEgfi
-         Ayg01BK7S6nSz5o+f1zkcsCs5OTq408Y/qM53ip1caPEgm5uQWhBWI+V2Fp+9zetinxn
-         wjmtokxjbHMIYUn9WX3eznZhQMICPi8GY6QAagmTh3nwdaqX/eWQwMjoOgY6TAqpBbb8
-         zktg==
+        d=google.com; s=20230601; t=1742799212; x=1743404012; darn=lists.linux.dev;
+        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
+         :date:from:to:cc:subject:date:message-id:reply-to;
+        bh=xl8IF5RHpUU1Lg7cJxOKLVwxFTCbPq38iLJ6S8yYG08=;
+        b=KVmEv0oMnGbAeICsUAXUwkvwkWB0Nx+8wcc/MxloLP0+OIrGMV3zO/0OgvRkpUfyLn
+         GScqlSmvm6Kc4cWMBH1OQa8u53IKT9FPxgs0uWz4YXPkMSJ6n5OM1QmRivnfKrNt2n7+
+         7yObD2v72Rq3UU+UqcF2l7anILuraKcH5qcQEEsDdWaLPG6Jg5CpYyaGPW5RE9S+nI8I
+         XnRZx0yfMasJ6yPeleAPYqO3PSR0B1LmAd4ku/ND7Jf4EMADcNDcJ0nwyC3/RlHE8Y7N
+         Q2FBXFg4C8fxjg4CnBE2U71Q7ohoCXXBY4SaasQHg+9dxPZZqAKJXF332AuKKjI6g++A
+         Wgcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1742799211; x=1743404011;
-        h=cc:to:from:subject:message-id:mime-version:date:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=Ij8NrI5xZ43JBAGEthvNKWDZxxjZlhI2ViPlC5qM+Ac=;
-        b=B+FVuRSqoF3Hmn1mdYyTW9vc8xO8HJWoOYUBlW1U7wGLDmuC36lvqIys3vmu2Fxorp
-         JB2AU42dwI+TYd7oHODCsZ6dTaWSOCvt1yPQYTLtPyLNjzJd80S3fXZI0Ir/b66vvgW5
-         pihsTsongzaFJGb0ukgXpXBTgfhgr9VVQuZOW7QII99My8jzDD9FR9m5y4bTl7B9wNrI
-         hwU6dd5oJTMqc4BHYWlwqr+OvSSi+C4IdLaUBfEl20fRRfkmklE6KAQgryJ2VSoX5q38
-         duDI5yLw+lMAVU5RnwKOEgz2Cr/KEajE/01zTLRFfB2E1f8wECDQyiSd+xPPXXj9/mjk
-         r8pg==
-X-Forwarded-Encrypted: i=1; AJvYcCXQ2adLkqA/n905R1hfG+0UGCSEMSCT4g0z7DJBcrn9D+D3LeSeSa4u255i/SYqFlJVWDrS@lists.linux.dev
-X-Gm-Message-State: AOJu0Yw44654vkfJ0PJ6RiKtGGN+m+6rDz/bFRoPUyjpTsoc2+ndLn5T
-	+5EtbglmSoAr34jSw4TDC/0AiW6VwDqicI4XZpNgC4zrXV/X9LmlSredOoHe6QoTy4K7/68ZsON
-	ZnQ==
-X-Google-Smtp-Source: AGHT+IHpdLVbnzsd3cNvYjM2o8eY6lwTbr3KBAgc79gozX2wYwWUwNW68nIoXf4IdVkTdg+SlaMY46oDTYQ=
-X-Received: from oacpc8.prod.google.com ([2002:a05:6871:7a08:b0:2b8:faad:4f1d])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:8901:b0:2c2:57a9:79c4
- with SMTP id 586e51a60fabf-2c7805045acmr8278062fac.32.1742799211140; Sun, 23
- Mar 2025 23:53:31 -0700 (PDT)
-Date: Mon, 24 Mar 2025 06:53:25 +0000
+        d=1e100.net; s=20230601; t=1742799212; x=1743404012;
+        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
+         :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=xl8IF5RHpUU1Lg7cJxOKLVwxFTCbPq38iLJ6S8yYG08=;
+        b=Ck/QpD09oYmnp//0I4SylWh6UUfbf47TAlpT8vaG5AubyeFlYbp49Tt0B/uYiSYBp9
+         jDoc4qfeoL5nTcC50PUDQkaP035CIslvU4FdkhyHDsodjXYgu3PD8CDs5LlSqq+Zsdmv
+         Lp0L1nquwUO132u1ZlR9P1lRhz/JsrgMiZWxx0xnmQNAkcccNFusGlFD2brietF2xyE0
+         7ou5rk25eJywmnByvzIiouexVfj5zORxP84h0zv8hAM0+A3+CohxnPvAVuzUoZSf8QjF
+         H0SanHf4h6TZukx8WURFYkVs+npe/zDEOxGX7AUqRiajrAXZvJ2tN0jhHdcBlD15EKrN
+         g/YA==
+X-Forwarded-Encrypted: i=1; AJvYcCXJKKqeUVgy+ZbfyYrRc2mAXWRjPVEvfhDlwHi5qU0zC2NO08WhdAdqY5cPnjA1+GdThP4N@lists.linux.dev
+X-Gm-Message-State: AOJu0Ywq/yGgLzUNTIgf+DdfXaDG7DnekgmaFhTp6+eNoMReJloQCWY2
+	UAl4D/eI7YdhGXcigTG2XLCZ2tUJcDWBuXYBR8hoPnU51+joiytRH+pnewNsRwMbP9WBhDFne6F
+	R0g==
+X-Google-Smtp-Source: AGHT+IGLukfQgJAXKk11u4fnuWxiAd2otr8HGeGoAqGpKKKT8IRHd3Jidw+Bw0GLHnKZol10jN2Ijr7hn10=
+X-Received: from iosu9.prod.google.com ([2002:a05:6602:29a9:b0:85b:606c:d446])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6602:418f:b0:85b:3f06:1fd4
+ with SMTP id ca18e2360f4ac-85e2cb5960dmr918008339f.9.1742799212314; Sun, 23
+ Mar 2025 23:53:32 -0700 (PDT)
+Date: Mon, 24 Mar 2025 06:53:26 +0000
+In-Reply-To: <20250324065328.107678-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
+References: <20250324065328.107678-1-avagin@google.com>
 X-Mailer: git-send-email 2.49.0.395.g12beb8f557-goog
-Message-ID: <20250324065328.107678-1-avagin@google.com>
-Subject: [PATCH 0/3 v2] fs/proc: extend the PAGEMAP_SCAN ioctl to report guard regions
+Message-ID: <20250324065328.107678-2-avagin@google.com>
+Subject: [PATCH 1/3] fs/proc: extend the PAGEMAP_SCAN ioctl to report guard regions
 From: Andrei Vagin <avagin@google.com>
 To: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
 	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
 	David Hildenbrand <david@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	criu@lists.linux.dev, Andrei Vagin <avagin@google.com>
+	criu@lists.linux.dev, Andrei Vagin <avagin@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
+
+From: Andrei Vagin <avagin@gmail.com>
 
 Introduce the PAGE_IS_GUARD flag in the PAGEMAP_SCAN ioctl to expose
 information about guard regions. This allows userspace tools, such as
 CRIU, to detect and handle guard regions.
 
-Currently, CRIU utilizes PAGEMAP_SCAN as a more efficient alternative to
-parsing /proc/pid/pagemap. Without this change, guard regions are
-incorrectly reported as swap-anon regions, leading CRIU to attempt
-dumping them and subsequently failing.
+Acked-by: David Hildenbrand <david@redhat.com>
+Reviewed-by: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
+Signed-off-by: Andrei Vagin <avagin@gmail.com>
+---
+ Documentation/admin-guide/mm/pagemap.rst |  1 +
+ fs/proc/task_mmu.c                       | 17 ++++++++++-------
+ include/uapi/linux/fs.h                  |  1 +
+ 3 files changed, 12 insertions(+), 7 deletions(-)
 
-This series should be applied on top of "[PATCH 0/2] fs/proc/task_mmu:
-add guard region bit to pagemap":
-https://lore.kernel.org/all/2025031926-engraved-footer-3e9b@gregkh/T/
-
-The series includes updates to the documentation and selftests to
-reflect the new functionality.
-
-v2:
-- sync linux/fs.h with the kernel sources
-- address comments from Lorenzo and David.
-
-Andrei Vagin (3):
-  fs/proc: extend the PAGEMAP_SCAN ioctl to report guard regions
-  tools headers UAPI: Sync linux/fs.h with the kernel sources
-  selftests/mm: add PAGEMAP_SCAN guard region test
-
- Documentation/admin-guide/mm/pagemap.rst   |  1 +
- fs/proc/task_mmu.c                         | 17 ++++---
- include/uapi/linux/fs.h                    |  1 +
- tools/include/uapi/linux/fs.h              | 19 +++++++-
- tools/testing/selftests/mm/guard-regions.c | 57 ++++++++++++++++++++++
- 5 files changed, 87 insertions(+), 8 deletions(-)
-
+diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
+index a297e824f990..1f49762190eb 100644
+--- a/Documentation/admin-guide/mm/pagemap.rst
++++ b/Documentation/admin-guide/mm/pagemap.rst
+@@ -234,6 +234,7 @@ Following flags about pages are currently supported:
+ - ``PAGE_IS_PFNZERO`` - Page has zero PFN
+ - ``PAGE_IS_HUGE`` - Page is PMD-mapped THP or Hugetlb backed
+ - ``PAGE_IS_SOFT_DIRTY`` - Page is soft-dirty
++- ``PAGE_IS_GUARD`` - Page is a part of a guard region
+ 
+ The ``struct pm_scan_arg`` is used as the argument of the IOCTL.
+ 
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index c17615e21a5d..cc35d8990c54 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -2067,7 +2067,8 @@ static int pagemap_release(struct inode *inode, struct file *file)
+ #define PM_SCAN_CATEGORIES	(PAGE_IS_WPALLOWED | PAGE_IS_WRITTEN |	\
+ 				 PAGE_IS_FILE |	PAGE_IS_PRESENT |	\
+ 				 PAGE_IS_SWAPPED | PAGE_IS_PFNZERO |	\
+-				 PAGE_IS_HUGE | PAGE_IS_SOFT_DIRTY)
++				 PAGE_IS_HUGE | PAGE_IS_SOFT_DIRTY |	\
++				 PAGE_IS_GUARD)
+ #define PM_SCAN_FLAGS		(PM_SCAN_WP_MATCHING | PM_SCAN_CHECK_WPASYNC)
+ 
+ struct pagemap_scan_private {
+@@ -2108,12 +2109,14 @@ static unsigned long pagemap_page_category(struct pagemap_scan_private *p,
+ 		if (!pte_swp_uffd_wp_any(pte))
+ 			categories |= PAGE_IS_WRITTEN;
+ 
+-		if (p->masks_of_interest & PAGE_IS_FILE) {
+-			swp = pte_to_swp_entry(pte);
+-			if (is_pfn_swap_entry(swp) &&
+-			    !folio_test_anon(pfn_swap_entry_folio(swp)))
+-				categories |= PAGE_IS_FILE;
+-		}
++		swp = pte_to_swp_entry(pte);
++		if (is_guard_swp_entry(swp))
++			categories |= PAGE_IS_GUARD;
++		else if ((p->masks_of_interest & PAGE_IS_FILE) &&
++			 is_pfn_swap_entry(swp) &&
++			 !folio_test_anon(pfn_swap_entry_folio(swp)))
++			categories |= PAGE_IS_FILE;
++
+ 		if (pte_swp_soft_dirty(pte))
+ 			categories |= PAGE_IS_SOFT_DIRTY;
+ 	}
+diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+index 2bbe00cf1248..8aa66c5f69b7 100644
+--- a/include/uapi/linux/fs.h
++++ b/include/uapi/linux/fs.h
+@@ -363,6 +363,7 @@ typedef int __bitwise __kernel_rwf_t;
+ #define PAGE_IS_PFNZERO		(1 << 5)
+ #define PAGE_IS_HUGE		(1 << 6)
+ #define PAGE_IS_SOFT_DIRTY	(1 << 7)
++#define PAGE_IS_GUARD		(1 << 8)
+ 
+ /*
+  * struct page_region - Page region with flags
 -- 
-2.49.0.rc1.451.g8f38331e32-goog
+2.49.0.395.g12beb8f557-goog
 
