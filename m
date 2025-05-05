@@ -1,110 +1,141 @@
-Received: from mail-il1-f174.google.com (mail-il1-f174.google.com [209.85.166.174])
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A6D86347
-	for <criu@lists.linux.dev>; Mon, 31 Mar 2025 16:12:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.166.174
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE1D1487C3
+	for <criu@lists.linux.dev>; Mon,  5 May 2025 16:37:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.208.177
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1743437547; cv=none; b=P0lYHzdki3EjdXG0rA1NfQyCCVpNu+QErbTfULtFG8+wshp+97aZyISSo4FiJnVcNt6fkcN6HZnoxyL8z+tyZdnnRz5L3J+vsgLpzJatZJw+K+Tdc0DdA4qyu8ZTbjRQOFs869S3Cnm6t18qiyuqc0mcLJiqbYEq4bcglmERSrU=
+	t=1746463039; cv=none; b=h9JacaKEddn+RN3U2N/BTLqzcO92ef2IunvrA3DPA2VE6VVPGMEvF2EPfR4qpaZRyg0pujny7ToDx7aZD40SrTRfuFtZFD4WaN3pV4Mo7nM6dC13g19yKvsLA8xU+otIuqaBar9yVLlf0vHp2IxrOoAyJ4wu+MnEg381TYyqCqI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1743437547; c=relaxed/simple;
-	bh=an1+g/h3bnaPeIBepE6aMJ/6ukgx++5dzCS3i3DiqDU=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=pEt0VRoM2HnLay6ZHJ0Vn0T9uSjwKO/rSADKCFRZ08MTnlpGReU9VUwQPhOIGkr4IiU3SfVJa/bIJmzF4nKhI1jxqQr1vtXCdjqh8pWnsobmCuVQ0PhEXKxnl1ELG8rG3ivS2Ks2fHDXm5n40+5Mgiy7r18FWLH7980rrKKIQ0Q=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=oOjWQZaK; arc=none smtp.client-ip=209.85.166.174
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	s=arc-20240116; t=1746463039; c=relaxed/simple;
+	bh=DYVG8FHPEwJMjW4hwHccNZPPUKc3Wmzb9dipMGOCitc=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Cc:Content-Type; b=clipTZK3YrjE8XqQopRgTFSAVrXsWsdE1gLh11YJmgjwXE5GXm4q13rJKp0B/3tCmJdDGxVxktJA81QLaCwjfWSNoZ+nhAy07SV578zuVTIQJhj9wXquhH1KeGcZjcB4YSLmnxb+jXopsPD6OapFupXgyE9aen3Mwp1F8p9uHEE=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylehuey.com; spf=pass smtp.mailfrom=kylehuey.com; dkim=pass (2048-bit key) header.d=kylehuey.com header.i=@kylehuey.com header.b=hjG4WDg/; arc=none smtp.client-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylehuey.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylehuey.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="oOjWQZaK"
-Received: by mail-il1-f174.google.com with SMTP id e9e14a558f8ab-3d43b3b4c32so522045ab.1
-        for <criu@lists.linux.dev>; Mon, 31 Mar 2025 09:12:25 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=kylehuey.com header.i=@kylehuey.com header.b="hjG4WDg/"
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-30db1bd3bebso43164271fa.2
+        for <criu@lists.linux.dev>; Mon, 05 May 2025 09:37:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1743437545; x=1744042345; darn=lists.linux.dev;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=an1+g/h3bnaPeIBepE6aMJ/6ukgx++5dzCS3i3DiqDU=;
-        b=oOjWQZaK3GKY8Uh2flbGRVscFY1qgJ0axYCzC63wuk3bWSMiKAeHAW3nKnWKiaOshz
-         j8avum8NxCrpe2xxCgs+YSXLlnVDY4ARDaZrBqz9WR+tL8fb+/ZWmXj7ls3m0gZekx/v
-         8nDXnfQCj1adeYo6Rjkl2woyEpa3PVbBELFSOdvuHtWQ/JDztCyFymBtsp0yNz0fLlGE
-         /KAcMbS33XoT0uFzu0O1XX0HbaIKM1rTywKS4OLAXD/8fzRYZwYaMgBHPDy5VSYgt0jG
-         3L67BeVb7YlLQW0Uu1S4on33KJjtmMVtExUNwl/NTq9k4DZEswLm5hCflRBmUavASXs3
-         pN+Q==
+        d=kylehuey.com; s=google; t=1746463034; x=1747067834; darn=lists.linux.dev;
+        h=cc:to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=DYVG8FHPEwJMjW4hwHccNZPPUKc3Wmzb9dipMGOCitc=;
+        b=hjG4WDg/Q86VDUYPiAyNusM+GzDJZ+qfLEXin7hbLNxpE8hHLNC63K5rvHG4bBTAph
+         vyDAjJ4cK//9h8O51vfFG6RiD7AWUpy+cCxC0V4C3m06VFzH9reKRZVoUrckE061kHwQ
+         7vsseZ82Lv21kDHqjK0GgnT/voPf5GBiiiAc95mWlGPns7v6ZaI23ypgg3o4HP8Ax16E
+         K19hVgvJYRADczqAzeUkMOq09BOUrqOC9olEyL1To3BmwOZsYtaYl3XJRBOpI4j0rYts
+         1EQpFGwa+X17uwuMLD/XpKg32RZMMQ/Oxb6t0Jwc0rnGOGBtrMsR8tL4q3tGf5DGArGJ
+         le5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1743437545; x=1744042345;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to;
-        bh=an1+g/h3bnaPeIBepE6aMJ/6ukgx++5dzCS3i3DiqDU=;
-        b=ZxFpwkLt5V4veUj7NkU8ar7ktyg22ksQ604/XtRZVv5cH//diuACS5qHgbHu0IpFOD
-         WjQrLN/gCxvLTwMcSrrPTgK3lH2Y+30DMwz4yE4AN+Ig7h1mVm/BZMw+3cRnLjSHvayv
-         4SeSL3df3WMA6pjLXmVvERXYOSw7EFhSTh0GAy4Q97wSh3q69/CpF4xtOVFMrwSBl5rH
-         QASDsh5BShiTcvFzXJQaddBQjWYUESLXGgtjVKLGHYtzmJoDk9npYIIx9QueBS4GedjU
-         6eF4oM6g8cIHJrr8AEw8g2X3VUeVRSO5tL/dtO4JRV3lUB7VsIG78R+HoNI4TYJ7yvQO
-         fI/A==
-X-Forwarded-Encrypted: i=1; AJvYcCV65it1FuSQ3vdk7Oz0TwR00wAiYvxuKMXFLf+XbFQ1JvyIGuMnDW3IeLbJz/4XATQbes0y@lists.linux.dev
-X-Gm-Message-State: AOJu0YxFXeRFvwSmniSxoESV6wk8rmWRQzcn6y/Qfxl88D6fWvYFxOx2
-	+QStDUuiwl8/SStS2CPdTPveCAOyyu6ftRYBoYNc2oj92+5Bb7jTfd8Exwr/UPmPxtTYx3Ru450
-	6OqMI96fL1/ZLL8iadwvdJuUZWUxJCGHFiD+P
-X-Gm-Gg: ASbGnct9YQqTv3SWTxtnuD5F7d2Ro+WjkPKRFhsj+bOA9fIqDGtGqlT8+hYB25kAWAS
-	HcO3kkB7zw+h08+MA514d6Z4HBfBfW1bjvgE66EIQ5uHWP5evU9s+uUZMUkgBXSPtHjti4N+/Rw
-	71UOQyuWEOpUha/c/JdDkWOnslryE=
-X-Google-Smtp-Source: AGHT+IHkkrnJidXNy1ORXW0y5wmiSeC6Z+atM6xwCyKPc4zUkW9tuui2BDyeFn4t44wEgufSUXTW6I8SJc78PrrsIxo=
-X-Received: by 2002:a05:6e02:2386:b0:3d3:cd81:e7c5 with SMTP id
- e9e14a558f8ab-3d5e0f479a7mr7942495ab.8.1743437545077; Mon, 31 Mar 2025
- 09:12:25 -0700 (PDT)
+        d=1e100.net; s=20230601; t=1746463034; x=1747067834;
+        h=cc:to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=DYVG8FHPEwJMjW4hwHccNZPPUKc3Wmzb9dipMGOCitc=;
+        b=Rsww4frHGRQesayrXvcLlOB7C/qBpQ/CmlrMzQnj94D2WUOBHVXnrBeSW6K4TdaDvn
+         vOpTUgjsHu4JRYcpxCAceohfaSW7IGHcLPJwf0PAwzHFShKFJYcqvH8KpXtbNobK+vgr
+         Bg8Kyao7aGR3O0/LxluRHpR7icXgvaIbhiuD9hDnmIjmVbFvjBY+AtQJb2IoNbgvl/Rm
+         Pg9eP+OJCBJimty5dMQ3ofKaVgRZC4xvUDkYuTgQmrj4TpXpaIs2eZ6wcNMkGsQW82Eh
+         kBrU5WjZwDGHgl1jXldJbKGv5ez01WhVRVVvq1XZ1M78pVqSiTB6hpiPjprw4kvZmo1l
+         TA9g==
+X-Forwarded-Encrypted: i=1; AJvYcCU6KuYi0HhQvUC593jqTwAdWmMxiYsj6BVXnkX7C0n1fzRVb/jG3b+YsIDEo35OcYNF7+UQ@lists.linux.dev
+X-Gm-Message-State: AOJu0Yy5/J3JBVnuuFoJ3mAb/4tZgnuddWdOWZOcFdE3fQ9zs3fVXINl
+	Uyq9DkpJYQjEEPs6Fk4c7mUQsXFy9/WX5AfdVrRXwuNlcmb4GvyKAQVvzLCny1bBntojZUCpzkP
+	+wfaTDh55CH11pkobn7OMXN0b/jjWqsBy5g3t
+X-Gm-Gg: ASbGnctC8YID5Er57li2y0aChvfNAyOWXMnIGqV4DkkIa3JNieRclAVcqKIjATg5oRq
+	PnFt16gcgBtWLQW/QCpZEQQD7CQ/CF4ReSyG/d8RYPIgaGqWbGXLZ++qkQilEJxOrATlStz50J2
+	fodY3QntPwfRJmH8r6+NFqrKNYrf6nOkSY
+X-Google-Smtp-Source: AGHT+IEf041WQMZsEB6ApJMZB+Xxx8JHQfvRRsLBSqzHkQpZbZMtYWqmoWb/v7skUZcL3dTPnjTDniBrEIOLE/Z180E=
+X-Received: by 2002:a2e:a812:0:b0:31f:8659:dc23 with SMTP id
+ 38308e7fff4ca-32352503df1mr32065821fa.33.1746463033960; Mon, 05 May 2025
+ 09:37:13 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20250324065328.107678-1-avagin@google.com> <7263e869-d733-44f4-bd2b-9c6f89202909@lucifer.local>
-In-Reply-To: <7263e869-d733-44f4-bd2b-9c6f89202909@lucifer.local>
-From: Andrei Vagin <avagin@google.com>
-Date: Mon, 31 Mar 2025 09:12:14 -0700
-X-Gm-Features: AQ5f1JpNhLVBHOZ1scUgN574PAKvq55Nm3GTeM5MgiHWALnnJEtPRQSdKckpLU8
-Message-ID: <CAEWA0a6KdODW2hD3G0PO+yUFC4rZCaTGU_orC3CAuHXRXoqREQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3 v2] fs/proc: extend the PAGEMAP_SCAN ioctl to report
- guard regions
-To: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
-	David Hildenbrand <david@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	criu@lists.linux.dev
+From: Kyle Huey <me@kylehuey.com>
+Date: Mon, 5 May 2025 09:37:01 -0700
+X-Gm-Features: ATxdqUEwA7iSnVgV7ajfnBVATpF9QSTCIL6wXi_qBYuQWjWHd4nepvj6iJ4LJmk
+Message-ID: <CAP045Ap3e6x52TvB8WyBHBjJ8HYtAmnKnGgj_fog3P+F5igP-A@mail.gmail.com>
+Subject: Suppress pte soft-dirty bit with UFFDIO_COPY?
+To: Andrew Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>
+Cc: open list <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, criu@lists.linux.dev, 
+	"Robert O'Callahan" <robert@ocallahan.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Mar 31, 2025 at 4:26=E2=80=AFAM Lorenzo Stoakes
-<lorenzo.stoakes@oracle.com> wrote:
->
-> On Mon, Mar 24, 2025 at 06:53:25AM +0000, Andrei Vagin wrote:
-> > Introduce the PAGE_IS_GUARD flag in the PAGEMAP_SCAN ioctl to expose
-> > information about guard regions. This allows userspace tools, such as
-> > CRIU, to detect and handle guard regions.
-> >
-> > Currently, CRIU utilizes PAGEMAP_SCAN as a more efficient alternative t=
-o
-> > parsing /proc/pid/pagemap. Without this change, guard regions are
-> > incorrectly reported as swap-anon regions, leading CRIU to attempt
-> > dumping them and subsequently failing.
-> >
-> > This series should be applied on top of "[PATCH 0/2] fs/proc/task_mmu:
-> > add guard region bit to pagemap":
-> > https://lore.kernel.org/all/2025031926-engraved-footer-3e9b@gregkh/T/
-> >
-> > The series includes updates to the documentation and selftests to
-> > reflect the new functionality.
-> >
-> > v2:
-> > - sync linux/fs.h with the kernel sources
-> > - address comments from Lorenzo and David.
->
-> Thanks, sorry for delay, LSF/MM/BPF is why :)
+tl;dr I'd like to add UFFDIO_COPY_MODE_DONTSOFTDIRTY that does not add
+the _PAGE_SOFT_DIRTY bit to the relevant pte flags. Any
+thoughts/objections?
 
-Yep, I know. I hope it was productive. You mentioned in another thread that
-you are going to handle compatibility for the older kernel. Let me know if =
-I can
-help with anything.
+The kernel has a "soft-dirty" bit on ptes which tracks if they've been
+written to since the last time /proc/pid/clear_refs was used to clear
+the soft-dirty bit. CRIU uses this to track which pages have been
+modified since a previous checkpoint and reduce the size of the
+checkpoints taken. I would like to use this in my debugger[0] to track
+which pages a program function dirties when that function is invoked
+from the debugger.
 
-Thanks for your cooperation.
+However, the runtime environment for this function is rather unusual.
+In my debugger, the process being debugged doesn't actually exist
+while it's being debugged. Instead, we have a database of all program
+state (including registers and memory values) from when the process
+was executed. It's in some sense a giant core dump that spans multiple
+points in time. To execute a program function from the debugger we
+rematerialize the program state at the desired point in time from our
+database.
+
+For performance reasons, we fill in the memory lazily[1] via
+userfaultfd. This makes it difficult to use the soft-dirty bit to
+track the writes the function triggers, because UFFDIO_COPY (and
+friends) mark every page they touch as soft-dirty. Because we have the
+canonical source of truth for the pages we materialize via UFFDIO_COPY
+we're only interested in what happens after the userfaultfd operation.
+
+Clearing the soft-dirty bit is complicated by two things:
+1. There's no way to clear the soft-dirty bit on a single pte, so
+instead we have to clear the soft-dirty bits for the entire process.
+That requires us to process all the soft-dirty bits on every other pte
+immediately to avoid data loss.
+2. We need to clear the soft-dirty bits after the userfaultfd
+operation, but in order to avoid racing with the task that triggered
+the page fault we have to do a non-waking copy, then clear the bits,
+and then separately wake up the task.
+
+To work around all of this, we currently have a 4 step process:
+1. Read /proc/pid/pagemap and note all ptes that are soft-dirty.
+2. Do the UFFDIO_COPY with UFFDIO_COPY_MODE_DONTWAKE.
+3. Write to /proc/pid/clear_refs to clear soft-dirty bits across the process.
+4. Do a UFFDIO_WAKE.
+
+The overhead of all of this (particularly step 1) is a millisecond or
+two *per page* that we lazily materialize, and while that's not
+crippling for our purposes, it is rather undesirable. What I would
+like to have instead is a UFFDIO_COPY mode that leaves the soft-dirty
+bit unchanged, i.e. a UFFDIO_COPY_MODE_DONTSOFTDIRTY. Since we clear
+all the soft-dirty bits once after setting up all the mmaps in the
+process the relevant ptes would then "just do the right thing" from
+our perspective.
+
+But I do want to get some feedback on this before I spend time writing
+any code. Is there a reason not to do this? Or an alternate way to
+achieve the same goal?
+
+If this is generally sensible, then a couple questions:
+1. Do I need a UFFD_FEATURE flag for this, or is it enough for a
+program to be able to detect the existence of a
+UFFDIO_COPY_MODE_DONTSOFTDIRTY by whether the ioctl accepts the flag
+or returns EINVAL? I would tend to think the latter.
+2. Should I add this mode for the other UFFDIO variants (ZEROPAGE,
+MOVE, etc) at the same time even if I don't have any use for them?
+
+- Kyle
+
+[0] https://pernos.co/
+[1] Conceptually this is similar to CRIU's `restore --lazy-pages`. We
+set up all the mappings at the beginning but we don't back them.
+Instead we UFFDIO_REGISTER them all and when they're touched for the
+first time we go get the pages from our database and then UFFDIO_COPY
+them into the address space.
