@@ -1,149 +1,108 @@
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BDC1F2C44
-	for <criu@lists.linux.dev>; Fri, 23 May 2025 20:32:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.177
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936622DA74B
+	for <criu@lists.linux.dev>; Wed, 18 Jun 2025 23:58:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.42
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1748032370; cv=none; b=lJehaeYo2CJ52iISdooekFpiCxWCGkgdRceBMgiPN0rGO+OAMl+geEoDTRUNn/3/4DBT9edBzWLWbgGwmOyCQMiRP74cH7bpBvWkHi9+v1ChfPnm73lFwOmkk76qihsHezDmumssqBDOJRBWobNQgzMB3hbnBtK4PQ7Y9DNbrQQ=
+	t=1750291118; cv=none; b=gixOjumh2q86asn5edP9j7fGf29pOKF5jqf1wlhJgiXyataODbc8S4sSBxiFv3xgoC+L6pJ/kmTePe6/6pCvLXWxAfbXPSz9aj5BmiNHiQmHAEHFK8e9C2WcWI8aVBIBp0+xpI483H/xTggjW2Id+bh+r5suXNYfWS70oXEOdpc=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1748032370; c=relaxed/simple;
-	bh=G9czfRWtK5GpAW80nG2ZBUs8aoQ0XZnEuKIEThGW+Ho=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=TuVlDxfd47gGMUN9xGw+qiJtbNn59fq0/u2ZRKJEt6yEY3b98qOyvFtHa+kyK+SzkYLrRqqRfSAzQBqGW8J5cq5uUdTx3NGzk8vnTc4iRr/JGsPipKjsV5tw5ZMQB1rwKDXmCDZjrDokS9NT34+ZOidt9CclMd56SUhPTP0yOUA=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=ZYdwRUnZ; arc=none smtp.client-ip=209.85.160.177
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	s=arc-20240116; t=1750291118; c=relaxed/simple;
+	bh=6Ueg1XQLenKJKo4w7/OknmqzafbQqej1Mi9mW9zlGd8=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=m47tsFarrCC5N53s2btJ4srxRFXzIX4ZLSgkY+M2vYanAzDU3BkNQlTv0zmVl+GY9PJuxC3SrH4L11Bf3D5wsPS+kd+N4NvvYZAmRjTgzpTpDytds2QZLMxIkR2w6fv8bouafh+XhRnIyRD1kU4FNcbZM1hSurgE/e+yYjdIZPc=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=PPqvu+Mk; arc=none smtp.client-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="ZYdwRUnZ"
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-48b7747f881so18221cf.1
-        for <criu@lists.linux.dev>; Fri, 23 May 2025 13:32:48 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="PPqvu+Mk"
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-605ff8aa9d2so61397eaf.0
+        for <criu@lists.linux.dev>; Wed, 18 Jun 2025 16:58:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1748032368; x=1748637168; darn=lists.linux.dev;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=2pMiDeMVs0fzVOomIpahcrje2YzoGJzAVTfniCnIw70=;
-        b=ZYdwRUnZ55U6IxB2kz0J2GpwYRLvOzohadPP+3pfegyvRSdjkOS88eKxa3b1oQUrRA
-         KWGyOCpeX1UYlhgHi4+2lgR4cMyzqriHTwa3Ck2I0U5WaL8Q5+daDM+vRXAiseTwmhr5
-         ZYCKeRqhUVi0XJJgnW+K/HEBHDnk8vDuN5OFLKRpypZY3QcfiL+6mC1RNbx+q7YyTCK2
-         pj4vbCPX5UQ1thjnEVtZcmvf7bPDTrElWeHYEVm5Gz8UoRPny92fr+jzPmaA/g53mXOY
-         of6++QofPFRQI/6gGlvJIRQ5CEAyXSL0ULdNi96DNpODcGPkrgdx+MuCpslVCR7PaYDS
-         FqHw==
+        d=gmail.com; s=20230601; t=1750291115; x=1750895915; darn=lists.linux.dev;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=Olka8V7tfE+TBrrZNbEYphI7c5yDWfgej9BDq0S2F3w=;
+        b=PPqvu+Mkirb0fQVpOa0rRBfvyf50PCBEUnWsf2YfTvJCmi8QeW/ve0DF361EI74GG0
+         cJsLETwrKCyFybVolDYmvxl3mZ+U4vBhvMPenjbnahizhOMjC14Mz41P4gKyb+dtPCiy
+         KWRE2qxOwRebCWK52aSbAFdhZMq2VuF74h6zIr5j66nQxgm0svNhSzsWVWC6XIUKCLki
+         7wwivGhJ1Cq8TcrD723lb1l/Eyuy4xmaQ7aS+VPEW5UvmYMrAQbTfmhKJaUq2nyonWUF
+         7+fTVecBjVJD8+VOo1CSGpLkTNW6s1An4DtmUafZDeaBUHGzExV09Mx1eh8Nu/aqczFz
+         e5Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1748032368; x=1748637168;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to;
-        bh=2pMiDeMVs0fzVOomIpahcrje2YzoGJzAVTfniCnIw70=;
-        b=dynCEC+4/NU74HVCzTqzvolxr4FuS0I+0Dzd0ZJaGkomDfzRSfQHh0ntdUPExdLI9f
-         7QdJL2lneGPzmC0DOWPCsp5tydvPP/eH0SWZr+vhorifxjvL4hz8Zo6GIdUkKhACgl7o
-         NZ5BPRtoO1R4tvikbhefyZpkttroqR35YIgV2w4X7BFcc6BhUVKxGcfPioYkKv1SGsJq
-         C28m7/n29nDtLnHvj5dG9Y14HhiG9o/+IrTVsYL5X2j/bXg5rcRx01+CYXeaBcJe6Y9v
-         nvdqQ72eilxeB2bZ259DO6x4+DCadihttJUbQGZJrSmZRcK6yNMtS8zMaXY++KjFGALj
-         jgOw==
-X-Forwarded-Encrypted: i=1; AJvYcCXiGg8gSaV2Aom3yjWrybJQ8/ALx//siCUbD+Dy+qFPCQER2tthcCCOc5Zja84nA350u2zC@lists.linux.dev
-X-Gm-Message-State: AOJu0YxVOVTOpaMTcoylR4NyMEZ5Bbjs2LtBUUREA2/Yos7HnldNnWot
-	SKm/fRNPhyL8Tucii1tLAz/6CXlhX38kCzbzOQaG25j2qtXaqkNb/DYz2rAiVvP0HAjsx8S7d9t
-	Di2IO0QjcQr0OCgYTA9cCRyjYc4GAgaF/p1l3od39
-X-Gm-Gg: ASbGncuIlbMngfLxSc0YZbLemdczw0vwp5s9ChJAEZl8thXeR9PO5nPgJCPwajYmkFF
-	GOUwZ6yBZyA4W3T2L3X+NzAJrzOXVLPueRO8U5ZQs45W2Pr4cHp12X5BsQIYiStGyBD1DYTYUxe
-	8+jmeCLr6sYudiB7wirWqNU5TRhALtO7qijdA/2pc28Iuq2eLUIBzzIP1wB1zxwUVAeWDcFWyj
-X-Google-Smtp-Source: AGHT+IGrVZM04XvgPaseySOZs3bNAx9IWsIGdKJgbBIh7931NB51szk/oOGmgDnpT1nAaRLP3Tcbk8fCMZNDMwITH9M=
-X-Received: by 2002:a05:622a:50a:b0:47e:a6ff:a215 with SMTP id
- d75a77b69052e-49f48a80470mr730551cf.0.1748032367629; Fri, 23 May 2025
- 13:32:47 -0700 (PDT)
+        d=1e100.net; s=20230601; t=1750291115; x=1750895915;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=Olka8V7tfE+TBrrZNbEYphI7c5yDWfgej9BDq0S2F3w=;
+        b=RMv00F/WoVfCJSWHHDblfyzs44FFgjYJZuvZMGq+7qzS8akzBmd2ZfTZg9vStOcmFb
+         qPVzNBMB1h64W/OTNeojL1DLwqIMeFfF6pAhLMWzqNGp3SUVdCz/3zgEpYHk6Ar32CKu
+         yIy1AqTgQ0nft/HNB5siezmplskMHOeeU+qXO7J2msEDICUPT3W4svXHiJjs9KQIc7DQ
+         AFyz2YmeCVzIHeHHMSIfPKF+u02WwJebq41RMX/J4VityBvCHJHqt0Z2bP4T+aZGyNfj
+         aTYmk2LfsGZMZHwfgX8eBnHwuC82DD3+MCUJKOxZioEYpAQXAEqGnndIhQVLpiXdz6fS
+         LbHQ==
+X-Gm-Message-State: AOJu0YyYbvCifseM8AkCu8Bmju5jM5LOCxXPBvps8s8am7yW+0T7Bcyy
+	EbRWdHt/AHsLxhKIDc1DROBvho62yUzXG7CwtvZYCdhC0GBoG7N9fIYDARTguWvo7riOwRC3Y7X
+	whdIRmHHmgzBXg/pertKg2hA1zNRfvg4OmJO6
+X-Gm-Gg: ASbGncurM2gZWHRoosjRFfSnzcslzdbJXU04w5kq0Zt1JYUy6ozp/i2leXxOxLD62kh
+	56u+p0NeQ3QX2HAMgzkbksSAmbEq4GOFy65hhh+pop4MWkl75kqR+qN2b2cl6fzod4AoIPrwLWY
+	ZaMO+qObK1PDUOXHX76Y7LCS25Dme3eAk2LRP8md19dcTUmEx2EBNbsPk=
+X-Google-Smtp-Source: AGHT+IGVBB9z5CU6UpSKtcvfBuonH87pEtLXy4ekvNqYGOksW0mUUSSHOc3Wf+iFQz3IK8kb9xMsHJm/BE1oE5bxhIQ=
+X-Received: by 2002:a05:6820:1b85:b0:611:48b:b6e2 with SMTP id
+ 006d021491bc7-61110f41b88mr11536285eaf.7.1750291115221; Wed, 18 Jun 2025
+ 16:58:35 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <CAP045Ap3e6x52TvB8WyBHBjJ8HYtAmnKnGgj_fog3P+F5igP-A@mail.gmail.com>
- <aBkaDN7N_6qDGdIz@x1.local> <CAP045ArAVtR6_Y-WWcqpB54Z+fwNYSWSyrTZKjctocwA0sK5eg@mail.gmail.com>
- <CAP045AoWZQZvLR8B0h09XL=cS2aD3yDwtthdeZ64JWEOPkZ_=w@mail.gmail.com>
- <aCIZqV6mEQZftFvA@x1.local> <CAP045Ao-onmzcVSic+4D+aDc_M9HTF7UK3NAdC5BcZvDmN370g@mail.gmail.com>
- <aCNIKm5OJ2h12z2j@x1.local>
-In-Reply-To: <aCNIKm5OJ2h12z2j@x1.local>
-From: Axel Rasmussen <axelrasmussen@google.com>
-Date: Fri, 23 May 2025 13:32:11 -0700
-X-Gm-Features: AX0GCFuei6DlMWnYUe6pjJG86zq4kdI3WzoC1j39chgxgqjWjmM9AKKx8Ot51F0
-Message-ID: <CAJHvVcjLecujsDCQ2AK89C5HJ7LLYc8ez1VEpG5m9yP8eJtnHg@mail.gmail.com>
-Subject: Re: Suppress pte soft-dirty bit with UFFDIO_COPY?
-To: Peter Xu <peterx@redhat.com>
-Cc: Kyle Huey <me@kylehuey.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	open list <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, criu@lists.linux.dev, 
-	"Robert O'Callahan" <robert@ocallahan.org>, Mike Rapoport <rppt@kernel.org>, 
-	Andrea Arcangeli <aarcange@redhat.com>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Wed, 18 Jun 2025 16:58:24 -0700
+X-Gm-Features: AX0GCFvuNGYN05Zhdg_-4criG3J1rKjXaY2VQr82LQ_DALeUAgV0HnSeow9Hp_8
+Message-ID: <CANaxB-wB6GR1mNZb02uK49c-q_Kx4uO5i92gE81iSt9ort_GEQ@mail.gmail.com>
+Subject: Optimizing C/R Image Format for Kubernetes
+To: criu@lists.linux.dev, Radostin Stoyanov <rstoyanov1@gmail.com>, 
+	Adrian Reber <areber@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, May 13, 2025 at 6:25=E2=80=AFAM Peter Xu <peterx@redhat.com> wrote:
->
-> On Mon, May 12, 2025 at 10:16:12AM -0700, Kyle Huey wrote:
-> > Personally I don't think it's a real issue to have to create a
-> > sacrificial fd once at process initialization to see what features are
-> > available. I wouldn't have even said anything if the man page hadn't
-> > explicitly told me there was another way.
->
-> Yes, that's indeed the part that could be confusing and needs fixing.  Ju=
-st
-> to keep a record (I have you copied), I sent the man-pages changes here:
->
-> https://lore.kernel.org/r/20250512171922.356408-1-peterx@redhat.com
+Hi everyone,
 
-Agreed, at a high level I think this is the right fix. I believe I
-just forgot the probing required a separate FD when I wrote that
-version of the man page. :)
+I've been spending the last few days diving into checkpoint/restore
+(C/R) within Kubernetes, specifically focusing on the restore process
+and the current image format.
 
->
-> We can stick with the sacrificial fd until there's a solid clue showing
-> that we should introduce a new way to probe.
+I found the current container image format to be suboptimal. I've
+examined containerd, and I suspect CRI-O has similar issues.
+Essentially, it's a container image that encapsulates a
+checkpoint-restore archive. Each container start requires multiple
+unpacking steps:
+* Extracting the C/R archive: This yields two tar archives=E2=80=94one for =
+the
+  filesystem delta and another for CRIU images.
+* Applying the filesystem delta: We need to mount the container's root
+  filesystem, then extract and apply this delta.
+* Restoring the container: Finally, we extract the CRIU images and
+  proceed with the restore.
 
-For what it's worth, I'm still convinced the whole handshake / probing
-thing is overcomplicated, and it would be simpler to just do:
+I believe this format, with its nested tar archives, leads to a
+significant amount of time wasted on unpacking, which directly impacts
+performance.
 
-1. Userspace asks for the features it wants (UFFDIO_API)
-2. Kernel responds (fills in the struct) with the (possibly subset) of
-features it supports
-3. Userspace can react as it sees fit if it gets a subset (fail with
-error, gracefully degrade, ...)
+With the growing interest in using C/R to optimize application startup
+time. I've run some experiments. My findings indicate that the current
+image format significantly reduces the benefits of C/R, and in many
+cases, restoring a container from these images is actually slower than
+starting it from scratch.
 
-But, based on previous discussion of that I believe I'm in the minority. :)
+Here's my vision for an ideal image format for C/R-ed containers:
+* Filesystem Delta as an Overlay Layer: The filesystem delta should be
+  treated just like any other container image delta. This means it would
+  be specified as one of the overlay layers when a container is mounted.
+* Directly Accessible CRIU Images: Once an image is pulled locally, the
+  CRIU images should not be bundled in a tar archive. Instead, they
+  should be placed directly in a directory, allowing CRIU to use them
+  immediately without any extra extraction steps.
 
-If we are sticking with the handshake approach, I agree needing a
-second uffd is no big deal. We could add an ioctl to just probe
-without configuring, but that would purely be for convenience, and I
-don't think it saves many lines of code in userspace. So, on balance /
-considering the small benefit I would probably prefer keeping the
-kernel simpler.
-
->
-> Thanks,
->
-> --
-> Peter Xu
->
-
-On Tue, May 13, 2025 at 6:25=E2=80=AFAM Peter Xu <peterx@redhat.com> wrote:
->
-> On Mon, May 12, 2025 at 10:16:12AM -0700, Kyle Huey wrote:
-> > Personally I don't think it's a real issue to have to create a
-> > sacrificial fd once at process initialization to see what features are
-> > available. I wouldn't have even said anything if the man page hadn't
-> > explicitly told me there was another way.
->
-> Yes, that's indeed the part that could be confusing and needs fixing.  Ju=
-st
-> to keep a record (I have you copied), I sent the man-pages changes here:
->
-> https://lore.kernel.org/r/20250512171922.356408-1-peterx@redhat.com
->
-> We can stick with the sacrificial fd until there's a solid clue showing
-> that we should introduce a new way to probe.
->
-> Thanks,
->
-> --
-> Peter Xu
->
+Thanks,
+Andrei
