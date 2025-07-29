@@ -1,133 +1,83 @@
-Received: from mail-il1-f170.google.com (mail-il1-f170.google.com [209.85.166.170])
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F91C1D5AD4
-	for <criu@lists.linux.dev>; Sat, 26 Jul 2025 21:01:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.166.170
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4380C23DE
+	for <criu@lists.linux.dev>; Tue, 29 Jul 2025 17:39:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.50
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1753563694; cv=none; b=bfNGwwesGPFF+CiTxDXBkkYRWCJEr7rq1dQGkKCMBuRfNrnWSxWLRNQFNAZCXXZUSlMJtI4r8jb0uwdY4BQNzB449Y7lLGjM91OQKtwp4Gw7t9d3gM42Mp5GJKXM/eJV4DSPkFrO5Cmqsg0etsMCAdBTsaGfc/rDufCVpw9t1/Q=
+	t=1753810784; cv=none; b=R3mUtDv+i1YzPusUB/vK+eCZn0b3oHhuhCHvBp72O+CShdHf17lYD8bEZ5sBQapHtlZffuX1oL2cizbLtmFgcJHFX8J4wGZaMQZ8WEdnNH1x8nt1pGdLfaVcQvhD2yjHtH2DDVisi9e7izjsxpO4ivx2fegXwGOOpr7UmjcGYt8=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1753563694; c=relaxed/simple;
-	bh=GOOK+NKSqEawB65E8IgBt4psR5xQS3I+Ix0GnU5cvbk=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=IXNaWlzvM9FHC3Hq57cqDY1PLzrgY4xxhlNs1CFbar65TSQ9rtMxnPm+Ok+irjQAQLIPGnYtUdtOcUCFUEqiUlL4t7XEhZU7Au48iBPPlUIoXq4BltW8xjlPpdowB/KjifqtsY7/RWe7n6DH+8q5Fczdm8iju4MLbBoed/6v82I=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=obTqCas2; arc=none smtp.client-ip=209.85.166.170
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	s=arc-20240116; t=1753810784; c=relaxed/simple;
+	bh=JkERBMOCVOk6YIQ7Ok7YlbnFXx865N1tyAm3oWYhHCU=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=rMB4wpBJ+dMlQPK89ijbGPwlpWr1jR5KEG1Tld+OQPmHimneu8SkHAfwtprKwytTLr+65xyE/VTED0zvifgw4HidfSM5wC3+zUw5ivmArgqoqVNysKzboBJmNFidnWjRXDPBMM3Z4THW4Br5RCbsnU5ZWkG8ZM93g2pNrUmepAo=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=nBZYZE/g; arc=none smtp.client-ip=209.85.160.50
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="obTqCas2"
-Received: by mail-il1-f170.google.com with SMTP id e9e14a558f8ab-3df371e1d29so116405ab.0
-        for <criu@lists.linux.dev>; Sat, 26 Jul 2025 14:01:32 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="nBZYZE/g"
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-2cc89c59cc0so89841fac.0
+        for <criu@lists.linux.dev>; Tue, 29 Jul 2025 10:39:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1753563692; x=1754168492; darn=lists.linux.dev;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=9x4fJxfKzaOWGYLSu6UptUSjwhrzaz0p9fgAriJd8/o=;
-        b=obTqCas2FluS5xGarmgvYcMQUGNjtWkqnWQCohzTy+d4isFArPoIHe6kfEBO44U+74
-         MR4g5xV/b1j2jnFyhMShfUWtQpaT8HJi/TuXemmsV5msbtUOaOaZCP9D15PLl4PMOwka
-         zPvnu6olqR9U+4nUrxAUrRp1ZcyyUXkvbQAqGJMSe7nSLBPdOe03P9lBjfE2QkARap4z
-         PvIXnKebhlwzJ/F1UNp3YfJB8aXdLcMhTOeHBsK50NjCxTDWhyf8AzR0QMzht73Hxpet
-         6wkApkEs4vkecFIVbgVDZg+J8MdRpq9bxDbej44Q0eOep4l6QvaiAcwfXsyU4mxzkjaU
-         dDwA==
+        d=gmail.com; s=20230601; t=1753810781; x=1754415581; darn=lists.linux.dev;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=JkERBMOCVOk6YIQ7Ok7YlbnFXx865N1tyAm3oWYhHCU=;
+        b=nBZYZE/gh6WTk5+78cexW5JGYgwWCQgsAfQGV4peQ6ZnSTSnymlAb4Cl1NHWVsv/oQ
+         cPuTy9DAe2c36f5hrdTaLOzNaXmL9uomN//zmrSg/zb52+sVP3bFH9ka+lfIDyNZhQQf
+         pSbjRgBY/1BpSmakzSWw15DUrBJDKjD5Z9v9XkcoIjhactltFKqc1bKEdxaqiYgMaPkw
+         V+1WoYgGsdn2HvwApyRRW+qG+gwCCma5fClswWifaFz02gv73uH23t7fyicrv6lYqs6v
+         9/0lHCrH7ebpVp502ud4sYZZq5XnDtNWG28fB0xuo0jiPq2gdDxy8JyN4dIV5ceFWrkp
+         Ikyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1753563692; x=1754168492;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to;
-        bh=9x4fJxfKzaOWGYLSu6UptUSjwhrzaz0p9fgAriJd8/o=;
-        b=Jd5qB1BtTosMNLEGCy46sIeouErcZOKDRGd+gqmunpNh9yu1fKa23v/V+bf2sWeFhr
-         +PEKBPUBAJ7OnEcAzJURRnjX5NQ/VWhry+0VM0c3xbnM2qWCeu14xphTpErjbkxTTF7N
-         +2FW7aQu7oXvZjoX++ISQYc15dhRn1ihDcvbxwq3effwnZt7VMqFd8M0dDZi+t6fGXHn
-         Tu4lVblBgOQa5zdGyfUIimA0mH3f0tRUx+/devMabSi6JllLlTYY70oxbZ41epQ/C05G
-         zcvXCyw1YkE19CBNT2ctO4NQNbs1kxuMXMKDf6eFemleNDWE4bQFMJQS16HZYtydRyJO
-         s37w==
-X-Forwarded-Encrypted: i=1; AJvYcCVMtN9ueES58sBs6mprFdN6lv4rp8fatDEGu7REI+MYrvKh/wgOOvp5M22cRoijAlF9mMCk@lists.linux.dev
-X-Gm-Message-State: AOJu0Yy92T+i/Vwghe2+QxiKN0brC6o9alVRj6+iapr+uRqVKkVG7hv8
-	JgdQan95bVsYUwi5F4qQKt0vCv+qLv+mL7l6djG/NSz2WzLTaxdzLEd/SX2rJZbCCQtX1zYMkRR
-	7ZAdo/N9Z9NuVEujxSsYDMn1O2JmW+EpR9ZbsOH5a
-X-Gm-Gg: ASbGncsyjfqoMhdvlmBAVoBpGOC6cxMDp32Eu99E0go9L5DAbrNfrwDvE/jIEOwfVcU
-	YVlW6hXPgMeE3fWzeeTLsMdNC6bjk7UgHIbOHDT4cDHw/N+6d0Lo8mEv1vfsBVfstq/9x/KJLXZ
-	Wl6xV4Hukr52hDvGJcXU8ny/0VKY5xrGsoUFiTCstC/tf0S62c6/FCYwF2DHRjviaaWEOOaZ3yN
-	YJyWmzT
-X-Google-Smtp-Source: AGHT+IEmA1DUIGHQb1RhToZt+PXTE893jXnkv9Gcbost3232KkW59jU5rvsNSTpPTWHOWmtITWmZ8sfC05S61MmnGZo=
-X-Received: by 2002:a05:6e02:3786:b0:3e3:b0ed:2170 with SMTP id
- e9e14a558f8ab-3e3cbf79f02mr2916975ab.6.1753563691516; Sat, 26 Jul 2025
- 14:01:31 -0700 (PDT)
+        d=1e100.net; s=20230601; t=1753810781; x=1754415581;
+        h=to:subject:message-id:date:from:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=JkERBMOCVOk6YIQ7Ok7YlbnFXx865N1tyAm3oWYhHCU=;
+        b=WomY+Q77ZNIZGjnkXERnsqp2diFkOQ09boCZFnjVCqmqPhha2TGqf47fiJ0lW7hESF
+         PEt8r0sepP9cv5G9qGaDJVbFcE2q2+esbgUW6w94Ofj9y9IXSGbFmCSdTVfkS+yiy9MY
+         coRIumMCaKYD3ps+HjvUjT4nRtKQWaDgt5PGPhlI1ksprULcEsqGCvjQD7BqbyFnTGW6
+         e+s7euTZPMmC2iaS5fuc8i9uNOlwvT/NUf2q8y+a7JAsGJgs10uAilWxB8nL/evg4lky
+         tnUSN9DVmMPgxGzmh4fF021St2kZj2KB6/Q2iVhGxCdtT/dhBZz/RrGuML/j0/a0ugg1
+         vuNQ==
+X-Gm-Message-State: AOJu0Yywwz3snWsOxvnmO+GgeBQ36q8DyyKVohmoHpPGy5hQN6YeJfQ6
+	P2LQedRIZYkXhV1aqYPB77rG/J8KXWVio2RwrnetCrG5APBVDcW1i/6XnESwSwXE9+W54nV3qEM
+	ozpO+CrwhEtMV0IXpRiVAf+XHL9UwxSh4D91g
+X-Gm-Gg: ASbGncvLX7bYoIcSWsqAvrvkggIrJbiQHt/LYpZM0EVLmiIm61ebwwqOpwcHtuKCjoZ
+	kfF8aKYUyfY1hNgroKYVwV5AerwI2LvhaQhxoqKHo/8GCVIY2s2khIiIAvNSCG64K8EcA46KJm+
+	0gfmVWw/VruunE3QytmAdLB7cTGWPhFI+335M7KYZQxinAnMie0J8aTOiOLFgYPKrtahIe4MVCb
+	sD0ewI4
+X-Google-Smtp-Source: AGHT+IGXVy+8BCM+4YRex3V8VTgHokec8aLqTt/ePVtTw8StC4zOL2TnpoXE6ZZyz3NerZIiJA6lcpl19Cb8SQ7ywIk=
+X-Received: by 2002:a05:6870:45a9:b0:2d9:7a9e:99ef with SMTP id
+ 586e51a60fabf-30766b090f8mr2990281fac.1.1753810780967; Tue, 29 Jul 2025
+ 10:39:40 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <CANaxB-xXgW1FEj6ydBT2=cudTbP=fX6x8S53zNkWcw1poL=L2A@mail.gmail.com>
- <20250724230052.GW2580412@ZenIV> <CANaxB-xbsOMkKqfaOJ0Za7-yP2N8axO=E1XS1KufnP78H1YzsA@mail.gmail.com>
- <20250726175310.GB222315@ZenIV>
-In-Reply-To: <20250726175310.GB222315@ZenIV>
-From: Andrei Vagin <avagin@google.com>
-Date: Sat, 26 Jul 2025 14:01:20 -0700
-X-Gm-Features: Ac12FXyA3quU2h7NGWT-ipBC-zbAngmnxqJ3Jg4xKgmnSzqf6a1vVrUdwUoL6Fs
-Message-ID: <CAEWA0a6jgj8vQhrijSJXUHBnCTtz0HEV66tmaVKPe83ng=3feQ@mail.gmail.com>
-Subject: Re: do_change_type(): refuse to operate on unmounted/not ours mounts
-To: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Andrei Vagin <avagin@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel <linux-fsdevel@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
-	criu@lists.linux.dev, Linux API <linux-api@vger.kernel.org>, 
-	stable <stable@vger.kernel.org>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Tue, 29 Jul 2025 10:39:28 -0700
+X-Gm-Features: Ac12FXw0_cxfcElR41JYDhBke5VHYuz8eTHBVtUyYVHZTrKK3CsV3S9pE0tzki8
+Message-ID: <CANaxB-yQDEuC6WJMJP6h7Aw7tWKM0kHFhtPZFYasNx_6g-Qg-w@mail.gmail.com>
+Subject: criu: Version 4.1.1
+To: criu@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Jul 26, 2025 at 10:53=E2=80=AFAM Al Viro <viro@zeniv.linux.org.uk> =
-wrote:
->
-> On Sat, Jul 26, 2025 at 10:12:34AM -0700, Andrei Vagin wrote:
-> > On Thu, Jul 24, 2025 at 4:00=E2=80=AFPM Al Viro <viro@zeniv.linux.org.u=
-k> wrote:
-> > >
-> > > On Thu, Jul 24, 2025 at 01:02:48PM -0700, Andrei Vagin wrote:
-> > > > Hi Al and Christian,
-> > > >
-> > > > The commit 12f147ddd6de ("do_change_type(): refuse to operate on
-> > > > unmounted/not ours mounts") introduced an ABI backward compatibilit=
-y
-> > > > break. CRIU depends on the previous behavior, and users are now
-> > > > reporting criu restore failures following the kernel update. This c=
-hange
-> > > > has been propagated to stable kernels. Is this check strictly requi=
-red?
-> > >
-> > > Yes.
-> > >
-> > > > Would it be possible to check only if the current process has
-> > > > CAP_SYS_ADMIN within the mount user namespace?
-> > >
-> > > Not enough, both in terms of permissions *and* in terms of "thou
-> > > shalt not bugger the kernel data structures - nobody's priveleged
-> > > enough for that".
-> >
-> > Al,
-> >
-> > I am still thinking in terms of "Thou shalt not break userspace"...
-> >
-> > Seriously though, this original behavior has been in the kernel for 20
-> > years, and it hasn't triggered any corruptions in all that time.
->
-> For a very mild example of fun to be had there:
->         mount("none", "/mnt", "tmpfs", 0, "");
->         chdir("/mnt");
->         umount2(".", MNT_DETACH);
->         mount(NULL, ".", NULL, MS_SHARED, NULL);
-> Repeat in a loop, watch mount group id leak.  That's a trivial example
-> of violating the assertion ("a mount that had been through umount_tree()
-> is out of propagation graph and related data structures for good").
+This release of CRIU (4.1.1) addresses a critical compatibility issue
+introduced in the Linux kernel and back-ported to all stable releases.
 
-I wasn't referring to detached mounts. CRIU modifies mounts from
-non-current namespaces.
+The kernel commit (12f147ddd6de "do_change_type(): refuse to operate on
+unmounted/not ours mounts") addressed the security issue introduced
+almost 20 years ago. Unfortunately, this change inadvertently broke the
+restore functionality of mount namespaces within CRIU. Users attempting
+to restore a container on updated kernels would encounter the error:
+"mnt-v2: Failed to make mount 476 slave: Invalid argument."
 
->
-> As for the "CAP_SYS_ADMIN within the mount user namespace" - which
-> userns do you have in mind?
->
+This release contains the necessary adjustments to CRIU, allowing it to
+work seamlessly with kernels incorporating this security change.
 
-The user namespace of the target mount:
-ns_capable(mnt->mnt_ns->user_ns, CAP_SYS_ADMIN)
+We kindly request all distribution package maintainers to update CRIU
+packages as soon as possible.
+
+https://github.com/checkpoint-restore/criu/releases/tag/v4.1.1
