@@ -1,82 +1,433 @@
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F082676DE
-	for <criu@lists.linux.dev>; Mon,  6 Oct 2025 13:23:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.128.42
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F2816CD33
+	for <criu@lists.linux.dev>; Sun,  9 Nov 2025 05:40:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.169
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1759757004; cv=none; b=No9nxfrwIvln3+2hgM3mxQba2Dvy2srnMzHTTbBnT5A5gUR2X504g151uuqlalO8sJ8vPGlx1kxvC9Iy+5mSgxQswbIDmeMxPmMwgDRclgsQpqQdFkxAwBQA/eVvA2LUlUDKMxLNrGj+FsUrZA9PeudFyt7A/2Fc+lEMuNyLiHc=
+	t=1762666817; cv=none; b=n1RuxPqhguY7GZlIb8sJNQroOqHA4uvYxJQJcx3bm9dvXrRr9tY0NJv//qtL5Iseug0d+jSQmtRh418EtSFBKHBsY1d/WVFrDxOTgYo/fHdHEe/DJH3m4o7VzlLRsveZ3rAfketjkL8TbEN94y9mm7D/fRzPnQxLZ2gkRPIcVhI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1759757004; c=relaxed/simple;
-	bh=DRzpr/4NQZS45Krr+k3yTuIvW7eBP45DSSgFvwWA63w=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=RDy4meWdgekv/CV4GazW7RtThqrn4Kydz2wZ4FKNIYkuPwaGIOynAkna1CqTbQpo/EHUGx1uqK50AUr9UUZjdsGBv6HgUVwVPTRHQ2RP7Aj0NL3sBglN8uOUHusFXVbAIrUey8JJA2z25/gz5bxtR2QVCyhwjz3kNta0Z539xtg=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=lLgD/XlD; arc=none smtp.client-ip=209.85.128.42
+	s=arc-20240116; t=1762666817; c=relaxed/simple;
+	bh=jD5ld4+9VPClfs4oJtISBaXHCh54bqpe2OO3WNXLAoI=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=sLtO0Jr2dtRhHMfgG+nuDOmDCSu4W+QVWtDvCNZQuUbsVoE5zBHBYZ1yNWANfkhx/xnko+XfiP0nphBY56Rp7W31Tp7EjtfmXeUneSMqFudUHTfnZi3uHgxQnyL4XKjbVNwp8Gm5UFXDYMAPSodi0poQLzNvYDHEnqbOmJG6PME=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=aXdMwgPt; arc=none smtp.client-ip=209.85.214.169
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="lLgD/XlD"
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-46e4ad36541so54409995e9.0
-        for <criu@lists.linux.dev>; Mon, 06 Oct 2025 06:23:22 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="aXdMwgPt"
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-295247a814bso25918605ad.0
+        for <criu@lists.linux.dev>; Sat, 08 Nov 2025 21:40:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1759757001; x=1760361801; darn=lists.linux.dev;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=DRzpr/4NQZS45Krr+k3yTuIvW7eBP45DSSgFvwWA63w=;
-        b=lLgD/XlDmmaqvAOs1nsWcczix4PBBzSx3VaMAwJ/2q8+/rx/SSlChLK0Ysc6rUdz0D
-         Pb4plwbffW+J3bCt/TGkYj+6efoLOCWyT4v1hF3JXHXxD3/ET1/lqG7zH9OnyG3BAK4U
-         Z9KNiwQEYTZ9YX9jmQAgIGWpyL0U2T27YHmbnDKBQ+O4hea23IaXXBfGLJ6Pu+JKWqOW
-         Drw+JJvuK4HPd+Mz1HFQ2hZc0rhoTTIE83zB1DXFE6j3VPpbWV6x4fB7iD0PzogTYHZZ
-         TqLmAtG+qs5RvR3BInxt9qP5kiLuI7WlX5XJK7eJie+5pWTiAAbpAR/eNkYqeH8wVFc9
-         J2uQ==
+        d=gmail.com; s=20230601; t=1762666815; x=1763271615; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=4zF04vsYRgB1l2omMpmeobc+4MiMrn2fxFE+4l0Q+OA=;
+        b=aXdMwgPtoLIhVDwkHGjvCKA3sZaPA/w44YYdaYUddsU7X2HUPk4pI4PCu2580BdjzZ
+         7PDnlI+yVGeEEmWa0mVPkn78fvvvvqGaaGzAEUfTkWpv4RvhLG9INMLEl4VbbSLFm+mQ
+         qlRhCmI899bkM/jn7/zxecQ4TlmtyFa9b6wKLx87R7MBnOxum01/tbbDdMd5FLJv2oD1
+         C8+aUmzqlf9FgqBvzKTvGJYtCKjlU9qUAl0wkssYy1nJX1G5ml7Qcdp1urg/Z7FxzH+k
+         oQKYWw2ADXwbqc8oSgbVwGxGG4Wb6/6OqxYC2ftBqlE9D2SNYJ5QgMHG8/jqhIpSJ4jI
+         8j3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1759757001; x=1760361801;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to;
-        bh=DRzpr/4NQZS45Krr+k3yTuIvW7eBP45DSSgFvwWA63w=;
-        b=MnwWcEqeF2aXqS15x4D8PiwnO3Th6UGcS+HPBu8sUCVuoB5PuPPm7gNX1oQg5iT6Sy
-         NwscWRKYcemGYzGKimb9wyaZNR2E/vqhE+kCFWPtFYBYyTuDDIqinHb1DEBH1RwRob1u
-         meAOLwsk78FRzlmZqf4CUiMEbC8wgrVqIFsXuS5C6y45x0ZIN6vBrQJYVE1ki5ORK0Tc
-         inCy8XTIMD6FE6GRiN075/phUf0ZW1mUfjly3eCoetiN+dyaT459uzDvsclxVU6KFR4m
-         HnukbeuMWpcWMLAn2g/I5xkC4yAidU/RMN1KWsw/yzcLWNFRqRnFEqJVj196lVQ0OjL+
-         tKYg==
-X-Gm-Message-State: AOJu0Yz5YG5J/jHTRFNwcUH5TXFmqXyL2QYjSAhkAUS+El6kqH3Pzwm1
-	BBrmb0T4SgCwOr947MuES/zKF4nX8gCy20+uXea2s/091uPk/bnngsCTXxSrp7vWHPlMPnKvzTN
-	zxjvPDrhaxFa/WDPm0zw9McosPxr6bjZdJrWmoeM=
-X-Gm-Gg: ASbGncvcPry6nwp4YeIMjqUkfe4vau2129g7P+++f8ZO7HsxA2n9JA4aBHZ+iuzEW6v
-	jmN/ZG6ArmkE05ChsJVexlyUOkLjM7g0SMmQdqZRzE6sACkMW4sNbvGxYqjeeR+3Mz+etAnU41d
-	6g/qMyZC7oIeCXOCp33tEKZDcX/PXsOI2DlRe5NbZsu6xlO9WLTAQW2hgJ0dfjLlOs5jclZ9T8f
-	vh6dMCAjob1qDLsm0xYS347iT/1th2zl8doHl5xMg==
-X-Google-Smtp-Source: AGHT+IE9q/TSmARkq+tlxLg6hyl66wlo344TtLgHlKT0nCIWnPADrJwinu6XwXxQMfS03lR9xT7iR9MMnE3BPN7z6jM=
-X-Received: by 2002:a05:6000:4285:b0:3da:d015:bf84 with SMTP id
- ffacd0b85a97d-42567153299mr8485815f8f.25.1759757000795; Mon, 06 Oct 2025
- 06:23:20 -0700 (PDT)
+        d=1e100.net; s=20230601; t=1762666815; x=1763271615;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=4zF04vsYRgB1l2omMpmeobc+4MiMrn2fxFE+4l0Q+OA=;
+        b=MkgnS9LTNK719SEBMeLVt0JoeRg6uk2wCExic8RMAaKG/raWK+lUMj+jYBvI862+ER
+         nUOu68LJ5c+W4Gr2MW6Mh10M6cdn9S4aCRV/ox4IOmu7JImvNhS9yCGGpiYCX8eE5StT
+         UiqTiHRZhqpao4nlqzNzUOPNN2Tj7tdc6CQ/kYAyyr6WooTpJMY/9qlvovFrRCWj387i
+         XrZwi0/hb5/7cSqhbNppiqvpuRZ1U+FsTQyzQarn/t8j9ARxDDzt6jn7e6646c9uWT1O
+         P+hansYKYi2jEaHF9TQfuWNdLalmNMt4XG7spsw0mghKjHRmD/QAp2S6AZnlu4+roxnq
+         NraA==
+X-Forwarded-Encrypted: i=1; AJvYcCWStqcP7ymjq7sLMCp2euBbeecf+qD80nHw46vK5IbvKsfUBghlR8y93d6BW5RFYw+6hG5q@lists.linux.dev
+X-Gm-Message-State: AOJu0YzYEw+dmPSi4CtF9LxQ02iOrxYoMTy+60KS+N8GRSzmF0vzmpdI
+	b2GNcvCfIREVskUWA6BLZlZEjbWFSK9USn37yaRQbBEEmfJxjGCYGLz2
+X-Gm-Gg: ASbGncvH6eujQXOUR5ZIM0TFWza8J/gXH+s0q7b9kmAcwtGKxDxM8576AovwXIMWHRD
+	36dElLvWPQmBNdkEfHylRTpHASuJwehLuG6IiZy6YcgukKRZMmM39Y3QZdSBki+g/BxvrgaqFBr
+	I/8GzH+Zxb/eFNttHFPqX5psl9dpp5DQO2uFJDUrZFcmA9AvAmrO91fKIipi/RXiBoKNtr9cCBB
+	kJmDk+Cu3GvEkk74BpdQMAVfkma5L1ZUhahDzD7y2UuGj1+Dc1qv/3ACk6dRn0EABrvEHxTVaG4
+	YsVW0IneshggLMD+sTmBDS385GhDlzM2IlWXCsI2P38uB3d7LxYBXYKXG36NHcnqCiOz+ulvzlp
+	oVZqJgWbj69aMQpF8vNTlBps5pZeS2jqxRHc7UkLdS/yh+bjkaYXdMt+3+lmJwnhk5GoDGYmNII
+	w=
+X-Google-Smtp-Source: AGHT+IEKPjRWRoxD2rH2w/CMr9fk/xfdJscfS5I9I1AI1GxACeJaQzGNBZPGxuoeQWvfWBjbvQSGgQ==
+X-Received: by 2002:a17:902:f683:b0:297:e231:f40c with SMTP id d9443c01a7336-297e562ea74mr58353145ad.19.1762666814499;
+        Sat, 08 Nov 2025 21:40:14 -0800 (PST)
+Received: from fedora ([115.99.142.125])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-29651c7c5ccsm103970185ad.57.2025.11.08.21.40.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 08 Nov 2025 21:40:14 -0800 (PST)
+From: Bhavik Sachdev <b.sachdev1904@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	criu@lists.linux.dev,
+	Aleksa Sarai <cyphar@cyphar.com>,
+	Bhavik Sachdev <b.sachdev1904@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Jan Kara <jack@suse.cz>,
+	John Garry <john.g.garry@oracle.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Andrei Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Subject: [PATCH v5] statmount: accept fd as a parameter
+Date: Sun,  9 Nov 2025 11:03:17 +0530
+Message-ID: <20251109053921.1320977-2-b.sachdev1904@gmail.com>
+X-Mailer: git-send-email 2.51.1
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-From: Igor Svilenkov Bozic <svilenkov@gmail.com>
-Date: Mon, 6 Oct 2025 15:23:09 +0200
-X-Gm-Features: AS18NWCmEQz1vGzU1UmHRPJCUiWM0r_mmfilZAsFs6d-tS8OPvj8KCAu-rPs5yo
-Message-ID: <CANRhiBoDQMrrNx0NrQoeG3O7yZ0K8S_dmmeUMppcQMwgw-_GdQ@mail.gmail.com>
-Subject: [GSoC] CRIU/Arm64 Guarded Control Stack (GCS) project presentation
-To: criu@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+Extend `struct mnt_id_req` to take in a fd and introduce STATMOUNT_BY_FD
+flag. When a valid fd is provided and STATMOUNT_BY_FD is set, statmount
+will return mountinfo about the mount the fd is on.
 
-As part of Google Summer of Code 2025, I've been working on integrating
-Guarded Control Stack (GCS) support for arm64 into CRIU.
-The project focused on adapting CRIU's checkpoint/restore mechanisms to
-be able to handle GCS-enabled processes on arm64. I'd like to share what
-we've accomplished so far across the kernel, compel, and restore stages,
-and the challenges faced in doing so.
+This even works for "unmounted" mounts (mounts that have been umounted
+using umount2(mnt, MNT_DETACH)), if you have access to a file descriptor
+on that mount. These "umounted" mounts will have no mountpoint hence we
+return "[unmounted]" and the mnt_ns_id to be 0.
 
-Join with Google Meet:
-CRIU/GSoC: arm64 GCS project
-Tuesday, October 14 =C2=B7 6:30 =E2=80=94 7:30pm
-Time zone: Europe/Berlin
-Video call link: https://meet.google.com/eqo-haco-dpe
+Co-developed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
+---
+We would like to add support for checkpoint/restoring file descriptors
+open on these "unmounted" mounts to CRIU (Checkpoint/Restore in
+Userspace) [1].
+
+Currently, we have no way to get mount info for these "unmounted" mounts
+since they do appear in /proc/<pid>/mountinfo and statmount does not
+work on them, since they do not belong to any mount namespace.
+
+This patch helps us by providing a way to get mountinfo for these
+"unmounted" mounts by using a fd on the mount.
+
+Changes from v4 [2] to v5:
+Check only for s->root.mnt to be NULL instead of checking for both
+s->root.mnt and s->root.dentry (I did not find a case where only one of
+them would be NULL).
+
+* Only allow system root (CAP_SYS_ADMIN in init_user_ns) to call
+statmount() on fd's on "unmounted" mounts. We (mostly Pavel) spent some
+time thinking about how our previous approach (of checking the opener's
+file credentials) caused problems.
+
+Please take a look at the linked pictures they describe everything more
+clearly.
+
+Case 1: A fd is on a normal mount (Link to Picture: [3])
+Consider, a situation where we have two processes P1 and P2 and a file
+F1. F1 is opened on mount ns M1 by P1. P1 is nested inside user
+namespace U1 and U2. P2 is also in U1. P2 is also in a pid namespace and
+mount namespace separate from M1.
+
+P1 sends F1 to P2 (using a unix socket). But, P2 is unable to call
+statmount() on F1 because since it is a separate pid and mount
+namespace. This is good and expected.
+
+Case 2: A fd is on a "unmounted" mount (Link to Picture: [4])
+Consider a similar situation as Case 1. But now F1 is on a mounted that
+has been "unmounted". Now, since we used openers credentials to check
+for permissions P2 ends up having the ability call statmount() and get
+mount info for this "unmounted" mount.
+
+Hence, It is better to restrict the ability to call statmount() on fds
+on "unmounted" mounts to system root only (There could also be other
+cases than the one described above).
+
+Changes from v3 [5] to v4:
+* Change the string returned when there is no mountpoint to be
+"[unmounted]" instead of "[detached]".
+* Remove the new DEFINE_FREE put_file and use the one already present in
+include/linux/file.h (fput) [6].
+* Inside listmount consistently pass 0 in flags to copy_mnt_id_req and
+prepare_klistmount()->grab_requested_mnt_ns() and remove flags from the
+prepare_klistmount prototype.
+* If STATMOUNT_BY_FD is set, check for mnt_ns_id == 0 && mnt_id == 0.
+
+Changes from v2 [7] to v3:
+* Rename STATMOUNT_FD flag to STATMOUNT_BY_FD.
+* Fixed UAF bug caused by the reference to fd_mount being bound by scope
+of CLASS(fd_raw, f)(kreq.fd) by using fget_raw instead.
+* Reused @spare parameter in mnt_id_req instead of adding new fields to
+the struct.
+
+Changes from v1 [8] to v2:
+v1 of this patchset, took a different approach and introduced a new
+umount_mnt_ns, to which "unmounted" mounts would be moved to (instead of
+their namespace being NULL) thus allowing them to be still available via
+statmount.
+
+Introducing umount_mnt_ns complicated namespace locking and modified
+performance sensitive code [9] and it was agreed upon that fd-based
+statmount would be better.
+
+This code is also available on github [10].
+
+[1]: https://github.com/checkpoint-restore/criu/pull/2754
+[2]: https://lore.kernel.org/all/20251029052037.506273-2-b.sachdev1904@gmail.com/
+[3]: https://github.com/bsach64/linux/blob/statmount-fd-v5/fd_on_normal_mount.png
+[4]: https://github.com/bsach64/linux/blob/statmount-fd-v5/file_on_unmounted_mount.png
+[5]: https://lore.kernel.org/all/20251024181443.786363-1-b.sachdev1904@gmail.com/
+[6]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/linux/file.h#n97
+[7]: https://lore.kernel.org/linux-fsdevel/20251011124753.1820802-1-b.sachdev1904@gmail.com/
+[8]: https://lore.kernel.org/linux-fsdevel/20251002125422.203598-1-b.sachdev1904@gmail.com/
+[9]: https://lore.kernel.org/linux-fsdevel/7e4d9eb5-6dde-4c59-8ee3-358233f082d0@virtuozzo.com/
+[10]: https://github.com/bsach64/linux/tree/statmount-fd-v5
+---
+ fs/namespace.c             | 101 ++++++++++++++++++++++++++-----------
+ include/uapi/linux/mount.h |   7 ++-
+ 2 files changed, 77 insertions(+), 31 deletions(-)
+
+diff --git a/fs/namespace.c b/fs/namespace.c
+index d82910f33dc4..153c0ea85386 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5207,6 +5207,12 @@ static int statmount_mnt_root(struct kstatmount *s, struct seq_file *seq)
+ 	return 0;
+ }
+ 
++static int statmount_mnt_point_unmounted(struct kstatmount *s, struct seq_file *seq)
++{
++	seq_puts(seq, "[unmounted]");
++	return 0;
++}
++
+ static int statmount_mnt_point(struct kstatmount *s, struct seq_file *seq)
+ {
+ 	struct vfsmount *mnt = s->mnt;
+@@ -5262,7 +5268,10 @@ static int statmount_sb_source(struct kstatmount *s, struct seq_file *seq)
+ static void statmount_mnt_ns_id(struct kstatmount *s, struct mnt_namespace *ns)
+ {
+ 	s->sm.mask |= STATMOUNT_MNT_NS_ID;
+-	s->sm.mnt_ns_id = ns->ns.ns_id;
++	if (ns)
++		s->sm.mnt_ns_id = ns->ns.ns_id;
++	else
++		s->sm.mnt_ns_id = 0;
+ }
+ 
+ static int statmount_mnt_opts(struct kstatmount *s, struct seq_file *seq)
+@@ -5431,7 +5440,10 @@ static int statmount_string(struct kstatmount *s, u64 flag)
+ 		break;
+ 	case STATMOUNT_MNT_POINT:
+ 		offp = &sm->mnt_point;
+-		ret = statmount_mnt_point(s, seq);
++		if (!s->root.mnt)
++			ret = statmount_mnt_point_unmounted(s, seq);
++		else
++			ret = statmount_mnt_point(s, seq);
+ 		break;
+ 	case STATMOUNT_MNT_OPTS:
+ 		offp = &sm->mnt_opts;
+@@ -5572,29 +5584,33 @@ static int grab_requested_root(struct mnt_namespace *ns, struct path *root)
+ 
+ /* locks: namespace_shared */
+ static int do_statmount(struct kstatmount *s, u64 mnt_id, u64 mnt_ns_id,
+-			struct mnt_namespace *ns)
++			struct mnt_namespace *ns, unsigned int flags)
+ {
+ 	struct mount *m;
+ 	int err;
+ 
+ 	/* Has the namespace already been emptied? */
+-	if (mnt_ns_id && mnt_ns_empty(ns))
++	if (!(flags & STATMOUNT_BY_FD) && mnt_ns_id && mnt_ns_empty(ns))
+ 		return -ENOENT;
+ 
+-	s->mnt = lookup_mnt_in_ns(mnt_id, ns);
+-	if (!s->mnt)
+-		return -ENOENT;
++	if (!(flags & STATMOUNT_BY_FD)) {
++		s->mnt = lookup_mnt_in_ns(mnt_id, ns);
++		if (!s->mnt)
++			return -ENOENT;
++	}
+ 
+-	err = grab_requested_root(ns, &s->root);
+-	if (err)
+-		return err;
++	if (ns) {
++		err = grab_requested_root(ns, &s->root);
++		if (err)
++			return err;
++	}
+ 
+ 	/*
+ 	 * Don't trigger audit denials. We just want to determine what
+ 	 * mounts to show users.
+ 	 */
+ 	m = real_mount(s->mnt);
+-	if (!is_path_reachable(m, m->mnt.mnt_root, &s->root) &&
++	if (ns && !is_path_reachable(m, m->mnt.mnt_root, &s->root) &&
+ 	    !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+@@ -5718,7 +5734,7 @@ static int prepare_kstatmount(struct kstatmount *ks, struct mnt_id_req *kreq,
+ }
+ 
+ static int copy_mnt_id_req(const struct mnt_id_req __user *req,
+-			   struct mnt_id_req *kreq)
++			   struct mnt_id_req *kreq, unsigned int flags)
+ {
+ 	int ret;
+ 	size_t usize;
+@@ -5736,11 +5752,16 @@ static int copy_mnt_id_req(const struct mnt_id_req __user *req,
+ 	ret = copy_struct_from_user(kreq, sizeof(*kreq), req, usize);
+ 	if (ret)
+ 		return ret;
+-	if (kreq->spare != 0)
+-		return -EINVAL;
+-	/* The first valid unique mount id is MNT_UNIQUE_ID_OFFSET + 1. */
+-	if (kreq->mnt_id <= MNT_UNIQUE_ID_OFFSET)
+-		return -EINVAL;
++	if (flags & STATMOUNT_BY_FD) {
++		if (kreq->mnt_id || kreq->mnt_ns_id)
++			return -EINVAL;
++	} else {
++		if (kreq->fd != 0)
++			return -EINVAL;
++		/* The first valid unique mount id is MNT_UNIQUE_ID_OFFSET + 1. */
++		if (kreq->mnt_id <= MNT_UNIQUE_ID_OFFSET)
++			return -EINVAL;
++	}
+ 	return 0;
+ }
+ 
+@@ -5749,20 +5770,21 @@ static int copy_mnt_id_req(const struct mnt_id_req __user *req,
+  * that, or if not simply grab a passive reference on our mount namespace and
+  * return that.
+  */
+-static struct mnt_namespace *grab_requested_mnt_ns(const struct mnt_id_req *kreq)
++static struct mnt_namespace *grab_requested_mnt_ns(const struct mnt_id_req *kreq,
++						   unsigned int flags)
+ {
+ 	struct mnt_namespace *mnt_ns;
+ 
+-	if (kreq->mnt_ns_id && kreq->spare)
++	if (kreq->mnt_ns_id && kreq->fd)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	if (kreq->mnt_ns_id)
+ 		return lookup_mnt_ns(kreq->mnt_ns_id);
+ 
+-	if (kreq->spare) {
++	if (!(flags & STATMOUNT_BY_FD) && kreq->fd) {
+ 		struct ns_common *ns;
+ 
+-		CLASS(fd, f)(kreq->spare);
++		CLASS(fd, f)(kreq->fd);
+ 		if (fd_empty(f))
+ 			return ERR_PTR(-EBADF);
+ 
+@@ -5788,23 +5810,39 @@ SYSCALL_DEFINE4(statmount, const struct mnt_id_req __user *, req,
+ {
+ 	struct mnt_namespace *ns __free(mnt_ns_release) = NULL;
+ 	struct kstatmount *ks __free(kfree) = NULL;
++	struct file *file_from_fd __free(fput) = NULL;
++	struct vfsmount *fd_mnt;
+ 	struct mnt_id_req kreq;
+ 	/* We currently support retrieval of 3 strings. */
+ 	size_t seq_size = 3 * PATH_MAX;
+ 	int ret;
+ 
+-	if (flags)
++	if (flags & ~STATMOUNT_BY_FD)
+ 		return -EINVAL;
+ 
+-	ret = copy_mnt_id_req(req, &kreq);
++	ret = copy_mnt_id_req(req, &kreq, flags);
+ 	if (ret)
+ 		return ret;
+ 
+-	ns = grab_requested_mnt_ns(&kreq);
+-	if (!ns)
+-		return -ENOENT;
++	if (flags & STATMOUNT_BY_FD) {
++		file_from_fd = fget_raw(kreq.fd);
++		if (!file_from_fd)
++			return -EBADF;
++
++		fd_mnt = file_from_fd->f_path.mnt;
++		ns = real_mount(fd_mnt)->mnt_ns;
++		if (ns)
++			refcount_inc(&ns->passive);
++		else
++			if (!capable(CAP_SYS_ADMIN))
++				return -ENOENT;
++	} else {
++		ns = grab_requested_mnt_ns(&kreq, flags);
++		if (!ns)
++			return -ENOENT;
++	}
+ 
+-	if (kreq.mnt_ns_id && (ns != current->nsproxy->mnt_ns) &&
++	if (ns && (ns != current->nsproxy->mnt_ns) &&
+ 	    !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN))
+ 		return -ENOENT;
+ 
+@@ -5817,8 +5855,11 @@ SYSCALL_DEFINE4(statmount, const struct mnt_id_req __user *, req,
+ 	if (ret)
+ 		return ret;
+ 
++	if (flags & STATMOUNT_BY_FD)
++		ks->mnt = fd_mnt;
++
+ 	scoped_guard(namespace_shared)
+-		ret = do_statmount(ks, kreq.mnt_id, kreq.mnt_ns_id, ns);
++		ret = do_statmount(ks, kreq.mnt_id, kreq.mnt_ns_id, ns, flags);
+ 
+ 	if (!ret)
+ 		ret = copy_statmount_to_user(ks);
+@@ -5927,7 +5968,7 @@ static inline int prepare_klistmount(struct klistmount *kls, struct mnt_id_req *
+ 	if (!kls->kmnt_ids)
+ 		return -ENOMEM;
+ 
+-	kls->ns = grab_requested_mnt_ns(kreq);
++	kls->ns = grab_requested_mnt_ns(kreq, 0);
+ 	if (!kls->ns)
+ 		return -ENOENT;
+ 
+@@ -5957,7 +5998,7 @@ SYSCALL_DEFINE4(listmount, const struct mnt_id_req __user *, req,
+ 	if (!access_ok(mnt_ids, nr_mnt_ids * sizeof(*mnt_ids)))
+ 		return -EFAULT;
+ 
+-	ret = copy_mnt_id_req(req, &kreq);
++	ret = copy_mnt_id_req(req, &kreq, 0);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index 7fa67c2031a5..3eaa21d85531 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -197,7 +197,7 @@ struct statmount {
+  */
+ struct mnt_id_req {
+ 	__u32 size;
+-	__u32 spare;
++	__u32 fd;
+ 	__u64 mnt_id;
+ 	__u64 param;
+ 	__u64 mnt_ns_id;
+@@ -232,4 +232,9 @@ struct mnt_id_req {
+ #define LSMT_ROOT		0xffffffffffffffff	/* root mount */
+ #define LISTMOUNT_REVERSE	(1 << 0) /* List later mounts first */
+ 
++/*
++ * @flag bits for statmount(2)
++ */
++#define STATMOUNT_BY_FD		0x0000001U /* want mountinfo for given fd */
++
+ #endif /* _UAPI_LINUX_MOUNT_H */
+-- 
+2.51.1
+
