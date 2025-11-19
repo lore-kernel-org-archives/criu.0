@@ -1,370 +1,221 @@
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FEF30ACEA
-	for <criu@lists.linux.dev>; Wed, 19 Nov 2025 17:20:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.53
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1763572823; cv=none; b=r3NXmTp4F2IDox4tbAXF8svgZRkZafcPp73CxdBEbfYOur9v/M/sDgg/RvauB3A97k8LsIJr5Ro69nTmc+IeLIBFWFq9jzENuXSWxhjjX6UsUUPNYVfG9FmzwOzSgbNyYImOt4wDiDDbOohM5E26FtRNYnCgpKF1P8vnuU3/T6c=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1763572823; c=relaxed/simple;
-	bh=nwrUb8CRYXPmtiKaGbKckfkZqulSg07POIGJ6MQydeA=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=DZV+OR1GOAfFxCsWocbX8hnwAK/4vhwgGnc9ijAVu+AmsZBcosXwSIAhy6nMyUaSET9C5HQ8I/YpN5fIbToQ5PBv8NRIGF6y7k7SKV3G51lLN0ZFrsFzspjRqXvJMkWJ0dUbXb4hTyJ+8DjWJY2nDiclIZLtr/zezN7Qbiu4XlU=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=OqubWrww; arc=none smtp.client-ip=209.85.161.53
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D73019CE
+	for <criu@lists.linux.dev>; Wed, 19 Nov 2025 17:21:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.client-ip=205.220.177.32
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1763572896; cv=fail; b=qafv2RPjQ9Op++Q4ZhRqfBxa+megPMdEcaflEG21e6ggfBq223TIhYIasIQ/NrARct8/eF/48iMq1Mbz0U8U/+KABOOL01x+YARcnNEbB/KZKvHGWtt4M1WkRsCY3a6RsZyNoApvgTz24qMi+SnBWBWzOoBXgSHIHRD/d1LBg8E=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1763572896; c=relaxed/simple;
+	bh=2dXySzSXIIvoVyK1s0yhPwFoh+InL0mXKiM14T1cxHc=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:Content-Type:
+	 Content-Disposition:In-Reply-To:MIME-Version; b=jLbLI6VZ2UJC4eU+CsTOB6EcPj5MKSKIMF6IK7GkfIqj2+M+wKh51ccC6agZoozSyNnUNs37s1zdePeySCj8ej2SilxK9tP19/2NGVgm1Nvn+8NX8DqX9NGcMv/ELPkxSDkdd5g4IFE0ExNpxFgbcv1i6Q2pRVz/pHNo986ZQF4=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com; spf=pass smtp.mailfrom=oracle.com; dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.b=SBp1S99+; dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.b=xlJ7OAUH; arc=fail smtp.client-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="OqubWrww"
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-656b4881f55so3362189eaf.2
-        for <criu@lists.linux.dev>; Wed, 19 Nov 2025 09:20:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.b="SBp1S99+";
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.b="xlJ7OAUH"
+Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 5AJH1GCl027231;
+	Wed, 19 Nov 2025 17:21:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=corp-2025-04-25; bh=W+4bUPMfK8+Vo70HE6
+	gAhXeoOOIcjnZmTj1lSgnaFeU=; b=SBp1S99+oOX0XPXSzWryatWenM7MGuD1QP
+	zvdHuINaIZHpeOk5asKxEiwSG/puMxvlE5tuGINl621YKSkbdLUFaE61G6e3h9aK
+	bRAt9/lTDV8Hhiu4m8yNkobnoJBeLq9O5IMIDRw71fERZQCIHLS1FXr2uywDjpNR
+	HZu737n+UOruz+Kqyai/u4G6FEiP27BNUb/zUpyoMfyTZ0ywUDa9PPttdgA9bU6m
+	0XLbF4chxz1UWxzuTA1ttDZKS/BHB+rFdHgFet52/BErwuqXfxIILDO8XoX8qiCy
+	MjAIdOHX8wB6eL6fQ56dHIPQ/goVi4hYB888vzHiZe7tfsR1m32g==
+Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4aej8j7hwe-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 19 Nov 2025 17:21:25 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.2/8.18.1.2) with ESMTP id 5AJGVLFR005062;
+	Wed, 19 Nov 2025 17:21:24 GMT
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010002.outbound.protection.outlook.com [52.101.193.2])
+	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4aefyandws-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 19 Nov 2025 17:21:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eSoA7OfQNj/JVAhR0kDNlvc1BuoJmgj/cbv+ii5XvmDRX71HQIPOpMWVMaqUHvJmKXHgY5Nx25o0oZQiOdLIODyK40P2JvLyZimYE9/C5j/TpgBkR5vG33sB63JRXyvYKO2Da4ivhju97cDjrt47bCuU+Bic75WXdV1gjSPWt/m/GrRjLoO79b/ABkVyNQ6TUZPKxWnbtLpKF8nYI6e1IEeN8Rx7YLZwtSRfWqw2Js4fr+MYR3PIzZSAaqaF08Wt2xkJm5xrz0BtcdixZSoSzgTGxMt3gsFbJ12RwHMAGOSEsH5Q82LOW57Ow1qTO59Vd6bioc/OoKXugscZvJ0FPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W+4bUPMfK8+Vo70HE6gAhXeoOOIcjnZmTj1lSgnaFeU=;
+ b=TL4VLDh2HrGr5xXyKaLzdOwgV9hn14GA/MkxBis5DduevAo/17ScDOm1w3ivQfLA00NzPVbD4aRCI2fRBHueDoVGET803g/izcgDtJZrdWaJHcxDfB5Pnb5AJhPsofiuiyTyEnM4hh/Nl8Wb1Z00/ieLvBKXghXVe1eS0HdgnTAp0qDzqJUNbK9nENPXRtoB73wTl5pAAVErCWJV07vGkdPv9AX4GJoyS9b3PFUYIZASj56ekBO9vGjQHQFBPDc8DcNJf/m9M1zKdlxt5nf6rKbVBNC/UlAvizPNnHnoh8kH4wTYYWKee4nLLm5CP+2c/O3yxYJpz5guXBpgIahTpQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1763572818; x=1764177618; darn=lists.linux.dev;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=Nvg61x5/8oMI9qMKzJR3J4oGKwF9G/bV4i+z0z+k1f8=;
-        b=OqubWrwwXlzIzrwrHd1W6k+EwEDXYwuEGSllV6LtRL8h131t4oRtByUl1RZw5yk4sp
-         dY4Z5BHPXoO1DEzkYMBH4VhJoFTfdFfVHk2FU+h2nK3ouXZFwvJ2mYoGPPyICjYSyBSQ
-         EiqGgmpfmxB0lmXz5/KZPlD93RnwSHVD7f3fvqc90mKupzhFQSwgyd5gdEDWmX6vUtaW
-         +Ds9cmmyQl2bDw/BXYgUv/EGQcm5hY3/inrFsYZ3/vzv6jsnc8bn+Csas7lCPzZHL2Q2
-         TIYi/OZksyjJqk+7aZt/k2ZcvcsVWsDM0M7LQeZxnugYAeJTtg/ZxhMJrvBJlbPugNVn
-         tIpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1763572818; x=1764177618;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to;
-        bh=Nvg61x5/8oMI9qMKzJR3J4oGKwF9G/bV4i+z0z+k1f8=;
-        b=erIxv4JO8fgs1yLhPJYQmyVhlBY8sjr73HtGPRAp/9XZxYJ/N47keAR6t/90rdAnZG
-         miCRFTvIdrAkwHyQepKFKISa9eg4K0fLTOWZvSzkUlpyjkNFx4LSuclZ4BQpDPHVJhGl
-         pVqa8nOGelb3BFXTvxLp8InvHlOyJpmvgTFSGR/Pj+hzhtvYNwV+GA4ddbIBVxnD81eB
-         L6/8bFh9Wcs7sr5Dpncr1FOrDG09Zw97Mhf3O19ORkxyMtcQug4E2jKBJu0jh+4J4BQA
-         2XhGme1lA7p6cUqVNAOrsVfPD8vcnvl9yKySlmsaadyEvg3X1H2ZJwEetENh+Dj60kOx
-         eKgQ==
-X-Forwarded-Encrypted: i=1; AJvYcCVaDhfN3mT9zRSy/Bo1IDrdNfGXCJBP1Kphg1hi7YSmPSTT7AqDZJk40ronzSw9e+/eP6Hr@lists.linux.dev
-X-Gm-Message-State: AOJu0YxqGu4c6O4SUgkflpO44P8klwQfMW12bqF/58PaweqZ7dcpTZAE
-	I/sOntZC+9KMQ7tCWbfKHGkd9jDUFwv1kFIH/hcBFPxHg9/+yQpkPKBUfe0zVg9+4+6gTQU/zQF
-	hgCuAZ359MG2d6NRPhjWBbNYOj9hXt6s=
-X-Gm-Gg: ASbGnct2i5Capl9/xdVtMHU+R/bQ0TwKEvbT2hLVMauUngGoizIfnFdxKgkyAPvIECt
-	A1KyVC3KXWZ+XisframNqfZ7rBN2/N93HD/D2sqLEPZuNDAq2nZyGRcha5DT/42+TDbLAsVT9qT
-	JyPup+z/jvQ0PaHNaW08NFzuG1ZBBR5UvKJbmfN3qOsH7EpjFI6+d0Dfh5qVDcVrSIx2uImTL71
-	TnFFUmEzDn5HOnzvp/WHcXlTBVmOVfNONzizKuS9sjxoFGnAp+E2BnI0gKQNzllRKHa8jC8J8jM
-	K79KJaY=
-X-Google-Smtp-Source: AGHT+IGKPgur4p0IUHzaDttJY7fPbrfjd802yiBdjKL2Lc3dpo6Z7xClxsOJdBjhR9vBzaXgicR/QwPfo5YrXCKKY/Q=
-X-Received: by 2002:a05:6870:9619:b0:3d1:f53e:ba47 with SMTP id
- 586e51a60fabf-3ec9a3d5d9bmr71394fac.24.1763572817469; Wed, 19 Nov 2025
- 09:20:17 -0800 (PST)
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W+4bUPMfK8+Vo70HE6gAhXeoOOIcjnZmTj1lSgnaFeU=;
+ b=xlJ7OAUHec5VLMzRXuRyinKppX/QeCg0ot7DzGWLE8Q+auuSlTi4yj0jVEZP98ZtqHzzWRehfwfbUnEENMs6Kr6XQ+tY5J1uy70tkGDzdvItrqLivehPGgNrVDP1BBenjNm1o6UoNBGjd6XDgNVlAcAgqkU14mRnAJNF9OD0660=
+Received: from DM4PR10MB8218.namprd10.prod.outlook.com (2603:10b6:8:1cc::16)
+ by MN6PR10MB7544.namprd10.prod.outlook.com (2603:10b6:208:46c::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9343.10; Wed, 19 Nov
+ 2025 17:21:19 +0000
+Received: from DM4PR10MB8218.namprd10.prod.outlook.com
+ ([fe80::2650:55cf:2816:5f2]) by DM4PR10MB8218.namprd10.prod.outlook.com
+ ([fe80::2650:55cf:2816:5f2%7]) with mapi id 15.20.9343.009; Wed, 19 Nov 2025
+ 17:21:19 +0000
+Date: Wed, 19 Nov 2025 17:21:16 +0000
+From: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
+To: Cyrill Gorcunov <gorcunov@gmail.com>
+Cc: Andrei Vagin <avagin@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
+        David Hildenbrand <david@kernel.org>,
+        "Liam R . Howlett" <Liam.Howlett@oracle.com>,
+        Vlastimil Babka <vbabka@suse.cz>, Mike Rapoport <rppt@kernel.org>,
+        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+        Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+        linux-mm@kvack.org, linux-kernel@vger.kernel.org, criu@lists.linux.dev
+Subject: Re: [PATCH 0/2] make VM_SOFTDIRTY a sticky VMA flag
+Message-ID: <6c0f29f6-5d6c-457d-a5b7-9bdede35d4f7@lucifer.local>
+References: <cover.1763142412.git.lorenzo.stoakes@oracle.com>
+ <CANaxB-yqsphFXvY0diEaHL+Bg4eJ+z_mqezxen9xVyoyL+4NMw@mail.gmail.com>
+ <1c20ec44-0775-47e0-aabb-e1cf1f38ce94@lucifer.local>
+ <CANaxB-zPuxtbpt7wcjDE1X5nv4yWp=JTq_MqWSfDce2gx-WKiA@mail.gmail.com>
+ <f00a062a-8941-4cdb-975e-c13aad860168@lucifer.local>
+ <aR3BndGWuzf8vnku@grain>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aR3BndGWuzf8vnku@grain>
+X-ClientProxiedBy: LO4P265CA0171.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:312::17) To DM4PR10MB8218.namprd10.prod.outlook.com
+ (2603:10b6:8:1cc::16)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20251118084836.2114503-1-b.sachdev1904@gmail.com> <20251118084836.2114503-3-b.sachdev1904@gmail.com>
-In-Reply-To: <20251118084836.2114503-3-b.sachdev1904@gmail.com>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Wed, 19 Nov 2025 09:20:05 -0800
-X-Gm-Features: AWmQ_bmLgoebhL5bptj_-CNY4siyrG2szLu07p34etPBYN5vjQ7wJbGZh4fmXFA
-Message-ID: <CANaxB-zG3JQRzZSF+rwfGqLRP8eWvc+J1w+2yZoB5uk5jhGyPA@mail.gmail.com>
-Subject: Re: [PATCH v6 2/2] statmount: accept fd as a parameter
-To: Bhavik Sachdev <b.sachdev1904@gmail.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	criu@lists.linux.dev, Aleksa Sarai <cyphar@cyphar.com>, 
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, Jan Kara <jack@suse.cz>, 
-	John Garry <john.g.garry@oracle.com>, Arnaldo Carvalho de Melo <acme@redhat.com>, 
-	"Darrick J . Wong" <djwong@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Miklos Szeredi <miklos@szeredi.hu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR10MB8218:EE_|MN6PR10MB7544:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2592d925-bc2a-46cd-e1ae-08de27900d8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|7053199007;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?fxYxRX8vxa2ciZ3WKDoL1yDpCDFgUHdgJa43c3kW+Ig5B75TLvrarpahLA7s?=
+ =?us-ascii?Q?6tHGDpnZ47VP+7ZcXc8iQRIdmMsFZX3+/2MWXK/goWMKF0SU8nTHDgoxLB54?=
+ =?us-ascii?Q?exkpEh8WQtLlvmW5TozgQPhTD33gtUsbOkGhG3TY6UMzg74GC52TwqkirJuQ?=
+ =?us-ascii?Q?6lV0W0yPj0JHb57DVEv1B+8GUF9z4iMbJWGMj0eWi/wG5EajlzMZ1afwkwQ7?=
+ =?us-ascii?Q?fpWB0eAXpdkvM+2y3Yth9wnXRUdyhY4b7jRkG64IbRLUqiRAbONPFMjzvAL+?=
+ =?us-ascii?Q?0UQeMwi7yePmLvq04VS7CG20Fun6KYyMG3gThmvrOiV+HKN+4wVyfC/rQyvB?=
+ =?us-ascii?Q?C7qyIAYspuonnDenhA5DLiHsl/H/c3JYv+AafVp5/JpPXb3hCHayB4Wg4iCG?=
+ =?us-ascii?Q?W0/1UJc21rEJfLYlvI+rsBhVui0nPtgZ7FCWgNetQaF/Dp7ZQH+rkHyFD9A9?=
+ =?us-ascii?Q?ZLt9MFJLEZYgy2xqqUt0a2Uhu6Wr1kaW6KehSrY8MX+YzJJ7INlQ02yxmwCT?=
+ =?us-ascii?Q?QJzF4fq+ntciAbRMdKX7lfVizLs5DlzwjkKJOSczIvoRuzAZhe+ydu2ZbJXz?=
+ =?us-ascii?Q?XalX+O9XZSz4u/JY3O9P5LiReWmh3gXKmSqRcHmFT79ojdqJgHC4P7lukjwU?=
+ =?us-ascii?Q?lhZi3NA+N/5KhHPVvIE+ngJts5e8RnDqXMdTeZYaOKOIWyo4XXy97lJhj/48?=
+ =?us-ascii?Q?uIOp7yM338S0hnZ/RjGAtB0lCvheTgplxedqsiMkeszPfR3XkwKZkTg/LQ/7?=
+ =?us-ascii?Q?y+gofSrLYuSLht2n1zK3s1NypxWoojbV3abyLtPyUgTGxIdg4RnSysQu/wzE?=
+ =?us-ascii?Q?IcU5Y2o7kwf4y3Rn9b7kN+Ic5u3r5ZFiw142VBEfZaR1aUjzXUzk9jDBk2ZM?=
+ =?us-ascii?Q?VDagBhWyYZIqO2HG10YWeoX5i+RftrYy3cp1KNZVV5lrm5Xi/jU4BxQK06lp?=
+ =?us-ascii?Q?WB+Fv+X6i/8Ovs/jgqg3EYENpGqkdFLZnEKYRWe1i3Z5DfV5B4nlk9fy7hUt?=
+ =?us-ascii?Q?ex5gJ2AMvSqRwnekg5IKCIEcsUXLWnpOv2LTzz26abeklEbPCizL4PvNsIXn?=
+ =?us-ascii?Q?GrQgqGFanEavC1md90q2P6Me5sP/AL3gOCAPH5YPCWTT/RsD0n6DByciRwYT?=
+ =?us-ascii?Q?pFu3Vowi03wu6APEbh0AMS61Ry0l0lMPkt771W3UW4VMAhS5vnE1O3xBXPh9?=
+ =?us-ascii?Q?Q3Wzeo20fJBwUlDSFnJFoI5wamFo3pDeDSa9dvNZTrNpgJ24DyhD1+J+7pEv?=
+ =?us-ascii?Q?AuCsCiuSRtcV99mJfWxeiyjfZ3vubxe/YDCHWEYcnrNjc7mwOQQMG+hihQ+y?=
+ =?us-ascii?Q?EV6OxakwTDI+pH+jEopMH6YR4Uo9txYYFQ9UavJfAyjcaqmGFeU9PJJIlXcC?=
+ =?us-ascii?Q?l4ZNqTaSGhjJZgEfSK+HwfOAGwnk67kkRC7iH510IC5rakr115yRDwoxWXZk?=
+ =?us-ascii?Q?ieemvT2Ha8TF+i7PNgNdCJA+3UDknkPX?=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB8218.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(7053199007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?lt11rO73jk2B5HAZgnGh36eL5icLD5Q7MHx5GLthwIwwdXhR+Zz6wLCiGsPF?=
+ =?us-ascii?Q?lPGq10o5HGpfKIH490TWdWCJiYs4WEQmjdNXq0OuiiljcZyIL6VUdBvWy//J?=
+ =?us-ascii?Q?RIjXoYcVHoA1EsUckiHXanLWbYhbhjrVvS6LqhqD4zb3RwNIVOLC4CBibLNQ?=
+ =?us-ascii?Q?btiWCX8+rAknhKM3FrLtmS535P/RaXMGhHxt1p7Uc2xupF2Dlx2m03m77DM7?=
+ =?us-ascii?Q?ZfzRD16PLvK2AuaGgsTHvv61rmSWJHvjCl0f6E5YEDloDvhCSfdcmrc1VYF1?=
+ =?us-ascii?Q?uoEbNlvURz5En8P8cZibAmIi/ZQfUZQXOdyayOt6c+btfnTVi065PHm5bSkj?=
+ =?us-ascii?Q?Jmr084gBKXlqIEa0mcK0/tSalFbvKcO1Ae7lmUi+CoYha+gab4e1jnxz7wE/?=
+ =?us-ascii?Q?4nkuByoQzsqf2+tZvlWJOGF84P0Ku0/XuDxJTjGVjH5IW8BpR9lfiHXuP0mI?=
+ =?us-ascii?Q?sElHmsmLyCAqrX6JEK1QmDD3DwiW89rI+alfgDbJ0jdKN3Z4lqgxNQy1kWo8?=
+ =?us-ascii?Q?AK3LOuT0r/vlXEU56Nngmue2xh2YcGDa1xHhaxEuiQIo+bJ2EmbRo+v8hYPJ?=
+ =?us-ascii?Q?YpTwtL/KgdtsrCyPE5+POCchr+1mOJu9zY95lw3+Qcj+BcNsIbAOvmgd+teO?=
+ =?us-ascii?Q?93lG6keKIaTl8bj9KkK308vvyFbI7m3nal+0xH13kduneLELIN4lzVvG2srV?=
+ =?us-ascii?Q?KCsvf7BD/NUHm2OWgTvfLtluezA+wUHF+qb3Ag0pqaa+HkzHoc+DCiiqP2vm?=
+ =?us-ascii?Q?wnjI5ZwT9IEOcb4P1DUk1BxXgCNbNVyr0ZyMvqNznk2cF6m31AOGM++Cw/66?=
+ =?us-ascii?Q?9xp0ErOBjinbTtsEcsR6a4K+nkcNqzvVfMXFgYaCC8l/4OP6le9j2P55gSsy?=
+ =?us-ascii?Q?UPSxGJOgkFeiuQQxPmyAlj9rs+SZVZj/zNAL1E+BDdUMCdZ3HRWiFtOq5Is9?=
+ =?us-ascii?Q?mWNDW48SxyNU0yJb8ANiT6Iay7fZz80xHgJAY1jfz7VYan3nUxWJIdv3QjRQ?=
+ =?us-ascii?Q?w37/WT+XkHcW5AlLCcAgLyvQuTN4woSEYC3fgqrNaa4YRLBwlV1rUPNyR2V4?=
+ =?us-ascii?Q?t18IGfqpS3uqCGK9VknRPWfeS0vZjUvu7dMXCXePiEALHnplJ1+kVSM+AjMC?=
+ =?us-ascii?Q?Cwx6cJ6+xdJ3kJvRo0qIdvQOG8GYQpTrgARjW7/Q3/p6e0GLisN6kbCRW+fh?=
+ =?us-ascii?Q?J9o2rpl+oKq5KMoUl714mU5jXh2bhe0Iqri2dE5WheX8Sd+/3oaUFgBYVaLC?=
+ =?us-ascii?Q?ONxVC1avvjrjCoscgaDTqhYtL+r9aj6+QbV2Wo03erod1d3FCWZ2LzxSZvtx?=
+ =?us-ascii?Q?GF/BrDdNtmVHtlChKbqHpslwozpsvQOoP7/GyLXep0VYDFQR3fHOFDhJZHVG?=
+ =?us-ascii?Q?+wusP/y1ZvDUrwWf+i/GPD5HQHPjuiSsZSXQNgzJgdYNAsc1y7ye/Jn/7srx?=
+ =?us-ascii?Q?jU5JG7LoaXWLpJp3GjvwcJs/0IqnKddWHTcY3P9HNUAmUnlzjXBqY9o/bLPJ?=
+ =?us-ascii?Q?aGZ85Egs/9QqWADPopaRndpIJS9SDTWRlcDK2HTPGuG2KQ7r50ahuI+kLOcj?=
+ =?us-ascii?Q?tRy66wC3cg13ZhJ4FI7xzIIgCPIDL+/H6BK0lcGFzqV17DtJiTtNXxmVy7Z7?=
+ =?us-ascii?Q?rA=3D=3D?=
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	Dm68BJm6BuW+hE+LU5evZ92iOhzNj5PWrgP+HTjYXcWzchXHH6Wcn0Be+17dfUTvOKDpmxrVB02m47SeXHJZakTsOQX2YxMF7DtVGYXqhDda+KoJ+4Vq/lIpjp8HbhxgjR6m+mCsFahVD8h3kgS1pAggbZgfIAzM5W5SEL5pXWp/X4h2+Qc8m7sWoowmN8YRrb2YUPUMLznF2WBuiMtzRd1FQmgufZNbX1bce074bsCnuxt6r7mxaSRPm0KnrOaJeU3DpbCY6Hvs6jJB/VLRYUIBl8lECa+2Z9lqcTSUosoMEKSwFKsnYIUUFsjZKHzDxGaUC+3ICysPJuJIQUlLqzbHOiCK+JLFgp4gHlADFxSA2IGxkcs9bSQzcmLbxITg8EkO0Hzue4lixxd2iO4pKVcw4PslyOGVcQ1C/H/+H/8fsrVzbnAiL3k86KEYeKzXNSq30vpHlmhBLSgaoV2iDInoKW1zJeB7DVkt7P86AO6lj5EVYG1FovVwe198UJeBHONqGviqQm+xw57F/34HdgymHF6Q/6qrSo8k89/8nG0suHSIIzFWEFf4G5ALiycxvAip2PmnT/FJkYZdKyDFX/3MI+L+R3PFLOqQZ+m1ngE=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2592d925-bc2a-46cd-e1ae-08de27900d8d
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB8218.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Nov 2025 17:21:19.0136
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lB7Tx/hErdk1TvD524aLlbwdniwl14TX34OyVdX6/31McLmNaDd0mXZolR2sAdrX+3Zd8btyZpMlkUqX9yZH+B39wYHv8+X8hmHnfsWNyJg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR10MB7544
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
+ definitions=2025-11-19_05,2025-11-18_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0 mlxlogscore=644
+ suspectscore=0 malwarescore=0 mlxscore=0 bulkscore=0 phishscore=0
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2510240000 definitions=main-2511190137
+X-Proofpoint-ORIG-GUID: lpIdrHc2F1m-zKyAU62XsM8qnc8eHROa
+X-Proofpoint-GUID: lpIdrHc2F1m-zKyAU62XsM8qnc8eHROa
+X-Authority-Analysis: v=2.4 cv=I7xohdgg c=1 sm=1 tr=0 ts=691dfc95 cx=c_pps
+ a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=6UeiqGixMTsA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=pGLkceISAAAA:8 a=Zxe2XVvUlEE-9FcWktYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTE1MDAzMSBTYWx0ZWRfX2EHcuERQMupo
+ RHyRmmkkyeQJVXQwF6CPN4bmCWWmX7JNFXHfw0oq7waSb/e55r+CxwslG5q1j8bswuSWd6Cxbd3
+ jAlKCcq9nbcTfmP+uHUFeEUw0Rj2U1gttuRbk2Tcg2VU77aytwe8r7Tdr9qnLgHsMp5u1PF88NO
+ BHC58zgdck1vVLJzwa9VSgiHFS7GbvB2GZbQcvdFxvkbJ/86tsQcwFKVmZENm9WH1c5cNzdO3H4
+ oW9wUYXmF+DK1ohcNEIjXFcbanEChgqMgcxUVlZYRItB0UcWPVsVAEQSkX3ac0QXPXtdllzG0fR
+ wFW5AMmhk+iXRCqiaIHjFYVWuReGs3Rzx1AHRY2I72hGkuPPxZeNp8G6rOFsrjgEV4o6Z4iPJAR
+ PHIPGaLDjxoXQs4H5dsRiU+g95iMNQ==
 
-On Tue, Nov 18, 2025 at 12:49=E2=80=AFAM Bhavik Sachdev <b.sachdev1904@gmai=
-l.com> wrote:
+On Wed, Nov 19, 2025 at 04:09:49PM +0300, Cyrill Gorcunov wrote:
+> On Mon, Nov 17, 2025 at 07:57:30PM +0000, Lorenzo Stoakes wrote:
+> ...
+> > > I recall correctly that initially, merging vma-s with different
+> > > VM_SORTDIRTY bit values was not allowed. It was a bit surprising that
+> > > this behavior was changed by Cyrill in 34228d473efe.  Cyrill was an
+> > > active CRIU contributor at the time, so we can't even blame anyone for
+> > > breaking CRIU :).
+> >
+> > Well I think Cyrill is in the right here :) the problem described there -
+> > that of hitting the max_map_count simply due to failed VM_SOFTDIRTY merges
+> > - is very serious and clearly highlights the issue that arises from not
+> > merging these - that is VMA fragmentation.
 >
-> Extend `struct mnt_id_req` to take in a fd and introduce STATMOUNT_BY_FD
-> flag. When a valid fd is provided and STATMOUNT_BY_FD is set, statmount
-> will return mountinfo about the mount the fd is on.
+> Hi guys! Happen to miss this thread due to high message traffic, thanks
+> for CC'ing me ;) Yeah, disability to merge VMAs due to softdirty bit has
+> been a serious issue, so better criu to dump more (redundant) memory
+> than apps got broken. As to this patch series, I think it is good, thanks
+> a huge Lorenzo!
 >
-> This even works for "unmounted" mounts (mounts that have been umounted
-> using umount2(mnt, MNT_DETACH)), if you have access to a file descriptor
-> on that mount. These "umounted" mounts will have no mountpoint and no
-> valid mount namespace. Hence, we unset the STATMOUNT_MNT_POINT and
-> STATMOUNT_MNT_NS_ID in statmount.mask for "unmounted" mounts.
->
-> In case of STATMOUNT_BY_FD, given that we already have access to an fd
-> on the mount, accessing mount information without a capability check
-> seems fine because of the following reasons:
->
-> - All fs related information is available via fstatfs() without any
->   capability check.
-> - Mount information is also available via /proc/pid/mountinfo (without
->   any capability check).
-> - Given that we have access to a fd on the mount which tells us that we
->   had access to the mount at some point (or someone that had access gave
->   us the fd). So, we should be able to access mount info.
->
-> Co-developed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-> Signed-off-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-> Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
-> ---
->  fs/namespace.c             | 99 ++++++++++++++++++++++++++------------
->  include/uapi/linux/mount.h |  7 ++-
->  2 files changed, 74 insertions(+), 32 deletions(-)
->
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index ee36d67f1ac2..1c41c6e2304a 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-> @@ -5563,29 +5563,41 @@ static int grab_requested_root(struct mnt_namespa=
-ce *ns, struct path *root)
->
->  /* locks: namespace_shared */
->  static int do_statmount(struct kstatmount *s, u64 mnt_id, u64 mnt_ns_id,
-> -                       struct mnt_namespace *ns)
-> +                       struct mnt_namespace *ns, unsigned int flags)
->  {
->         struct mount *m;
->         int err;
->
-> -       /* Has the namespace already been emptied? */
-> -       if (mnt_ns_id && mnt_ns_empty(ns))
-> -               return -ENOENT;
-> +       /* caller sets s->mnt in case of STATMOUNT_BY_FD */
-> +       if (!(flags & STATMOUNT_BY_FD)) {
-> +               /* Has the namespace already been emptied? */
-> +               if (mnt_ns_id && mnt_ns_empty(ns))
-> +                       return -ENOENT;
->
-> -       s->mnt =3D lookup_mnt_in_ns(mnt_id, ns);
-> -       if (!s->mnt)
-> -               return -ENOENT;
-> +               s->mnt =3D lookup_mnt_in_ns(mnt_id, ns);
-> +               if (!s->mnt)
-> +                       return -ENOENT;
-> +       }
->
-> -       err =3D grab_requested_root(ns, &s->root);
-> -       if (err)
-> -               return err;
-> +       if (ns) {
-> +               err =3D grab_requested_root(ns, &s->root);
-> +               if (err)
-> +                       return err;
-> +       } else {
-> +               /*
-> +                * We can't set mount point and mnt_ns_id since we don't =
-have a
-> +                * ns for the mount. This can happen if the mount is unmo=
-unted
-> +                * with MNT_DETACH.
-> +                */
-> +               s->mask &=3D ~(STATMOUNT_MNT_POINT | STATMOUNT_MNT_NS_ID)=
-;
-> +       }
->
->         /*
->          * Don't trigger audit denials. We just want to determine what
->          * mounts to show users.
->          */
->         m =3D real_mount(s->mnt);
-> -       if (!is_path_reachable(m, m->mnt.mnt_root, &s->root) &&
-> +       if (ns && !is_path_reachable(m, m->mnt.mnt_root, &s->root) &&
->             !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN))
->                 return -EPERM;
->
-> @@ -5709,7 +5721,7 @@ static int prepare_kstatmount(struct kstatmount *ks=
-, struct mnt_id_req *kreq,
->  }
->
->  static int copy_mnt_id_req(const struct mnt_id_req __user *req,
-> -                          struct mnt_id_req *kreq)
-> +                          struct mnt_id_req *kreq, unsigned int flags)
->  {
->         int ret;
->         size_t usize;
-> @@ -5727,11 +5739,18 @@ static int copy_mnt_id_req(const struct mnt_id_re=
-q __user *req,
->         ret =3D copy_struct_from_user(kreq, sizeof(*kreq), req, usize);
->         if (ret)
->                 return ret;
-> -       if (kreq->mnt_ns_fd !=3D 0 && kreq->mnt_ns_id)
-> -               return -EINVAL;
-> -       /* The first valid unique mount id is MNT_UNIQUE_ID_OFFSET + 1. *=
-/
-> -       if (kreq->mnt_id <=3D MNT_UNIQUE_ID_OFFSET)
-> -               return -EINVAL;
-> +
-> +       if (flags & STATMOUNT_BY_FD) {
-> +               if (kreq->mnt_id || kreq->mnt_ns_id)
-> +                       return -EINVAL;
-> +       } else {
-> +               if (kreq->fd !=3D 0 && kreq->mnt_ns_id)
-> +                       return -EINVAL;
-> +
-> +               /* The first valid unique mount id is MNT_UNIQUE_ID_OFFSE=
-T + 1. */
-> +               if (kreq->mnt_id <=3D MNT_UNIQUE_ID_OFFSET)
-> +                       return -EINVAL;
-> +       }
->         return 0;
->  }
->
-> @@ -5740,16 +5759,18 @@ static int copy_mnt_id_req(const struct mnt_id_re=
-q __user *req,
->   * that, or if not simply grab a passive reference on our mount namespac=
-e and
->   * return that.
->   */
-> -static struct mnt_namespace *grab_requested_mnt_ns(const struct mnt_id_r=
-eq *kreq)
-> +static struct mnt_namespace *grab_requested_mnt_ns(const struct mnt_id_r=
-eq *kreq,
-> +                                                  unsigned int flags)
+> Acked-by: Cyrill Gorcunov <gorcunov@gmail.com>
 
-In patch, grab_requested_mnt_ns is always called with zero flags, do we
-really need adding flags here?
-
->  {
->         struct mnt_namespace *mnt_ns;
->
->         if (kreq->mnt_ns_id) {
->                 mnt_ns =3D lookup_mnt_ns(kreq->mnt_ns_id);
-> -       } else if (kreq->mnt_ns_fd) {
-> +       /* caller sets mnt_ns in case of STATMOUNT_BY_FD */
-> +       } else if (!(flags & STATMOUNT_BY_FD) && kreq->fd) {
-
-I don't understand this part. If STATMOUNT_BY_FD is set, we take a
-reference to the current mount namespace. What is the idea here?
-
-It looks like we don't need to change this function at all.
-
->                 struct ns_common *ns;
->
-> -               CLASS(fd, f)(kreq->mnt_ns_fd);
-> +               CLASS(fd, f)(kreq->fd);
->                 if (fd_empty(f))
->                         return ERR_PTR(-EBADF);
->
-> @@ -5777,25 +5798,38 @@ SYSCALL_DEFINE4(statmount, const struct mnt_id_re=
-q __user *, req,
->  {
->         struct mnt_namespace *ns __free(mnt_ns_release) =3D NULL;
->         struct kstatmount *ks __free(kfree) =3D NULL;
-> +       struct file *file_from_fd __free(fput) =3D NULL;
-> +       struct vfsmount *fd_mnt;
->         struct mnt_id_req kreq;
->         /* We currently support retrieval of 3 strings. */
->         size_t seq_size =3D 3 * PATH_MAX;
->         int ret;
->
-> -       if (flags)
-> +       if (flags & ~STATMOUNT_BY_FD)
->                 return -EINVAL;
->
-> -       ret =3D copy_mnt_id_req(req, &kreq);
-> +       ret =3D copy_mnt_id_req(req, &kreq, flags);
->         if (ret)
->                 return ret;
->
-> -       ns =3D grab_requested_mnt_ns(&kreq);
-> -       if (IS_ERR(ns))
-> -               return PTR_ERR(ns);
-> +       if (flags & STATMOUNT_BY_FD) {
-> +               file_from_fd =3D fget_raw(kreq.fd);
-> +               if (!file_from_fd)
-> +                       return -EBADF;
->
-> -       if (kreq.mnt_ns_id && (ns !=3D current->nsproxy->mnt_ns) &&
-> -           !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN))
-> -               return -EPERM;
-> +               fd_mnt =3D file_from_fd->f_path.mnt;
-> +               ns =3D real_mount(fd_mnt)->mnt_ns;
-
-I think accessing mnt_ns here should be guarded with a lock/rcu.
-
-> +               if (ns)
-> +                       refcount_inc(&ns->passive);
-> +       } else {
-> +               ns =3D grab_requested_mnt_ns(&kreq, 0);
-> +               if (IS_ERR(ns))
-> +                       return PTR_ERR(ns);
-> +
-> +               if (kreq.mnt_ns_id && (ns !=3D current->nsproxy->mnt_ns) =
-&&
-> +                   !ns_capable_noaudit(ns->user_ns, CAP_SYS_ADMIN))
-> +                       return -EPERM;
-> +       }
->
->         ks =3D kmalloc(sizeof(*ks), GFP_KERNEL_ACCOUNT);
->         if (!ks)
-> @@ -5806,8 +5840,11 @@ SYSCALL_DEFINE4(statmount, const struct mnt_id_req=
- __user *, req,
->         if (ret)
->                 return ret;
->
-> +       if (flags & STATMOUNT_BY_FD)
-> +               ks->mnt =3D fd_mnt;
-> +
->         scoped_guard(namespace_shared)
-> -               ret =3D do_statmount(ks, kreq.mnt_id, kreq.mnt_ns_id, ns)=
-;
-> +               ret =3D do_statmount(ks, kreq.mnt_id, kreq.mnt_ns_id, ns,=
- flags);
->
->         if (!ret)
->                 ret =3D copy_statmount_to_user(ks);
-> @@ -5916,7 +5953,7 @@ static inline int prepare_klistmount(struct klistmo=
-unt *kls, struct mnt_id_req *
->         if (!kls->kmnt_ids)
->                 return -ENOMEM;
->
-> -       ns =3D grab_requested_mnt_ns(kreq);
-> +       ns =3D grab_requested_mnt_ns(kreq, 0);
->         if (IS_ERR(ns))
->                 return PTR_ERR(ns);
->         kls->ns =3D ns;
-> @@ -5947,7 +5984,7 @@ SYSCALL_DEFINE4(listmount, const struct mnt_id_req =
-__user *, req,
->         if (!access_ok(mnt_ids, nr_mnt_ids * sizeof(*mnt_ids)))
->                 return -EFAULT;
->
-> -       ret =3D copy_mnt_id_req(req, &kreq);
-> +       ret =3D copy_mnt_id_req(req, &kreq, 0);
->         if (ret)
->                 return ret;
->
-> diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-> index 5d3f8c9e3a62..a2156599ddc6 100644
-> --- a/include/uapi/linux/mount.h
-> +++ b/include/uapi/linux/mount.h
-> @@ -197,7 +197,7 @@ struct statmount {
->   */
->  struct mnt_id_req {
->         __u32 size;
-> -       __u32 mnt_ns_fd;
-> +       __u32 fd;
-
-we can consider using union here:
-      union {
-            __u32 mnt_ns_fd;
-            __u32 mnt_fd;
-       };
-
->         __u64 mnt_id;
->         __u64 param;
->         __u64 mnt_ns_id;
-> @@ -232,4 +232,9 @@ struct mnt_id_req {
->  #define LSMT_ROOT              0xffffffffffffffff      /* root mount */
->  #define LISTMOUNT_REVERSE      (1 << 0) /* List later mounts first */
->
-> +/*
-> + * @flag bits for statmount(2)
-> + */
-> +#define STATMOUNT_BY_FD                0x00000001U     /* want mountinfo=
- for given fd */
-> +
->  #endif /* _UAPI_LINUX_MOUNT_H */
-> --
-> 2.51.1
->
+Thanks :)
