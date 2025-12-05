@@ -1,126 +1,108 @@
-Received: from dggsgout12.his.huawei.com (dggsgout12.his.huawei.com [45.249.212.56])
+Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5321A23278D
-	for <criu@lists.linux.dev>; Fri,  5 Dec 2025 02:52:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=45.249.212.56
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BAC398FAE;
+	Fri,  5 Dec 2025 03:40:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1764903155; cv=none; b=mhWgE819asuEnfBpYqksXC33GDEPxMn/aa23bYMSQ5tDjTjS9oD48+bYMtxlg0aZUWg95fCo65rZEHChHpFF/Unnp9fj+AHlGHGsq8f1B4Ib4C3j0ZQAvOIpiyP+4rxCzbO2gHf7/Snh9+8JxfyJ0d9B0e8BPKaESzIjt/wSTjI=
+	t=1764906024; cv=none; b=CukPoYZPLjIVxKM5hqsIGCd3insyh2OIOfonCC9KllkRifm5wjX/7ZxE1UtW9ixx/BlVn38yQjo78P/MsQDW9N1MU7Rm15V6GdsGpwOoUQOMJan1oBoHzxxjY4iB3ZdtoKfN6cYGyI08sD88q4uLknXvmmPiQDbBrzDmW54r898=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1764903155; c=relaxed/simple;
-	bh=yE+1RpK4slMnBZPiOZ/cW1iGpGYP6WqNKFJIBK8MGaU=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=qR7phaamKyYWtraqozQ7MlgUHld/rG0qqbzND00L1GnnNWJETLNqrhNsYfTBt4OPEawn4yyZDywn3S559GVAgJevrTvD0m3PciNsivlSjA4FzK60xiQu5hhGyf94WXA5rQAj0Ex4l3ybehLnhAXO8zYRzGpWDk0oY247nfD04Ro=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com; spf=pass smtp.mailfrom=huaweicloud.com; arc=none smtp.client-ip=45.249.212.56
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.235])
-	by dggsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4dMwrB4qy4zKHMLq
-	for <criu@lists.linux.dev>; Fri,  5 Dec 2025 10:51:38 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.75])
-	by mail.maildlp.com (Postfix) with ESMTP id 7B01F1A0D11
-	for <criu@lists.linux.dev>; Fri,  5 Dec 2025 10:52:30 +0800 (CST)
-Received: from [10.67.111.176] (unknown [10.67.111.176])
-	by APP2 (Coremail) with SMTP id Syh0CgAX91DtSDJp5tiPAg--.44550S2;
-	Fri, 05 Dec 2025 10:52:30 +0800 (CST)
-Message-ID: <57a7d8c3-a911-4729-bc39-ba3a1d810990@huaweicloud.com>
-Date: Fri, 5 Dec 2025 10:52:28 +0800
+	s=arc-20240116; t=1764906024; c=relaxed/simple;
+	bh=pmtBP/IRAchq9Y+Of4LdB+8xUK6lrQZOgkP3KGgymBs=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=G92w4g/qND+PoJGnAvMuA3r8I8DQ8XzaKv7uXcJI957X4hHpkTiz0kXRO3Lgd8ITEYtZt/Z8gXOPqXHdJZrvk9fAkfrfnq/bfsGLOocZDmc7GLZi+NJkgFkwlW7HIajAe8ISxV0lGn6sQ4fa2gG0Elrkqw61/Z5cqvZRUFrwgm4=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=TsxVmgkH; arc=none smtp.client-ip=10.30.226.201
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="TsxVmgkH"
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB03C4CEFB;
+	Fri,  5 Dec 2025 03:40:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+	s=k20201202; t=1764906023;
+	bh=pmtBP/IRAchq9Y+Of4LdB+8xUK6lrQZOgkP3KGgymBs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=TsxVmgkHn5wz5hbY7X9e3YNY1yGivGCcIOtNeg3iaYGszqvV7YnRbUAHyCeXbbKgz
+	 FUdcYygxNjaB9gm3Q41cR98Ivd1A94Q5fiiOwHbgm3cg8DFnYKJkAFjciSp/WTQWSM
+	 8vk1nl3T+71SZ4FTbQLNjV6Z4SvdD7jNc6i1XSGATq4IHdyZI7aWQvZ+SSs4vTBd1R
+	 9NVxrTKMKfsq6lXfhnSv0tMxb/+hWqP5A/Q6ReMb4dNM1opuVkh+Ax2p0li7qNbNWk
+	 pG9ABSvmz6ibZwjC+ayCzcinjeWngw046Nxs71xsBefPtZ9CjiPdWBCPFXDorKRZE9
+	 KC3xE1ArkomLg==
+Date: Thu, 4 Dec 2025 19:40:23 -0800
+From: Kees Cook <kees@kernel.org>
+To: Andrei Vagin <avagin@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, cgroups@vger.kernel.org, criu@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Vipin Sharma <vipinsh@google.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH 1/3] cgroup, binfmt_elf: Add hwcap masks to the misc
+ controller
+Message-ID: <202512041939.63DA7C96C2@keescook>
+References: <20251205005841.3942668-1-avagin@google.com>
+ <20251205005841.3942668-2-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] cgroup/misc: Add hwcap masks to the misc controller
-To: Andrei Vagin <avagin@google.com>, Kees Cook <kees@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org, cgroups@vger.kernel.org, criu@lists.linux.dev,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Vipin Sharma <vipinsh@google.com>, Jonathan Corbet <corbet@lwn.net>
-References: <20251205005841.3942668-1-avagin@google.com>
-Content-Language: en-US
-From: Chen Ridong <chenridong@huaweicloud.com>
-In-Reply-To: <20251205005841.3942668-1-avagin@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Syh0CgAX91DtSDJp5tiPAg--.44550S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr1DXr4UXrW8Kry3Jry8Grg_yoW5GrWfpa
-	ykGr13K3Z5tF1fCa1Sq3y0gr1SgFs5Gr4UCrnrJ340y343Jr1Iqr1Iya15ZFWDGrWfZF90
-	y3WY93sxuw1jyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
-	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU1
-	7KsUUUUUU==
-X-CM-SenderInfo: hfkh02xlgr0w46kxt4xhlfz01xgou0bp/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20251205005841.3942668-2-avagin@google.com>
 
+On Fri, Dec 05, 2025 at 12:58:29AM +0000, Andrei Vagin wrote:
+> Add an interface to the misc cgroup controller that allows masking out
+> hardware capabilities (AT_HWCAP) reported to user-space processes. This
+> provides a mechanism to restrict the features a containerized
+> application can see.
+> 
+> The new "misc.mask" cgroup file allows users to specify masks for
+> AT_HWCAP, AT_HWCAP2, AT_HWCAP3, and AT_HWCAP4.
+> 
+> The output of "misc.mask" is extended to display the effective mask,
+> which is a combination of the masks from the current cgroup and all its
+> ancestors.
+> 
+> Signed-off-by: Andrei Vagin <avagin@google.com>
+> ---
+>  fs/binfmt_elf.c             |  24 +++++--
+>  include/linux/misc_cgroup.h |  25 +++++++
+>  kernel/cgroup/misc.c        | 126 ++++++++++++++++++++++++++++++++++++
+>  3 files changed, 171 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
+> index 3eb734c192e9..59137784e81d 100644
+> --- a/fs/binfmt_elf.c
+> +++ b/fs/binfmt_elf.c
+> @@ -47,6 +47,7 @@
+>  #include <linux/dax.h>
+>  #include <linux/uaccess.h>
+>  #include <uapi/linux/rseq.h>
+> +#include <linux/misc_cgroup.h>
+>  #include <asm/param.h>
+>  #include <asm/page.h>
+>  
+> @@ -182,6 +183,21 @@ create_elf_tables(struct linux_binprm *bprm, const struct elfhdr *exec,
+>  	int ei_index;
+>  	const struct cred *cred = current_cred();
+>  	struct vm_area_struct *vma;
+> +	struct misc_cg *misc_cg;
+> +	u64 hwcap_mask[4] = {0, 0, 0, 0};
+> +
+> +	misc_cg = get_current_misc_cg();
+> +	misc_cg_get_mask(MISC_CG_MASK_HWCAP, misc_cg, &hwcap_mask[0]);
+> +#ifdef ELF_HWCAP2
+> +	misc_cg_get_mask(MISC_CG_MASK_HWCAP2, misc_cg, &hwcap_mask[1]);
+> +#endif
+> +#ifdef ELF_HWCAP3
+> +	misc_cg_get_mask(MISC_CG_MASK_HWCAP3, misc_cg, &hwcap_mask[2]);
+> +#endif
+> +#ifdef ELF_HWCAP4
+> +	misc_cg_get_mask(MISC_CG_MASK_HWCAP4, misc_cg, &hwcap_mask[3]);
+> +#endif
 
-
-On 2025/12/5 8:58, Andrei Vagin wrote:
-> This patch series introduces a mechanism to mask hardware capabilities
-> (AT_HWCAP) reported to user-space processes via the misc cgroup
-> controller.
-> 
-> To support C/R operations (snapshots, live migration) in heterogeneous
-> clusters, we must ensure that processes utilize CPU features available
-> on all potential target nodes. To solve this, we need to advertise a
-> common feature set across the cluster. This patchset allows users to
-> configure a mask for AT_HWCAP, AT_HWCAP2. This ensures that applications
-> within a container only detect and use features guaranteed to be
-> available on all potential target hosts.
-> 
-
-Could you elaborate on how this mask mechanism would be used in practice?
-
-Based on my understanding of the implementation, the parent’s mask is effectively a subset of the
-child’s mask, meaning the parent does not impose any additional restrictions on its children. This
-behavior appears to differ from typical cgroup controllers, where children are further constrained
-by their parent’s settings. This raises the question: is the cgroup model an appropriate fit for
-this functionality?
-
-> The first patch adds the mask interface to the misc cgroup controller,
-> allowing users to set masks for AT_HWCAP, AT_HWCAP2...
-> 
-> The second patch adds a selftest to verify the functionality of the new
-> interface, ensuring masks are applied and inherited correctly.
-> 
-> The third patch updates the documentation.
-> 
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: Tejun Heo <tj@kernel.org>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: "Michal Koutný" <mkoutny@suse.com>
-> Cc: Vipin Sharma <vipinsh@google.com>
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> 
-> Andrei Vagin (3):
->   cgroup, binfmt_elf: Add hwcap masks to the misc controller
->   selftests/cgroup: Add a test for the misc.mask cgroup interface
->   Documentation: cgroup-v2: Document misc.mask interface
-> 
->  Documentation/admin-guide/cgroup-v2.rst    |  25 ++++
->  Documentation/arch/arm64/elf_hwcaps.rst    |  21 ++++
->  fs/binfmt_elf.c                            |  24 +++-
->  include/linux/misc_cgroup.h                |  25 ++++
->  kernel/cgroup/misc.c                       | 126 +++++++++++++++++++++
->  tools/testing/selftests/cgroup/.gitignore  |   1 +
->  tools/testing/selftests/cgroup/Makefile    |   2 +
->  tools/testing/selftests/cgroup/config      |   1 +
->  tools/testing/selftests/cgroup/test_misc.c | 114 +++++++++++++++++++
->  9 files changed, 335 insertions(+), 4 deletions(-)
->  create mode 100644 tools/testing/selftests/cgroup/test_misc.c
+Can we avoid having the open-coded 4, 0, 1, 2, 3 where these are used?
+I imagine it also doesn't need to be a 4 element array if ELF_HWCAP4
+isn't defined, etc?
 
 -- 
-Best regards,
-Ridong
-
+Kees Cook
