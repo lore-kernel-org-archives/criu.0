@@ -1,55 +1,55 @@
-Received: from mail-oa1-f74.google.com (mail-oa1-f74.google.com [209.85.160.74])
+Received: from mail-oo1-f74.google.com (mail-oo1-f74.google.com [209.85.161.74])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3826A198E91
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4931FC7FB
 	for <criu@lists.linux.dev>; Fri,  5 Dec 2025 00:58:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.74
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1764896329; cv=none; b=lNfeG4vexldjbxD5UedbJxFkv0rIxe7vYBGCn7Mms5GPdi74Q5hj11A6siL/Y3g9/9/VnYzJ/hO9ZHdNmROjYUKuopgM8OlVnfQ27HUCJWoVAVhKGG7KysrB+qEc6i19Qit/bXLQOgiTi/ZPtXg4R6sfzOqWkrnrSNC+yOEayeQ=
+	t=1764896330; cv=none; b=MjMntaO/Jj6O+3uDndzx8G7i3Ld3XPM0EPiUTsr0EbqpgxSR3qcYBH4jkIxq6M3b9m0889BEdo5eBN2MfWbGJfue79+YOrNFuAvsjV5xFBOiq2WB0y4ZLcsNSM6qpss/y3nnoqeoVPKrwdgzE4nGk8ABfgq+0LtPk9GlnVj6JmE=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1764896329; c=relaxed/simple;
+	s=arc-20240116; t=1764896330; c=relaxed/simple;
 	bh=nyHWTFoGvASer3toat4ImRw6FmdnkyEWU7Xu2iHxdEk=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=DXQmVRvGf91D8LzU+9gTmZQTIuhcb2ujNRlBpYpaq2hRQzXG7juVGRWo1Cgt/cW+dKtbVDM1naK0ZfOyE2xMW53kPSQL90ms+ASsRpowU3ITrjKdVmwCmlVcCqvihdKOlW8u+C8gtwCGjqWG04s9W3cE3DHYM+yEqJRNl+zpHoo=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=TSZTVMzI; arc=none smtp.client-ip=209.85.160.74
+	 To:Cc:Content-Type; b=UWVRCo6dGBjCVrYpRLke1o0c6eUylUul7fIQiEELIrpRCccix2UEdHf0dXGh++13Rlh3Qi8sMTSr9OPgCNiTihqqP+lBcx7l7bjOZabUZ0JjbqL1aSCw6xiTWn2lqmUPTtOiNd/FCMOciIltnSEyFz77n5Jxxkk2rWj0bWSrhDs=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=BAyEFKkO; arc=none smtp.client-ip=209.85.161.74
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="TSZTVMzI"
-Received: by mail-oa1-f74.google.com with SMTP id 586e51a60fabf-3e89d0035c4so2682690fac.2
-        for <criu@lists.linux.dev>; Thu, 04 Dec 2025 16:58:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="BAyEFKkO"
+Received: by mail-oo1-f74.google.com with SMTP id 006d021491bc7-6573d873f92so1038660eaf.2
+        for <criu@lists.linux.dev>; Thu, 04 Dec 2025 16:58:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1764896326; x=1765501126; darn=lists.linux.dev;
+        d=google.com; s=20230601; t=1764896327; x=1765501127; darn=lists.linux.dev;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:from:to:cc:subject:date:message-id:reply-to;
         bh=l1Ka/G7ByT2+kY8UIiF65zUCvkc5PFIL+KWxYDYgrVo=;
-        b=TSZTVMzIf111jXRyLG1VFNhZ58jhG+oVRlFt+HK9PonefDrGgbeU75NniiAz/PfXWY
-         WzuEORPhY/ZYW67FAnBblSN1KLOfOtvGzv9dPDAU8eawsXSBBb1fCoK17lI3IU9du/zs
-         QFaKWW894aYSluKwe7vPMjsC49fjJFFVX2YTqzKc8fqFH/RD4Hb7uBFWzwrlxapXtuQp
-         1bmFFRrCi3TMF7ZifEteYLzK8tceg7wyjMoRHoRI1IZ3cIuHGFy4bPYUjmICccB6wi+a
-         kjc/bVpDhnWd6tsyyyJWfeRqxfOCDy3Jhe4d7y+Vj1kzc17qxd2970kKcPCX3ytmg0xs
-         FjXw==
+        b=BAyEFKkOfjAN1+OUh2DILtvusB8VoVYvbQIGdZufJOug0GWTD0SDwxWEonlcG29pag
+         Yw07byDwses00h9ur0eSZE7RJRKWyp5taGuhONUmSwBMTik3pUj2ZbM1MKzvirNYmrZy
+         cmdZLu5aKekwPka1ItbiHncS/uQnU8HYoH0J69GL+PnZhWbb+m2PHPrnEidG6LIgYfpq
+         HFpTaAeMsTeEpI5NXo8uiaQ/ZvnyXGA1aBl2kcNPBDNaow6xndwW6OWD5lqlmzpsEiJK
+         ZmWCjJ1HyWk3m1adUrIZLibvaaHjvIAqkv/zkKF80fc3HzkDORoWiu/bRdKL1kkvOFI3
+         RUPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1764896326; x=1765501126;
+        d=1e100.net; s=20230601; t=1764896327; x=1765501127;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
         bh=l1Ka/G7ByT2+kY8UIiF65zUCvkc5PFIL+KWxYDYgrVo=;
-        b=Z6SNUMY+iXgxvI/PQotqxTz7SBElw9cJaOe67FhjmidBAJV3VUUOJIemgksYUR2Onh
-         pA1QODIaBd5zkt47I8dkVotFgFys5YRMD3auRdjdNdxXdDxx6e7zAw6NYVI85ilt3Fes
-         0hOtU777OqRltFk67uwoHEHG1pKMniQ2l1ekibPH5cukUe+sO9jY6zqZcx0FyQIk3q3s
-         FyLC/1S8Q1hmf38FSggPG9HBQ+RGx2To5mjRAtG7OBFpbf1uGWBOSIPtQ96rkkmUbH4W
-         DGnrBPrmG4GR8UmuDWbPasJ1PzHZLBGR+2sBh+g8d/iYklXpXH4052PzZfOdfhfykYB9
-         UcUA==
-X-Forwarded-Encrypted: i=1; AJvYcCWg93btTljopwLvRNASWU/FXzfgU4mrTMvu6J8azkRYsLV8SNQ8rnRqQemoMbge0bQAKMQa@lists.linux.dev
-X-Gm-Message-State: AOJu0YwzAWz9WcOeUUzGVdjKnp5GZfmov7iM3wAdal4gzd2Chye0RG9X
-	i15U5nZhiZEE563ALiYYKXehaKPJlmM55pFunES/pTHZE8i1B9EfNSaVQOrAI7yvsrIsJeNQCQC
-	fTvAwPg==
-X-Google-Smtp-Source: AGHT+IEwsKSsZMSp6xx5UIj2r6LD+T7cD7UXVYxQ9IkaQIcbU4lDaPVqZhMj+NwIGSDCYm3tG6SS17DBIEk=
-X-Received: from oacnz12.prod.google.com ([2002:a05:6871:758c:b0:3e7:db6c:48b])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:888f:b0:3e8:8e57:a7a1
- with SMTP id 586e51a60fabf-3f5067dfc56mr2969051fac.52.1764896326246; Thu, 04
- Dec 2025 16:58:46 -0800 (PST)
-Date: Fri,  5 Dec 2025 00:58:29 +0000
+        b=j0V6uuT8Qy8/2UEHPR7Qq0ky+69exFckmHy/uIaxjomG4gBAz8ny/DAH0eOjvZsm8d
+         NRRoSAXgLHAr5FLVA+MKhwHK8Q+A95z4r7fcWdA72n491lH5cWdLC0vv5hzvONowHtnp
+         EJA15H6O9hJmV5jBAf/Lh/IeCIFye1ogmFLgMng5emKfjILa7B5/gtyy2Lo/myiEGxee
+         W+ELaD0YebFsXtlFFLrjk23X8QQrgas/Xz3ec4sBedV79Ztg3ZcoGpkmAZq95Zd232E7
+         k1JVc8zVDCfoyW71H0ptP6+1+C2H14tRtzzFbsKnSFB5arfD6WIjVbPBYgvQallAVD82
+         Uypw==
+X-Forwarded-Encrypted: i=1; AJvYcCW+y+v8V2SQ6QPujmbp/yRnsDglFPHefkESFsTMkP+oaHSlc8c1D34m1Xf3Us2SLWUJLhAe@lists.linux.dev
+X-Gm-Message-State: AOJu0YwkQG/8a8cucCWS3uOqnwxeXb6YrleXEJCy9kKp+POMZsKSVtd2
+	CwLmNa5nS1OR6D7dHb1ixHMTPgAm8GU6xJwYJZwntn7j8qnuat3IrgZZSylY8tG/MPZrNNr8arc
+	petSzYw==
+X-Google-Smtp-Source: AGHT+IGmtosd8xmps/oV4TZgOUFGtK1BT8mv/MmkumMBnl/inyl5u1+B5QcUb//XVfD1YOf+RZc7lMo25M0=
+X-Received: from iobgp24.prod.google.com ([2002:a05:6602:e18:b0:949:60d:4912])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1185:b0:44f:e61d:189f
+ with SMTP id 5614622812f47-4536e3dcc04mr4462771b6e.13.1764896327255; Thu, 04
+ Dec 2025 16:58:47 -0800 (PST)
+Date: Fri,  5 Dec 2025 00:58:30 +0000
 In-Reply-To: <20251205005841.3942668-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -59,7 +59,7 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20251205005841.3942668-1-avagin@google.com>
 X-Mailer: git-send-email 2.52.0.223.gf5cc29aaa4-goog
-Message-ID: <20251205005841.3942668-2-avagin@google.com>
+Message-ID: <20251205005841.3942668-3-avagin@google.com>
 Subject: [PATCH 1/3] cgroup, binfmt_elf: Add hwcap masks to the misc controller
 From: Andrei Vagin <avagin@google.com>
 To: Kees Cook <kees@kernel.org>
