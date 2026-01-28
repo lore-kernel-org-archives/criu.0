@@ -1,63 +1,63 @@
-Received: from mail-pl1-f194.google.com (mail-pl1-f194.google.com [209.85.214.194])
+Received: from mail-pf1-f194.google.com (mail-pf1-f194.google.com [209.85.210.194])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACB522576E
-	for <criu@lists.linux.dev>; Wed, 28 Jan 2026 14:02:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.194
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE09221F06
+	for <criu@lists.linux.dev>; Wed, 28 Jan 2026 14:02:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.210.194
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1769608927; cv=none; b=Z3gWR3fQciI6jtn51SXug/4VfiSRQx7lyHj5i3hHhmj/7wint0MjDe4WWZcQ7EY6aeMzVrMvrU0HG26Z4/J9g+ImWhvMCZ9tbuUEUJePAjDttAm9hIQ78/xVppxl59XHEQVuSc74il/hJQ0pEbtJqaxfpcnCZJRvm0/yXPDBjcU=
+	t=1769608934; cv=none; b=e+/msa9yPlvL+8vwC2ovZy2vhjlE38CYT/KjCP9ql0aSXSMFdo9Wkow3wluNovYR0fxAwFiwl7XhT82ESXkTpyHuGHlvNQM2IAFRowE9vQg4p/Zko+C4gMDty0nrYccwqyV3WOdGrkLR+G4pwflYLZJ9LFJ5sXbv9PZrsYNsM7A=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1769608927; c=relaxed/simple;
-	bh=74qea4LyBLWnDbrEoMXVrL+szzbRBJx5zgDEFGKBNFY=;
+	s=arc-20240116; t=1769608934; c=relaxed/simple;
+	bh=+GxEdSA1yQcDTlFtje4y53WH3Kd9oUBvg19BPOPvxOg=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=VWcE1X4GwjpatFSbjNdH7gwnIqiJi4TyU6/D1soogQ3SWPD2jZuGyy6k0ihZ6uKiEZf/Vta88LE3CVuarXrN408BHLshrSZ+PaRn0+9m31pAIvcjCi0Ue+uAlUoq80hDOJ/E8AqMXoQIvMf+ukovnMW9QoSBMbG4/UH+o1LHGBk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=i4hpjRpj; arc=none smtp.client-ip=209.85.214.194
+	 MIME-Version; b=XYDPEgcTXil12MD7ySu5WqQ78VYuexQTFbrq4l1zCHP95BHFm+XUh/AweVLn0IuWwN8IRgBOBFC+as5kngXh6aQNhL+YmG2LMopAXYME+TWxs2fUUgua7f3xl3TotpP9nUMUNKgJz2XvOTYS4SZPBstKV33y12DRjDPzT053oPA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=boQgyPYn; arc=none smtp.client-ip=209.85.210.194
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="i4hpjRpj"
-Received: by mail-pl1-f194.google.com with SMTP id d9443c01a7336-2a102494058so4656445ad.0
-        for <criu@lists.linux.dev>; Wed, 28 Jan 2026 06:02:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="boQgyPYn"
+Received: by mail-pf1-f194.google.com with SMTP id d2e1a72fcca58-823081bb15fso3883030b3a.3
+        for <criu@lists.linux.dev>; Wed, 28 Jan 2026 06:02:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1769608925; x=1770213725; darn=lists.linux.dev;
+        d=gmail.com; s=20230601; t=1769608932; x=1770213732; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=GUltr69CfyimcHaPzEwvJ+5f5uLikGHZZ82F8UFcuW8=;
-        b=i4hpjRpjRCTR8PKKtKwMqSP5tmU42StpohlwhMvFkWap5dh6nEr6xkmld3OaEHJh1+
-         Dl8R+7UlSqyFtLkuuzIkD/uG/nBffZLCf1SgVIJ2xwr9nn3V1PBYKEpXzMb0k8XvtnBF
-         tc1G90kK4t1zbhPjmF9Rl0XgCczFxQMzS+CiM5bWwjntJa5lg9a9VxUgi0N5lJTspny8
-         ta6bbwjo9515e/OB2O8o4zE8l9kHndpAHiRg5QoctcNLk4IwieXsc40lwMIhn/OmhcTj
-         3M2TDHVHQsKnNN331LSJS1obOFnlSS1DyJF+jXT4duUOscoYnM42rfnIcf9PyU8hN2/h
-         Rnvg==
+        bh=JJgyhC1v60HrfWitit72g3Ghh592jCmfJIyC2pa91ZM=;
+        b=boQgyPYn4bOF0IJJf47o3+YuXXAJ2GSo6MXx3OJoDAX5Mn9kj33E3bRc32P9V51uv6
+         aG8CtpexfpHT/ZV9DNQ+V1j673vtjIZVIDoR6t0B9glqHKEI6ltoK9cLVzKwuHRB4M4A
+         lRFZ4kqXCF2T0kWnfdc0UrN1qmJXJ5FDU4huIxtdwqZY5zfHJStFQcgfm/hhcS6ClaO/
+         4WWD2YgR9W/2Bv1XytU6z6jBpliDzm/F6pcy/7biZEkiIY2rtn1CEvKQQHjzHAB8N3o9
+         AFuJQGbNljX1QeTS4wRn6orqtWRD4OjN6x6he0XZAAtkkvgcto4lpwhXBbHnP///00GS
+         ZpSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1769608925; x=1770213725;
+        d=1e100.net; s=20230601; t=1769608932; x=1770213732;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to;
-        bh=GUltr69CfyimcHaPzEwvJ+5f5uLikGHZZ82F8UFcuW8=;
-        b=RJPc36NYyL14je9rHRO185F0IqojWGeO/sNeacYyxhTN5GbYEfY+CTuhhbUEvMhAmb
-         wP5DWHaVtz8kHDarjn2GjIin//S12E9b9MRa/eqarzMaGfLbtFilaukWg2mNDRNDTbxo
-         KBEffSJdHW8qmaGYyaZYKqyKszZvvUa7JHF0O1G84VaUu4kgJmLREKGCWm6ac0r8IjQM
-         W1MLJcGsXoc9KJy/Vmyo1qlyCjjHwwuwJGlQvGcZMEXOaX3ng5n6P3ufy6s9a8PPuS5y
-         HaLwlXKSEQWRB6u83hZF+x7TYqAXiMK+go6mFwlFTR9N/Wm9emNAyQnjfOZEBLFFiJeq
-         +2sQ==
-X-Forwarded-Encrypted: i=1; AJvYcCWWBb4mZJ7DugHdmxLrtknYnQOfbmpnZfOKuFYlTfBkviqa67auj4HLKcuQYoLMwJcJ3/TA@lists.linux.dev
-X-Gm-Message-State: AOJu0YwNgQidAd4SKZD8tSK00DNVwLRE75AQj3djCvavVtfZvlg6xDQK
-	+IQiVv2/6Vz/QpvFDYwU9xEHksKwTwj7xyUa5Gvpy+aVVDN7tC/EGHEB
-X-Gm-Gg: AZuq6aJKU2WmWk5EPnfLn99BLuGoIScdaR8FAs/70f8n6ns1dkwD1PB8wuhtZaR+/om
-	XxXxbZ9q2s2Y/U3F41dQ0pbalWIWm+nFyv/e/ADjlK7Z5hTLEPP/tOvGYFOiZfnZCR7lws8pZJS
-	U/WLcafZxIJmEZn2tnW9YydyEeRBcBD1bAr8JMUd/E7wtpMaIST3gR7veGeZZweqUlRERcLmWmT
-	wWETehbnp97eEPjeWZ3SH9KcUtuucJYNgrOpJt5RPqLTkgbjpEes6d4vF/T4S/V6rcD5TRNVSm2
-	r0FEVZZlkugp8XKJ6bCNKcnoRWXS/A1E086bHSgTRB893HIWOsaf5DfIZKwxKnw8DMVmBP2Rrxd
-	NFExQQUMxKdqQ9Vx0gzK6r2DL04FBq2O/akO8/pqhBbfiVwd2ZP5m9WLjt2OcyckvY1ajOXimQt
-	3TpFL6vHV1jQqjcjWaSzHTviakBYVM0Z0A2GlC46lgudk=
-X-Received: by 2002:a17:902:ef49:b0:2a7:5952:f53c with SMTP id d9443c01a7336-2a871344d3bmr48702795ad.23.1769608925150;
-        Wed, 28 Jan 2026 06:02:05 -0800 (PST)
+        bh=JJgyhC1v60HrfWitit72g3Ghh592jCmfJIyC2pa91ZM=;
+        b=hPvLwoDcbHAY1d8yt/LsKUHbCR6htv1LKBtyCcBSqKjkoG7SiqMLeI77gdVTusNv4w
+         GWjpKbj9g5M9eNO6CiRvs5SnwmI9C+JXGuIpPP/HRJ9lbphyWbGXn3bJqz3uxLGvB/Cl
+         +8SQXGl12LeMkHrALq21GPDpRydtHrsGDrEFhyXan/HejJdQ7rIJWw0eGTwxkIQK9gLn
+         24C2B3n/zUbE/5LU1DixjoO2WnEJ8OcMN0AAqf5hLKZVJGBIAH0NP04n9ydp0hwpQm3V
+         jCv2zPizTgYZ7PW6iETzGUJ32El/yJl21vbf/KVZ38jvt3aqKnc57d1Jc72jDad9A/LN
+         MvMA==
+X-Forwarded-Encrypted: i=1; AJvYcCWg/WV8QIYNP47FVExf5kv9UkBGphTvkfqzENTj7/vX0LHJ09y3F+y5CfLTJ79EX1R9lIM+@lists.linux.dev
+X-Gm-Message-State: AOJu0YzZetfBXifauloK2sooqgQlc0b1YJ/qYLGwcO2mCDB4W3AE7Rtv
+	me4nN2FOY5eRPqzG2ZuIuTdzl5q9Ye980uUv96c6y5pqAn9MgEgUe9Bi
+X-Gm-Gg: AZuq6aLWqHl5tZgOaMOUApALVVHJ+KKEh+ZJhWzu1R61vTu4DmE+TPxzN6e9oKr5MM0
+	VVdnEg/sRDhApXLxqJWkMvaAx8DnuH8SA0Ret6DMyEIM5lIqzoenTIbuOYe5X64jPh+xCaK7/If
+	Lh+DJl/9e/8s8+xsD6usWBSSEUeOBARZNJmAkQ1qvFyv7HKFLWrY/j2TMW/ERudvUWx/Z5GIstb
+	Pq7tQXLifZLWwhcaa4SM2KOZkh3d7bHgaikGwDxlYmzzEHHBEnC+rEl5xdjdKlVpcrw3nArAcgW
+	W62uZFIhAERD9IL7hOMaSkDHiaJ6a7a1/bsb9jguRlQ3FBI4F2ZYFGZjp4EpPR2VTa3fXRIxalN
+	oHWmZ/tEBa+l+PCzwaDNWsbF+SmnknMPctWL/dPfhOokCbeGXY7FDfzEuPzCfvJv0Z29y4f9dCm
+	vSunkAyCGDNp+rsaN2PpRYetUcOoRIEx+U0xFpYlVK3SM=
+X-Received: by 2002:a05:6a20:cf83:b0:35d:1bcd:6882 with SMTP id adf61e73a8af0-38ec629f23fmr4538826637.23.1769608931962;
+        Wed, 28 Jan 2026 06:02:11 -0800 (PST)
 Received: from fedora ([2405:201:3017:184:6222:99fc:e57b:efec])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2a88b426a64sm24182115ad.45.2026.01.28.06.02.00
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2a88b426a64sm24182115ad.45.2026.01.28.06.02.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 28 Jan 2026 06:02:04 -0800 (PST)
+        Wed, 28 Jan 2026 06:02:11 -0800 (PST)
 From: Bhavik Sachdev <b.sachdev1904@gmail.com>
 To: Alejandro Colomar <alx@kernel.org>
 Cc: Bhavik Sachdev <b.sachdev1904@gmail.com>,
@@ -69,9 +69,9 @@ Cc: Bhavik Sachdev <b.sachdev1904@gmail.com>,
 	Miklos Szeredi <miklos@szeredi.hu>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 4/9] man/man2/statmount.2: Document STATMOUNT_SB_SOURCE
-Date: Wed, 28 Jan 2026 19:27:33 +0530
-Message-ID: <156ef411301ea7df166190a2be942033ad9ed9e1.1769608658.git.b.sachdev1904@gmail.com>
+Subject: [PATCH 5/9] man/man2/statmount.2: Document STATMOUNT_OPT_ARRAY
+Date: Wed, 28 Jan 2026 19:27:34 +0530
+Message-ID: <be09040f394bd0a3ffd1e9f21ecd94dbfac97559.1769608658.git.b.sachdev1904@gmail.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <cover.1769608658.git.b.sachdev1904@gmail.com>
 References: <cover.1769608658.git.b.sachdev1904@gmail.com>
@@ -83,47 +83,56 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document STATMOUNT_SB_SOURCE flag and the corresponding field introduced
-by it. This text is based on this commit message [1].
+Document STATMOUNT_OPT_ARRAY flag and the corresponding fields
+introduced by it. This text is based on this commit message [1].
+
+Retrieve only file system options, separated by null bytes. For security
+opts STATMOUNT_OPT_SEC_ARRAY is used.
 
 Link [1]:
-<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=44010543fc8bedad172aa5b6c43480e5d2124497>
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=2f4d4503e9e5ab765a7948f98bc5deef7850f607>
 
 Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
 ---
- man/man2/statmount.2 | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ man/man2/statmount.2 | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
-index 462f6060e..8d390fc53 100644
+index 8d390fc53..e9e1f28e7 100644
 --- a/man/man2/statmount.2
 +++ b/man/man2/statmount.2
-@@ -51,6 +51,7 @@ .SH SYNOPSIS
- .B "    __u32  mnt_point;"
+@@ -52,6 +52,8 @@ .SH SYNOPSIS
  .B "    __u64  mnt_ns_id;"
  .B "    __u32  fs_subtype;"
-+.B "    __u32  sb_source;"
+ .B "    __u32  sb_source;"
++.B "    __u32  opt_num;"
++.B "    __u32  opt_array;"
  .B "    char   str[];"
  .B };
  .EE
-@@ -112,6 +113,7 @@ .SS The mnt_id_req structure
- STATMOUNT_MNT_NS_ID	/* Want/got mnt_ns_id */
+@@ -114,6 +116,7 @@ .SS The mnt_id_req structure
  STATMOUNT_MNT_OPTS	/* Want/got mnt_opts */
  STATMOUNT_FS_SUBTYPE	/* Want/got fs_subtype */
-+STATMOUNT_SB_SOURCE	/* Want/got sb_source */
+ STATMOUNT_SB_SOURCE	/* Want/got sb_source */
++STATMOUNT_OPT_ARRAY	/* Want/got opt_... */
  .TE
  .in
  .P
-@@ -269,6 +271,13 @@ .SS The returned information
- This is particularly useful for disambiguating FUSE mounts.
+@@ -278,6 +281,18 @@ .SS The returned information
+ the source for the mount.
  It is a null-terminated string.
  .TP
 +.TP
-+.I smbuf.sb_source
++.I smbuf.opt_num
++The number of filesystem options set on the mount.
++.TP
++.TP
++.I smbuf.opt_array
 +The offset to the location in the
 +.I smbuf.str
-+the source for the mount.
-+It is a null-terminated string.
++buffer that contains file system options separated by null bytes.
++They can be iterated over the help of
++.IR smbuf.opt_num .
 +.TP
  .SH RETURN VALUE
  On success, zero is returned.
