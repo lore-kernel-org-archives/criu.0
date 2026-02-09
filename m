@@ -1,54 +1,54 @@
-Received: from mail-oo1-f74.google.com (mail-oo1-f74.google.com [209.85.161.74])
+Received: from mail-oa1-f74.google.com (mail-oa1-f74.google.com [209.85.160.74])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6CF423A94
-	for <criu@lists.linux.dev>; Mon,  9 Feb 2026 19:06:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.74
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CE425CC0
+	for <criu@lists.linux.dev>; Mon,  9 Feb 2026 19:06:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.74
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1770663979; cv=none; b=uwkFMiQnyf86DWhWGH20MuhXEyX1CT0v9mBS5HGQCvjpVhxPsxgCIOKzGozszsVVUYP/fhH3F8Kic03LGVr9epmxj+WR2bnG9jPok4LcKacESmz4QVjaHQBblGAMmJj7drSX0Ys2B5Z+lQm7hI+DCg7PiFG5eh9ot+Tm8aeRJCM=
+	t=1770663981; cv=none; b=QDxJ/S70JCPYUirehJUYRGZ8N1YNfPqBZKIxMBOZ70VpZj6Sdg7OJGjri2eqM1FEZZnHk1dFeXodzaszA1rLqwgvnJ7Enod5WUtSTbnkjNLBerILVQ5HIGxz/4hh39ony90GYPpEn6M4jMARJcrYVPDD/tqNfZbzz6Phgxh2c2E=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1770663979; c=relaxed/simple;
-	bh=77kGZVNaKYz+QXGZQBlLxOKMlsctKpB/eDPJq1uQV94=;
+	s=arc-20240116; t=1770663981; c=relaxed/simple;
+	bh=t1eYTgIQfsUjEcHPxFna7n0kTRcRTM8rS8PN9kAqxRM=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=DrKXUK/MsE/Ow4Wq2216SCnaDJDoiNyv+JioObdLnMSx6l83yt7XddsDMQ/RhRdbD5DinqPTF/kfvzGlgOp+umzFQKakgdPalN6S0AN0nbYnnWGmKyxzbikf3JHl3hOjZ6kUn2eSo64n2ZcmloCVzXOruaBglqzEM86QdJHUtkU=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=JZ9GEn9a; arc=none smtp.client-ip=209.85.161.74
+	 To:Cc:Content-Type; b=EwImxhbfnBo82tj38qlyfMexUrphHLF9Q5OaE3xigeND6w8443u8sUd3Zh9+waLyk+CBcJ7fA6Hpt+e+/ICG+DI4XiLV7mM5NKaBVZv/xeBaRsMajvxbVyK3kViPSBL2/UvCZ+4OSMVxJy7DKVTZF6vd0/19lrWjTfUmD+P7NYc=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=1CyBjE6H; arc=none smtp.client-ip=209.85.160.74
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="JZ9GEn9a"
-Received: by mail-oo1-f74.google.com with SMTP id 006d021491bc7-662ca3cb667so5994424eaf.2
-        for <criu@lists.linux.dev>; Mon, 09 Feb 2026 11:06:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="1CyBjE6H"
+Received: by mail-oa1-f74.google.com with SMTP id 586e51a60fabf-4097bb790e5so24474580fac.1
+        for <criu@lists.linux.dev>; Mon, 09 Feb 2026 11:06:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1770663978; x=1771268778; darn=lists.linux.dev;
+        d=google.com; s=20230601; t=1770663980; x=1771268780; darn=lists.linux.dev;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:from:to:cc:subject:date:message-id:reply-to;
-        bh=I4G/yDIBINwPi2+ikRkQ7TO2ayApdYAt//QBA3TmHUE=;
-        b=JZ9GEn9aT/KVEH2OEeeBY8BixtSGtVv5aaaHZ0/kfgLBme3DvtubCiFyjbxMhsAz+o
-         zhvVBJN0DeYyHUb+wN87bkCfymjDmQ9ktNLO5G8FvLkHXW1ktuxDim3Vdu5Ky6ZX2UyL
-         Lgf39sss7F3+yRTmK4IgjFO4WML0Kh0Ld6qnGCb9vwwwYLJ0YsR1JeYoBXlEdNx5cu3p
-         wumsscYMpO/5L0IWwfeBMWwoYQQr5eGzfJa9yFxLWuiogJAypA6YX5SJeYrGyV73Ips7
-         iRXFHajE++C9a4QETDC6rzoAUjqIBLiY0T/Brj3gslf5VsOl0qnHeC2GJK6/mb3iUUGD
-         8Nhw==
+        bh=Y3gza5co478YYPeHfG5MnlQXarASyDN4UjfFwF45d5I=;
+        b=1CyBjE6HimqshlQkJ1IO/XhnAT1YbpVvYywqHOn+uwQe887Qut63AwpoRqdXGmZOrb
+         +Q6ErSiuUnHvj5likAPtsRlF17vLIv+jLzd/FuW3VIKNiZvHNwYI0SOq/+wy4A9yOj7f
+         8zl9QiyRTJXiYkQ+l6v+rtwBHLrsstRpT5zc9gGW4jKP18on8w7koX7jul8Q9wrgOveJ
+         seOXpiyioeh9Nw2JZlXaliqXEqyeLXII/sJ0eYsCzg5jQVVMfVQ5ozkQm+fj4M38LEvk
+         mzGtx1uon2c6xmOIGK4RYyBaB/l25+O7lZe/HNSzMZsPnjDiH4fHoUcCJUKXrqy/4DSC
+         QUiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1770663978; x=1771268778;
+        d=1e100.net; s=20230601; t=1770663980; x=1771268780;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=I4G/yDIBINwPi2+ikRkQ7TO2ayApdYAt//QBA3TmHUE=;
-        b=kqY0G8aEDhVB3qaC577/7l+N8t3zRAFVO7QzW05ezojFmszR8hzhjO0hzymupL/QMS
-         P1211wWAE5bjuHAEktEK2MLq9uPMIfNxH7TS/lInr2YGOVfn6OUPxAflVGxAzWAXlhoU
-         M6oLg2dniYlHt8aZEc/skc+OVnHrc6dM1kUp7yVrE/Mq3dkSykkL9PBRk0tBSpAyvFOy
-         BzsHl/mgMkAzxZfxsMRudZxoqOyXAuBa7IgNBf1j3pz2nifke5wXmFuvN4fH+crLhNrW
-         sU4nmXemPNpo21qwo8tgUjBaCELwYV9sj+ph5uXLXYK9RA+0tPwivXajfO5h3d8eS73N
-         xyrg==
-X-Forwarded-Encrypted: i=1; AJvYcCUzAc97niXcbNrYflQJ2rcWxhbIlm9qIwjhrvxrqPQ7V2xvnqCFFlw0V2Lt9z+PT/04zPHZ@lists.linux.dev
-X-Gm-Message-State: AOJu0YwQCE3kE/Vbk9zHvofE3zQbFbOrgCPffzNW7eg5uo0N1KoMaNUQ
-	G4LCIr8wSSsEvmEjVjxaETYWa+awqNWKpfSAvbLyvH7DAVvT5Dru1mv8J78Y5vvnXhSMg2rdBXg
-	JxGHfoA==
-X-Received: from ilsl17.prod.google.com ([2002:a05:6e02:5d1:b0:447:81b5:ae2a])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1356:b0:667:7e1a:204a
- with SMTP id 006d021491bc7-66d0d10b35bmr5231904eaf.71.1770663978454; Mon, 09
- Feb 2026 11:06:18 -0800 (PST)
-Date: Mon,  9 Feb 2026 19:06:04 +0000
+        bh=Y3gza5co478YYPeHfG5MnlQXarASyDN4UjfFwF45d5I=;
+        b=FqxtVI3dX97v/ll+NWoRYfooyFgq/nZKiyVmrP4qguNKt4E9Kns7mpFDUBbFBeS6zJ
+         J+LiUjkkNnc/QLu1PSYaFxq2chhyMDQb5Shbka7PtPyr9qeEdeT7auhf3LbUgge5RaDy
+         lLWej90bQFcsoty3eEYXx/8r5rLjQl+1ulbGRHJCJkMtbtNlXYmkEWFerSB39mABbrp7
+         f3h94Nwzd/P05N/uBLR6ozMxBqbqnEfPVrjqMKNcoHjl1QyKGQGi9aK+mHhK1Blz/Jnn
+         o4bdiaWpKtI2/PxklbJzPk3RTEszu3ZmQt8GJ/N6J5ApPK2q5Xwet1JnSUEzEV5dfjlx
+         eeUA==
+X-Forwarded-Encrypted: i=1; AJvYcCXDgdfLVPactyuTMyA40Ea1UleTuhhCh4JiqsAMIsPAOqmpblA/OiQiALYPHuQjjXKab15D@lists.linux.dev
+X-Gm-Message-State: AOJu0YxCNbJacXayADQ7e82fHfad0fjF+EXK3jlkS76n5k7cQUsAK47w
+	aGcQzgf7djQ/7LxtD83vuRDeWo97b/ZFXEW1ebBTAwQbIjaoqJ0NJoE9m38ZV2XzptWbyFoGKy9
+	qJg4hmg==
+X-Received: from oalg15.prod.google.com ([2002:a05:6870:85cf:b0:404:59ca:ea1c])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6870:b414:b0:3d1:a15c:f06a
+ with SMTP id 586e51a60fabf-40bf30182b4mr364249fac.0.1770663979793; Mon, 09
+ Feb 2026 11:06:19 -0800 (PST)
+Date: Mon,  9 Feb 2026 19:06:05 +0000
 In-Reply-To: <20260209190605.1564597-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -58,8 +58,8 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20260209190605.1564597-1-avagin@google.com>
 X-Mailer: git-send-email 2.53.0.239.g8d8fc8a987-goog
-Message-ID: <20260209190605.1564597-4-avagin@google.com>
-Subject: [PATCH 3/4] mm: synchronize saved_auxv access with arg_lock
+Message-ID: <20260209190605.1564597-5-avagin@google.com>
+Subject: [PATCH 4/4] selftests/exec: add test for HWCAP inheritance
 From: Andrei Vagin <avagin@google.com>
 To: Kees Cook <kees@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
 Cc: Cyrill Gorcunov <gorcunov@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
@@ -71,174 +71,158 @@ Cc: Cyrill Gorcunov <gorcunov@gmail.com>, Mike Rapoport <rppt@kernel.org>,
 	Andrei Vagin <avagin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The mm->saved_auxv array stores the auxiliary vector, which can be
-modified via prctl(PR_SET_MM_AUXV) or prctl(PR_SET_MM_MAP). Previously,
-accesses to saved_auxv were not synchronized. This was a intentional
-trade-off, as the vector was only used to provide information to
-userspace via /proc/PID/auxv or prctl(PR_GET_AUXV), and consistency
-between the auxv values left to userspace.
+Verify that HWCAPs are correctly inherited/preserved across execve() when
+modified via prctl(PR_SET_MM_AUXV).
 
-With the introduction of hardware capability (HWCAP) inheritance during
-execve, the kernel now relies on the contents of saved_auxv to configure
-the execution environment of new processes.  An unsynchronized read
-during execve could result in a new process inheriting an inconsistent
-set of capabilities if the parent process updates its auxiliary vector
-concurrently.
-
-While it is still not strictly required to guarantee the consistency of
-auxv values on the kernel side, doing so is relatively straightforward.
-This change implements synchronization using arg_lock.
+The test performs the following steps:
+* reads the current AUXV using prctl(PR_GET_AUXV);
+* finds an HWCAP entry and toggles its most significant bit;
+* replaces the AUXV of the current process with the modified one using
+  prctl(PR_SET_MM, PR_SET_MM_AUXV);
+* executes itself to verify that the new program sees the modified HWCAP
+  value.
 
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- fs/exec.c      |  8 ++++++--
- fs/proc/base.c | 12 +++++++++---
- kernel/fork.c  |  7 ++++++-
- kernel/sys.c   | 29 ++++++++++++++---------------
- 4 files changed, 35 insertions(+), 21 deletions(-)
+ tools/testing/selftests/exec/.gitignore      |   1 +
+ tools/testing/selftests/exec/Makefile        |   1 +
+ tools/testing/selftests/exec/hwcap_inherit.c | 105 +++++++++++++++++++
+ 3 files changed, 107 insertions(+)
+ create mode 100644 tools/testing/selftests/exec/hwcap_inherit.c
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 7401efbe4ba0..d7e3ad8c8051 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -1793,6 +1793,7 @@ static int bprm_execve(struct linux_binprm *bprm)
+diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
+index 7f3d1ae762ec..2ff245fd0ba6 100644
+--- a/tools/testing/selftests/exec/.gitignore
++++ b/tools/testing/selftests/exec/.gitignore
+@@ -19,3 +19,4 @@ null-argv
+ xxxxxxxx*
+ pipe
+ S_I*.test
++hwcap_inherit
+\ No newline at end of file
+diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
+index 45a3cfc435cf..e73005965e05 100644
+--- a/tools/testing/selftests/exec/Makefile
++++ b/tools/testing/selftests/exec/Makefile
+@@ -20,6 +20,7 @@ TEST_FILES := Makefile
+ TEST_GEN_PROGS += recursion-depth
+ TEST_GEN_PROGS += null-argv
+ TEST_GEN_PROGS += check-exec
++TEST_GEN_PROGS += hwcap_inherit
  
- static void inherit_hwcap(struct linux_binprm *bprm)
- {
-+	struct mm_struct *mm = current->mm;
- 	int i, n;
- 
- #ifdef ELF_HWCAP4
-@@ -1805,10 +1806,12 @@ static void inherit_hwcap(struct linux_binprm *bprm)
- 	n = 1;
- #endif
- 
-+	spin_lock(&mm->arg_lock);
- 	for (i = 0; n && i < AT_VECTOR_SIZE; i += 2) {
--		long val = current->mm->saved_auxv[i + 1];
-+		unsigned long type = mm->saved_auxv[i];
-+		unsigned long val = mm->saved_auxv[i + 1];
- 
--		switch (current->mm->saved_auxv[i]) {
-+		switch (type) {
- 		case AT_NULL:
- 			goto done;
- 		case AT_HWCAP:
-@@ -1835,6 +1838,7 @@ static void inherit_hwcap(struct linux_binprm *bprm)
- 		n--;
- 	}
- done:
-+	spin_unlock(&mm->arg_lock);
- 	mm_flags_set(MMF_USER_HWCAP, bprm->mm);
- }
- 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 4eec684baca9..09d887741268 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -1083,14 +1083,20 @@ static ssize_t auxv_read(struct file *file, char __user *buf,
- {
- 	struct mm_struct *mm = file->private_data;
- 	unsigned int nwords = 0;
-+	unsigned long saved_auxv[AT_VECTOR_SIZE];
- 
- 	if (!mm)
- 		return 0;
+ EXTRA_CLEAN := $(OUTPUT)/subdir.moved $(OUTPUT)/execveat.moved $(OUTPUT)/xxxxx*	\
+ 	       $(OUTPUT)/S_I*.test
+diff --git a/tools/testing/selftests/exec/hwcap_inherit.c b/tools/testing/selftests/exec/hwcap_inherit.c
+new file mode 100644
+index 000000000000..1b43b2dbb1d0
+--- /dev/null
++++ b/tools/testing/selftests/exec/hwcap_inherit.c
+@@ -0,0 +1,105 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+	spin_lock(&mm->arg_lock);
-+	memcpy(saved_auxv, mm->saved_auxv, sizeof(saved_auxv));
-+	spin_unlock(&mm->arg_lock);
++#define _GNU_SOURCE
++#include <sys/auxv.h>
++#include <sys/prctl.h>
++#include <sys/wait.h>
++#include <linux/prctl.h>
++#include <unistd.h>
++#include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
++#include <errno.h>
++#include <elf.h>
++#include <linux/auxvec.h>
 +
- 	do {
- 		nwords += 2;
--	} while (mm->saved_auxv[nwords - 2] != 0); /* AT_NULL */
--	return simple_read_from_buffer(buf, count, ppos, mm->saved_auxv,
--				       nwords * sizeof(mm->saved_auxv[0]));
-+	} while (saved_auxv[nwords - 2] != 0); /* AT_NULL */
-+	return simple_read_from_buffer(buf, count, ppos, saved_auxv,
-+				       nwords * sizeof(saved_auxv[0]));
- }
- 
- static const struct file_operations proc_auxv_operations = {
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 0091315643de..c0a3dd94df22 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1104,8 +1104,13 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p,
- 		__mm_flags_overwrite_word(mm, mmf_init_legacy_flags(flags));
- 		mm->def_flags = current->mm->def_flags & VM_INIT_DEF_MASK;
- 
--		if (mm_flags_test(MMF_USER_HWCAP, current->mm))
-+		if (mm_flags_test(MMF_USER_HWCAP, current->mm)) {
-+			spin_lock(&current->mm->arg_lock);
- 			mm_flags_set(MMF_USER_HWCAP, mm);
-+			memcpy(mm->saved_auxv, current->mm->saved_auxv,
-+			       sizeof(mm->saved_auxv));
-+			spin_unlock(&current->mm->arg_lock);
++#include "../kselftest.h"
++
++static int find_msb(unsigned long v)
++{
++	return sizeof(v)*8 - __builtin_clzl(v) - 1;
++}
++
++int main(int argc, char *argv[])
++{
++	unsigned long auxv[1024], hwcap, new_hwcap, hwcap_idx;
++	int size, hwcap_type = 0, hwcap_feature, count, status;
++	char hwcap_str[32], hwcap_type_str[32];
++	pid_t pid;
++
++	if (argc > 1 && strcmp(argv[1], "verify") == 0) {
++		unsigned long type = strtoul(argv[2], NULL, 16);
++		unsigned long expected = strtoul(argv[3], NULL, 16);
++		unsigned long hwcap = getauxval(type);
++
++		if (hwcap != expected) {
++			ksft_print_msg("HWCAP mismatch: type %lx, expected %lx, got %lx\n",
++					type, expected, hwcap);
++			return 1;
 +		}
- 	} else {
- 		__mm_flags_overwrite_word(mm, default_dump_filter);
- 		mm->def_flags = 0;
-diff --git a/kernel/sys.c b/kernel/sys.c
-index 6fbd7be21a5f..eafb5f75cb5c 100644
---- a/kernel/sys.c
-+++ b/kernel/sys.c
-@@ -2147,20 +2147,11 @@ static int prctl_set_mm_map(int opt, const void __user *addr, unsigned long data
- 	mm->arg_end	= prctl_map.arg_end;
- 	mm->env_start	= prctl_map.env_start;
- 	mm->env_end	= prctl_map.env_end;
--	spin_unlock(&mm->arg_lock);
--
--	/*
--	 * Note this update of @saved_auxv is lockless thus
--	 * if someone reads this member in procfs while we're
--	 * updating -- it may get partly updated results. It's
--	 * known and acceptable trade off: we leave it as is to
--	 * not introduce additional locks here making the kernel
--	 * more complex.
--	 */
- 	if (prctl_map.auxv_size) {
--		memcpy(mm->saved_auxv, user_auxv, sizeof(user_auxv));
- 		mm_flags_set(MMF_USER_HWCAP, current->mm);
-+		memcpy(mm->saved_auxv, user_auxv, sizeof(user_auxv));
- 	}
-+	spin_unlock(&mm->arg_lock);
- 
- 	mmap_read_unlock(mm);
- 	return 0;
-@@ -2190,10 +2181,10 @@ static int prctl_set_auxv(struct mm_struct *mm, unsigned long addr,
- 
- 	BUILD_BUG_ON(sizeof(user_auxv) != sizeof(mm->saved_auxv));
- 
--	task_lock(current);
--	memcpy(mm->saved_auxv, user_auxv, len);
-+	spin_lock(&mm->arg_lock);
- 	mm_flags_set(MMF_USER_HWCAP, current->mm);
--	task_unlock(current);
-+	memcpy(mm->saved_auxv, user_auxv, len);
-+	spin_unlock(&mm->arg_lock);
- 
- 	return 0;
- }
-@@ -2466,9 +2457,17 @@ static inline int prctl_get_mdwe(unsigned long arg2, unsigned long arg3,
- static int prctl_get_auxv(void __user *addr, unsigned long len)
- {
- 	struct mm_struct *mm = current->mm;
-+	unsigned long auxv[AT_VECTOR_SIZE];
- 	unsigned long size = min_t(unsigned long, sizeof(mm->saved_auxv), len);
- 
--	if (size && copy_to_user(addr, mm->saved_auxv, size))
-+	if (!size)
-+		return sizeof(mm->saved_auxv);
++		ksft_print_msg("HWCAP matched: %lx\n", hwcap);
++		return 0;
++	}
 +
-+	spin_lock(&mm->arg_lock);
-+	memcpy(auxv, mm->saved_auxv, size);
-+	spin_unlock(&mm->arg_lock);
++	ksft_print_header();
++	ksft_set_plan(1);
 +
-+	if (copy_to_user(addr, auxv, size))
- 		return -EFAULT;
- 	return sizeof(mm->saved_auxv);
- }
++	size = prctl(PR_GET_AUXV, auxv, sizeof(auxv), 0, 0);
++	if (size == -1)
++		ksft_exit_fail_perror("prctl(PR_GET_AUXV)");
++
++	count = size / sizeof(unsigned long);
++
++	/* Find the "latest" feature and try to mask it out. */
++	for (int i = 0; i < count - 1; i += 2) {
++		hwcap = auxv[i + 1];
++		if (hwcap == 0)
++			continue;
++		switch (auxv[i]) {
++		case AT_HWCAP4:
++		case AT_HWCAP3:
++		case AT_HWCAP2:
++		case AT_HWCAP:
++			hwcap_type = auxv[i];
++			hwcap_feature = find_msb(hwcap);
++			hwcap_idx = i + 1;
++			break;
++		default:
++			continue;
++		}
++	}
++	if (hwcap_type == 0)
++		ksft_exit_skip("No features found, skipping test\n");
++	hwcap = auxv[hwcap_idx];
++	new_hwcap = hwcap ^ (1UL << hwcap_feature);
++	auxv[hwcap_idx] = new_hwcap;
++
++	if (prctl(PR_SET_MM, PR_SET_MM_AUXV, auxv, size, 0) < 0) {
++		if (errno == EPERM)
++			ksft_exit_skip("prctl(PR_SET_MM_AUXV) requires CAP_SYS_RESOURCE\n");
++		ksft_exit_fail_perror("prctl(PR_SET_MM_AUXV)");
++	}
++
++	pid = fork();
++	if (pid < 0)
++		ksft_exit_fail_perror("fork");
++	if (pid == 0) {
++		char *new_argv[] = { argv[0], "verify", hwcap_type_str, hwcap_str, NULL };
++
++		snprintf(hwcap_str, sizeof(hwcap_str), "%lx", new_hwcap);
++		snprintf(hwcap_type_str, sizeof(hwcap_type_str), "%x", hwcap_type);
++
++		execv(argv[0], new_argv);
++		perror("execv");
++		exit(1);
++	}
++
++	if (waitpid(pid, &status, 0) == -1)
++		ksft_exit_fail_perror("waitpid");
++	if (status != 0)
++		ksft_exit_fail_msg("HWCAP inheritance failed (status %d)\n", status);
++
++	ksft_test_result_pass("HWCAP inheritance succeeded\n");
++	ksft_exit_pass();
++	return 0;
++}
 -- 
 2.53.0.239.g8d8fc8a987-goog
 
