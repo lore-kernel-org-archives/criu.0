@@ -1,164 +1,135 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59E7341AB8
-	for <criu@lists.linux.dev>; Tue, 10 Feb 2026 09:48:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.221.51
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7183203B0
+	for <criu@lists.linux.dev>; Tue, 10 Feb 2026 19:28:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.221.45
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1770716906; cv=none; b=ASHcza+1nD4a3S7gnJeMdywJpB0iHCbrk+hhjPgfSvihsWht1Dtp31whcwgUxJ0Gkea88fkSRNDxIls04bci7N2rrtuEh41/S4p1mRQkTFtUav7opOJ4EQa+VOLTexThj0YbY6Wsadpn/DoDcw6t9Hp7q0PSo66CgeK3xrFkUok=
+	t=1770751694; cv=none; b=SSikI+Hsex0N0w7UNAQ2pf9H1pWZnveg2+E2CKXnTuNxuQFfnm7KwQc/IuS4EMYhA5olWLNs8+sjNqP3R8MNNsD6oDaP8WRQi09PVSFAEQPkI8brPXWwdRMh8rdF7MC7wpUhTL9Uux46bkxu8d1aWXdMOXKusJpBBze+q/ihYFI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1770716906; c=relaxed/simple;
-	bh=JzjL9KmnIvI+N5fZ4VXxWV6Lk6yV/WK6vGyi7HxNWlM=;
+	s=arc-20240116; t=1770751694; c=relaxed/simple;
+	bh=nhJZhYBxkbSh8inEMgiGwAe+rPO/lbxfcRT2zbOQwKI=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Z7Evm5ShRUtkVugZJ4ERj85lmb01qV6QZsmAbCQcEsfQomL2m6CZ/GoaY4F3+uDlQHo8g19AkO2gq8BZOECcqI857LctcGbZBd2w6yM863WqNedcrk+/AlMTWMBYdrBF2rXAqORZLkyBnCHLGH34kFEuK3PZO1piI8BXqPbxbfk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com; spf=pass smtp.mailfrom=suse.com; dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.b=RcP+GaJj; arc=none smtp.client-ip=209.85.221.51
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	 Content-Type:Content-Disposition:In-Reply-To; b=OxW/jlo5C8FFEoTwOHJzViIRNgZ39qxKO6laNoPkm+nZ1ez9t0r0JEnxCm5SQ6EJwjJYoceoZL+UtnKqj5b5Omz8uMAm+Ky3o8aXcA9eYdMXznvu8KkHXDdjjusZWJfomKKJ5SbmsrWHQh8ZAbgWpkj7zUvDcBGnM6Ahor/v/rU=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=nFGuUSN+; arc=none smtp.client-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.b="RcP+GaJj"
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-435f177a8f7so3879957f8f.1
-        for <criu@lists.linux.dev>; Tue, 10 Feb 2026 01:48:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="nFGuUSN+"
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4359228b7c6so2962465f8f.2
+        for <criu@lists.linux.dev>; Tue, 10 Feb 2026 11:28:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1770716903; x=1771321703; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:mime-version:references:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to;
-        bh=0DlsZoRVip+D7R3X4OfoBB69slLASuqjli/DRTFoTD4=;
-        b=RcP+GaJj9QwmGCVcyCePmNQZDlHS3cHZi62df0yMwcyyIM5dQfqXT72Pibsg9L1z2i
-         gddWPovWY6nk0dooXDBGKBHzzP698GmZ/FD7Url91q1h4lQEOnzkat+dDvBruhNlVq8n
-         GMqzhq07s8Sa2/KTLvusCq8JLjP4PlnDKTz6vDYDWGMHLj5Ti9wuopUi4FIvHCLXg1TA
-         uSMfy9pnIc0bABfMWY/c6rVKe4PpExb6oXnz3+Mlwg3iKjvCoyXRDshjcQaF1RgUpQlm
-         uZDRTN1KVl1oW1pQgJYaigeHpQBn61OlXog9esrskagxEZnER7rHd+SV74FWwjlVvbVM
-         1Jgg==
+        d=gmail.com; s=20230601; t=1770751691; x=1771356491; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:mime-version:references
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=LFyGR2DyLRU+91jbuLD+/fzhLRHaNo946KYs1mYXfdg=;
+        b=nFGuUSN+wkdrUfr6YQXoiNXlST0bc3G4zV5J3Xqwh6bm7OCwN4CRZexUZ53+5mIUwF
+         MlkZ3dV9dGtfBt4trBLZ+1SqQzSe3qlOoH3XCYTngNsaU/Uqc+6J0BoGARM4EaaGAt3z
+         o8Cq3ihaz8mMZwOm+C0o+sQWxEhnocIaf67w/KiBIvFGY43V9fsSssk0/iUkx4KUtTXM
+         HgRddhjmMaGvMbSixRExPm6mFj0D9l1LtfNNDA6qRtrrcE/0L+rnUcTBJ0ZlUwjvhNbD
+         sI2/6z217EzwjAlPY9NL4N0g386FSpgi1VOHybM6SNP7xPC2L46qV64iBkdb6OS5aJ8e
+         3hiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1770716903; x=1771321703;
-        h=in-reply-to:content-disposition:mime-version:references:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to;
-        bh=0DlsZoRVip+D7R3X4OfoBB69slLASuqjli/DRTFoTD4=;
-        b=m7JefJj/8pioTU+POvkVve9sTfNQ+eyL9l6t7jQCwqAu5UqphAg2bELsjAaaKwCRiv
-         acbaqz4WorYMAoWqezSScU6v8FggOgOheCW7ZZdNZt8a/P0fp9SQsXA542Whj9cUmxUp
-         zdNgY3tq/czwLs0kz4j34Bmt8UJkUJop7Hp6J2TvE7GjSLXhOiR1bMi/g3aqOKAguK6q
-         JyazGXmuK4Uc7jlVCFvmrz+pNz8wkvVRSJUVxVTSmI5k6q77iC9QVpezNzAfRn06nl+F
-         FFDGA2G3HrIf3qy5kbN+YJg5w19d5qjhwt2jeoTUU8iYGzIp02cXqxGHCtjmlrleT5Rr
-         wLQA==
-X-Forwarded-Encrypted: i=1; AJvYcCVxazSjZYRHnCKf/1nDftm/zxfHkzMwuWJdfFeMlW48hRHLOeWLjV99Wtm5RvZVQy5butbe@lists.linux.dev
-X-Gm-Message-State: AOJu0Yz4qcWBEc1+GKHoYM5hRXxA76wdc56eoJIv3H8ZeWQI9uUZEmgg
-	g92xW1C7fqFBeDKa55Wm8JXO+h2y6dRCpAkd6Mkkuv4qcf/tDNQ66Ids8DJJEg+9Bdkwf50Eq0J
-	MfZsD
-X-Gm-Gg: AZuq6aKoEcizM4+gXnLpn8DmDSU+fe8vB2/vXCjm6dRx89GhMIYllLRUvAU6FKMFLA6
-	iJfp8zra0lAyFZsyHLm2I4zUJzzFv2hkExgEua2JBQWJRd8hYOZSTFdFJywv/9c41PSd6f2r08Z
-	p5zOwSpGhX7TvhStz0kGv6V7n8/poUyWOxjOhPl7B90l42tpd+GUSCQ3q32Mbtl4cynRNxWq/Hf
-	y0PxPBCfzBIax6rGXHGmGQKvQsxGMsGE7KPXznu2Y+jbOOXhkz7PlJEw4YFOkzLEhIrGHfpwfCA
-	VgVAOlMB0ENFtaANOiIN/pScPP/g7qtdmQ+as9HcZ9ffw8lL7b6GbhWFPAtlsvUjkcuGepGpYL7
-	Q2mE/I6aBlqfkEPbKpdfrPJRRswo+T6OVLEOtr0ZwrRcnguS5hgXw0x1a5Cmk0YWQ0BUsZrpJhh
-	yxvhh0RuND5TXAe+pnwsljkP8D8g0GCKzqKNjmgcYWgK64g+2PwAo8Hg==
-X-Received: by 2002:a05:6000:40e1:b0:435:e440:f518 with SMTP id ffacd0b85a97d-4362938c570mr22915261f8f.54.1770716903032;
-        Tue, 10 Feb 2026 01:48:23 -0800 (PST)
-Received: from blackdock.suse.cz (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-437699bc1cdsm18679000f8f.7.2026.02.10.01.48.21
+        d=1e100.net; s=20230601; t=1770751691; x=1771356491;
+        h=user-agent:in-reply-to:content-disposition:mime-version:references
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=LFyGR2DyLRU+91jbuLD+/fzhLRHaNo946KYs1mYXfdg=;
+        b=J6x5KdPz5s+RB2jNPkJsdYqunsa6JF/WojzBQUukopurPLqWAYAOe7TF6qjBaihox8
+         otGwGGwC9HO7ijWnTYRpWnepZpwcBXbxFP/o+7kNOd5JmMQ84R2Oh2ygrCzbpGlms5Kn
+         XYM5twopVM+k91vl7k2th7CJRMXhsoyEve72paubmcUFsbdcJ/JwCdzXi1juhmkgVbmo
+         lBbVLBYbJfMdLxrfYByKLawsmbHu6lLNtW7EQ1Y7uFQv1Osio8XmoIaO2f5ke8vSjBdM
+         0JHGCSO705UhAl5rRQF5MYnINZPibyvt8paQIV6JB766Z8z4GIl2xVQVfx0+WVo4K2zX
+         ecUQ==
+X-Forwarded-Encrypted: i=1; AJvYcCWBc0rP/UMCMAZfqdbqF+WCBzCdHnVca2NQ/74ze2TdnmoQCthliLq4iWoLZeHj5ng13P6s@lists.linux.dev
+X-Gm-Message-State: AOJu0YxosC7CHp8ZTq5DMnb0/LMZvMRxZ9KdlyX5FcyIvR84FkuLncUq
+	HjqE3OgYe46m8NArA95jA6ZzHXS8Pxp+1kay2Bak0pkV7oU5kYJQigZf
+X-Gm-Gg: AZuq6aKBxnoYxW3xVjZnGSd9EvtYr0vBWV+y+SCn5X6T62MdvLtgf2YU1BlREemFKoQ
+	j0Pytnu0RTawyaK28Se33eJU1/Zny5FgbGGT9Axa1iZrbcbJDjQ0eN4njT6GSvCOTBVVGEHFo4w
+	nEEwE5nbufkvp1AKUZmAsmr3+9rlDo75XbcFSqQ97Sxe9vR0IebnVMPNfIRR9O++kV++2Orf1xH
+	3otMK71Mxo5v0zCK8iOVkUYpc0gZJ3aQ6t9J/5L/zvykYpSdPVdNeZcc6fUlEgQkAVvaa3ysM12
+	qyM/7+YgTcBanr8vo3zoemsBGpkzvUn99PmqiDH5OoWAEvLQYivn3lG1MFhK4OkpwSGE4A/ol1P
+	ml4LC6vajV9S81ZDfTh+sLB+/GlRqAyw17KjyCtpLhKDy7g9sEPLpS6CFqTeNSfYE+GH9ig50EO
+	02pXd7Zv2Q78NPLw0fDInFpjaJRgw=
+X-Received: by 2002:a05:600c:470b:b0:477:7ae0:cd6e with SMTP id 5b1f17b1804b1-4835b8bbf77mr1193155e9.5.1770751691077;
+        Tue, 10 Feb 2026 11:28:11 -0800 (PST)
+Received: from grain.localdomain ([212.46.38.55])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-436297462a8sm33795335f8f.30.2026.02.10.11.28.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 10 Feb 2026 01:48:22 -0800 (PST)
-Date: Tue, 10 Feb 2026 10:48:19 +0100
-From: Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>
+        Tue, 10 Feb 2026 11:28:10 -0800 (PST)
+Received: by grain.localdomain (Postfix, from userid 1000)
+	id 8CBD35A004A; Tue, 10 Feb 2026 22:28:06 +0300 (MSK)
+Date: Tue, 10 Feb 2026 22:28:06 +0300
+From: Cyrill Gorcunov <gorcunov@gmail.com>
 To: Andrei Vagin <avagin@google.com>
-Cc: Kees Cook <kees@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-mm@kvack.org, criu@lists.linux.dev, Chen Ridong <chenridong@huawei.com>, 
-	Christian Brauner <brauner@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Eric Biederman <ebiederm@xmission.com>, Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
-Subject: Re: [PATCH 3/4] mm: synchronize saved_auxv access with arg_lock
-Message-ID: <ilki5auwqeipwwolu7zgmj2wn2wd5t4saa5mtazn57egz45xbm@j4rl4bufrs2w>
+Cc: Kees Cook <kees@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, criu@lists.linux.dev,
+	Chen Ridong <chenridong@huawei.com>,
+	Christian Brauner <brauner@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Eric Biederman <ebiederm@xmission.com>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Michal Koutny <mkoutny@suse.com>
+Subject: Re: [PATCH 0/4 v3] exec: inherit HWCAPs from the parent process
+Message-ID: <aYuGxmLOWXhIpoMj@grain>
 References: <20260209190605.1564597-1-avagin@google.com>
- <20260209190605.1564597-4-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6mfjdav2fdcypbkr"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260209190605.1564597-4-avagin@google.com>
+In-Reply-To: <20260209190605.1564597-1-avagin@google.com>
+User-Agent: Mutt/2.2.14 (2025-02-20)
 
+On Mon, Feb 09, 2026 at 07:06:01PM +0000, Andrei Vagin wrote:
+> This patch series introduces a mechanism to inherit hardware capabilities
+> (AT_HWCAP, AT_HWCAP2, etc.) from a parent process when they have been
+> modified via prctl.
+> 
+> To support C/R operations (snapshots, live migration) in heterogeneous
+> clusters, we must ensure that processes utilize CPU features available
+> on all potential target nodes. To solve this, we need to advertise a
+> common feature set across the cluster.
+> 
+> Initially, a cgroup-based approach was considered, but it was decided
+> that inheriting HWCAPs from a parent process that has set its own
+> auxiliary vector via prctl is a simpler and more flexible solution.
+> 
+> This implementation adds a new mm flag MMF_USER_HWCAP, which is set when the
+> auxiliary vector is modified via prctl(PR_SET_MM_AUXV). When execve() is
+> called, if the current process has MMF_USER_HWCAP set, the HWCAP values are
+> extracted from the current auxiliary vector and inherited by the new process.
+> 
+> The first patch fixes AUXV size calculation for ELF_HWCAP3 and ELF_HWCAP4
+> in binfmt_elf_fdpic and updates AT_VECTOR_SIZE_BASE.
+> 
+> The second patch implements the core inheritance logic in execve().
+> 
+> The third patch adds a selftest to verify that HWCAPs are correctly
+> inherited across execve().
+> 
+> v3: synchronize saved_auxv access with arg_lock
+> 
+> v1: https://lkml.org/lkml/2025/12/5/65
+> v2: https://lkml.org/lkml/2026/1/8/219
+> 
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Chen Ridong <chenridong@huawei.com>
+> Cc: Christian Brauner <brauner@kernel.org>
+> Cc: David Hildenbrand <david@kernel.org>
+> Cc: Eric Biederman <ebiederm@xmission.com>
+> Cc: Kees Cook <kees@kernel.org>
+> Cc: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
+> Cc: Michal Koutny <mkoutny@suse.com>
+> Cc: Cyrill Gorcunov <gorcunov@gmail.com>
 
---6mfjdav2fdcypbkr
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 3/4] mm: synchronize saved_auxv access with arg_lock
-MIME-Version: 1.0
+Looks ok to me. Thanks, Andrei!
 
-On Mon, Feb 09, 2026 at 07:06:04PM +0000, Andrei Vagin <avagin@google.com> =
-wrote:
-> The mm->saved_auxv array stores the auxiliary vector, which can be
-> modified via prctl(PR_SET_MM_AUXV) or prctl(PR_SET_MM_MAP). Previously,
-> accesses to saved_auxv were not synchronized. This was a intentional
-> trade-off, as the vector was only used to provide information to
-> userspace via /proc/PID/auxv or prctl(PR_GET_AUXV), and consistency
-> between the auxv values left to userspace.
->=20
-> With the introduction of hardware capability (HWCAP) inheritance during
-> execve, the kernel now relies on the contents of saved_auxv to configure
-> the execution environment of new processes.  An unsynchronized read
-> during execve could result in a new process inheriting an inconsistent
-> set of capabilities if the parent process updates its auxiliary vector
-> concurrently.
->=20
-> While it is still not strictly required to guarantee the consistency of
-> auxv values on the kernel side, doing so is relatively straightforward.
-> This change implements synchronization using arg_lock.
-
-(For the clarification, I didn't consider the lack of synchronization a
-blocker after your previous explanation. Nevertheless)
-
-Thanks for explicit sync.
-
-One little nit is a missing hunk like below.
-
-
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1205,11 +1205,10 @@ struct mm_struct {
-                spinlock_t arg_lock; /* protect the below fields */
-
-                unsigned long start_code, end_code, start_data, end_data;
-                unsigned long start_brk, brk, start_stack;
-                unsigned long arg_start, arg_end, env_start, env_end;
--
-                unsigned long saved_auxv[AT_VECTOR_SIZE]; /* for /proc/PID/=
-auxv */
-
- #ifdef CONFIG_ARCH_HAS_ELF_CORE_EFLAGS
-                /* the ABI-related flags from the ELF header. Used for core=
- dump */
-                unsigned long saved_e_flags;
-
-
-
->=20
-> Signed-off-by: Andrei Vagin <avagin@google.com>
-> ---
->  fs/exec.c      |  8 ++++++--
->  fs/proc/base.c | 12 +++++++++---
->  kernel/fork.c  |  7 ++++++-
->  kernel/sys.c   | 29 ++++++++++++++---------------
->  4 files changed, 35 insertions(+), 21 deletions(-)
-
-I can say
-Reviewed-by: Michal Koutn=FD <mkoutny@suse.com>
-
---6mfjdav2fdcypbkr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQRCE24Fn/AcRjnLivR+PQLnlNv4CAUCaYr+3xsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMSwyLDIACgkQfj0C55Tb+Ahy5AD6AjG6/lGRDcame2K5XvP7
-OVrWBpsfcwrnZvTHPoeV5UEBAKfBhTRrU7E6giMU6hZF3QDs2zNto4n4tSR+Kbn1
-4ecB
-=sc7Y
------END PGP SIGNATURE-----
-
---6mfjdav2fdcypbkr--
+Reviewed-by: Cyrill Gorcunov <gorcunov@gmail.com>
