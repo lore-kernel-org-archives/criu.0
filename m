@@ -1,62 +1,68 @@
 Received: from mail-oa1-f73.google.com (mail-oa1-f73.google.com [209.85.160.73])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920EB21FF4D
-	for <criu@lists.linux.dev>; Tue, 17 Feb 2026 18:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37132737EE
+	for <criu@lists.linux.dev>; Tue, 17 Feb 2026 18:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.73
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1771351274; cv=none; b=nSCE/M48J6Yg/T3RvxbMDiFdzYJLnC6TTCoUjNIOBjxZ2Xv3exLlw7/5ufsuIwd28PfI0YNXYFGoJG0mk1DL5HCMuI2EwFX87fNqLdhcq36kDJjnVAgGjW33xgNN6ZC71qrKZMOd/rgFelhmB3VH1jB8sWL+EDCk+/rpa18hXow=
+	t=1771351276; cv=none; b=sNWTO4PNxtTFHP5a0QUUWA4rJVGEo3i3Iby6HuGkX2Tvp+M1+PVc0p9eOJsF7S+qVcphbNtkkASkpbyogkfvQy1Pud2x9wOVUbJF9Y+ug4i0T/NP9/Zalpbt89UMt6qcgZkMGArukmnxniKPirwqvOE/RXKP6ZJw1fcL82MeUQQ=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1771351274; c=relaxed/simple;
-	bh=TcYoluka6Sotp+G8vXS56Hmvkko0fKSIU6lURxuEfEw=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=vC+qh5NUFhqMUKNKUmz9wMh2VPpnNI3dYKWPIwKTmKLlJ1bkDynBoz/yXwE858r6IskBNeehvz9WCv1JPcs2qXaWTLzS9Pf+SFTmnEB4Zc/0sizc95d+2WI7BNc/tlL8KUIyobouMJMrez3LimCKj82ZFoTUaucjRBWZhiBNulc=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=peQGMBSY; arc=none smtp.client-ip=209.85.160.73
+	s=arc-20240116; t=1771351276; c=relaxed/simple;
+	bh=zFws/lBJDBflGBbsfpNrklciHMFXvn4h47ireyoBTMQ=;
+	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
+	 To:Cc:Content-Type; b=aoM7iJH9BZEW9u5P6GURhJgkaPKXKhwfx9QF40G4Y43EpPVELtVx/ex1FOBXipSEaI4zwzFjT6nb9o5BZyvz8W+A6CXNQW4GmRKk7MKazee03Z6/ROEuqo4nt2HKkDMCzPYg7fPgnzwAHXpeihPe/TVzaOqhCN5pQcNqKHO38sU=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=LRLgFua7; arc=none smtp.client-ip=209.85.160.73
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="peQGMBSY"
-Received: by mail-oa1-f73.google.com with SMTP id 586e51a60fabf-40ed781f705so35801656fac.0
-        for <criu@lists.linux.dev>; Tue, 17 Feb 2026 10:01:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="LRLgFua7"
+Received: by mail-oa1-f73.google.com with SMTP id 586e51a60fabf-40eb7df00b2so39978320fac.3
+        for <criu@lists.linux.dev>; Tue, 17 Feb 2026 10:01:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20230601; t=1771351271; x=1771956071; darn=lists.linux.dev;
-        h=cc:to:from:subject:message-id:mime-version:date:from:to:cc:subject
-         :date:message-id:reply-to;
-        bh=gd7itJdvcuV3R3SwarzHanDdlNFzzeUJJAZS/H40Dc8=;
-        b=peQGMBSYrLdzupid0kLl19dbqfVvMP2WyNq3woTOyVgltriQ5hJTsAt1HRkrU4Xymq
-         St+y8wZvtGYfU6Iguwks/ISbd8Z0sGEaDDhIR7HFP4VtX1+46HVS8Ypu/s2wDm5I+ECd
-         QqGsX2/FLn4GvRtPxHyXUea0y/61gCxvM1b29mkOIxWtoVQcwEVS6XPrVl2KIvAyJkXa
-         FoEoPc+6afWRtzdYsb87bkGnJnwoUVLQ+Z0WaM3ikdWn7vnxRUY3v/YhlyXBbeSWYMgV
-         4fMCPKrfU6+HuupsJLqJH0jv9UjUmC03CCYB42W21KFCAGRSSti7IeuJkLRRHayb3RIW
-         J1Ow==
+        d=google.com; s=20230601; t=1771351273; x=1771956073; darn=lists.linux.dev;
+        h=content-transfer-encoding:cc:to:from:subject:message-id:references
+         :mime-version:in-reply-to:date:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=BWILvLkFP9VgHvdYSVEMstLcXKjVhz4il8XVeiAhgTI=;
+        b=LRLgFua7DWMWI4HtZhGr93RQXd8q+pb7bOkVNvv7oQsm2Za/8Wpqj+XMLdej8vEO2p
+         am8pBZ8X47mfGjl/g0QdQ7uxKr+Y8ADghM2d8QeHNu30HpdzRTNOJTcucNMM1ZwVI0rX
+         WJV74F6MIMiaMERT75XvyBln6YrJ6eArSseuPAVQsD+18nWhB/322dSTVucvFirB0M8y
+         1Pqdml5b0j3BDMpI+pI3f3MMkApHzhvB4CaEjORSsqRKetPLnKraALNosDXeLpgO7Zvy
+         6JX1vuyjat6XyHtaD4/4BOTc14q0n69biUlnofnRCupaUOe9JuuRsdqE2O/fvnNK3jly
+         +WbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1771351271; x=1771956071;
-        h=cc:to:from:subject:message-id:mime-version:date:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=gd7itJdvcuV3R3SwarzHanDdlNFzzeUJJAZS/H40Dc8=;
-        b=S2GPbJY54BvLDbzzfhrYncwGLjoo+zfp80RRyE4bp9lOK7FX5gIAGA/IYUM9+XSaDb
-         Ail5ocPJ1Ijoni6+6t9dpb6gicqSG1T/vBp4Z4RO9jGXIRC8fJ1QNLJkiqqQ1cDoD6Eq
-         r4vQG+NED5xtC5pf0ECOI2wYhBlmLPM8QHIL20gjINP++s88G1sda0VgFJ4PadxFFiMh
-         tPHDTquMCAdzTEWaCoire0CPKRYmFd0Dwp8jJ3elF8zmRAekNnJ4I3iohi012++03id6
-         Dh3H37h0UBIJmuHZYT3GmJlhhkgzKmIF72Wfor63W5a56vUe9ILspI/Y6TF0sDuXRMZS
-         vgGg==
-X-Forwarded-Encrypted: i=1; AJvYcCV5HA0bZwIE2OL3crFpA1499R2YNpk6YlcHEx02Rx2fksdkmhErINB8oOhUyFEwcwEEuKpP@lists.linux.dev
-X-Gm-Message-State: AOJu0YxLZ72TTQr/0AwvbmKaustQdn/C+JsvKKIuVfmCCNxpRV/cB2xI
-	U1HjZfpAuR0Z0mvKEexVqJiK83GGiizrPsaxg5JK7EB5f03sgB71HSTa0BEPm3leRu83xVoNsob
-	CPy0hBg==
-X-Received: from jabki4.prod.google.com ([2002:a05:6638:a804:b0:5ca:ff1f:79f])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:4b01:b0:679:a4bc:9f8f
- with SMTP id 006d021491bc7-679a4bca251mr287501eaf.61.1771351271099; Tue, 17
- Feb 2026 10:01:11 -0800 (PST)
-Date: Tue, 17 Feb 2026 18:01:04 +0000
+        d=1e100.net; s=20230601; t=1771351273; x=1771956073;
+        h=content-transfer-encoding:cc:to:from:subject:message-id:references
+         :mime-version:in-reply-to:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=BWILvLkFP9VgHvdYSVEMstLcXKjVhz4il8XVeiAhgTI=;
+        b=m1RFC8yFgMcllvJNP5QU6siUJILY9m8n+tHXSDmMFtqWAzDqaYCCtzD+GricQvNM1Y
+         +uGCwRP+OO9zb2FeViH8oKzuGCPo/ZXdQ4Fb0L+Uzrj6X7WaIvtWZkl3aR+lBuIGn6th
+         VjB10mpI1vxglE1WDli3pGgpgqjyC0KwEflxB+CuEncca8o4+V0tWgRlrE2YWgHHaKa+
+         XChDR+BrgQhCuk81GqLeM+irpxR5bXaYb0xiPAY+u0C023veQtk9ErOrqSu9j+JleljO
+         S5unYUepOeln0n2q+qMpR3C51y1QbgXcjLlTz0cS9npqmUUcShKT+KJSyGVYFsg8BDd4
+         MfzQ==
+X-Forwarded-Encrypted: i=1; AJvYcCVVl3umoOIrcFaheIylMSTzRlndOWFcONq/Wm+SMUTQqxkfGIsKdkpzhWS25BqRY/YR20z4@lists.linux.dev
+X-Gm-Message-State: AOJu0YyE+KQ88cB7pvRx5+xRbHglrBKvhSE0PjjAnylyKW7qaX+gZtkl
+	MS67e5M3LsNFRUEh7QqSntWqzBLCNeFQndTseI0+hJrh97AKv25SSR8/EJy32UVam/VMf/nGe19
+	WjMxi9w==
+X-Received: from jabko7.prod.google.com ([2002:a05:6638:8f07:b0:5ca:4c19:c2b7])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:458d:b0:663:364:674f
+ with SMTP id 006d021491bc7-67858fea6bfmr4750317eaf.1.1771351272644; Tue, 17
+ Feb 2026 10:01:12 -0800 (PST)
+Date: Tue, 17 Feb 2026 18:01:05 +0000
+In-Reply-To: <20260217180108.1420024-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
+References: <20260217180108.1420024-1-avagin@google.com>
 X-Mailer: git-send-email 2.53.0.310.g728cabbaf7-goog
-Message-ID: <20260217180108.1420024-1-avagin@google.com>
-Subject: [PATCH 0/4 v4] exec: inherit HWCAPs from the parent process
+Message-ID: <20260217180108.1420024-2-avagin@google.com>
+Subject: [PATCH 1/4] binfmt_elf_fdpic: fix AUXV size calculation for
+ ELF_HWCAP3 and ELF_HWCAP4
 From: Andrei Vagin <avagin@google.com>
 To: Kees Cook <kees@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
 Cc: Cyrill Gorcunov <gorcunov@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
@@ -64,73 +70,72 @@ Cc: Cyrill Gorcunov <gorcunov@gmail.com>, Mike Rapoport <rppt@kernel.org>,
 	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, criu@lists.linux.dev, 
 	Chen Ridong <chenridong@huawei.com>, Christian Brauner <brauner@kernel.org>, 
 	David Hildenbrand <david@kernel.org>, Eric Biederman <ebiederm@xmission.com>, 
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, Michal Koutny <mkoutny@suse.com>
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>, Michal Koutny <mkoutny@suse.com>, 
+	Andrei Vagin <avagin@google.com>, Mark Brown <broonie@kernel.org>, 
+	Max Filippov <jcmvbkbc@gmail.com>, 
+	Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This patch series introduces a mechanism to inherit hardware capabilities
-(AT_HWCAP, AT_HWCAP2, etc.) from a parent process when they have been
-modified via prctl.
+Commit 4e6e8c2b757f ("binfmt_elf: Wire up AT_HWCAP3 at AT_HWCAP4") added
+support for AT_HWCAP3 and AT_HWCAP4, but it missed updating the AUX
+vector size calculation in create_elf_fdpic_tables() and
+AT_VECTOR_SIZE_BASE in include/linux/auxvec.h.
 
-To support C/R operations (snapshots, live migration) in heterogeneous
-clusters, we must ensure that processes utilize CPU features available
-on all potential target nodes. To solve this, we need to advertise a
-common feature set across the cluster.
+Similar to the fix for AT_HWCAP2 in commit c6a09e342f8e ("binfmt_elf_fdpic:
+fix AUXV size calculation when ELF_HWCAP2 is defined"), this omission
+leads to a mismatch between the reserved space and the actual number of
+AUX entries, eventually triggering a kernel BUG_ON(csp !=3D sp).
 
-Initially, a cgroup-based approach was considered, but it was decided
-that inheriting HWCAPs from a parent process that has set its own
-auxiliary vector via prctl is a simpler and more flexible solution.
+Fix this by incrementing nitems when ELF_HWCAP3 or ELF_HWCAP4 are
+defined and updating AT_VECTOR_SIZE_BASE.
 
-This implementation adds a new mm flag MMF_USER_HWCAP, which is set when the
-auxiliary vector is modified via prctl(PR_SET_MM_AUXV). When execve() is
-called, if the current process has MMF_USER_HWCAP set, the HWCAP values are
-extracted from the current auxiliary vector and inherited by the new process.
+Cc: Mark Brown <broonie@kernel.org>
+Cc: Max Filippov <jcmvbkbc@gmail.com>
+Reviewed-by: Michal Koutn=C3=BD <mkoutny@suse.com>
+Reviewed-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Cyrill Gorcunov <gorcunov@gmail.com>
+Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
+Fixes: 4e6e8c2b757f ("binfmt_elf: Wire up AT_HWCAP3 at AT_HWCAP4")
+Signed-off-by: Andrei Vagin <avagin@google.com>
+---
+ fs/binfmt_elf_fdpic.c  | 6 ++++++
+ include/linux/auxvec.h | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-The first patch fixes AUXV size calculation for ELF_HWCAP3 and ELF_HWCAP4
-in binfmt_elf_fdpic and updates AT_VECTOR_SIZE_BASE.
-
-The second patch implements the core inheritance logic in execve().
-
-The third patch adds a selftest to verify that HWCAPs are correctly
-inherited across execve().
-
-v4: minor fixes based on feedback from the previous version.
-v3: synchronize saved_auxv access with arg_lock
-
-v1: https://lkml.org/lkml/2025/12/5/65
-v2: https://lkml.org/lkml/2026/1/8/219
-v3: https://lkml.org/lkml/2026/2/9/1233
-
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chen Ridong <chenridong@huawei.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Eric Biederman <ebiederm@xmission.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Lorenzo Stoakes <lorenzo.stoakes@oracle.com>
-Cc: Michal Koutny <mkoutny@suse.com>
-Cc: Cyrill Gorcunov <gorcunov@gmail.com>
-
-Andrei Vagin (3):
-  binfmt_elf_fdpic: fix AUXV size calculation for ELF_HWCAP3 and ELF_HWCAP4
-  exec: inherit HWCAPs from the parent process
-  mm: synchronize saved_auxv access with arg_lock
-  selftests/exec: add test for HWCAP inheritance
-
- fs/binfmt_elf.c                              |   8 +-
- fs/binfmt_elf_fdpic.c                        |  14 ++-
- fs/exec.c                                    |  64 ++++++++++++
- fs/proc/base.c                               |  12 ++-
- include/linux/auxvec.h                       |   2 +-
- include/linux/binfmts.h                      |  11 ++
- include/linux/mm_types.h                     |   2 +
- kernel/fork.c                                |   8 ++
- kernel/sys.c                                 |  30 +++---
- tools/testing/selftests/exec/.gitignore      |   1 +
- tools/testing/selftests/exec/Makefile        |   1 +
- tools/testing/selftests/exec/hwcap_inherit.c | 104 +++++++++++++++++++
- 12 files changed, 231 insertions(+), 26 deletions(-)
- create mode 100644 tools/testing/selftests/exec/hwcap_inherit.c
-
--- 
-2.52.0.351.gbe84eed79e-goog
+diff --git a/fs/binfmt_elf_fdpic.c b/fs/binfmt_elf_fdpic.c
+index 48fd2de3bca0..a3d4e6973b29 100644
+--- a/fs/binfmt_elf_fdpic.c
++++ b/fs/binfmt_elf_fdpic.c
+@@ -595,6 +595,12 @@ static int create_elf_fdpic_tables(struct linux_binprm=
+ *bprm,
+ #ifdef ELF_HWCAP2
+ 	nitems++;
+ #endif
++#ifdef ELF_HWCAP3
++	nitems++;
++#endif
++#ifdef ELF_HWCAP4
++	nitems++;
++#endif
+=20
+ 	csp =3D sp;
+ 	sp -=3D nitems * 2 * sizeof(unsigned long);
+diff --git a/include/linux/auxvec.h b/include/linux/auxvec.h
+index 407f7005e6d6..8bcb9b726262 100644
+--- a/include/linux/auxvec.h
++++ b/include/linux/auxvec.h
+@@ -4,6 +4,6 @@
+=20
+ #include <uapi/linux/auxvec.h>
+=20
+-#define AT_VECTOR_SIZE_BASE 22 /* NEW_AUX_ENT entries in auxiliary table *=
+/
++#define AT_VECTOR_SIZE_BASE 24 /* NEW_AUX_ENT entries in auxiliary table *=
+/
+   /* number of "#define AT_.*" above, minus {AT_NULL, AT_IGNORE, AT_NOTELF=
+} */
+ #endif /* _LINUX_AUXVEC_H */
+--=20
+2.53.0.310.g728cabbaf7-goog
 
