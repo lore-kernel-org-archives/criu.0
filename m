@@ -1,47 +1,76 @@
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-pl1-f193.google.com (mail-pl1-f193.google.com [209.85.214.193])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57B333E379
-	for <criu@lists.linux.dev>; Fri, 20 Feb 2026 12:05:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22A014A8E
+	for <criu@lists.linux.dev>; Sun, 22 Feb 2026 14:51:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.193
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1771589146; cv=none; b=LC7Ue7QmO4h4+rEv4EblN5m0FdYMdP9opvUVDAH0ngx9oW7TeRTW1Ois2qXYDtSI2p6sAlw2nEt4QQ66JSghySQN/TTMlj5vJqUqMdDJwv1dizdIpgWy5aTnTPtXesEtZhj7dM5LKMF+yvplXMbPWuquwhn0axD0ZxYtZnpmvdk=
+	t=1771771897; cv=none; b=rffLVxB41bCVhASCdlpvkV1bnbZmuTtuUo6ibPdrMys8wjnlcUzEea5AVEeRRcX7xH21VAdKajuiLTslfK/LLVIB41LV38plKxpR3NpuCi///lRaGQuBt5xUwdUtTDyoUcOYDr2K2F2fQBsKVTJFmK0kaILfqr7yckEgUKmnNtA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1771589146; c=relaxed/simple;
-	bh=U0bxoCodDcnRs+qmJOn1nVXWDwV1/KE1VpX5bR+IshA=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=ngLyJNsKMRqiDwx/fnge/XVFD+mZRnW5kBwvu2Mr429zig4auzH3Z2/FHTpXk4j5DfC2n800Iwezs3OTX5wT6XyjrBlrc+s66Xo/bQz6WPmpXSU83CRNbjPoONGOdyiptpeInBy4pp8377yW8i6XDqEYGyPbVwPagO3MRhSil+Y=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=f7gTnCCV; arc=none smtp.client-ip=213.97.179.56
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	s=arc-20240116; t=1771771897; c=relaxed/simple;
+	bh=CB+5hAnFHph5CkHxoGfzScoXU7a1U0Cz0/Mr6ta5MC8=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=OjntvZwXJkN83yzxe/yI8CqdzIJhWEdtleNAf16sS1YiPJuxZYC3IvwqdYFbQjoCnrl82Yk2L/X2secwKd78L55OwfiQmAtIfM00RAQYWdT0Tc7FDfxsIRMpgrXelUCwNI74ua4uLPe+tBRAnjUhA5HS30kOftDFU31dpiJMTm0=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=CTPbGGWa; arc=none smtp.client-ip=209.85.214.193
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="f7gTnCCV"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=7xQK/dpASK4jud9D83CXvZJ4lfaz2QwIwugNipD2epM=; b=f7gTnCCV0J5gc0ixANk5uUdJLW
-	JG2prAdFobqDq/CalEHVOU5ORnGzZtHYpwLPYzWGfbHy+4b44nNr6rRsP88IncGtSCnV303kNv/Kk
-	HOmZHmqYi0Ts69zP32bvY6xvnTUcW8pzcg5BePvUBrxUzs9xh1mN4ITZm5p7MBmukiVQ2rAqiw5KI
-	0CUE9/Oc5YulvGVSlHgFfhINOV27Cp3AM66uetH8JvKqswMUlhEjo6bfRK31T+pPX4KHCQVL4C/Fx
-	HhXZOMnKWzZFivDs6NSjfeJV+/p5jwCnuQEmG7VQUHsE0R18hlbGxbrI+4OZw7AnMoJbyAcImQ6t0
-	sj+hMNig==;
-Received: from [90.240.106.137] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1vtPGR-002v1t-Mu; Fri, 20 Feb 2026 13:05:43 +0100
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-To: criu@lists.linux.dev
-Cc: David Francis <David.Francis@amd.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [RFC 26/26] plugins/amdgpu: Hack to work around GPU virtual address conflicts
-Date: Fri, 20 Feb 2026 12:05:14 +0000
-Message-ID: <20260220120514.4540-27-tvrtko.ursulin@igalia.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20260220120514.4540-1-tvrtko.ursulin@igalia.com>
-References: <20260220120514.4540-1-tvrtko.ursulin@igalia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="CTPbGGWa"
+Received: by mail-pl1-f193.google.com with SMTP id d9443c01a7336-2a8a7269547so34369625ad.0
+        for <criu@lists.linux.dev>; Sun, 22 Feb 2026 06:51:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1771771894; x=1772376694; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to;
+        bh=AsRzc0Ag3RIJloCiWeBshJe5TmAfUBC0XU+aMhJBAkU=;
+        b=CTPbGGWay5v3gtyt5K13a61hqzGyWv/Lo8zwG3Y20FDY2yUtoB/Jz9AAlFLEkpB4u8
+         yEnxJmCcIOJl+CThQiXlfLbAWLbCP6tZcxaO4oJftD2pNZMZMOZS1UIoYrI0P95Uqut2
+         jNYfQDtYA63BM8TkD2pCmm31u3AbvYpWkmIT3v3AnHP3FGMw70FbhlyFkhIHe0SIW5pW
+         wgfrgX5DVrQjt9XExSiTTw3/rwlnhKJirC4IZ5B9WV+7U0B9neATQZQ304uF40XhPFYk
+         pSgGIH/6Xj6AAQscZdjC1Lve0+w4r+HihSdBGPik4JY6eI2t87ELYLs92OJ/Yf34KUB8
+         Zt8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1771771894; x=1772376694;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=AsRzc0Ag3RIJloCiWeBshJe5TmAfUBC0XU+aMhJBAkU=;
+        b=rqbGjCEQM40sMHLfEMk9dJQ1GkAluzfPDdQOaLP861rCj+1Xef897mbF3xYnEJIoHs
+         1yUtJq5TYiKxh26eBSwgKg7AlEg7QHdVfH3WfRoReoeFhpapsqXST8GqE7XXMxDDX9ND
+         OCXuISSaGY/d66y0c03uvB4nZnRjxjeW01TuwJcaG/m7nqTb717WJZrRRmR2dQxjr6/C
+         5z84cH2WMne31PZmMDr4w+TRXjq0YIt4JEVU8VnVSVj/EgIdBkPmMblWQmbDmHGkXfNq
+         hGuC4Im37mTVcvK96zNCszLQiTkCRR1ZD52fc0V8NX7uqKs75DxpV1pi1CyrpAWspb/t
+         Or9Q==
+X-Forwarded-Encrypted: i=1; AJvYcCXN/4GZRgx+GU/5XvMtXanAvSMP5opAndmMUYUfzr00Gi+y9bFw0YmcIa3TNS7e0K7zCrvG@lists.linux.dev
+X-Gm-Message-State: AOJu0Ywkg2fqamMP/DLxKTGsPT/w4Ayn/KBvFjPpTcA9nHtDOlRR5PG3
+	nhDfw6ZZCIjiF1agbx3MiKxmQb1AYavychhJbiniHfMkap+4U5vzNcqG
+X-Gm-Gg: AZuq6aJzjJgkE/w0cpx20/M+fa11p21n+aRRoUV7voozHmqOIyRGhbJjI0ls3Qz2jiH
+	0AuHoEzLZ4lez2Pg0GmpHUwTBBOgMpfn1XOuog5LiUmZTB0ebvo3wddKxL9RhZBHXk8EsQkdhg9
+	naD4c3YnV/bNEVOTtwydKI/8sNz/PiKaGXKa9DNhgWxkGq+Nd82rw2fcbuv7QKlzEufgEmcpQCv
+	2TKJRXyKQzb4GOtGI8laDXKBfcaPQjhXTOXcsUB0iikQqe8G/saifckZK1MwcOvfspAvhpZ6z7S
+	6AG0Z57XKlzInekNZ8Js40nFg2wCbUUdQGVZMU+XPp5/1YmUHaMa80D0zlRWnKxELjjqf/AFOz2
+	hLpAR/yxVReBtb6dpiySfbDaDcnTBRsYLigwmubuuXONeX2zsUIpOiLSW41IvP69Vv1zS9zunJl
+	GbvU5LQARNe7NZX0yzODZ8vBzy10rZn7qv+B0bxPl4wR22AHtpoCInTUQ=
+X-Received: by 2002:a17:902:cf4c:b0:2a9:5b48:2b50 with SMTP id d9443c01a7336-2ad743e281bmr60810845ad.3.1771771894035;
+        Sun, 22 Feb 2026 06:51:34 -0800 (PST)
+Received: from fedora ([2405:201:3017:184:52f5:ed80:f874:1efc])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2ad7500e02asm45355415ad.56.2026.02.22.06.51.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 22 Feb 2026 06:51:33 -0800 (PST)
+From: Bhavik Sachdev <b.sachdev1904@gmail.com>
+To: Alejandro Colomar <alx@kernel.org>
+Cc: Bhavik Sachdev <b.sachdev1904@gmail.com>,
+	linux-man@vger.kernel.org,
+	criu@lists.linux.dev,
+	Andrei Vagin <avagin@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v2 00/10] man/man2/statmount.2: Document New Features
+Date: Sun, 22 Feb 2026 20:15:50 +0530
+Message-ID: <cover.1771771560.git.b.sachdev1904@gmail.com>
+X-Mailer: git-send-email 2.53.0
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -50,75 +79,50 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-During the restore process buffer objects are created and mapped into the
-GPU virtual address space to their final addresses, and then their content
-is attempted to be restored.
+Hello Everyone!
 
-This step is done by instantiating a libdrm instance and the associated
-userspace virtual address range manager. This manager is unaware of the
-previous address range allocations on the same file, which in practice
-means restore will simply fail.
+This patchset documents all the new features added to statmount() since
+the syscall was first introduced.
 
-To work around it we add some retries to try different addresses a few
-times, but for a proper solution we will need to either add a mechanism
-for reserving ranges in libdrm va manager, or rework the order of the
-restore operations so that the buffer objects are only mapped into their
-final locations once their content has been restored.
+I did work on the STATMOUNT_BY_FD changes and I have tried my best to
+understand rest of the features and document them.
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
----
- plugins/amdgpu/amdgpu_plugin.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+I have cc'ed the authors of all these new features, please let me know
+your thoughts.
 
-diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index 239eeebc5111..b2f192a80f65 100644
---- a/plugins/amdgpu/amdgpu_plugin.c
-+++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -573,6 +573,7 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	amdgpu_context_handle h_ctx;
- 	uint32_t *ib = NULL;
- 	int j, err, err2, packets_per_buffer;
-+	unsigned int retries = 0;
- 
- 	buffer_bo_size = min(size, buffer_size);
- 	packets_per_buffer = ((buffer_bo_size - 1) / max_copy_size) + 1;
-@@ -603,6 +604,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 		return -EINVAL;
- 	}
- 
-+retry_src_va:
-+	retries++;
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, src_bo_size, 0x1000, 0, &gpu_addr_src,
- 				    &h_va_src, 0);
- 	if (err) {
-@@ -611,6 +614,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	}
- 	err = amdgpu_bo_va_op(h_bo_src, 0, src_bo_size, gpu_addr_src, 0, AMDGPU_VA_OP_MAP);
- 	if (err) {
-+		if (retries < 1000)
-+			goto retry_src_va;
- 		pr_perror("failed to GPU map the src BO");
- 		goto err_src_bo_map;
- 	}
-@@ -639,6 +644,9 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 		goto err_dst_bo_prep;
- 	}
- 
-+	retries = 0;
-+retry_dst_va:
-+	retries++;
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, dst_bo_size, 0x1000, 0, &gpu_addr_dst,
- 				    &h_va_dst, 0);
- 	if (err) {
-@@ -647,6 +655,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	}
- 	err = amdgpu_bo_va_op(h_bo_dst, 0, dst_bo_size, gpu_addr_dst, 0, AMDGPU_VA_OP_MAP);
- 	if (err) {
-+		if (retries < 1000)
-+			goto retry_dst_va;
- 		pr_perror("failed to GPU map the dest BO");
- 		goto err_dst_bo_map;
- 	}
+This patchset is also available on github [1].
+
+Changes from v1 to v2:
+
+- Appended Linux versions to document in which version new fields were
+  introduced.
+- Fixed formatting issues and wording problems pointed out by Alex
+  during review.
+- Reworded STATMOUNT_{UIDMAP,GIDMAP} to better explain the feature.
+
+Changes from RFC to v1:
+
+- Document req.mnt_ns_fd as well.
+- Fix all lint errors generated by running
+`make -R lint-man man/man2/statmount.2`.
+
+[1]: https://github.com/bsach64/man-pages/tree/man.2.statmount.v2
+
+Bhavik Sachdev (10):
+  man/man2/statmount.2: Document req.mnt_ns_id and STATMOUNT_MNT_NS_ID
+  man/man2/statmount.2: Document STATMOUNT_MNT_OPTS
+  man/man2/statmount.2: Document STATMOUNT_FS_SUBTYPE
+  man/man2/statmount.2: Document STATMOUNT_SB_SOURCE
+  man/man2/statmount.2: Document STATMOUNT_OPT_ARRAY
+  man/man2/statmount.2: Document STATMOUNT_OPT_SEC_ARRAY
+  man/man2/statmount.2: Document STATMOUNT_{UIDMAP,GIDMAP}
+  man/man2/statmount.2: Document STATMOUNT_SUPPORTED_MASK
+  man/man2/statmount.2: Document req.mnt_ns_fd
+  man/man2/statmount.2: Document STATMOUNT_BY_FD
+
+ man/man2/statmount.2 | 176 ++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 172 insertions(+), 4 deletions(-)
+
 -- 
-2.52.0
+2.53.0
 
