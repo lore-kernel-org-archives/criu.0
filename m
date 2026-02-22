@@ -1,61 +1,63 @@
 Received: from mail-pl1-f193.google.com (mail-pl1-f193.google.com [209.85.214.193])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22A014A8E
-	for <criu@lists.linux.dev>; Sun, 22 Feb 2026 14:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE72634FF5B
+	for <criu@lists.linux.dev>; Sun, 22 Feb 2026 14:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.193
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1771771897; cv=none; b=rffLVxB41bCVhASCdlpvkV1bnbZmuTtuUo6ibPdrMys8wjnlcUzEea5AVEeRRcX7xH21VAdKajuiLTslfK/LLVIB41LV38plKxpR3NpuCi///lRaGQuBt5xUwdUtTDyoUcOYDr2K2F2fQBsKVTJFmK0kaILfqr7yckEgUKmnNtA=
+	t=1771771901; cv=none; b=Q1gG5ApPnU+O7e9J5svIdh3ychvEBkBsBBAGi5LO4f74o+7kxuGS215/GquxK9hP1vMSgpF+pXqlaS/dGr80bwYveg4qkaBdtZx43baXDec1jQarHkS9Ce8ayIUQzeSf3UsC/tt1/0ouHLnjYYLmpZDuAY2/8q4uNsM6XhcXVGA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1771771897; c=relaxed/simple;
-	bh=CB+5hAnFHph5CkHxoGfzScoXU7a1U0Cz0/Mr6ta5MC8=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=OjntvZwXJkN83yzxe/yI8CqdzIJhWEdtleNAf16sS1YiPJuxZYC3IvwqdYFbQjoCnrl82Yk2L/X2secwKd78L55OwfiQmAtIfM00RAQYWdT0Tc7FDfxsIRMpgrXelUCwNI74ua4uLPe+tBRAnjUhA5HS30kOftDFU31dpiJMTm0=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=CTPbGGWa; arc=none smtp.client-ip=209.85.214.193
+	s=arc-20240116; t=1771771901; c=relaxed/simple;
+	bh=DhYHk8Polcxs+5cA2H8PnvvRk+9VjghVaB7sgHFGhcU=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=X/nehO9rEa86W9N52nca8YCJ37K0hqQxbYZBPzjSsjUI0oV9I0FVPjR3SfEiaZfYS4iTJa4oiaEMLdesDJN6YkNe1utE8l23EphG36ufPL3KMAA/68GFlUCuyVxEfGaUTMiHjJts02yBPGGnut+yxACihaRN+2czIo2xdZcdmig=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=UbH1AZx3; arc=none smtp.client-ip=209.85.214.193
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="CTPbGGWa"
-Received: by mail-pl1-f193.google.com with SMTP id d9443c01a7336-2a8a7269547so34369625ad.0
-        for <criu@lists.linux.dev>; Sun, 22 Feb 2026 06:51:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="UbH1AZx3"
+Received: by mail-pl1-f193.google.com with SMTP id d9443c01a7336-2aad1bb5058so38435595ad.0
+        for <criu@lists.linux.dev>; Sun, 22 Feb 2026 06:51:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1771771894; x=1772376694; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to;
-        bh=AsRzc0Ag3RIJloCiWeBshJe5TmAfUBC0XU+aMhJBAkU=;
-        b=CTPbGGWay5v3gtyt5K13a61hqzGyWv/Lo8zwG3Y20FDY2yUtoB/Jz9AAlFLEkpB4u8
-         yEnxJmCcIOJl+CThQiXlfLbAWLbCP6tZcxaO4oJftD2pNZMZMOZS1UIoYrI0P95Uqut2
-         jNYfQDtYA63BM8TkD2pCmm31u3AbvYpWkmIT3v3AnHP3FGMw70FbhlyFkhIHe0SIW5pW
-         wgfrgX5DVrQjt9XExSiTTw3/rwlnhKJirC4IZ5B9WV+7U0B9neATQZQ304uF40XhPFYk
-         pSgGIH/6Xj6AAQscZdjC1Lve0+w4r+HihSdBGPik4JY6eI2t87ELYLs92OJ/Yf34KUB8
-         Zt8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1771771894; x=1772376694;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20230601; t=1771771900; x=1772376700; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=AsRzc0Ag3RIJloCiWeBshJe5TmAfUBC0XU+aMhJBAkU=;
-        b=rqbGjCEQM40sMHLfEMk9dJQ1GkAluzfPDdQOaLP861rCj+1Xef897mbF3xYnEJIoHs
-         1yUtJq5TYiKxh26eBSwgKg7AlEg7QHdVfH3WfRoReoeFhpapsqXST8GqE7XXMxDDX9ND
-         OCXuISSaGY/d66y0c03uvB4nZnRjxjeW01TuwJcaG/m7nqTb717WJZrRRmR2dQxjr6/C
-         5z84cH2WMne31PZmMDr4w+TRXjq0YIt4JEVU8VnVSVj/EgIdBkPmMblWQmbDmHGkXfNq
-         hGuC4Im37mTVcvK96zNCszLQiTkCRR1ZD52fc0V8NX7uqKs75DxpV1pi1CyrpAWspb/t
-         Or9Q==
-X-Forwarded-Encrypted: i=1; AJvYcCXN/4GZRgx+GU/5XvMtXanAvSMP5opAndmMUYUfzr00Gi+y9bFw0YmcIa3TNS7e0K7zCrvG@lists.linux.dev
-X-Gm-Message-State: AOJu0Ywkg2fqamMP/DLxKTGsPT/w4Ayn/KBvFjPpTcA9nHtDOlRR5PG3
-	nhDfw6ZZCIjiF1agbx3MiKxmQb1AYavychhJbiniHfMkap+4U5vzNcqG
-X-Gm-Gg: AZuq6aJzjJgkE/w0cpx20/M+fa11p21n+aRRoUV7voozHmqOIyRGhbJjI0ls3Qz2jiH
-	0AuHoEzLZ4lez2Pg0GmpHUwTBBOgMpfn1XOuog5LiUmZTB0ebvo3wddKxL9RhZBHXk8EsQkdhg9
-	naD4c3YnV/bNEVOTtwydKI/8sNz/PiKaGXKa9DNhgWxkGq+Nd82rw2fcbuv7QKlzEufgEmcpQCv
-	2TKJRXyKQzb4GOtGI8laDXKBfcaPQjhXTOXcsUB0iikQqe8G/saifckZK1MwcOvfspAvhpZ6z7S
-	6AG0Z57XKlzInekNZ8Js40nFg2wCbUUdQGVZMU+XPp5/1YmUHaMa80D0zlRWnKxELjjqf/AFOz2
-	hLpAR/yxVReBtb6dpiySfbDaDcnTBRsYLigwmubuuXONeX2zsUIpOiLSW41IvP69Vv1zS9zunJl
-	GbvU5LQARNe7NZX0yzODZ8vBzy10rZn7qv+B0bxPl4wR22AHtpoCInTUQ=
-X-Received: by 2002:a17:902:cf4c:b0:2a9:5b48:2b50 with SMTP id d9443c01a7336-2ad743e281bmr60810845ad.3.1771771894035;
-        Sun, 22 Feb 2026 06:51:34 -0800 (PST)
+        bh=76y0CIAJ5X4UByfI5xJ+a6PrN0l/NhKXUbI6EZpJ5DI=;
+        b=UbH1AZx371XG1ZJqWWMygb8Z2y90Z7Zu88q1yPjW83g4QemLCGnGTm8Cvqm5gm6vNn
+         YGdIQA2K3rRlWB7Rp8A+F7+JFzg3Hha0XaLbZ702qkP+qzoqXxVUxHTnZ3hNN5BUz93Q
+         UD6aYHsSOoOa9292DoedCO7gjD/Hp3dJ2CpGPuzcQfa92Im+FIqHc3G4q75jrnFfCzMb
+         Bpj5TfFe5t6dnXMo9s/ZNtpRZPgZjWTfsP+iGabtvwgiyVQ6z0DThUhz+Wnuw8pKUfSA
+         oEOhsuJzdbMfdMgI1RBC2A04ccWWJirpvKWLZQUcV3qYF0EvG0LLYLcL6M/OOjooyfvy
+         ls6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1771771900; x=1772376700;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=76y0CIAJ5X4UByfI5xJ+a6PrN0l/NhKXUbI6EZpJ5DI=;
+        b=Z5+5r9oJmTr41RZHaEKdJAGPCMkjosroU5vWXK0QShE2k/V+xqAD1UTmXNWbzbcU/y
+         1w/a45ZHE3lBy+m/xBMRQtUvOyiY1Jyr4esXC37gkGBu5b2W78TLJjaO4k2DXJulhDDx
+         ddx/Q00dALk3eGt+ktVCCh3Kf4PbC2oT2moPtNr1LVQAue5FSMtJxxgCuoSrDjz1MW93
+         yM9IY0285k9H8iYhSq0uv/luWCazBLUU1kXtD8rUKgaEVvGPsnx8UvYys/tMF7YKqS8K
+         9eBTZTf4DkatP1DoF1iWwh+rmJYwjhq90ogwV998/vJt0Gzpky7zhEdGUtfKZ1PQEHUM
+         Lw5g==
+X-Forwarded-Encrypted: i=1; AJvYcCUA25hhS4zqmYqIWgk5FuTDxXEVgili7OkBPS8iAYg9RmQv5D3TqSusZ4axG2pa4NJ/Zxlp@lists.linux.dev
+X-Gm-Message-State: AOJu0Yys+RxmUAIrKd1280ozzOApxdG/ausdY0XfjfAMrYvoFHkGTo+9
+	1ITXtJxRz6lpvQgQGtEsIOrJw6qtREL2kOad7SsJqogu85li/mvas2r7
+X-Gm-Gg: AZuq6aLbGixHMjc261ay6gZm6ybb7wHQrLVjSDOf2CF1fclq8NlBA5+YMRQqMzJwatM
+	EsfnHi89BG7S7ijqVh7pHi+cC3eXVnhzHqeqXInAYqyHBA/agtMCMO+cDOW0NsiGGk4Unf5TIXE
+	0oqmkUsnIEkFD2ntWe5VeLqts/MWfVigkVxYgo+oFdT1KWsZ6ikP1eQd9LYmcoL6yWmi5aUND5Z
+	zEh5R9lr9lAepjz1sshnFn0ncF/o77eG3bOpysjqgXIjmja1NOIX/MCzkp3eNJMhyaTnpcYEMCw
+	LMeBEcsMNDFUFYRIvWCjr/NUslu5rfTfUwGmaQt2vCp4fhnaXl6eSQYIf2CGCmmlkR8/5ig9ZEV
+	8VU64zE/MUOt7e8YY2UhBuvWQRBoZGspJJO81SGgpDdTShfHd0EPvgxDW1DzWTfAUmvk6xssitG
+	9ZPremE03DBvdsMEdYv1gEb3fMPv2JI/zNs8l3QMWKmDNDheWhuG31FGM=
+X-Received: by 2002:a17:902:da90:b0:2aa:dbd6:605 with SMTP id d9443c01a7336-2ad744ec89cmr53264595ad.28.1771771900098;
+        Sun, 22 Feb 2026 06:51:40 -0800 (PST)
 Received: from fedora ([2405:201:3017:184:52f5:ed80:f874:1efc])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2ad7500e02asm45355415ad.56.2026.02.22.06.51.29
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2ad7500e02asm45355415ad.56.2026.02.22.06.51.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 22 Feb 2026 06:51:33 -0800 (PST)
+        Sun, 22 Feb 2026 06:51:39 -0800 (PST)
 From: Bhavik Sachdev <b.sachdev1904@gmail.com>
 To: Alejandro Colomar <alx@kernel.org>
 Cc: Bhavik Sachdev <b.sachdev1904@gmail.com>,
@@ -67,10 +69,12 @@ Cc: Bhavik Sachdev <b.sachdev1904@gmail.com>,
 	Miklos Szeredi <miklos@szeredi.hu>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Christian Brauner <brauner@kernel.org>
-Subject: [PATCH v2 00/10] man/man2/statmount.2: Document New Features
-Date: Sun, 22 Feb 2026 20:15:50 +0530
-Message-ID: <cover.1771771560.git.b.sachdev1904@gmail.com>
+Subject: [PATCH v2 01/10] man/man2/statmount.2: Document req.mnt_ns_id and STATMOUNT_MNT_NS_ID
+Date: Sun, 22 Feb 2026 20:15:51 +0530
+Message-ID: <c7cb4bb9b8242009c672ddfd4d6568b8a7dde189.1771771560.git.b.sachdev1904@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1771771560.git.b.sachdev1904@gmail.com>
+References: <cover.1771771560.git.b.sachdev1904@gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -79,50 +83,97 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello Everyone!
+Document the new mnt_ns_id parameter to struct mnt_id_req and the
+STATMOUNT_MNT_NS_ID flag.
 
-This patchset documents all the new features added to statmount() since
-the syscall was first introduced.
+req.mnt_ns_id can be used to query for a mount in a foreign mount
+namespace.
 
-I did work on the STATMOUNT_BY_FD changes and I have tried my best to
-understand rest of the features and document them.
+STATMOUNT_MNT_NS_ID can be used to retreive the mnt_ns_id of the mount
+being queried.
 
-I have cc'ed the authors of all these new features, please let me know
-your thoughts.
+The mnt_ns_id parameter description is based on this commit message [1]
+and STATMOUNT_MNT_NS_ID text is based on [2].
 
-This patchset is also available on github [1].
+Link [1]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=71aacb4c8c3d19da053363a5fe7538a8af082d56>
+Link [2]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=09b31295f833031c88419550172703d45c5401e3>
 
-Changes from v1 to v2:
+Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
+---
+ man/man2/statmount.2 | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-- Appended Linux versions to document in which version new fields were
-  introduced.
-- Fixed formatting issues and wording problems pointed out by Alex
-  during review.
-- Reworded STATMOUNT_{UIDMAP,GIDMAP} to better explain the feature.
-
-Changes from RFC to v1:
-
-- Document req.mnt_ns_fd as well.
-- Fix all lint errors generated by running
-`make -R lint-man man/man2/statmount.2`.
-
-[1]: https://github.com/bsach64/man-pages/tree/man.2.statmount.v2
-
-Bhavik Sachdev (10):
-  man/man2/statmount.2: Document req.mnt_ns_id and STATMOUNT_MNT_NS_ID
-  man/man2/statmount.2: Document STATMOUNT_MNT_OPTS
-  man/man2/statmount.2: Document STATMOUNT_FS_SUBTYPE
-  man/man2/statmount.2: Document STATMOUNT_SB_SOURCE
-  man/man2/statmount.2: Document STATMOUNT_OPT_ARRAY
-  man/man2/statmount.2: Document STATMOUNT_OPT_SEC_ARRAY
-  man/man2/statmount.2: Document STATMOUNT_{UIDMAP,GIDMAP}
-  man/man2/statmount.2: Document STATMOUNT_SUPPORTED_MASK
-  man/man2/statmount.2: Document req.mnt_ns_fd
-  man/man2/statmount.2: Document STATMOUNT_BY_FD
-
- man/man2/statmount.2 | 176 ++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 172 insertions(+), 4 deletions(-)
-
+diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
+index cdc96da92..4ffddc43a 100644
+--- a/man/man2/statmount.2
++++ b/man/man2/statmount.2
+@@ -23,9 +23,10 @@ .SH SYNOPSIS
+ .P
+ .EX
+ .B struct mnt_id_req {
+-.BR "    __u32  size;" "    /* sizeof(struct mnt_id_req) */"
+-.BR "    __u64  mnt_id;" "  /* The mnt_id being queried */"
+-.BR "    __u64  param;" "   /* An ORed combination of the STATMOUNT_ constants */"
++.BR "    __u32  size;" "        /* sizeof(struct mnt_id_req) */"
++.BR "    __u64  mnt_id;" "      /* The mnt_id being queried */"
++.BR "    __u64  param;" "       /* An ORed combination of the STATMOUNT_ constants */"
++.BR "    __u32  mnt_ns_id;" "   /* The id of mnt_ns to query the mnt_id in */"
+ .B };
+ .P
+ .B struct statmount {
+@@ -47,6 +48,7 @@ .SH SYNOPSIS
+ .B "    __u64  propagate_from;"
+ .B "    __u32  mnt_root;"
+ .B "    __u32  mnt_point;"
++.B "    __u64  mnt_ns_id;"
+ .B "    char   str[];"
+ .B };
+ .EE
+@@ -59,6 +61,9 @@ .SH SYNOPSIS
+ .SH DESCRIPTION
+ To access a mount's status,
+ the caller must have CAP_SYS_ADMIN in the user namespace.
++In case of accessing a mount in a foreign mount namespace (specified via
++.IR req.mnt_ns_id ),
++the foreign mount namespace should be child of the current namespace.
+ .P
+ This function returns information about a mount,
+ storing it in the buffer pointed to by
+@@ -102,6 +107,7 @@ .SS The mnt_id_req structure
+ STATMOUNT_MNT_ROOT	/* Want/got mnt_root  */
+ STATMOUNT_MNT_POINT	/* Want/got mnt_point */
+ STATMOUNT_FS_TYPE	/* Want/got fs_type */
++STATMOUNT_MNT_NS_ID	/* Want/got mnt_ns_id */
+ .TE
+ .in
+ .P
+@@ -130,6 +136,14 @@ .SS The mnt_id_req structure
+ as one or more bits may,
+ in the future,
+ be used to specify an extension to the buffer.
++.P
++.I req.mnt_ns_id
++can be obtained from
++.B NS_GET_MNTNS_ID
++.BR ioctl (2)
++operation and is used to specify a foreign mount namespace in which to query
++.I req.mnt_id
++(since Linux 6.11).
+ .SS The returned information
+ The status information for the target mount is returned in the
+ .I statmount
+@@ -232,6 +246,9 @@ .SS The returned information
+ relative to the current root (ie if you are in a
+ .BR chroot ).
+ It is a null-terminated string.
++.TP
++.IR smbuf.mnt_ns_id " (since Linux 6.11)"
++The unique ID of the mount namespace the mount belongs to.
+ .SH RETURN VALUE
+ On success, zero is returned.
+ On error, \-1 is returned, and
 -- 
 2.53.0
 
