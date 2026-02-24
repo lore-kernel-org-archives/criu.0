@@ -1,101 +1,187 @@
 Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BAC36F427;
-	Mon, 23 Feb 2026 22:28:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23691DA0E1;
+	Tue, 24 Feb 2026 00:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1771885740; cv=none; b=ij2CVRfNEfnD17aHRavgaZPzzbPAntkw0KSn0laa4anRXw9UOXCOqCsAD4PJL4fAzpvbAI0iwOR44XbBm8mS+6KBXPLRcf5PldZKZMj1hk/n4JxY/KaiviX/yVIk8km+bb68QQBHpZcM3YKLmd6MLbAJa93+F5xbksGoRI4iDAc=
+	t=1771892488; cv=none; b=WUwjfbm8YPjdswrvTuvKZ9+ipKtJ4QEB3zSTPUwQHMdBuvfSKBVTiCeW6LtZXR43kAjsdFfboCcv77x0DEucQw4QbYrzlKQJo/DGZE2YubzU1aQbDjAsyxGr+ShldSunMkXNGLarX9Nix/RIZ0qTUWf4Sz/EL4cFnELBZ77y/w8=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1771885740; c=relaxed/simple;
-	bh=9rMeHiSNAtJk2NgmJptISn2xhvOOSYJ3+ZDMUHV0gRQ=;
+	s=arc-20240116; t=1771892488; c=relaxed/simple;
+	bh=MMMhkd33YJZrOlAzw/e+SKjsKAkJ2Dokk+GmA7qJ9dE=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=Cr9EQtypLUkzWzCxi07n0I8PzePYQKM46u7bktowUuF4r1T4eAMqQCtqZnvnvzLmFrB7En0pDVZXAI0kbRObwqmX+1lHO88pdnEvXuw8OxvnXKGvfh3PUIUMAT8GLPsNr+oZZTqK9ySqzb8YtOR5rvXmnM7UnyxpDskXYXA1zmk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=Y0AE6S8S; arc=none smtp.client-ip=10.30.226.201
+	 Content-Type:Content-Disposition:In-Reply-To; b=YqXeh8vdaujeYfV1ia2qkqPlkS52W8Uj40fuw3lt1MpspzLeIKBvCZboSsaD3LnBfhwqHm7PrW75430eDrBhNjuz40W+MHOLFBAyBlh8Ro1lJ5cZIZqb9B1LmBc+KDkiF0nTYMF7ekb5Wk3uz2gZCWSSDrK/V28Xe34P4/X/3HU=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=jKZreMnF; arc=none smtp.client-ip=10.30.226.201
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="Y0AE6S8S"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79C3C116C6;
-	Mon, 23 Feb 2026 22:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="jKZreMnF"
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A5AC116C6;
+	Tue, 24 Feb 2026 00:21:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1771885739;
-	bh=9rMeHiSNAtJk2NgmJptISn2xhvOOSYJ3+ZDMUHV0gRQ=;
+	s=k20201202; t=1771892487;
+	bh=MMMhkd33YJZrOlAzw/e+SKjsKAkJ2Dokk+GmA7qJ9dE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Y0AE6S8SLcePt2dotW2vBCvk7LcxEiOCdweEhNwBS2jfdGn8FCo0Tm20b43MsUoIN
-	 I1oZIH17J97MQ5hINoxSpHoirGgVXyeQhgB+tRkM22EjBb+xYksPnlENl/TYp4ky7e
-	 MuRamCV4itnPJSpEPDB1OyTKQrlOpQMUCWoRrMI+GgNvaNMUOK05h01Iwq8I7kHpWD
-	 8O55s2Lo5H+vcux4HozO0MKos86b8AFw0oNDkoMRQbIIWtDmHDge+kGfi2YzspBNOZ
-	 wjQ/l4CZW/pUscPF+mLtcdQ0OlwrFuoYTpdj+v4iMicAHx16ZlzMg/nKXw8CNiNQdC
-	 t+EnzsBT0kK5w==
-Date: Mon, 23 Feb 2026 14:28:59 -0800
-From: Kees Cook <kees@kernel.org>
-To: Andrei Vagin <avagin@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Cyrill Gorcunov <gorcunov@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org, criu@lists.linux.dev,
-	Chen Ridong <chenridong@huawei.com>,
-	Christian Brauner <brauner@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Eric Biederman <ebiederm@xmission.com>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Michal Koutny <mkoutny@suse.com>, Andrei Vagin <avagin@google.com>
-Subject: Re: [PATCH 0/4 v4] exec: inherit HWCAPs from the parent process
-Message-ID: <202602231428.CAF9D1B913@keescook>
-References: <20260217180108.1420024-1-avagin@google.com>
- <CANaxB-wNJWhyM7JUKT3y0Wp73=+8XZRnSkdudxqDwEo2FaJpwQ@mail.gmail.com>
+	b=jKZreMnFc2NR8xo7NHrBNZQaaubr4HkM4qKEpmoPcgRV9uOYdJoMVQNT5tyMccRqM
+	 sQU0z5eGOH6DkTBhcqiutEmiOQe1I5qyCbMjbGag7l7TRpgsD7bUeC9L832v3sfJIA
+	 KYnEHPLATHIR/wgdwetEjbxY55cSd2pVRclaX992yl7NczECAdjg9OIqMSokjVercY
+	 mTIq7GY4tMoTztz+Icu2Vc89bkqsf9FYPRG8csvGM76G36zqUUKnF2eXH2ea7bGQTQ
+	 MhDAzAczVzCPInFUECMz6DOn3vwRHQQScwy0uYXnPRyIL1H+j/fjqrx6V00IHArKJP
+	 96TDbjCR4P4EQ==
+Date: Tue, 24 Feb 2026 01:21:23 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: Bhavik Sachdev <b.sachdev1904@gmail.com>
+Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
+	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
+	miklos@szeredi.hu, ptikhomirov@virtuozzo.com
+Subject: Re: [PATCH v2] man/man2/statmount.2: Document STATMOUNT_BY_FD
+Message-ID: <aZzuI5pPe19gFvPf@devuan>
+References: <aZx02VGlW2GfBdce@devuan>
+ <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.sachdev1904@gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="k3hsmvwmdtwrh4gy"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANaxB-wNJWhyM7JUKT3y0Wp73=+8XZRnSkdudxqDwEo2FaJpwQ@mail.gmail.com>
+In-Reply-To: <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.sachdev1904@gmail.com>
 
-On Mon, Feb 23, 2026 at 10:29:00AM -0800, Andrei Vagin wrote:
-> On Tue, Feb 17, 2026 at 10:01 AM Andrei Vagin <avagin@google.com> wrote:
-> >
-> > This patch series introduces a mechanism to inherit hardware capabilities
-> > (AT_HWCAP, AT_HWCAP2, etc.) from a parent process when they have been
-> > modified via prctl.
-> >
-> > To support C/R operations (snapshots, live migration) in heterogeneous
-> > clusters, we must ensure that processes utilize CPU features available
-> > on all potential target nodes. To solve this, we need to advertise a
-> > common feature set across the cluster.
-> >
-> > Initially, a cgroup-based approach was considered, but it was decided
-> > that inheriting HWCAPs from a parent process that has set its own
-> > auxiliary vector via prctl is a simpler and more flexible solution.
-> >
-> > This implementation adds a new mm flag MMF_USER_HWCAP, which is set when the
-> > auxiliary vector is modified via prctl(PR_SET_MM_AUXV). When execve() is
-> > called, if the current process has MMF_USER_HWCAP set, the HWCAP values are
-> > extracted from the current auxiliary vector and inherited by the new process.
-> >
-> > The first patch fixes AUXV size calculation for ELF_HWCAP3 and ELF_HWCAP4
-> > in binfmt_elf_fdpic and updates AT_VECTOR_SIZE_BASE.
-> >
-> > The second patch implements the core inheritance logic in execve().
-> >
-> > The third patch adds a selftest to verify that HWCAPs are correctly
-> > inherited across execve().
-> >
-> > v4: minor fixes based on feedback from the previous version.
-> 
-> Kees,
-> 
-> I think it is ready to be merged. Let me know if you have any other
-> comments/concerns/questions.
 
-Yeah, I think it's looking good. I'll land this in for-next/execve after
-rc2 (a week from now).
+--k3hsmvwmdtwrh4gy
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: Bhavik Sachdev <b.sachdev1904@gmail.com>
+Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
+	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
+	miklos@szeredi.hu, ptikhomirov@virtuozzo.com
+Subject: Re: [PATCH v2] man/man2/statmount.2: Document STATMOUNT_BY_FD
+Message-ID: <aZzuI5pPe19gFvPf@devuan>
+References: <aZx02VGlW2GfBdce@devuan>
+ <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.sachdev1904@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.sachdev1904@gmail.com>
 
-Thanks!
+Hi Bhavik,
 
--- 
-Kees Cook
+On 2026-02-23T23:47:03+0530, Bhavik Sachdev wrote:
+[...]
+> diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
+> index 5ac96796c..a5b135bee 100644
+> --- a/man/man2/statmount.2
+> +++ b/man/man2/statmount.2
+> @@ -24,7 +24,10 @@ .SH SYNOPSIS
+>  .EX
+>  .B struct mnt_id_req {
+>  .BR "    __u32  size;" "        /* sizeof(struct mnt_id_req) */"
+> -.BR "    __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mnt_id in *=
+/"
+> +.BR "    union {"
+> +.BR "           __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mnt_=
+id in */"
+> +.BR "           __u32  mnt_fd;" "      /* fd on the mount being queried =
+*/"
+> +.BR "    };"
+>  .BR "    __u64  mnt_id;" "      /* The mnt_id being queried */"
+>  .BR "    __u64  param;" "       /* ORed combination of the STATMOUNT_ co=
+nstants */"
+>  .BR "    __u32  mnt_ns_id;" "   /* The id of mnt_ns to query the mnt_id =
+in */"
+> @@ -89,7 +92,7 @@ .SH DESCRIPTION
+>  .I bufsize
+>  with the fields filled in as described below.
+>  .I flags
+> -must be 0.
+> +must either be 0 or STATMOUNT_BY_FD.
+
+The macro should go in bold (.B, .BR) here and elsewhere.
+
+Also, should we say the same as elsewhere?:
+
+	"It is an ORed combination of the following constants"
+
+and then a list which contains only STATMOUNT_BY_FD?
+
+
+Have a lovely night!
+Alex
+
+>  .P
+>  (Note that reserved space and padding is omitted.)
+>  .SS The mnt_id_req structure
+> @@ -110,6 +113,25 @@ .SS The mnt_id_req structure
+>  .I req.mnt_id
+>  (since Linux 6.18).
+>  .P
+> +.I req.mnt_fd
+> +is a file descriptor on a mount.
+> +If STATMOUNT_BY_FD flag is specified,
+> +.I req.mnt_id
+> +and
+> +.I req.mnt_ns_id
+> +are zeroed, the function will return information about the mount the fd =
+is on
+> +(Since Linux 7.0).
+> +.P
+> +The fd can also be on a mount that has been lazily unmounted (see
+> +.BR umount2 (2)
+> +with
+> +.BR MNT_DETACH ).
+> +In this case,
+> +.BR STATMOUNT_MNT_POINT
+> +and
+> +.BR STATMOUNT_MNT_NS_ID
+> +will be unset, since an unmounted mount is no longer a part of the files=
+ystem.
+> +.P
+>  .I req.mnt_id
+>  can be obtained from either
+>  .BR statx (2)
+> @@ -392,6 +414,17 @@ .SH ERRORS
+>  .I req.mnt_ns_fd
+>  were set.
+>  .TP
+> +.B EINVAL
+> +.I req.mnt_id
+> +or
+> +.I req.mnt_ns_id
+> +was specified alongside
+> +.IR req.mnt_fd .
+> +.TP
+> +.B EBADF
+> +.I req.mnt_fd
+> +is an invalid file descriptor.
+> +.TP
+>  .B E2BIG
+>  .I req
+>  is too large.
+> --=20
+> 2.53.0
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--k3hsmvwmdtwrh4gy
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmmc7wMACgkQ64mZXMKQ
+wql+/RAAqryzGdIji6M+3G8Tu+zvk4658+Ku7udijh3x4E/XySiyjfpTkumwyTWT
+lW88GPVWO1u5sweQGjpyN53Zlb48w5lle0oibZCVAHcioM+yvHaCFMhzDJL6N5eI
+RQhrp3kz3glwPMsNb8/YK8H0xdQ8Mva81Eb1/dnm2Ek4rUrFJz92gXxmowgl2+ox
+Jl4KWeWmzAsr6AYJJs3RAuePDrowZad5mA4eoL8EY2ncylMzAofF6nES3UjoD3Ef
+Q2STz2/q9kWJbomTKwez3uLhms+aGuAeGKoqcVxAT9E3ltfHJrYcyjpIuBzjzdgD
+4DJbHKCjlRifCV4Ucc8icMRzjKRC4i1gqREJK7UY9UD5scFAux98u5iq7IoMym68
+xSWFzZrtY3GpohXBcvlzu5esCCXpFfkXhtIoPjvUKwube/s8SBRSb6xqxooS1eiw
+9vSQ0rm2HQAURmsUZhz+tCF9GclzswR+X6GjG0EW3WT4LTdWAdhLRNUaHWVPEZIj
++uxuuZyASl83GOtlTAzDCLNyIT9td3IFGdg4wfdsXBjpEiEFlMJlBiziNPx5l/uq
+9t4Fat0QLHRlGhAjD9A30WG8ZvjpgJTxNTL8hsCKabhHSjjWxfvSMQwKFIXDCqJT
+fII4MGcpJl2vGGN5hP9c05OIQ39vM+eleUdAW+S1L0OFHqgPDvE=
+=qrJT
+-----END PGP SIGNATURE-----
+
+--k3hsmvwmdtwrh4gy--
