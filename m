@@ -1,117 +1,107 @@
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667361A01BE
-	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 02:18:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=80.241.56.152
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3E13A9630
+	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 14:23:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.221.47
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1772677141; cv=none; b=mLM/aqKryNvWPvOTOh/l9Pyjsme6k5+Lay2wUh1bitO2YeoyNffae5n64gXQzlNNOLLQz8nc3VC/t3wRcRw9O6muKEK3Y7xV8aMU8jHcP7GzjbCcOp4tNt2PZfjlkh6lDiPrhiMWr2TmbiroJVuY6mX7D/oLHmTj1rs1TlwcoZY=
+	t=1772720605; cv=none; b=aj+Hf92kCK7E4p61BSSiOHWMoXWouZaC9jYI0l00XSSf3Kl0BS5ka78TQjRDOkmS+Ku9wG+vzFsb+Say+2S0Q8eTnVl6C0HjkHX5kRsB9zeSMNVLOTZzUMLEevxc/dwvlFPiN9RabVPIGYBzS3vhijoAlm7DU1jgHjeiUQN9gxk=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1772677141; c=relaxed/simple;
-	bh=hJJDmTqZq5ZgLRgbgOM/ZMkwXYjWGNYKxbGepPCgBsA=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=pCttUUaBzDvLwPZpC9JShYn9+iNH2EyopbbHpofP7xBB3ph1H+GF9SFtnUzqYqzgo+m6mVb34g3K37valxfhJobRHb6l/UCVRdkHusO/86xPcOu7R7BLQOeD/1esxoXoAinRlufNJTJx0O3NYTR1/251tX+CpsZVjOdk1UIw3Qs=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cyphar.com; spf=pass smtp.mailfrom=cyphar.com; dkim=pass (2048-bit key) header.d=cyphar.com header.i=@cyphar.com header.b=VhXJOix2; arc=none smtp.client-ip=80.241.56.152
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cyphar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cyphar.com
+	s=arc-20240116; t=1772720605; c=relaxed/simple;
+	bh=sXlEpa5xGWH7GoOlK3GYCqRUksRB8fDmtOdXpluYjP0=;
+	h=Message-ID:Date:MIME-Version:To:Cc:From:Subject:Content-Type; b=IIEJ7YDZhjJb+487DW9WFsO0WvzxsTaabyQv+0fz4R39+sEBUd8s2vXXGBPHUFBO/heaRWKpnm4dbZwAp/vFxKpdT6Yvvin+fhphW4UHTlhbinLJLLNRdh0OxU3KHcwCHycch+7ZAv0ef4uVIml6Dg0urJEAkSjNY/UFfZJDwLk=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=m+B+Ek7o; arc=none smtp.client-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cyphar.com header.i=@cyphar.com header.b="VhXJOix2"
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4fRCrt40l7z9vCt;
-	Thu,  5 Mar 2026 03:18:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cyphar.com; s=MBO0001;
-	t=1772677134;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hjNA/Xf4i9Dcmu5w2Zzmro8ALWG9M6y/4cdp8qwrYTU=;
-	b=VhXJOix24vh29ktZsocA2fxhvQclv/PeoHLlo7rCnqj+mq4zwnBRbzocNr5sNIeFTV6x4X
-	FfpQKuApHMTS+LYMAx46xCQ8lLZyi+B6DorLpySNl+PpxcF0yXVpM1GXoGzRvitEYn6fQg
-	TG7h+awtQ+/z2xQgShv15UhXgKpFIsK7QZKCxwwXHk49Gcv3ad/gjnNPA9Z8Vctu+9wm0x
-	lGETQginQaSlIwelOYcSMueKfiTrI43X7FSWmuvJ65PJWs5MUjSL6j33X4c2r1F7wtVEHc
-	64ISOoA0zKp6TD7cOn9uj/8aYf9ljq6MfhZVo+xYd8hlDgJctnKVd5l8bu5xnA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of cyphar@cyphar.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=cyphar@cyphar.com
-Date: Thu, 5 Mar 2026 13:18:39 +1100
-From: Aleksa Sarai <cyphar@cyphar.com>
-To: Askar Safin <safinaskar@gmail.com>
-Cc: alx@kernel.org, avagin@gmail.com, b.sachdev1904@gmail.com, 
-	brauner@kernel.org, criu@lists.linux.dev, jlayton@kernel.org, josef@toxicpanda.com, 
-	linux-man@vger.kernel.org, miklos@szeredi.hu, ptikhomirov@virtuozzo.com
-Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
-Message-ID: <2026-03-05-older-hairy-letdown-remedies-rZxNsK@cyphar.com>
-References: <aahG1Mb0oRBEG6sy@devuan>
- <20260305001337.3323169-1-safinaskar@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="m+B+Ek7o"
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-439cd6b09f8so785637f8f.3
+        for <criu@lists.linux.dev>; Thu, 05 Mar 2026 06:23:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1772720602; x=1773325402; darn=lists.linux.dev;
+        h=content-transfer-encoding:subject:from:cc:to:content-language
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=qoXfGKyhdrR+sfT6VpQPye2d8W54M6G2FdW5OXm3WzY=;
+        b=m+B+Ek7ocY691JSC0d3S0DFqELNCCo8YGYJqZ8zd6RTYGKcUwlKUSsaft65cJmjfJK
+         ThSFpJaCQmb+viNtROxT+xnaXZpR2mpUWw4nGuBk+zaitXzGmqTjh9TNfF3QFFHrjUEM
+         a6psZJlnyQWnRv89hWDHLKp91geVF5Gjnb69+R3r88sWKcLxvNSJ1/jK23M5bwygYAsr
+         xEBm5NxbIF+a05uLMuwpCsDTb/oiXeaJObey1Nfjn/b3WS8v99dWHo4b3BmbyVE7DctM
+         v7cFIkzePSnTFfTQkA1E2006LHoie90Fk8vvt+lnWanUGNOhRllA5YRs5BVZOW+SsI0+
+         2L5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772720602; x=1773325402;
+        h=content-transfer-encoding:subject:from:cc:to:content-language
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=qoXfGKyhdrR+sfT6VpQPye2d8W54M6G2FdW5OXm3WzY=;
+        b=tYCmkJoPd0MFKvU4tbbL4jnI3HW6kakyDQwnJYwCukHQWx19qr1lKs5EsstQy41gsw
+         ClemHWU9kqSzJxTMCNfQ5K5Uiab+s4od2nRFG3rnbWNGV0H3EIZ4JjuVPlUEq3kpTq8S
+         MpPb1v3ap5xXWgenLXROIEF6IS0WYBPTfk2x+ICe/beFh9k53QMUObX5/nrzE2t+RV0s
+         XwMdqpKpo/GKkv6MAUV7swYenG8z/JhwNNJ5/m4UxnVZAzIsvUGFZ2bRUMyE01/uB1Uv
+         wAx5O8kM/K15P2Bso8trz0s1ramzWP56RxQq/mNr4n4ACp5F7eVuPheC1qmzCWYQd9SC
+         bKJQ==
+X-Gm-Message-State: AOJu0Yx7mw8F9M7yGAMHScxVron+IMDFKOph+Yd+8155rDHvFfgOpEdI
+	CQ76LeHaBiAX6SyJLXrjOgeW3+/eEzPfFpBY8wVaIy5i0/AaQ8mrhdcqyXCCIVfidA8=
+X-Gm-Gg: ATEYQzzrn8+6r3V2SkU49BJIWA0bkvfHvR7Q8AQmNpVPw4pPN9/sN01io+idllN694x
+	j0i6FwPYXW82TwDM2yAcfPzCCrmY6AZUNB/IZOb4nhUTfkpc4akC8HoLiMb4w/P8yi+Uh2Q6iZx
+	oUpN2Xu8Uo5VTB+OAQBYrk3DV2LaCyqInIhaib39gJy7tShsk170EVSo12FOLyPWn+hnj5Cd5/g
+	JK315QYZFbqSBOb8dIz6PvC+3EcfFwA2i1CN75hlOR36n7lSi6zAtFzzXF3PMe3mzEwHvCPBB0V
+	5ap4XW/RVyzhBgWyvWtoIJdhkCpwbkm3TZ+FS22HaU1gnbvO6Aedl3rPcxg0obo8tzBb0VKNaRQ
+	HbKLXqBVLDfNnTA2SBAYQTkW+4/doBj2MnTRKNx1kU+2I9rQTugdU1CpZhn1BEefYmG1KLuSGl6
+	5lf8EnzbpV+tAYCKzqCjouUOlMDEHr8s7egHPCQkVrVKFT8LKVqoJf6QJsJT/LcHkS1a1+K6i+
+X-Received: by 2002:a05:6000:2404:b0:439:b28c:d473 with SMTP id ffacd0b85a97d-439c7ffd5a0mr11343831f8f.56.1772720601742;
+        Thu, 05 Mar 2026 06:23:21 -0800 (PST)
+Received: from [192.168.1.199] ([197.211.52.77])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-439ac9f3e5bsm40984021f8f.37.2026.03.05.06.23.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 05 Mar 2026 06:23:21 -0800 (PST)
+Message-ID: <31787b39-dca1-44e6-8df6-a56ab7f60936@gmail.com>
+Date: Thu, 5 Mar 2026 15:23:17 +0100
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wa5c2ht5yrtn7n3a"
-Content-Disposition: inline
-In-Reply-To: <20260305001337.3323169-1-safinaskar@gmail.com>
-X-Rspamd-Queue-Id: 4fRCrt40l7z9vCt
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: rstoyanov@fedoraproject.org
+Cc: criu@lists.linux.dev
+From: Ojo Boluwatife Fiyinfoluwa <boluwatifehonour@gmail.com>
+Subject: GSoC 2026: Interest in Checkpointing of POSIX Message Queues
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Hello Radostin👋,
 
---wa5c2ht5yrtn7n3a
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
-MIME-Version: 1.0
+My name is Fiyinfoluwa and I am interested in applying for the 
+"Checkpointing of POSIX Message Queues" GSoC 2026 project with CRIU.
 
-On 2026-03-05, Askar Safin <safinaskar@gmail.com> wrote:
-> Alejandro Colomar <alx@kernel.org>:
-> > Is this the same as a "mount object file descriptor" as describer in
-> > fsopen(2)?  If so, we should use the same language, I think.
->=20
-> The term "mount object file descriptor" is probably confusing. In fact
-> fsmount simply creates detached mount and returns O_PATH fd, referring
-> to the root of the new detached mount. (Note: I'm talking about fsmount h=
-ere,
-> not fsopen.) This fd is similar to what open(O_PATH)
-> creates. So probably we should just replace this "mount object file
-> descriptor" in fsopen(2) with "O_PATH fd".
+I  already set up the development environment on my OS(Ubuntu 24.04), 
+built CRIU v4.2 from source on the criu-dev branch, and successfully 
+performed checkpoint/restore of a basic process.
 
-No. From the perspective of userspace these are different types of
-objects, calling them both O_PATH file descriptors is just more
-confusing.
+I have been studying the problem by reading the MSG_PEEK commit linked 
+on the ideas page, reading issue #2285, and experimenting with POSIX 
+message queues directly on my system using mq_open, mq_send and 
+mq_receive to understand the mechanism I would need to support.
 
-The fact that they are "just" an O_PATH to a root mount in an anonymous
-namespace with FMODE_NEED_UNMOUNT is an implementation detail, users
-reading the docs will be confused if we start referring to two objects
-with different semantics as "O_PATH file descriptors" (especially once
-you consider that O_PATH file descriptor semantics are also woefully
-under-specified).
+I have also reached out to Pavel a couple of days ago but wanted to 
+contact you as well since you are also listed as a mentor for this project.
 
-> This statmount patch refers to any fd inside mount in question. I. e. any
-> fd referring to any file inside the mount. This may include O_PATH descri=
-ptors
-> and, yes, descriptors returned by fsmount. So, current wording in this
-> statmount patch is correct.
+Before I start drafting my proposal I have a few questions:
 
-I agree.
+1. Is this project still available for GSoC 2026?
+2. Does the scope include both the kernel-side interface and the CRIU 
+userspace implementation, or primarily one of the two?
+3. Are there prior attempts or discussions beyond issue #2285 I should 
+study?
+4. Would you be open to reviewing a draft proposal before the March 31st 
+deadline?
 
---=20
-Aleksa Sarai
-https://www.cyphar.com/
+Thank you for your time.
 
---wa5c2ht5yrtn7n3a
-Content-Type: application/pgp-signature; name="signature.asc"
+Fiyinfoluwa
+GitHub: https://github.com/fiyinfoluwa001
 
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQS2TklVsp+j1GPyqQYol/rSt+lEbwUCaajn/xsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMSwyLDIACgkQKJf60rfpRG/7WgD/Uiyw8w5GNfwxrgEtKnFG
-Kskjkpgo0h2sYB1tS61fC3YBAJGIgAtgShqXyGNm7nRYZ2v54DT0I+05nkZUTiYp
-ak8H
-=mDTQ
------END PGP SIGNATURE-----
-
---wa5c2ht5yrtn7n3a--
