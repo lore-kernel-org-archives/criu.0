@@ -1,63 +1,66 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157D824728F
-	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 14:26:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.128.48
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BF53A7F4F
+	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 14:49:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.218.43
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1772720814; cv=none; b=jdjNlb0Oyo0Q5SlByAQGePjuKdX175sGmB7iSRqJDsv/GEl7+gsICivDA1XEziHrorQ8RSk8vg8g8izL56O+XeKEzGuBoCWK6jT/mJlqviyMRkfsmBY+tJ4Or5dmi1JUesuV8cWdWXfL0w6BLHLTO+tfehz/N0vI9g4cBrVI+Hw=
+	t=1772722186; cv=none; b=Wj5u8XBTy5pdinUZNR/z6f1MQm8cpcK++7oMDQuCTuDVwDiHFQ6iedWV7qt/+6T6XnEL/EvwBPMFfiFSdpvekWdJ85SrBXivNEpQxo9DuiR6rfa5eRGZdxdOAgWP0mLbffxz67Ao5uUqL1XV76nX/+3r49TSgriPtlQrsbbKzkQ=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1772720814; c=relaxed/simple;
-	bh=IlGCngYtkZ9l2Oe4XEUvmbY0XBDwTw/SbgnRZpG/Bew=;
-	h=Message-ID:Date:MIME-Version:To:Cc:From:Subject:Content-Type; b=BBEIdMJSWWPDofIcAF/vVycPTIMDQnZhziPpKdfzCTZVARKD1JPaxvWo3orh2AcKqJ0A6pa9J8qNY3ffFPJVRJmY0BSX1A+mScWF7iaKN7tKeN2Kdmydw/b2zPTSQ1LjSwdGIlhPQW+U3GQ1xekqeLaNYTR57pJUQ15EaA/ZnxE=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=jE1YF0GK; arc=none smtp.client-ip=209.85.128.48
+	s=arc-20240116; t=1772722186; c=relaxed/simple;
+	bh=2qpomqVIqBfcyY1PBf3FojclOIaMqtmQ6JnN19S3Sik=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=gK3DUnwCUcm6rN9veubQ7705zKavYBofwkW9v3OvBDNDuBYdmDDAG9PbrSwsVdXcfxpDH6H0HxxLdYdWDSOV7LELwaBNSX5zscRUBoD1uuFiwt7/O4BNoTjC0Pf/1maLItZWtLEM26NiL+AZK/wlnKtIlWos+2ylMSxiGNvzs9U=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=fCSGAYMo; arc=none smtp.client-ip=209.85.218.43
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="jE1YF0GK"
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4807068eacbso68094625e9.2
-        for <criu@lists.linux.dev>; Thu, 05 Mar 2026 06:26:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="fCSGAYMo"
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-b8fbb24a9a9so1346022666b.0
+        for <criu@lists.linux.dev>; Thu, 05 Mar 2026 06:49:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1772720811; x=1773325611; darn=lists.linux.dev;
-        h=content-transfer-encoding:subject:from:cc:to:content-language
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=42xzFN2p7qVpdAlPJqe9M4dokLnyMHGRhUifyOaeO0I=;
-        b=jE1YF0GKXCeiBf9JVgzRFPuRWcZHSENA5CZJ+qXaSY2lwwqQd52m9l5Tk4ZBERZLk0
-         r0VKCrVywBeSyKSiLY6i0CZZ5TjHvhV8Zpdfc0jEFQDn10Tf6XrTpNlJY3Sdk0c3SSZC
-         HbPkyZqttFqhBUwRosESPSawJke4t9Q8Qscf14lOf7veNIyIMUktVSVlV2/6KZAtRknh
-         KbZP3p68El0BhxUh2ngZSmYUu9leMS/O3OaletrRjXoVUK4wdWfCy2EUrZ4eQ/DDcYfo
-         DmWBNnFCba5mz38blT3eDk0/aLLbA47U+xeDu1pqgYJ6jGBO9bUlIpEs4McBydDxWpB6
-         aSPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1772720811; x=1773325611;
-        h=content-transfer-encoding:subject:from:cc:to:content-language
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+        d=gmail.com; s=20230601; t=1772722183; x=1773326983; darn=lists.linux.dev;
+        h=content-transfer-encoding:in-reply-to:from:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
          :from:to:cc:subject:date:message-id:reply-to;
-        bh=42xzFN2p7qVpdAlPJqe9M4dokLnyMHGRhUifyOaeO0I=;
-        b=aBehddIYivOlKd54wmFHsPPDvNptMOwQEQ7saFPj29uWRhVITdhHCCijMvvoWWADgF
-         7mhVF6x3rzdjtUgvHGDaktFBoYijM0fKZ35e0FKYRwoSnrBC+7V7GQzLT79GX2sI8C8e
-         DEYDioXcl79iNE8d6rxAtIEKwc5wS6P7WL2STzi5KqHIWE8LYqOauOvbySj54pwDjG9I
-         GlR7OY5Nm4tAUiN+8Lt1fRyqebYOlegEKC/1aNibusrzQ7IGIX1OhTX2F6Lz/GKjGK6j
-         i0SG0gMnUFTp+USK7jjQ36jOI3F0dg6pHn1233nJJZUvMbetLSt/kU+aVXeqlA7GkIvr
-         tYWA==
-X-Gm-Message-State: AOJu0YwBmPWH4U6Fb86CgL3868+r+Ng7yibSvrC3soFhDVREp6YJOMqH
-	wBE32xZWVGTuMJ1GTPw83D/sxClXLXeKUzU49rbOGtP3ef41B3pq9kRh
-X-Gm-Gg: ATEYQzwmv1PXjwslNo++36uEFhs5BHT9Oek7rA9iUq/WyvktyF+jB84OYYpO+f0f36N
-	lUm62J3k4qZz7AQEm2BQdE2nwyYnlsFAgH7p4xEF33yukr+HjD093dAE2vT8T0t/urcdQUWwNp+
-	9YOHHaMNFt0JNxigwpIMhB58d33tc0bhmWBorfOzfCjFYatMpkXcKaucmtyxzRbZpb/EoW6GmLf
-	zDmSoPaFiLMhbJ4L1obNj94cqsqcUfwNAxZaOCDeDS6FPyOrTdRVFva9V5T9429hctmbw+AppXD
-	EYWv2hSDwsjJeYVfKE+HA5JymshU9FRAhlU3Q8ILks8LFfSlcecSOFcknIXb2pQZd2MsDiqYg+R
-	8Y9FJAsEICztTlSuERYZsxK9pkL5lwltrIOxAxIyqrXmfRLA7xsCb3pd04lygSS8aMJix5RzQIi
-	R4J+kWJ44UbRkkazGnKCKePUhkxdNcl1a0lK848831nqMqWVJbC1ftxrkELoDW9uQP9qCBYnY2
-X-Received: by 2002:a05:600c:c166:b0:483:7783:5382 with SMTP id 5b1f17b1804b1-485198a8c3cmr95821565e9.27.1772720811165;
-        Thu, 05 Mar 2026 06:26:51 -0800 (PST)
+        bh=l5UxWIY2uVhVclXk6aUhbc5h9yGnWC9rNnqGHiNwySI=;
+        b=fCSGAYMoSbM7PTgeLlqSzgJMjWWlCRHfNL/Jxj3lLMYD5XGDX+4siS8C3zFuT6+ZmV
+         zTzi0g4jIynUpvPGvyJKp69ICNk5rY1Kpgh+ALGMG7SPOuLHmcLS6UrEvyvtUU00Mjht
+         3ieZ2DrTcgsQ/8FKV3+o2o/na1O+7AAEAB5maJAFRhI/ArMJWpvD0AQNGca+AEM/esUH
+         sfBYD819CWKiZKVqcYKz8hJ6sku3Wwd9R1fwAn2yx3vTKVJDxnUjRwuc5tEFpuKdGD0J
+         Rty/tETIb1io3GcRXTOMafSD9dFYqTERYWEb9IIh5RUvZs776aUFfK9UufwXQekkVM95
+         9e5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772722183; x=1773326983;
+        h=content-transfer-encoding:in-reply-to:from:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=l5UxWIY2uVhVclXk6aUhbc5h9yGnWC9rNnqGHiNwySI=;
+        b=XbUKFNOSnpxbpA8ISfjRFMISIs4kxROxqhyDovNHqDoUVKzwlbgIzaCuIxY/qXVqye
+         kTDQ8TeWlslWmRPRxCAH/VM6v4ew/K8Intk0Bhhc0m6BW8/OQVgHlBeeWQkNau2w4LBM
+         Ls3Cn3yBKD4l/R4ZdqlBDn7GKgZapwnfxKLr9p8skDCo4kVnLIuP6kw9FyjfpPX9nEu0
+         5dDkcgZuJpx8voJTFFFbjNVJncZ3MRkjlLAkTvrJSHsttDIJwJzKWZsWKasanmcDRZD1
+         t/sXPTqDlJt8cdeZYkOGnT9qN0pLRXeyA7OS7u1BFm1VVZJAb7Upp3IX534chsMW3/Dc
+         zOnQ==
+X-Forwarded-Encrypted: i=1; AJvYcCVXa4o68DQemEN0sYhnmSroL5HKgLblp2NFFYrSIn+SsgcThznZ2rgm1RespapkrN6lN+3B@lists.linux.dev
+X-Gm-Message-State: AOJu0YybL6urOme7DtDbkRDcAMX47d8q6KXd3GVxPmFRQ5QPKDzmQ1GN
+	nHErl6bCrWlQ3stHhI+GTqDwxTpapBzj3N8/SQPC7sQn6HOtNnc4VTMI
+X-Gm-Gg: ATEYQzzc5RFhnvu7D1qKCmcODcOvQqcLOopJoSjN1goapKYkxibN4ZK/4AHkMwJxRH2
+	UEgDXcIhsY10RmXLzzp1gjHq+YR2hKMLlVkHfuf2xQJOCU+mWjoZuo0eg2y9psaT/ZHEa0Du8XC
+	0LRC9IhBBZo2YxV/SGfLGLg0EL+JqyOPOlUrvVplL+4ULfR18gC87E5Nrzcigt4XKfYKwLvSOY8
+	15Fnm19D//fJN9/rl6xcTP+zXaD7CWkf03RQXYC/28FIKInNfxf2wjvBMLx6DXrYHeN3wDqNfoJ
+	A86m1YAAefvGD5ZQ1ZxJSRHFGXwfLIOFqAN26RQZyXrxFgqOU0N5znlkFbCxTZE3AvSgs0GY+Zp
+	lRuPPzH3G64NRIJSPbWWCJoPWYvo+a3tloYTZkpcqjoRSk1MLX1aIXm3/fbfM+0tRvggA+DanG0
+	DhqoX4H6DQ7GLxTs5gANS7t4VvNpVl08A/BocRogQNXQ8NdJojiabu5uD/E/d/5gztX1jdG+qr
+X-Received: by 2002:a17:906:704f:b0:b94:1555:f077 with SMTP id a640c23a62f3a-b9415560850mr83195866b.23.1772722182900;
+        Thu, 05 Mar 2026 06:49:42 -0800 (PST)
 Received: from [192.168.1.199] ([197.211.52.77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4851fad2812sm72302035e9.1.2026.03.05.06.26.49
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-65fabd36219sm6594452a12.3.2026.03.05.06.49.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 05 Mar 2026 06:26:50 -0800 (PST)
-Message-ID: <47d09438-b732-4bce-ad8b-4069e26ba933@gmail.com>
-Date: Thu, 5 Mar 2026 15:26:48 +0100
+        Thu, 05 Mar 2026 06:49:42 -0800 (PST)
+Message-ID: <ad2db1e2-1bb5-45ff-90f2-1b1e7ad92297@gmail.com>
+Date: Thu, 5 Mar 2026 15:49:33 +0100
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -65,43 +68,107 @@ List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
+Subject: Re: GSoC 2026: Interest in Checkpointing of POSIX Message Queues
+To: Radostin Stoyanov <rstoyanov@fedoraproject.org>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, criu@lists.linux.dev
+References: <CAKko492rpu16aFs7EUABR_HyK8sEV60MRE05jG98pSETH4_Scw@mail.gmail.com>
+ <CAK5NjLuRv=XFQV6FfP7kgByc00r-Xv5Xhgwn2mhAXoL5NyEXEA@mail.gmail.com>
 Content-Language: en-US
-To: avagin@gmail.com
-Cc: criu@lists.linux.dev
 From: Ojo Boluwatife Fiyinfoluwa <boluwatifehonour@gmail.com>
-Subject: My Interest In Optimize COW Memory Project (GSoC 2026)
+In-Reply-To: <CAK5NjLuRv=XFQV6FfP7kgByc00r-Xv5Xhgwn2mhAXoL5NyEXEA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Andrei 👋,
 
-My name is Fiyinfoluwa and I am interested in applying for the "Optimize 
-COW Memory Dumping" GSoC 2026 project with CRIU.
+Hi Radostin,
 
-I have already set up the development environment on Ubuntu 24.04, built 
-CRIU v4.2 from source on the criu-dev branch, and successfully performed 
-checkpoint/restore of a basic process.
+Thank you so much for your response and for confirming the availability 
+of the project!
 
-As the ideas page recommended, I have started studying the two 
-referenced code locations in criu/mem.c — the COW VMA preparation at 
-line 878 and the private VMA content restore at line 1219 — to 
-understand how CRIU currently handles COW memory during dump and restore.
+I will make sure to CC both you and Pavel in all future communications.
 
-I have a background in C and Linux systems programming which I believe 
-is relevant to this project given the memory management internals involved.
+I will start looking at August Fu's patches at 
+https://github.com/yuntongf/criu/pull/1 to understand the work that has 
+been done and what gaps remain.
 
-Before I start drafting my proposal I have a few questions:
+Regarding the scope, I understand that the goal is to implement both the 
+kernel side  interface for undestructive message peeking and the CRIU 
+userspace implementation that uses it, with working tests demonstrating 
+correctness before submitting the kernel patches upstream. I will 
+structure my proposal around this two-phase approach.
 
-1. Is this project still available for GSoC 2026?
-2. When you say the project aims to avoid dumping duplicate COW pages, 
-is the approach to detect shared pages at dump time using something like 
-/proc/kpageflags, or is there a different mechanism you have in mind?
-3. Are there existing discussions or prior attempts I should study 
-before proposing an approach?
-4. Would you be open to reviewing a draft proposal before the March 31st 
-deadline?
+I will share a draft proposal with you both before the deadline.
+For now I have just one more question before I take a deeper dive into 
+August Fu's patches.
 
-Thank you for your time.
+1. For the kernel patch specifically, should I target the mqueue virtual 
+filesystem in ipc/mqueue.c, and is the approach similar to the MSG_PEEK 
+implementation for Unix sockets?
 
-Fiyinfoluwa
-GitHub: https://github.com/fiyinfoluwa001
+Thank you again.
+
+
+
+On 3/5/26 15:28, Radostin Stoyanov wrote:
+> Hi Boluwatife,
+> 
+> Thank you for reaching out!
+> 
+> On Thu, 5 Mar 2026 at 13:15, Boluwatife Honour 
+> <boluwatifehonour@gmail.com <mailto:boluwatifehonour@gmail.com>> wrote:
+> 
+>     Hello Radostin👋,
+> 
+>     My name is Boluwatife and I am interested in applying for
+>     the "Checkpointing of POSIX Message Queues" GSoC 2026
+>     project with CRIU.
+> 
+>     I  already set up the development environment onmy OS
+>     (Ubuntu 24.04), built CRIU v4.2 from source on the criu-dev
+>     branch, and successfully performed checkpoint/restore of
+>     a basic process.
+> 
+>     I have been studying the problem by reading the MSG_PEEK
+>     commit linked on the ideas page, reading issue #2285, and
+>     experimenting with POSIX message queues directly on my
+>     system using mq_open, mq_send and mq_receive to understand
+>     the mechanism I would need to support.
+> 
+> It sounds like you are doing the right thing.
+> 
+>     I have also reached out to Pavel a couple of days ago but
+>     wanted to contact you as well since you are also listed
+>     as a mentor for this project.
+> 
+> It would be good to CC both Pavel and myself so that we are both aware 
+> of the discussions :)
+> 
+>     Before I start drafting my proposal I have a few questions:
+> 
+>     1. Is this project still available for GSoC 2026?
+> 
+> Yes, I would be happy to help with the application for GSoC.
+> 
+>     2. Does the scope include both the kernel-side interface
+>         and the CRIU userspace implementation, or primarily
+>         one of the two?
+> 
+> Ideally, we would demonstrate that the proposed changes work before we 
+> ask the kernel community to merge them.
+> 
+>     3. Are there prior attempts or discussions beyond
+>         issue #2285 I should study?
+> 
+> August Fu created a few patches last year (https://github.com/yuntongf/ 
+> criu/pull/1 <https://github.com/yuntongf/criu/pull/1>) but they haven't 
+> been reviewed.
+> 
+>     4. Would you be open to reviewing a draft proposal
+>         before the March 31st deadline?
+> 
+> Yes, please share a draft of your proposal and we can review it.
+> 
+> Best wishes,
+> Radostin
+> 
+
