@@ -1,174 +1,274 @@
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BF53A7F4F
-	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 14:49:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.218.43
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AF739769B;
+	Thu,  5 Mar 2026 17:19:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1772722186; cv=none; b=Wj5u8XBTy5pdinUZNR/z6f1MQm8cpcK++7oMDQuCTuDVwDiHFQ6iedWV7qt/+6T6XnEL/EvwBPMFfiFSdpvekWdJ85SrBXivNEpQxo9DuiR6rfa5eRGZdxdOAgWP0mLbffxz67Ao5uUqL1XV76nX/+3r49TSgriPtlQrsbbKzkQ=
+	t=1772731175; cv=none; b=SZEyVm49BJey1cBCq6QaR4IT1ApyWbddmWnVppqi6iSS1AtDXPSog80RsSGCh/vitz51BMMX71B6x/pvg8OuNSRSXOkdkfaCbPXd6SsUPS87TAIsdQ/yAQGvLtnD07pFvy8LPZNnRoyHip1aTHOeV8tMZatuu4nveZf5pVjpeuw=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1772722186; c=relaxed/simple;
-	bh=2qpomqVIqBfcyY1PBf3FojclOIaMqtmQ6JnN19S3Sik=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=gK3DUnwCUcm6rN9veubQ7705zKavYBofwkW9v3OvBDNDuBYdmDDAG9PbrSwsVdXcfxpDH6H0HxxLdYdWDSOV7LELwaBNSX5zscRUBoD1uuFiwt7/O4BNoTjC0Pf/1maLItZWtLEM26NiL+AZK/wlnKtIlWos+2ylMSxiGNvzs9U=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=fCSGAYMo; arc=none smtp.client-ip=209.85.218.43
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	s=arc-20240116; t=1772731175; c=relaxed/simple;
+	bh=QD5OstprROHSWR/5uH9My4mKmUof+FJpJGsy9xLKTfA=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=AduaEhMHDF5qN/ZnWUss8jwAbS+LZ6NVipO+J/GUsNvBFo/ZrHhYUoOKG0dBFHmBZEPWpKwAPADiU0dxqZPiC1OWDP7u+2Y2ipaviEsgUjot0F3MZtXFAysWkBRMajt+q0icR7txacYy2iwOShttsLQopahBneGTGO11pbaK6mo=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=BsCdABbQ; arc=none smtp.client-ip=10.30.226.201
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="fCSGAYMo"
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-b8fbb24a9a9so1346022666b.0
-        for <criu@lists.linux.dev>; Thu, 05 Mar 2026 06:49:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1772722183; x=1773326983; darn=lists.linux.dev;
-        h=content-transfer-encoding:in-reply-to:from:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=l5UxWIY2uVhVclXk6aUhbc5h9yGnWC9rNnqGHiNwySI=;
-        b=fCSGAYMoSbM7PTgeLlqSzgJMjWWlCRHfNL/Jxj3lLMYD5XGDX+4siS8C3zFuT6+ZmV
-         zTzi0g4jIynUpvPGvyJKp69ICNk5rY1Kpgh+ALGMG7SPOuLHmcLS6UrEvyvtUU00Mjht
-         3ieZ2DrTcgsQ/8FKV3+o2o/na1O+7AAEAB5maJAFRhI/ArMJWpvD0AQNGca+AEM/esUH
-         sfBYD819CWKiZKVqcYKz8hJ6sku3Wwd9R1fwAn2yx3vTKVJDxnUjRwuc5tEFpuKdGD0J
-         Rty/tETIb1io3GcRXTOMafSD9dFYqTERYWEb9IIh5RUvZs776aUFfK9UufwXQekkVM95
-         9e5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1772722183; x=1773326983;
-        h=content-transfer-encoding:in-reply-to:from:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to;
-        bh=l5UxWIY2uVhVclXk6aUhbc5h9yGnWC9rNnqGHiNwySI=;
-        b=XbUKFNOSnpxbpA8ISfjRFMISIs4kxROxqhyDovNHqDoUVKzwlbgIzaCuIxY/qXVqye
-         kTDQ8TeWlslWmRPRxCAH/VM6v4ew/K8Intk0Bhhc0m6BW8/OQVgHlBeeWQkNau2w4LBM
-         Ls3Cn3yBKD4l/R4ZdqlBDn7GKgZapwnfxKLr9p8skDCo4kVnLIuP6kw9FyjfpPX9nEu0
-         5dDkcgZuJpx8voJTFFFbjNVJncZ3MRkjlLAkTvrJSHsttDIJwJzKWZsWKasanmcDRZD1
-         t/sXPTqDlJt8cdeZYkOGnT9qN0pLRXeyA7OS7u1BFm1VVZJAb7Upp3IX534chsMW3/Dc
-         zOnQ==
-X-Forwarded-Encrypted: i=1; AJvYcCVXa4o68DQemEN0sYhnmSroL5HKgLblp2NFFYrSIn+SsgcThznZ2rgm1RespapkrN6lN+3B@lists.linux.dev
-X-Gm-Message-State: AOJu0YybL6urOme7DtDbkRDcAMX47d8q6KXd3GVxPmFRQ5QPKDzmQ1GN
-	nHErl6bCrWlQ3stHhI+GTqDwxTpapBzj3N8/SQPC7sQn6HOtNnc4VTMI
-X-Gm-Gg: ATEYQzzc5RFhnvu7D1qKCmcODcOvQqcLOopJoSjN1goapKYkxibN4ZK/4AHkMwJxRH2
-	UEgDXcIhsY10RmXLzzp1gjHq+YR2hKMLlVkHfuf2xQJOCU+mWjoZuo0eg2y9psaT/ZHEa0Du8XC
-	0LRC9IhBBZo2YxV/SGfLGLg0EL+JqyOPOlUrvVplL+4ULfR18gC87E5Nrzcigt4XKfYKwLvSOY8
-	15Fnm19D//fJN9/rl6xcTP+zXaD7CWkf03RQXYC/28FIKInNfxf2wjvBMLx6DXrYHeN3wDqNfoJ
-	A86m1YAAefvGD5ZQ1ZxJSRHFGXwfLIOFqAN26RQZyXrxFgqOU0N5znlkFbCxTZE3AvSgs0GY+Zp
-	lRuPPzH3G64NRIJSPbWWCJoPWYvo+a3tloYTZkpcqjoRSk1MLX1aIXm3/fbfM+0tRvggA+DanG0
-	DhqoX4H6DQ7GLxTs5gANS7t4VvNpVl08A/BocRogQNXQ8NdJojiabu5uD/E/d/5gztX1jdG+qr
-X-Received: by 2002:a17:906:704f:b0:b94:1555:f077 with SMTP id a640c23a62f3a-b9415560850mr83195866b.23.1772722182900;
-        Thu, 05 Mar 2026 06:49:42 -0800 (PST)
-Received: from [192.168.1.199] ([197.211.52.77])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-65fabd36219sm6594452a12.3.2026.03.05.06.49.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 05 Mar 2026 06:49:42 -0800 (PST)
-Message-ID: <ad2db1e2-1bb5-45ff-90f2-1b1e7ad92297@gmail.com>
-Date: Thu, 5 Mar 2026 15:49:33 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="BsCdABbQ"
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969D8C19425;
+	Thu,  5 Mar 2026 17:19:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
+	s=k20201202; t=1772731175;
+	bh=QD5OstprROHSWR/5uH9My4mKmUof+FJpJGsy9xLKTfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BsCdABbQ8nXxYM+z8+qwzatjDLLKfXw9Kw8repzqbic399QUkRE/dMGyea/CPX1Qm
+	 5otWYjXcWI1H9W2XKS+V/7RjkNJUk+rJra4i+4V8Z37HnRL7IHvdWzashc1mv4MCq7
+	 WnwmyVP8fx7Y/EXyeq6D5xfljm0ynoLy7Cn4PFFQMmgN2u/hPLgXOBmLibtr2E24KI
+	 ktxtd08+myUSq1DWpPn+Eo8c/A2/9gH805uAK7Uzq0hec1IHDDaJUf0MNmpl333Poe
+	 PCu7QMHM7EJr+8rxfwvsLG1BcRGIOUmjiOxKjVlxzWF0CJKU71l4Mj328++5S+uZcN
+	 AvyWbOZ4iL4Qw==
+Date: Thu, 5 Mar 2026 18:19:30 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: Bhavik Sachdev <b.sachdev1904@gmail.com>, g.branden.robinson@gmail.com
+Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
+	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
+	miklos@szeredi.hu, ptikhomirov@virtuozzo.com, Aleksa Sarai <cyphar@cyphar.com>, 
+	Askar Safin <safinaskar@gmail.com>
+Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
+Message-ID: <aam6Yn6ZJhM9PQup@devuan>
+References: <aZzuI5pPe19gFvPf@devuan>
+ <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
+ <aahG1Mb0oRBEG6sy@devuan>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: GSoC 2026: Interest in Checkpointing of POSIX Message Queues
-To: Radostin Stoyanov <rstoyanov@fedoraproject.org>
-Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, criu@lists.linux.dev
-References: <CAKko492rpu16aFs7EUABR_HyK8sEV60MRE05jG98pSETH4_Scw@mail.gmail.com>
- <CAK5NjLuRv=XFQV6FfP7kgByc00r-Xv5Xhgwn2mhAXoL5NyEXEA@mail.gmail.com>
-Content-Language: en-US
-From: Ojo Boluwatife Fiyinfoluwa <boluwatifehonour@gmail.com>
-In-Reply-To: <CAK5NjLuRv=XFQV6FfP7kgByc00r-Xv5Xhgwn2mhAXoL5NyEXEA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xmp6ygvlox3yiyta"
+Content-Disposition: inline
+In-Reply-To: <aahG1Mb0oRBEG6sy@devuan>
 
 
-Hi Radostin,
+--xmp6ygvlox3yiyta
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: Bhavik Sachdev <b.sachdev1904@gmail.com>, g.branden.robinson@gmail.com
+Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
+	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
+	miklos@szeredi.hu, ptikhomirov@virtuozzo.com, Aleksa Sarai <cyphar@cyphar.com>, 
+	Askar Safin <safinaskar@gmail.com>
+Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
+Message-ID: <aam6Yn6ZJhM9PQup@devuan>
+References: <aZzuI5pPe19gFvPf@devuan>
+ <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
+ <aahG1Mb0oRBEG6sy@devuan>
+MIME-Version: 1.0
+In-Reply-To: <aahG1Mb0oRBEG6sy@devuan>
 
-Thank you so much for your response and for confirming the availability 
-of the project!
+Hi,
 
-I will make sure to CC both you and Pavel in all future communications.
+On 2026-03-04T15:58:21+0100, Alejandro Colomar wrote:
+> Hi Bhavik,
+>=20
+> Sorry for the delay; I had an issue with my mail provider.  It's now
+> resolved.
+>=20
+> On 2026-02-26T08:40:16+0530, Bhavik Sachdev wrote:
+> > STATMOUNT_BY_FD introduces the ability to get information about a mount
+> > using a fd on the mount. This functionality is currently in linux-next
+> > [1].
+> >=20
+> > Link [1]:
+> > <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/co=
+mmit/?h=3Dnext-20260126&id=3Dd5bc4e31f2a3f301b4214858bec834c67bb2be5c>
+> >=20
+> > Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
+> > Message-ID: <57c96336ccfbdc05f60b7875c315a8c1dd0d14b8.1771870334.git.b.=
+sachdev1904@gmail.com>
+> > Message-ID: <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.=
+sachdev1904@gmail.com>
 
-I will start looking at August Fu's patches at 
-https://github.com/yuntongf/criu/pull/1 to understand the work that has 
-been done and what gaps remain.
+I've applied the patch.  I've amended the few formatting issues I
+reported below.  Since the only important issue was the wording one, and
+Askar confirmed it's good, I took the patch.
 
-Regarding the scope, I understand that the goal is to implement both the 
-kernel side  interface for undestructive message peeking and the CRIU 
-userspace implementation that uses it, with working tests demonstrating 
-correctness before submitting the kernel patches upstream. I will 
-structure my proposal around this two-phase approach.
+BTW, Branden, I'm getting a diagnostic from groff:
 
-I will share a draft proposal with you both before the deadline.
-For now I have just one more question before I take a deeper dive into 
-August Fu's patches.
+	TROFF		.tmp/man/man2/statmount.2.pdf.set
+	! (troff -mandoc -Tpdf -wbreak -rS12 -rU0  <.tmp/man/man2/statmount.2.pdf.=
+troff 2>&1 >.tmp/man/man2/statmount.2.pdf.set) \
+	| grep ^ >&2
+	.tmp/man/man2/statmount.2:155: warning: table row does not fit on page 2
 
-1. For the kernel patch specifically, should I target the mqueue virtual 
-filesystem in ipc/mqueue.c, and is the approach similar to the MSG_PEEK 
-implementation for Unix sockets?
-
-Thank you again.
+But the PDF looks good to me.  Would you mind looking at that page and
+telling me what you'd do with that diagnostic, and whether I should care
+about it?
 
 
+Have a lovely day!
+Alex
 
-On 3/5/26 15:28, Radostin Stoyanov wrote:
-> Hi Boluwatife,
-> 
-> Thank you for reaching out!
-> 
-> On Thu, 5 Mar 2026 at 13:15, Boluwatife Honour 
-> <boluwatifehonour@gmail.com <mailto:boluwatifehonour@gmail.com>> wrote:
-> 
->     Hello Radostin👋,
-> 
->     My name is Boluwatife and I am interested in applying for
->     the "Checkpointing of POSIX Message Queues" GSoC 2026
->     project with CRIU.
-> 
->     I  already set up the development environment onmy OS
->     (Ubuntu 24.04), built CRIU v4.2 from source on the criu-dev
->     branch, and successfully performed checkpoint/restore of
->     a basic process.
-> 
->     I have been studying the problem by reading the MSG_PEEK
->     commit linked on the ideas page, reading issue #2285, and
->     experimenting with POSIX message queues directly on my
->     system using mq_open, mq_send and mq_receive to understand
->     the mechanism I would need to support.
-> 
-> It sounds like you are doing the right thing.
-> 
->     I have also reached out to Pavel a couple of days ago but
->     wanted to contact you as well since you are also listed
->     as a mentor for this project.
-> 
-> It would be good to CC both Pavel and myself so that we are both aware 
-> of the discussions :)
-> 
->     Before I start drafting my proposal I have a few questions:
-> 
->     1. Is this project still available for GSoC 2026?
-> 
-> Yes, I would be happy to help with the application for GSoC.
-> 
->     2. Does the scope include both the kernel-side interface
->         and the CRIU userspace implementation, or primarily
->         one of the two?
-> 
-> Ideally, we would demonstrate that the proposed changes work before we 
-> ask the kernel community to merge them.
-> 
->     3. Are there prior attempts or discussions beyond
->         issue #2285 I should study?
-> 
-> August Fu created a few patches last year (https://github.com/yuntongf/ 
-> criu/pull/1 <https://github.com/yuntongf/criu/pull/1>) but they haven't 
-> been reviewed.
-> 
->     4. Would you be open to reviewing a draft proposal
->         before the March 31st deadline?
-> 
-> Yes, please share a draft of your proposal and we can review it.
-> 
-> Best wishes,
-> Radostin
-> 
+> > ---
+> > Hey Alex!
+> >=20
+> > > Also, should we say the same as elsewhere?:
+> > >	"It is an ORed combination of the following constants"
+> > > and then a list which contains only STATMOUNT_BY_FD?
+> >=20
+> > I am not really sure that statmount flags will be a ORed combination in
+> > the future i.e (STATMOUNT_BY_FD | STATMOUNT_NEW_FLAG) would be something
+> > that is valid.
+> >=20
+> > I think for now, it is better we don't do that.
+> >=20
+> > Thanks,
+> > Bhavik
+> >=20
+> >  man/man2/statmount.2 | 40 ++++++++++++++++++++++++++++++++++++++--
+> >  1 file changed, 38 insertions(+), 2 deletions(-)
+> >=20
+> > diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
+> > index 5ac96796c..1556342de 100644
+> > --- a/man/man2/statmount.2
+> > +++ b/man/man2/statmount.2
+> > @@ -24,7 +24,10 @@ .SH SYNOPSIS
+> >  .EX
+> >  .B struct mnt_id_req {
+> >  .BR "    __u32  size;" "        /* sizeof(struct mnt_id_req) */"
+> > -.BR "    __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mnt_id in=
+ */"
+> > +.BR "    union {"
+> > +.BR "           __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mn=
+t_id in */"
+> > +.BR "           __u32  mnt_fd;" "      /* fd on the mount being querie=
+d */"
+> > +.BR "    };"
+> >  .BR "    __u64  mnt_id;" "      /* The mnt_id being queried */"
+> >  .BR "    __u64  param;" "       /* ORed combination of the STATMOUNT_ =
+constants */"
+> >  .BR "    __u32  mnt_ns_id;" "   /* The id of mnt_ns to query the mnt_i=
+d in */"
+> > @@ -89,7 +92,8 @@ .SH DESCRIPTION
+> >  .I bufsize
+> >  with the fields filled in as described below.
+> >  .I flags
+> > -must be 0.
+> > +must either be 0 or
+> > +.BR STATMOUNT_BY_FD .
+> >  .P
+> >  (Note that reserved space and padding is omitted.)
+> >  .SS The mnt_id_req structure
+> > @@ -110,6 +114,27 @@ .SS The mnt_id_req structure
+> >  .I req.mnt_id
+> >  (since Linux 6.18).
+> >  .P
+> > +.I req.mnt_fd
+> > +is a file descriptor on a mount.
+>=20
+> Is this the same as a "mount object file descriptor" as describer in
+> fsopen(2)?  If so, we should use the same language, I think.
+>=20
+> CC +=3D Aleksa, Askar
+>=20
+> > +If
+> > +.B STATMOUNT_BY_FD
+> > +flag is specified,
+> > +.I req.mnt_id
+> > +and
+> > +.I req.mnt_ns_id
+> > +are zeroed, the function will return information about the mount the f=
+d is on
+>=20
+> We always spell "file descriptor", not fd.
+>=20
+> Aleksa, Askar, would you mind reviewing this patch?  You may have
+> comments on some specific terms used here, as they might relate to
+> fsopen(2).
+>=20
+> > +(Since Linux 7.0).
+>=20
+> s/Since/since/
+>=20
+> > +.P
+> > +The fd can also be on a mount that has been lazily unmounted (see
+> > +.BR umount2 (2)
+> > +with
+> > +.BR MNT_DETACH ).
+> > +In this case,
+> > +.BR STATMOUNT_MNT_POINT
+>=20
+> s/BR/B/
+>=20
+> BR is for alternating bold and roman.
+>=20
+>=20
+> Other than the questios/doubts about mounts and file descriptors, and
+> these minor formatting/source issues (which I would have amended
+> otherwise), the patch looks good to me.
+>=20
+>=20
+> Have a lovely day!
+> Alex
+>=20
+> > +and
+> > +.BR STATMOUNT_MNT_NS_ID
+> > +will be unset, since an unmounted mount is no longer a part of the fil=
+esystem.
+> > +.P
+> >  .I req.mnt_id
+> >  can be obtained from either
+> >  .BR statx (2)
+> > @@ -392,6 +417,17 @@ .SH ERRORS
+> >  .I req.mnt_ns_fd
+> >  were set.
+> >  .TP
+> > +.B EINVAL
+> > +.I req.mnt_id
+> > +or
+> > +.I req.mnt_ns_id
+> > +was specified alongside
+> > +.IR req.mnt_fd .
+> > +.TP
+> > +.B EBADF
+> > +.I req.mnt_fd
+> > +is an invalid file descriptor.
+> > +.TP
+> >  .B E2BIG
+> >  .I req
+> >  is too large.
+> > --=20
+> > 2.53.0
+> >=20
+>=20
+> --=20
+> <https://www.alejandro-colomar.es>
 
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--xmp6ygvlox3yiyta
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmmpuyEACgkQ64mZXMKQ
+wqkKSw/+PNpYmopfdzqIv88RAn6j7eD1nHMkrcVMYlVX9pDKVhRtcmarHV08X0mi
+m4Qkeuzz/Zx1IVpqPKI8DRAOpbCIz+g4K9uR702yHAPVl24HVgoDWBxYhWyS/cO+
+OdATzfjy2hDg3Qzncd2HPv+scNktREFcX2OJtK5MNnDypUsiq6Owrmsow5Cpv6YA
+eyxeOvQqwhzKSId8qfyHsQRY0p6s9Ub/wRJd6j0ZSiVKDe20zpImbhzFIt+LCw71
+kWRNT7tp2dyH6sHCvdtFBgw8AfQYe8Z2eff7z/BD3bYhFUEvFEXtAOmb98RNkSAy
+eixeeenpom/mDBD2+qnGk3uhukrFOTxbs2+2sIsKdOoAv8FKXaW6hGrrS4BnQ0lx
++BGkZu1JsawbWpyrvgKdVfx3ESXK0QAh6TldEDUsDclthP7JtNqUcNvp0TNti8jW
+VzY+Dsu3xZUZx9QHSUrwQZhlmMBNyXgOfCLIet7IGPKr3LW58eK8r8xv5hEOo2X3
+1lBziX0l5wc/qtIrW7uVQR7cMCzgGlWKqTuB52kwqda/R2aMnJ/8gaKWFHDH9Mcj
+aN5OoJWu2myrm8M8KR+c4KNXuDL9lRRLdVwL7uz2BQQhqVb1vo2VP2HKAqMJTQtx
+JO4inlRQnacU6dEhFZtKHNNfIIHjMCD18S/xNyhDph8KYP36yFw=
+=PPbY
+-----END PGP SIGNATURE-----
+
+--xmp6ygvlox3yiyta--
