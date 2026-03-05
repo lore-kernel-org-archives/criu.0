@@ -1,243 +1,112 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6053B4E80;
-	Wed,  4 Mar 2026 14:58:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E591A262A
+	for <criu@lists.linux.dev>; Thu,  5 Mar 2026 00:15:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.128.44
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1772636301; cv=none; b=JwQlWa7K/qgmcdUZP1H3nMuJqbYWprJzyCQ9+is8qYsCN51KzZbhFXyOF0GBSsK7tX+qZUk4mX1vPXY7rNpVtEXkE12ZimXyxOpgphRs32BTRRA7bYMAallQTOADM/+HxdCa6NaUktAdUEw/WlOVVEq+9M6OarRHQ6hAnOianKI=
+	t=1772669736; cv=none; b=E79jV+i1T/G6Iouc52VnYSp1760BM9DfInhwrKQpSDbq+KEQF0w6BhXGfuBxzjPKwiiO1UwzuzXC7tARwqTaQj/oMP1/QBAPgqYckxxhXsI5A96hmqtnE7YOaVRccOtmLiOU6vKrQrGJZTHGJ3b+1oZl/6AY/whVWqKnhgdEMg4=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1772636301; c=relaxed/simple;
-	bh=U1ITfq0SBMFcy3m2IaeP6UPwJkKtlAXrguGfXyL/sVA=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=tjbw+NEPsHjoYDSEFY71FJCeye6Io1gtesU3w6ZIdzBAgOCy8NbL1FEdQdL6yn4YbcNOXGdmbwhJM6Yx/09c3abahb4qtq1UXULhCiQTII8LIB7V7ZGTncAW/6n9IXbgsin0/6Q2jx46F6zdrT6kqJo5YMRv3KvesFrTsSpwDJQ=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=dmo55lTO; arc=none smtp.client-ip=10.30.226.201
+	s=arc-20240116; t=1772669736; c=relaxed/simple;
+	bh=oD1ZD/6HP/nXTFl57YIkdx3LbG5nu9lngbzxRBW0wa4=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=kqe8OSnXkfDmdtEUBESKBS89Mnn+shT1+3RldvtIvZtjAf50dUb2jBKGESX6UAUWguoxCg7FPZMn07M8t/Swy2+Vxx3ZpP005fmW6Neyd2fMxy923SiLpTTRjsp3g653WAd8UgbqTptyrwazahlml+Cc3uvprevn1kQ+AIuIo9g=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=DxAfJwHQ; arc=none smtp.client-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="dmo55lTO"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D123C4CEF7;
-	Wed,  4 Mar 2026 14:58:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1772636300;
-	bh=U1ITfq0SBMFcy3m2IaeP6UPwJkKtlAXrguGfXyL/sVA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=dmo55lTOFGYNFSiGADxvDBkyT2CfmC7zBFOlzrIarxnAVeW2Cj5j1RhQEHhZazByJ
-	 Q0EMkUw2YYYbyocTxlBF7tfujgOTJX/AVWLijR0n+RH5r1r0uzTHhozO1dOHxL3zMR
-	 iOxLx0vB9wkq6Pn4Srv1UFoWzt80lHf+ba4Vd4VLx49ZtQGzSPleLC1HPykU4ia38f
-	 eWKBEK/53ZuWDlUy4kaonQ352HPPVjjt2Cw1wUA2UqSHV3EFhExSjS+GD2Jj/+vvxx
-	 2HXmD1AUROdYLUcTz1HIGwzgu/IW6BtZNIh2Nf5A///6ZzvilAnes30PJQUk3cAaeL
-	 mq0xT4ZMOGCmg==
-Date: Wed, 4 Mar 2026 15:58:16 +0100
-From: Alejandro Colomar <alx@kernel.org>
-To: Bhavik Sachdev <b.sachdev1904@gmail.com>
-Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
-	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
-	miklos@szeredi.hu, ptikhomirov@virtuozzo.com, Aleksa Sarai <cyphar@cyphar.com>, 
-	Askar Safin <safinaskar@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="DxAfJwHQ"
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4838c15e3cbso67552995e9.3
+        for <criu@lists.linux.dev>; Wed, 04 Mar 2026 16:15:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1772669733; x=1773274533; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=eW1HMLHLxb1c8A3SBvmOdc4iVelN6+5jzeePEBn/8lI=;
+        b=DxAfJwHQnpe1veOCiQH47ftLH5A0o3s6RPosCBgTRVmqTZNxJSbceXfo30Q/Q3SCRB
+         AzkgbbrDjBQ6FEXIanPSrL5jmJ6fXNNXZwvi/Y0lvtlh5bvObz5QiW+OfIJQ8gGkXtnV
+         CB+cLeekzs/AINtYKs/7Gc5Z5Z7BTrogm/CvBKjF5gdxaWHTHrJEfE3LrYZyUlqTbk4N
+         M/9nOuFrnIE4jgAqU5Ut2bZy+qll+IgZzYv0WDmAWpu9z55IJ48hteaqHRempUyw8xpw
+         h9M7xF+mOcBZgOhLs6IFlubvvceJyIkLIrHKoIn6PQizQEO8mgagIWKB5UACwgtSvK+r
+         rPEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1772669733; x=1773274533;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=eW1HMLHLxb1c8A3SBvmOdc4iVelN6+5jzeePEBn/8lI=;
+        b=SL4u54COU+5nNnLD0pSd4YrLzwtoNcMPbktz49QF3fxUv+OW1h8Y4RqDNhn7oJHcgY
+         a1ptgA2+T2qrDCIfMcyuGumKLbXBUEevbxCltnQyd3hd7jL7pDxKDOG1hL1QFOH78Wvz
+         828XOQDqptE86+7xkflGKNeoMydOz2aGNLGLAfEGP06EimaYBKAmmJ8qBH0L3Rfio/Yo
+         Os6+l01Nu9FllVQRw1Tl3ifLBToX1bESkDo7TGg12VXj1ipdYzLlknIybUNRH51r0JRU
+         oviKCpJWM/3sN0UHwFg72A4szj53eHT1OILYJGxpiJTn8D3o9UfrqSvXm4hVea5qws1Q
+         LLMA==
+X-Forwarded-Encrypted: i=1; AJvYcCUDbP4D+CEDKAJAsBFvUVcDse8owoVoTvg1Qup6dF1dsix966C9HVEWwo0xh2J+Gmu7ZfpH@lists.linux.dev
+X-Gm-Message-State: AOJu0YxRhmHFASaZH8KhSJ1fEJsZBtTyUqQaS3/f21/w5QL2ryay0Tdg
+	E0R5v2GrFx/eg7D/CWLr8DbSNtB9FplLA5d8Mrw1+OEC0R5EidSEmGUR
+X-Gm-Gg: ATEYQzw/5e4X4N7QlzgdD3cBfoxSSrVLC+TN8e82hWpK6zZcChU9bGrPXiT8pLmGKyw
+	w6UqTyg1UZPihNX7i0XRzTgIqSo6oz9lb09kBJ2weD5u74dwdJwtHCw8Mn04JQogA9XxdpJ4TVl
+	4wEgY1cIZmD65irouGNz3gIe5IYFgGSu+Xi0pRZGDnhm/CS/1GLz3BgFWMOvGEiyru42u+vm1A7
+	ZUPbIK48L1KfOla2wI8JboHjOIhuXDQUbQ5TNC6dzaSC+WBcCyK47NtaDhglt+WfovNww2saiHI
+	TUP67oFV+0kKHMecFtQN+x7Hgfms6IOjUzoYtgt2QXxQrn7IuwPnyTTJYh4VvA/OYI7MtaN8IeC
+	NtElr9ImBqzlbduI3ogtenGP8KifAZLnaAv2GNpFYXK6WDARZtysI5kHG2rxrvyeRU4i/bwnCUy
+	sST+pqeLZRWbiQ39ctkqA=
+X-Received: by 2002:a05:600c:6217:b0:480:39ad:3b7c with SMTP id 5b1f17b1804b1-48519888c8bmr70433095e9.16.1772669733019;
+        Wed, 04 Mar 2026 16:15:33 -0800 (PST)
+Received: from localhost ([212.73.77.104])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-439c2f8c0e7sm13884101f8f.29.2026.03.04.16.15.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 04 Mar 2026 16:15:32 -0800 (PST)
+From: Askar Safin <safinaskar@gmail.com>
+To: alx@kernel.org
+Cc: avagin@gmail.com,
+	b.sachdev1904@gmail.com,
+	brauner@kernel.org,
+	criu@lists.linux.dev,
+	cyphar@cyphar.com,
+	jlayton@kernel.org,
+	josef@toxicpanda.com,
+	linux-man@vger.kernel.org,
+	miklos@szeredi.hu,
+	ptikhomirov@virtuozzo.com
 Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
-Message-ID: <aahG1Mb0oRBEG6sy@devuan>
-References: <aZzuI5pPe19gFvPf@devuan>
- <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
+Date: Thu,  5 Mar 2026 03:13:37 +0300
+Message-ID: <20260305001337.3323169-1-safinaskar@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <aahG1Mb0oRBEG6sy@devuan>
+References: <aahG1Mb0oRBEG6sy@devuan>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dhk2r44xcd2otpqp"
-Content-Disposition: inline
-In-Reply-To: <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
+Content-Transfer-Encoding: 8bit
+
+Alejandro Colomar <alx@kernel.org>:
+> Is this the same as a "mount object file descriptor" as describer in
+> fsopen(2)?  If so, we should use the same language, I think.
+
+The term "mount object file descriptor" is probably confusing. In fact
+fsmount simply creates detached mount and returns O_PATH fd, referring
+to the root of the new detached mount. (Note: I'm talking about fsmount here,
+not fsopen.) This fd is similar to what open(O_PATH)
+creates. So probably we should just replace this "mount object file
+descriptor" in fsopen(2) with "O_PATH fd".
+
+The only difference between fd, returned by fsmount, and normal O_PATH
+descriptor is that fd, returned by fsmount, has FMODE_NEED_UNMOUNT flag
+on file description:
+https://elixir.bootlin.com/linux/v7.0-rc1/source/fs/namespace.c#L4495 .
+
+This FMODE_NEED_UNMOUNT means that when we close fd, the mount is unmounted.
 
 
---dhk2r44xcd2otpqp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx@kernel.org>
-To: Bhavik Sachdev <b.sachdev1904@gmail.com>
-Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
-	jlayton@kernel.org, josef@toxicpanda.com, linux-man@vger.kernel.org, 
-	miklos@szeredi.hu, ptikhomirov@virtuozzo.com, Aleksa Sarai <cyphar@cyphar.com>, 
-	Askar Safin <safinaskar@gmail.com>
-Subject: Re: [PATCH v3] man/man2/statmount.2: Document STATMOUNT_BY_FD
-Message-ID: <aahG1Mb0oRBEG6sy@devuan>
-References: <aZzuI5pPe19gFvPf@devuan>
- <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <ef5a337e52f904d7eeb1e3fa82a09b04b46a4860.1772075365.git.b.sachdev1904@gmail.com>
+This statmount patch refers to any fd inside mount in question. I. e. any
+fd referring to any file inside the mount. This may include O_PATH descriptors
+and, yes, descriptors returned by fsmount. So, current wording in this
+statmount patch is correct.
 
-Hi Bhavik,
-
-Sorry for the delay; I had an issue with my mail provider.  It's now
-resolved.
-
-On 2026-02-26T08:40:16+0530, Bhavik Sachdev wrote:
-> STATMOUNT_BY_FD introduces the ability to get information about a mount
-> using a fd on the mount. This functionality is currently in linux-next
-> [1].
->=20
-> Link [1]:
-> <https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/comm=
-it/?h=3Dnext-20260126&id=3Dd5bc4e31f2a3f301b4214858bec834c67bb2be5c>
->=20
-> Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
-> Message-ID: <57c96336ccfbdc05f60b7875c315a8c1dd0d14b8.1771870334.git.b.sa=
-chdev1904@gmail.com>
-> Message-ID: <7d4b22c595feeadb3be6df8a8781344597120f7e.1771870502.git.b.sa=
-chdev1904@gmail.com>
-> ---
-> Hey Alex!
->=20
-> > Also, should we say the same as elsewhere?:
-> >	"It is an ORed combination of the following constants"
-> > and then a list which contains only STATMOUNT_BY_FD?
->=20
-> I am not really sure that statmount flags will be a ORed combination in
-> the future i.e (STATMOUNT_BY_FD | STATMOUNT_NEW_FLAG) would be something
-> that is valid.
->=20
-> I think for now, it is better we don't do that.
->=20
-> Thanks,
-> Bhavik
->=20
->  man/man2/statmount.2 | 40 ++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 38 insertions(+), 2 deletions(-)
->=20
-> diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
-> index 5ac96796c..1556342de 100644
-> --- a/man/man2/statmount.2
-> +++ b/man/man2/statmount.2
-> @@ -24,7 +24,10 @@ .SH SYNOPSIS
->  .EX
->  .B struct mnt_id_req {
->  .BR "    __u32  size;" "        /* sizeof(struct mnt_id_req) */"
-> -.BR "    __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mnt_id in *=
-/"
-> +.BR "    union {"
-> +.BR "           __u32  mnt_ns_fd;" "   /* fd of mnt_ns to query the mnt_=
-id in */"
-> +.BR "           __u32  mnt_fd;" "      /* fd on the mount being queried =
-*/"
-> +.BR "    };"
->  .BR "    __u64  mnt_id;" "      /* The mnt_id being queried */"
->  .BR "    __u64  param;" "       /* ORed combination of the STATMOUNT_ co=
-nstants */"
->  .BR "    __u32  mnt_ns_id;" "   /* The id of mnt_ns to query the mnt_id =
-in */"
-> @@ -89,7 +92,8 @@ .SH DESCRIPTION
->  .I bufsize
->  with the fields filled in as described below.
->  .I flags
-> -must be 0.
-> +must either be 0 or
-> +.BR STATMOUNT_BY_FD .
->  .P
->  (Note that reserved space and padding is omitted.)
->  .SS The mnt_id_req structure
-> @@ -110,6 +114,27 @@ .SS The mnt_id_req structure
->  .I req.mnt_id
->  (since Linux 6.18).
->  .P
-> +.I req.mnt_fd
-> +is a file descriptor on a mount.
-
-Is this the same as a "mount object file descriptor" as describer in
-fsopen(2)?  If so, we should use the same language, I think.
-
-CC +=3D Aleksa, Askar
-
-> +If
-> +.B STATMOUNT_BY_FD
-> +flag is specified,
-> +.I req.mnt_id
-> +and
-> +.I req.mnt_ns_id
-> +are zeroed, the function will return information about the mount the fd =
-is on
-
-We always spell "file descriptor", not fd.
-
-Aleksa, Askar, would you mind reviewing this patch?  You may have
-comments on some specific terms used here, as they might relate to
-fsopen(2).
-
-> +(Since Linux 7.0).
-
-s/Since/since/
-
-> +.P
-> +The fd can also be on a mount that has been lazily unmounted (see
-> +.BR umount2 (2)
-> +with
-> +.BR MNT_DETACH ).
-> +In this case,
-> +.BR STATMOUNT_MNT_POINT
-
-s/BR/B/
-
-BR is for alternating bold and roman.
-
-
-Other than the questios/doubts about mounts and file descriptors, and
-these minor formatting/source issues (which I would have amended
-otherwise), the patch looks good to me.
-
-
-Have a lovely day!
-Alex
-
-> +and
-> +.BR STATMOUNT_MNT_NS_ID
-> +will be unset, since an unmounted mount is no longer a part of the files=
-ystem.
-> +.P
->  .I req.mnt_id
->  can be obtained from either
->  .BR statx (2)
-> @@ -392,6 +417,17 @@ .SH ERRORS
->  .I req.mnt_ns_fd
->  were set.
->  .TP
-> +.B EINVAL
-> +.I req.mnt_id
-> +or
-> +.I req.mnt_ns_id
-> +was specified alongside
-> +.IR req.mnt_fd .
-> +.TP
-> +.B EBADF
-> +.I req.mnt_fd
-> +is an invalid file descriptor.
-> +.TP
->  .B E2BIG
->  .I req
->  is too large.
-> --=20
-> 2.53.0
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---dhk2r44xcd2otpqp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmmoSHsACgkQ64mZXMKQ
-wqmHlg//QgvVuE99Vuz+oFdf7kQQIYkYRnbGM5thIdYKHB6Z2yp6JHZ+DkmeDd04
-2iXIxgkpzR6cgRZ8klo/ku51Wjc91gsaJF8uiX1A+9Gqv1H7L62T0m2wiilR4IZh
-GqJiS4eeZsIKQosy9q4q4mEHfhd9EO2SA4zfbpFgU2yUfRxLXU3x/Od3wFdbwqeX
-RWxTXNq9SFDezlyTmzISFQRRxdqzwcWBSnkK3XlpKLyQwP8QHfgQCC7L5Dohcm5H
-AYnq2weBpHz+BqUPjC64Bvlxfv83Sfu1BfMlIrSPeIBqIA3uqwExu5/qont7PjbP
-jJVC+YPiYqpTYFD0AkeLP3Xg/aK2NCwXhbt4nTJWuIqz+X0ODqEN/m+Y+8W/spdH
-VPrR/2VcNL++vp8pNfaWJyFHlOIcHJZiJBbH9RPIMCvYXzTJKWh11kUrmbO7MoLA
-RpruD0GDb8EozlX/ZhB9cPwD27gtrKKfzrLXEbMd3+5ghI8mIoyr896Cwv4WqUFw
-42Apjkm7pMYQt4w+WodvgHjl6xXwNGwZl9Xp0B00K9I0qmP+vazc6VeUDkXdUhsj
-dkw+OanBXf4MyD3YrqDSXQHvfFobLns9PJPEMpN5TAMBofObkfGH+pSbFGeGaj5K
-tMX4XGhSHsfeiDW4+ozfMZiZl3zJzWmkxpHIUdbYluBeMYQWA6g=
-=rzaI
------END PGP SIGNATURE-----
-
---dhk2r44xcd2otpqp--
+-- 
+Askar Safin
