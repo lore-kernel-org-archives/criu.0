@@ -1,44 +1,44 @@
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544343C0603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BB63C0604
 	for <criu@lists.linux.dev>; Wed, 11 Mar 2026 09:59:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1773223177; cv=none; b=AY6poSa/D/6JjroJ+naKRFpIPG2xkLAfP9zy0uSQgsx8nEeDJdyJvXrEl8yevsJb9D2AjAHOjm0kBknyUYs01/fiUS5ObABI8WOqPDpGKW8XqhvbNX+5RBRFLUH8XZby5+x2WsGXm1ZeeQ9hwGVa4nw2b10HrKzG/sXT29BMx4o=
+	t=1773223177; cv=none; b=uTccsA4v9mUsVAtVgzxPF3YNL/JUTA4MNyHLCLOAdfC5VlRVQZVqBW08VPLx+7jqcSvnOZ2CrI4m9R0n7FZt1XKldKXKsB4sjAClTuf3o5caETWB1cRwZPSaJC686UiWn4lBwYZZJ3Y6pXezv6C3LgC0PruMo/2Wfdmgdb5HmKI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1773223177; c=relaxed/simple;
-	bh=WRAF/VAL82KsAnGvOfq874jtDMsuSS4kT1iVsk4blgk=;
+	bh=u1We68c+m74PfJLlD2zdkT+/He2Rgr7G6lA4M0n01wg=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=c02DGbq+nBTm5iGLG/KtGC3GjCt0enSszfpwCvPmdqdGRXuwExJgr965AUCKJp1DfRLBJIq4tuUhe/xwRzKjiSp1FcXAuBaHpdkMbLLrXfqs4SzMZD7XljfJkK+7jVCiqJDhugtrefJzbxmlHQkYbODn+9zz2D4TxIiuAAWQvCo=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=UR+RFM/v; arc=none smtp.client-ip=213.97.179.56
+	 MIME-Version; b=FcYlQv7ggpmDyuCu996DlWl73bzOqb0DdhndROqsc4mrAuc6OBdS8Zbj+wQsZLTpBtwossGrG8otaerq1/ZNH8CaNfCmzCggK8WvodGrQLe86eJKQSs/jZv0l8CDXwZ5Nr+aWDXMt0cxArogOWcXTK+4/TQH3mDCLRRU9ZgTN2w=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=f8e5+p3I; arc=none smtp.client-ip=213.97.179.56
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="UR+RFM/v"
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="f8e5+p3I"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=6lW8khwAkmhndk6DS8Wa1AokMqomuV4NbQXSEaWBtvU=; b=UR+RFM/vrOTKRQgrY4z9DRd0SC
-	6V1Tsrilj/f9O0GbEf32FDqKFabqY197vi83jT7Yo8WQ0dzuYQ7KRtjV1ZMAGm03n0OGTgoOGfySw
-	GuqWzlptTIG2J+akVZl4rz+xj4ZARrpobb+p7PYDK9GASGmA9KMtY+5SZF9a9AZvgavD4a06DsvZk
-	7zPXSUqppsmbfhnnwuX3Po7sP7sjxWyGtd5QRVMwd5+AgZDK6vTOMUMO6XRVvrvT+LnI0lYE1tOuk
-	j2rtjnsQgEEJ7r1OygUDpvz9UZ5ml/K4iiFeWhw4FUs3qH9c+Hj2/8pRPTqo+FA90jjyCPsgbZ+XH
-	ljqWfnAA==;
+	bh=nm8NDTSaxSdJ7Md8w82nYRiBWDoF3dRe7LpuoGxaXiM=; b=f8e5+p3IcQ9faVCm9mORhn/r0C
+	DQzzoL1SiKrw8sNrWS1QHrJ/UPE5pspPlS8qeZsTiYxnhRXs3IO8X8U4R//vCEo1vmw8AN1P05txu
+	AH776wE6Ktok0qY3vPeQjEeMXTnlCelTRgMLVvhTpQXj8jNctc9Ya+4tyn944mUqYUgrMwffVh0LM
+	+iafMnnZ2ZXGyMuni1j5WH5vWmHvKJ/a6clqLVrVsZWNA1Z6AYA7R3jcgmLatPL60RhHHCdE3KVss
+	aWHXBmvnpe42E6kNMgl6056LYMSlQ46zGWcbbQ5I7tUq/EvusvjcIaIMAsQMJkF0MSh1B04CSAnWs
+	dXht+hFQ==;
 Received: from [90.240.106.137] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1w0GLl-00DPvJ-Aq; Wed, 11 Mar 2026 10:59:33 +0100
+	id 1w0GLg-00DPuE-1Q; Wed, 11 Mar 2026 10:59:28 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: criu@lists.linux.dev
 Cc: David Francis <David.Francis@amd.com>,
 	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH 12/25] plugins/amdgpu: Add error handling for seek operations
-Date: Wed, 11 Mar 2026 09:59:01 +0000
-Message-ID: <20260311095914.69184-13-tvrtko.ursulin@igalia.com>
+Subject: [PATCH 05/25] plugins/amdgpu: Fix logging of failures to open files during restore init
+Date: Wed, 11 Mar 2026 09:58:54 +0000
+Message-ID: <20260311095914.69184-6-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
 References: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
@@ -50,46 +50,45 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Extra safety so the calls do not stick out as the only ones with no
-error checking.
+Currently failure to open files logs an unitialized stack string as the
+failed path. Lets just log the basename and drop the unused stack buffer.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Reviewed-By: David Francis <David.Francis@amd.com>
 ---
- plugins/amdgpu/amdgpu_plugin.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ plugins/amdgpu/amdgpu_plugin.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index 3d59eb23bcb3..cfa6fda230f3 100644
+index 65f3083cd597..ad5937b942b6 100644
 --- a/plugins/amdgpu/amdgpu_plugin.c
 +++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -2298,6 +2298,11 @@ void *parallel_restore_bo_contents(void *_thread_data)
- 		goto err_sdma;
- 	}
- 	offset = ftell(bo_contents_fp);
-+	if (offset < 0) {
-+		ret = -errno;
-+		pr_perror("Failed to alloc aligned memory. Consider setting KFD_MAX_BUFFER_SIZE.");
-+		goto err_sdma;
-+	}
+@@ -1128,7 +1128,6 @@ int amdgpu_restore_init(void)
+ 		int ret;
+ 		unsigned char *buf;
+ 		int num_handles = 0;
+-		char img_path[PATH_MAX];
+ 		CriuRenderNode *rd = NULL;
+ 		CriuKfd *e = NULL;
  
- 	posix_memalign(&buffer, sysconf(_SC_PAGE_SIZE), buffer_size);
- 	if (!buffer) {
-@@ -2311,7 +2316,13 @@ void *parallel_restore_bo_contents(void *_thread_data)
- 			continue;
+@@ -1147,7 +1146,7 @@ int amdgpu_restore_init(void)
  
- 		entry = &restore_cmd->entries[i];
--		fseeko(bo_contents_fp, entry->read_offset + offset, SEEK_SET);
-+		ret = fseeko(bo_contents_fp, entry->read_offset + offset,
-+			     SEEK_SET);
-+		if (ret < 0) {
-+			ret = -errno;
-+			pr_err("Failed to seek for BO using sDMA: bo_buckets[%d]\n", i);
-+			goto err_sdma;
-+		}
- 		ret = sdma_copy_bo(restore_cmd->fds_write[entry->write_id], entry->size, bo_contents_fp,
- 				   buffer, buffer_size, h_dev,
- 				   max_copy_size, SDMA_OP_VRAM_WRITE, false);
+ 					ret = read_fp(img_fp, buf, img_size);
+ 					if (ret) {
+-						pr_perror("Unable to read from %s", img_path);
++						pr_perror("Unable to read from %s", dir->d_name);
+ 						fclose(img_fp);
+ 						xfree(buf);
+ 						return ret;
+@@ -1169,7 +1168,7 @@ int amdgpu_restore_init(void)
+ 
+ 					ret = read_fp(img_fp, buf, img_size);
+ 					if (ret) {
+-						pr_perror("Unable to read from %s", img_path);
++						pr_perror("Unable to read from %s", dir->d_name);
+ 						fclose(img_fp);
+ 						xfree(buf);
+ 						return ret;
 -- 
 2.52.0
 
