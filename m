@@ -1,44 +1,44 @@
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9E53BB9F1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194163BC69F
 	for <criu@lists.linux.dev>; Wed, 11 Mar 2026 09:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1773223178; cv=none; b=FoTmmHjfmJnaExSZrJFpMDepclSUzczXTJmCy9N8hOs7K/6FDb2VSiCjhC0aal7EccVgOOMrcj1JBH4mMwadMEQAC1Naf+AXkRjJ8Xsz0eKDaIyNb9Fafkkgl4GZt4O1eWLtcXVfNnTucJodJxPU3MFbFZhdO+o3Ei+cKc5YOo0=
+	t=1773223178; cv=none; b=B0kbxAHjRw5Q4vnFHNUzrO2c2Ov/knTKlHiBVM+g7ixEEmeLkd334O9AzDJO9v4yQwU7qxE9nGm5hntGlYH80Rd1X1Ik9iAnObTSe61V7GXJb4xw2+aX7cVCEmnDvnZpX9KYl7pJWrupEyL/gQ+B6TDLPM5XhDrC7ke9m3oX4Zg=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1773223178; c=relaxed/simple;
-	bh=zpGHRdgul/8fpr3whEvjznEbtdE9tNpU+AP7nIIHciM=;
+	bh=41/fp1FKj3vuNmysUPBu7BZEBT9H3L97ToBvRLPj3yk=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=h1xghv98pdvSLjRkReNIbY8fta404sOa7FbUwj7v8f0QvP+UbKjDjqdbpdeSv3jQnUZ+k4LBaKJN1CIlOSSYIQovtYjP+Yf9ZIQ+l7qGkgD/MDJYRuwKEIqbVO0akoT7axwKAu74UIEiH+EPRnDggqqaaE6mCWaQm7mf/88sng0=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=eDF68DSa; arc=none smtp.client-ip=213.97.179.56
+	 MIME-Version; b=X1Cqdx/Xuku8uCGKhYkC8Pa+AU3NPARCCq7NWgGR9plB4ihk0QEC8X0KZZKemB4R4aGUDeRDSVTM/oKnOwik5UQCvWRMcI7Tejt5fSWMsGE1ddvZ2pwNlIO4aJYCTxqIq3Kghf8LDcB8+xKozHn8ZouQ/aHtqBquyTrmZwDwGQA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=qhWEwCCx; arc=none smtp.client-ip=213.97.179.56
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="eDF68DSa"
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="qhWEwCCx"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=QSRaZrYtTEb25isQlgeXFx5OHlxhF6PqflBDsXc1aFs=; b=eDF68DSa3cIUaRhZtE/aycK9or
-	eSQtXiteZv1jTV2WahXMiact1/pDdsS05q2iql7NdAbWt927+F84+wr5S7uWyDRZS8nn7KDM3HANv
-	pzicHzRyCBn+FEOcD0kz6ouBeZWyFw/Qm4esMSNzZBrwxQLA9FqnRNf9VnfmdqPU4V8xAKs7VCYuG
-	wrXyP8W6G3xwNR4VCypbrP9aTG0XclzaVz0dR57n5pFuanSNvuggOL266N1I6BYfYX3KbiKvkPgK3
-	HcMLcnx6pRAwX3ldIK+lG5BJnarTfYGG07EaATy601/bpdrmh8+vKlfUOhiIwwEhsQsX0q3lvTPGZ
-	UWs/ID2A==;
+	bh=oBnMemfZofCNVcSNmTjbT7p5roPaJxhx6/quJY8rR44=; b=qhWEwCCxaQJLRdo+olJcR3Uekz
+	Di3goTVG+XB9GRvyUqgPidKKKcwnyrAUDvW1O01hmWIIG4BvitqGQbLqblnVU2pIxvcMaSvqe/axm
+	P4ZFWuR21TtugKJwBsPxZtS1tNdWMCc/hnBPpno/tyDtkFhWImNA8nKuo0pcQSXq98OuSMy/WsS5Q
+	7d61QcTR51ZlNg+jf60fj3RuOSl+d01ss/UytNTBBTY1I2zoT06GOep/l+6TW9tcBkSowasY87kJx
+	E+4CwL0eICNsJhSpR77OmRc22y/iSOZUoo3yczhEfcITqVFPKDLkn6n172f1H3s0iK7BJFr5SRyve
+	yfdGgSpA==;
 Received: from [90.240.106.137] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1w0GLg-00DPuZ-Q1; Wed, 11 Mar 2026 10:59:28 +0100
+	id 1w0GLm-00DPvS-RA; Wed, 11 Mar 2026 10:59:34 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: criu@lists.linux.dev
 Cc: David Francis <David.Francis@amd.com>,
 	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH 06/25] plugins/amdgpu: Propagate failure to save buffer object content
-Date: Wed, 11 Mar 2026 09:58:55 +0000
-Message-ID: <20260311095914.69184-7-tvrtko.ursulin@igalia.com>
+Subject: [PATCH 14/25] plugins/amdgpu: Remove plugin_log_msg()
+Date: Wed, 11 Mar 2026 09:59:03 +0000
+Message-ID: <20260311095914.69184-15-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
 References: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
@@ -50,92 +50,206 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently the failure to save content of a buffer object is only logged,
-while the checkpointing will continue unaware due the error code being
-"eaten" inside sdma_copy_bo() cleanup path, together with the caller not
-checking the return value to begin with.
-
-Fix it by preserving and returning the original error code inside
-sdma_copy_bo(), and abort the checkpointing process in case of a failure.
+The extra debug build log helper does not seem very useful and some of
+them do not even compile. Lets just remove it and replace with the
+standard pr_debug. In case of too much noise, we can later re-evaluate
+to remove some of the not very useful log messages.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Reviewed-By: David Francis <David.Francis@amd.com>
 ---
- plugins/amdgpu/amdgpu_plugin.c     | 31 +++++++++++++++---------------
- plugins/amdgpu/amdgpu_plugin_drm.c |  2 ++
- 2 files changed, 18 insertions(+), 15 deletions(-)
+ plugins/amdgpu/amdgpu_plugin.c      | 42 ++++++++++++++++-------------
+ plugins/amdgpu/amdgpu_plugin_drm.c  |  5 ++--
+ plugins/amdgpu/amdgpu_plugin_util.h |  9 -------
+ 3 files changed, 27 insertions(+), 29 deletions(-)
 
 diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index ad5937b942b6..65eda6da1ddc 100644
+index cfa6fda230f3..b3bda8c8f07e 100644
 --- a/plugins/amdgpu/amdgpu_plugin.c
 +++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -563,7 +563,7 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
- 	uint32_t expired;
- 	amdgpu_context_handle h_ctx;
- 	uint32_t *ib = NULL;
--	int j, err, packets_per_buffer;
-+	int j, err, err2, packets_per_buffer;
+@@ -570,7 +570,7 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
+ 	src_bo_size = (type == SDMA_OP_VRAM_WRITE) ? buffer_bo_size : size;
+ 	dst_bo_size = (type == SDMA_OP_VRAM_READ) ? buffer_bo_size : size;
  
- 	buffer_bo_size = min(size, buffer_size);
- 	packets_per_buffer = ((buffer_bo_size - 1) / max_copy_size) + 1;
-@@ -767,29 +767,30 @@ err_ctx:
- err_bo_list:
- 	free_and_unmap(packets_per_buffer * 28, h_bo_ib, h_va_ib, gpu_addr_ib, ib);
- err_ib_gpu_alloc:
--	err = amdgpu_bo_va_op(h_bo_dst, 0, size, gpu_addr_dst, 0, AMDGPU_VA_OP_UNMAP);
--	if (err)
-+	err2 = amdgpu_bo_va_op(h_bo_dst, 0, size, gpu_addr_dst, 0, AMDGPU_VA_OP_UNMAP);
-+	if (err2)
- 		pr_perror("failed to GPU unmap the dest BO %lx, size = %lx", gpu_addr_dst, size);
- err_dst_bo_map:
--	err = amdgpu_va_range_free(h_va_dst);
--	if (err)
-+	err2 = amdgpu_va_range_free(h_va_dst);
-+	if (err2)
- 		pr_perror("dest range free failed");
- err_dst_va:
--	if (!do_not_free)
--		err = amdgpu_bo_free(h_bo_dst);
--	if (err)
--		pr_perror("dest bo free failed");
-+	if (!do_not_free) {
-+		err2 = amdgpu_bo_free(h_bo_dst);
-+		if (err2)
-+			pr_perror("dest bo free failed");
-+	}
- err_dst_bo_prep:
--	err = amdgpu_bo_va_op(h_bo_src, 0, size, gpu_addr_src, 0, AMDGPU_VA_OP_UNMAP);
--	if (err)
-+	err2 = amdgpu_bo_va_op(h_bo_src, 0, size, gpu_addr_src, 0, AMDGPU_VA_OP_UNMAP);
-+	if (err2)
- 		pr_perror("failed to GPU unmap the src BO %lx, size = %lx", gpu_addr_src, size);
- err_src_bo_map:
--	err = amdgpu_va_range_free(h_va_src);
--	if (err)
-+	err2 = amdgpu_va_range_free(h_va_src);
-+	if (err2)
- 		pr_perror("src range free failed");
- err_src_va:
--	err = amdgpu_bo_free(h_bo_src);
--	if (err)
-+	err2 = amdgpu_bo_free(h_bo_src);
-+	if (err2)
+-	plugin_log_msg("Enter %s\n", __func__);
++	pr_debug("Enter %s\n", __func__);
+ 
+ 	/* prepare src buffer */
+ 	switch (type) {
+@@ -605,7 +605,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
+ 		pr_perror("failed to GPU map the src BO");
+ 		goto err_src_bo_map;
+ 	}
+-	plugin_log_msg("Source BO: GPU VA: %lx, size: %lx\n", gpu_addr_src, src_bo_size);
++	pr_debug("Source BO: GPU VA: %lx, size: %lx\n",
++		 gpu_addr_src, src_bo_size);
+ 
+ 	/* prepare dest buffer */
+ 	switch (type) {
+@@ -640,7 +641,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
+ 		pr_perror("failed to GPU map the dest BO");
+ 		goto err_dst_bo_map;
+ 	}
+-	plugin_log_msg("Dest BO: GPU VA: %lx, size: %lx\n", gpu_addr_dst, dst_bo_size);
++	pr_debug("Dest BO: GPU VA: %lx, size: %lx\n",
++		 gpu_addr_dst, dst_bo_size);
+ 
+ 	/* prepare ring buffer/indirect buffer for command submission
+ 	 * each copy packet is 7 dwords so we need to alloc 28x size for ib
+@@ -651,7 +653,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
+ 		pr_perror("failed to allocate and map ib/rb");
+ 		goto err_ib_gpu_alloc;
+ 	}
+-	plugin_log_msg("Indirect BO: GPU VA: %lx, size: %lx\n", gpu_addr_ib, packets_per_buffer * 28);
++	pr_debug("Indirect BO: GPU VA: %" PRIx64 ", size: %d\n",
++		 gpu_addr_ib, packets_per_buffer * 28);
+ 
+ 	resources[0] = h_bo_src;
+ 	resources[1] = h_bo_dst;
+@@ -792,7 +795,7 @@ err_src_va:
+ 	err2 = amdgpu_bo_free(h_bo_src);
+ 	if (err2)
  		pr_perror("src bo free failed");
- 	plugin_log_msg("Leaving sdma_copy_bo, err = %d\n", err);
+-	plugin_log_msg("Leaving sdma_copy_bo, err = %d\n", err);
++	pr_debug("Leaving sdma_copy_bo, err = %d\n", err);
  	return err;
+ }
+ 
+@@ -818,7 +821,7 @@ void *dump_bo_contents(void *_thread_data)
+ 		pr_perror("failed to initialize device");
+ 		goto exit;
+ 	}
+-	plugin_log_msg("libdrm initialized successfully\n");
++	pr_debug("libdrm initialized successfully\n");
+ 
+ 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
+ 	if (ret) {
+@@ -910,7 +913,7 @@ void *restore_bo_contents(void *_thread_data)
+ 		pr_perror("failed to initialize device");
+ 		goto exit;
+ 	}
+-	plugin_log_msg("libdrm initialized successfully\n");
++	pr_debug("libdrm initialized successfully\n");
+ 
+ 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
+ 	if (ret) {
+@@ -970,7 +973,8 @@ void *restore_bo_contents(void *_thread_data)
+ 			pr_err("Failed to fill the BO using sDMA: bo_buckets[%d]\n", i);
+ 			break;
+ 		}
+-		plugin_log_msg("** Successfully filled the BO using sDMA: bo_buckets[%d] **\n", i);
++		pr_debug("** Successfully filled the BO using sDMA: bo_buckets[%d] **\n",
++			 i);
+ 	}
+ 
+ exit:
+@@ -1004,7 +1008,7 @@ int check_hsakmt_shared_mem(uint64_t *shared_mem_size, uint32_t *shared_mem_magi
+ 	if (ret)
+ 		pr_perror("Failed to read shared mem magic");
+ 	else
+-		plugin_log_msg("Shared mem magic:0x%x\n", *shared_mem_magic);
++		pr_debug("Shared mem magic:0x%x\n", *shared_mem_magic);
+ 
+ 	return 0;
+ }
+@@ -1645,8 +1649,9 @@ static int restore_bos(struct kfd_ioctl_criu_args *args, CriuKfd *e)
+ 		bo_bucket->offset = bo_entry->offset;
+ 		bo_bucket->alloc_flags = bo_entry->alloc_flags;
+ 
+-		plugin_log_msg("BO [%d] gpu_id:%x addr:%llx size:%llx offset:%llx\n", i, bo_bucket->gpu_id,
+-			       bo_bucket->addr, bo_bucket->size, bo_bucket->offset);
++		pr_debug("BO [%d] gpu_id:%x addr:%" PRIx64 " size:%" PRIx64 " offset:%" PRIx64 "\n",
++			 i, bo_bucket->gpu_id, bo_bucket->addr, bo_bucket->size,
++			 bo_bucket->offset);
+ 	}
+ 
+ 	pr_info("Restore BOs Ok\n");
+@@ -1714,9 +1719,9 @@ static int restore_bo_data(int id, struct kfd_criu_bo_bucket *bo_buckets, CriuKf
+ 			vma_md->new_pgoff = bo_bucket->restored_offset;
+ 			vma_md->fd = node_get_drm_render_device(tp_node);
+ 
+-			plugin_log_msg("adding vma_entry:addr:0x%lx old-off:0x%lx "
+-				       "new_off:0x%lx new_minor:%d\n",
+-				       vma_md->vma_entry, vma_md->old_pgoff, vma_md->new_pgoff, tp_node->drm_render_minor);
++			pr_debug("adding vma_entry:addr:0x%lx old-off:0x%lx new_off:0x%lx new_minor:%d\n",
++				 vma_md->vma_entry, vma_md->old_pgoff,
++				 vma_md->new_pgoff, tp_node->drm_render_minor);
+ 
+ 			list_add_tail(&vma_md->list, &update_vma_info_list);
+ 		}
+@@ -1988,7 +1993,7 @@ int amdgpu_plugin_restore_file(int id, bool *retry_needed)
+ 		return -1;
+ 	}
+ 
+-	plugin_log_msg("read image file data\n");
++	pr_debug("read image file data\n");
+ 
+ 	/*
+ 	 * Initialize fd_next to be 1 greater than the biggest file descriptor in use by the target restore process.
+@@ -2095,7 +2100,7 @@ int amdgpu_plugin_update_vmamap(const char *in_path, const uint64_t addr, const
+ 	if (plugin_disabled)
+ 		return -ENOTSUP;
+ 
+-	plugin_log_msg("Enter %s\n", __func__);
++	pr_debug("Enter %s\n", __func__);
+ 
+ 	strncpy(path, in_path, sizeof(path));
+ 
+@@ -2138,8 +2143,9 @@ int amdgpu_plugin_update_vmamap(const char *in_path, const uint64_t addr, const
+ 				*updated_fd = fd;
+ 			}
+ 
+-			plugin_log_msg("old_pgoff=0x%lx new_pgoff=0x%lx fd=%d\n", vma_md->old_pgoff, vma_md->new_pgoff,
+-				       *updated_fd);
++			pr_debug("old_pgoff=0x%lx new_pgoff=0x%lx fd=%d\n",
++				 vma_md->old_pgoff, vma_md->new_pgoff,
++				 *updated_fd);
+ 
+ 			return 1;
+ 		}
 diff --git a/plugins/amdgpu/amdgpu_plugin_drm.c b/plugins/amdgpu/amdgpu_plugin_drm.c
-index 1ec133de262d..34014783c2d4 100644
+index 1e4380d1e9fb..21402e6f1990 100644
 --- a/plugins/amdgpu/amdgpu_plugin_drm.c
 +++ b/plugins/amdgpu/amdgpu_plugin_drm.c
-@@ -385,6 +385,8 @@ int amdgpu_plugin_drm_dump_file(int fd, int id, struct stat *drm)
+@@ -173,7 +173,7 @@ static int restore_bo_contents_drm(int drm_render_minor, CriuRenderNode *rd, int
+ 		pr_perror("failed to initialize device");
+ 		goto exit;
+ 	}
+-	plugin_log_msg("libdrm initialized successfully\n");
++	pr_debug("libdrm initialized successfully\n");
  
- 		ret = sdma_copy_bo(dmabuf_fd, handle_entry.size, bo_contents_fp, buffer, handle_entry.size, h_dev, 0x1000,
- 				   SDMA_OP_VRAM_READ, false);
-+		if (ret)
-+			goto exit;
+ 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
+ 	if (ret) {
+@@ -222,7 +222,8 @@ static int restore_bo_contents_drm(int drm_render_minor, CriuRenderNode *rd, int
+ 			pr_err("Failed to fill the BO using sDMA: bo_buckets[%d]\n", i);
+ 			break;
+ 		}
+-		plugin_log_msg("** Successfully filled the BO using sDMA: bo_buckets[%d] **\n", i);
++		pr_debug("** Successfully filled the BO using sDMA: bo_buckets[%d] **\n",
++			 i);
  
- 		if (dmabuf_fd != KFD_INVALID_FD)
- 			close(dmabuf_fd);
+ 		if (bo_contents_fp)
+ 			fclose(bo_contents_fp);
+diff --git a/plugins/amdgpu/amdgpu_plugin_util.h b/plugins/amdgpu/amdgpu_plugin_util.h
+index f5f752d0b0a6..014abf35ccb6 100644
+--- a/plugins/amdgpu/amdgpu_plugin_util.h
++++ b/plugins/amdgpu/amdgpu_plugin_util.h
+@@ -25,15 +25,6 @@
+ #endif
+ #define LOG_PREFIX "amdgpu_plugin: "
+ 
+-#ifdef DEBUG
+-#define plugin_log_msg(fmt, ...) pr_debug(fmt, ##__VA_ARGS__)
+-#else
+-#define plugin_log_msg(fmt, ...) \
+-	{                        \
+-	}
+-#endif
+-
+-
+ /* Path where KFD device is surfaced */
+ #define AMDGPU_KFD_DEVICE		"/dev/kfd"
+ 
 -- 
 2.52.0
 
