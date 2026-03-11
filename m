@@ -1,44 +1,44 @@
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E722C237C
-	for <criu@lists.linux.dev>; Wed, 11 Mar 2026 09:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A72B3BB9F1
+	for <criu@lists.linux.dev>; Wed, 11 Mar 2026 09:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1773223181; cv=none; b=DXnrNrqMtoDHTm99BPUBCcBvCgIF11YnnW7MsmFtiQ+Lq9tf6y4zHjrmif82fJyFOWx0z8Zpw/cj2dxpeABadpdTy3F+Na0EgTuuFABQTKWYYfYcblo1vA40b3k9WCAbnUaHhycB/6Dk3yEz6gTyDYOhfyuyDgrG6XuBmsWp8H8=
+	t=1773223181; cv=none; b=hkPtnUo4KlMpG019Yn9lTkQ+GB5fNdJtQeuh6OWUtol0olpWsX3+d9oZ+wjnToLr2bhA/NL3etk+OJ4LqhQqy88hzSUgo8P/FbzALgBcvzFqEnh3OLPLmzTQqUQxuLZym/HrfQcpy0PmxxqF6esfDqvfnx8RAkyTASInBdbVK4Y=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
 	s=arc-20240116; t=1773223181; c=relaxed/simple;
-	bh=+SL0473UJzwE0JUFShz4Wn8ZCXl954PixndFdGRow18=;
+	bh=binQpHmzzj+9HVHY8iV+BcNktdLnoRwrUijIeccR1ig=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=iqFb4R0eqFRuD5e6jlSEDd5zbH6Au/3wtH1X09kSjMoBe8IxTdT6x/VdOA2ygMEA3b2Runju5iANHvyB1W5SSqZOZbC7gedwKY2SWtNz8ie4nAB83c5hc6SUTfa+wFHgfzmRn8tMtC4R497n/u98eXbbBii7LqN7yw1oSlw9l+M=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=mIP3z7ue; arc=none smtp.client-ip=213.97.179.56
+	 MIME-Version; b=jUQ6UPPLBSXNCO2yIoitg486WmpFnZwLV7vnCzXMXu4k1kDLeNSKYjvmnvE4eEL5HgjCWEPIXaVNHdAiVVjyhR0+faBx7o+4vU6ABMWi3mHURP5hzrupXfC9JSpMMaysVPaNSK65dNbamn84shUUZBCdwUKMN1P1KY7zOuZT97c=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=KMfX3dFm; arc=none smtp.client-ip=213.97.179.56
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="mIP3z7ue"
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="KMfX3dFm"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=lCeeXHwh0qwltrGqrh4f9/nfXzzgFLkQ3NICAIvcgao=; b=mIP3z7ue5FKDZiFIp+39ErQ9kq
-	nsqw2H8MEZumne59g+KjYpW0F54NpbTpW179kbqscWO+XNoVpmaSU1Z2GFob8J4z4chjjncmC1kXp
-	TyKGQiI/OEM3dNum2bHHeLv9cBoow6Vl4d9vyGyS1IfS5lFxCVapArEZGf32ge+vJT62bGGGMZAl/
-	mWyd1MZ7cytmPPBTq0E3XGfpK9jtWaYMJ+zALH26cKrQa7cQ7cqaOOG7XYo1JpJe9S4nlU34+EGro
-	ly3Qbw/ING7ULeIU9M2PgO7DO5pJCwr+5baQkgCdrAhhSAQ3fApaT1jmXXY7W26bKM7A20KTWrT+v
-	1avvpCNQ==;
+	bh=hSne4x4txcUYe/ZihQA65LUS1SZWC5GyyJmVXTzyI8Y=; b=KMfX3dFm4u9XcsuTcjIZX/0as9
+	ys/P21rDsoFw0yvrsNZUloSFawiq83HpoOIC61PZcivt7RaaLG8FfTkP8b6fcHAaMB40E3caJhsAg
+	1kzGF+mqgYpdeIcY6KhecLoLxJDhPJioWdmLjuioKudtWm3UlHGc5F7aV+fhZbsjhVuPnI6x2ttwb
+	XQYMBdXvOEg0QTM/jMG4GA7FbyYe+V2h9PItekp3cOL9o/CCBRS658K58EFotUyHMgMERnJKR4krO
+	sArEPsKvrDzxSb1k/uOzm+gTC3zXfkUuvHfWPZCiRNcA3nv6y0YizOvYZzHjeP3uf5/TdemJJAI4z
+	QqqaFGUg==;
 Received: from [90.240.106.137] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1w0GLp-00DPvr-RK; Wed, 11 Mar 2026 10:59:37 +0100
+	id 1w0GLq-00DPvz-Io; Wed, 11 Mar 2026 10:59:38 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: criu@lists.linux.dev
 Cc: David Francis <David.Francis@amd.com>,
 	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH 18/25] plugins/amdgpu: Check sdma operation type early and once
-Date: Wed, 11 Mar 2026 09:59:07 +0000
-Message-ID: <20260311095914.69184-19-tvrtko.ursulin@igalia.com>
+Subject: [PATCH 19/25] plugins/amdgpu: Add plugin to inventory even if process has no vmas
+Date: Wed, 11 Mar 2026 09:59:08 +0000
+Message-ID: <20260311095914.69184-20-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
 References: <20260311095914.69184-1-tvrtko.ursulin@igalia.com>
@@ -50,50 +50,77 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check SDMA operation type once at the beginning of the copy helper and fix
-one incorrect usage of pr_perror while at it.
+Currently the plugin is added to the inventory only if there were amdgpu
+mapped vmas in the target process. This makes restoring a simple process
+with only an open DRM fd and some buffer objects not work.
+
+Fix it by adding the plugin to the inventory when there were open DRM
+files as well.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Reviewed-By: David Francis <David.Francis@amd.com>
 ---
- plugins/amdgpu/amdgpu_plugin.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ plugins/amdgpu/amdgpu_plugin.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
 diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index 77419e3ce9ff..d9693212e4ff 100644
+index d9693212e4ff..670823033539 100644
 --- a/plugins/amdgpu/amdgpu_plugin.c
 +++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -559,6 +559,11 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
- 	uint32_t *ib = NULL;
- 	int j, err, err2, packets_per_buffer;
+@@ -443,6 +443,22 @@ struct thread_data {
+ 	int id; /* File ID used by CRIU to identify KFD image for this process */
+ };
  
-+	if (type != SDMA_OP_VRAM_READ && type != SDMA_OP_VRAM_WRITE) {
-+		pr_err("Invalid sdma operation");
-+		return -EINVAL;
-+	}
++static int amdgpu_add_to_inventory(void)
++{
++	int ret;
 +
- 	buffer_bo_size = min(size, buffer_size);
- 	packets_per_buffer = ((buffer_bo_size - 1) / max_copy_size) + 1;
- 	src_bo_size = (type == SDMA_OP_VRAM_WRITE) ? buffer_bo_size : size;
-@@ -581,9 +586,6 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
- 		}
- 		h_bo_src = res.buf_handle;
- 		break;
--	default:
--		pr_perror("Invalid sdma operation");
--		return -EINVAL;
++	if (plugin_added_to_inventory)
++		return 0;
++
++	ret = add_inventory_plugin(CR_PLUGIN_DESC.name);
++	if (ret)
++		pr_err("Failed to add AMDGPU plugin to inventory image\n");
++	else
++		plugin_added_to_inventory = true;
++
++	return 0;
++}
++
+ int amdgpu_plugin_handle_device_vma(int fd, const struct stat *st_buf)
+ {
+ 	struct stat st_kfd;
+@@ -465,13 +481,8 @@ int amdgpu_plugin_handle_device_vma(int fd, const struct stat *st_buf)
+ 	if (ret)
+ 		pr_perror("%s(), Can't handle VMAs of input device", __func__);
+ 
+-	if (!ret && !plugin_added_to_inventory) {
+-		ret = add_inventory_plugin(CR_PLUGIN_DESC.name);
+-		if (ret)
+-			pr_err("Failed to add AMDGPU plugin to inventory image\n");
+-		else
+-			plugin_added_to_inventory = true;
+-	}
++	if (!ret)
++		ret = amdgpu_add_to_inventory();
+ 
+ 	return ret;
+ }
+@@ -1441,8 +1452,12 @@ int amdgpu_plugin_dump_file(int fd, int id)
+ 		if (ret)
+ 			return ret;
+ 
+-		/* Need to return success here so that criu can call plugins for renderD nodes */
+-		return try_dump_dmabuf_list();
++		ret = try_dump_dmabuf_list();
++
++		if (!ret)
++			ret = amdgpu_add_to_inventory();
++
++		return ret;
  	}
  
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, src_bo_size, 0x1000, 0, &gpu_addr_src,
-@@ -616,9 +618,6 @@ int sdma_copy_bo(int shared_fd, uint64_t size, FILE *storage_fp,
- 			goto err_dst_bo_prep;
- 		}
- 		break;
--	default:
--		pr_perror("Invalid sdma operation");
--		goto err_dst_bo_prep;
- 	}
- 
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, dst_bo_size, 0x1000, 0, &gpu_addr_dst,
+ 	pr_info("%s() called for fd = %d\n", __func__, major(st.st_rdev));
 -- 
 2.52.0
 
