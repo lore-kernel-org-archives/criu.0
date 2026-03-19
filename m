@@ -1,143 +1,99 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBA13806B6;
-	Thu, 19 Mar 2026 16:45:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1773938703; cv=none; b=sTXIhLZVQXTHhwHReeIoO3Yor3OesMDs/vedmfiL9cXpBnFyGBUVwyn83tpO/vPZXdCl260+BBSwgHqie/4pteLK8ly/zJum3yMQ42/Fj98GhvOlc1m/b9+D77CfiWMmKuxprX1Ht2/5dIdJIGfRZpcYrSK5lwH9LYnJVyzyTYc=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1773938703; c=relaxed/simple;
-	bh=73NoJsO+/z35yrR/TMQzJW/S0AITk+AtTa31RbratTI=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ZhgyS+6DuewSxobrhVCBvPoieoJQNA4P8uaboyLVnLsJkuXMmQlL6d0a/RGmREKQEvCjY1Ki00GyzLZ3k/IG11yL3M0I6ud/2XhSklZYed39ntkBbC+qyTmQWnUj3q+cYeTBdFSvxHawL1En7riU7IAEn7+zBzxiVqkCCHfnxZo=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=h8h/bxkB; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAB035A3A4
+	for <criu@lists.linux.dev>; Thu, 19 Mar 2026 19:03:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.216.50
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1773947011; cv=pass; b=HuuIvWyqKMQov3Spwm+9aMW+ACOQWj5rcfQLULU1iwV6m0aP3vptHCEoX0TVV0zyHQZpth007VydX9AHybJMRWAYAxCDk1i1Zj3Q9zlozLqiAp9+HCXIVjm46eqbl9HXhBHEOK6JwQ5jhD7YQVIhrM14Rp4SfOpR2Mb0IwU2y1Q=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1773947011; c=relaxed/simple;
+	bh=6CqJWKtm0pvqsahBEUwyzBlqEVPNxKMwW0k3SP28pRU=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=pm+gfgr80dlH0zYjLhWJ16X2PTZe4wO7pCibGoHzVggZfvQKGBk6u/ZPAr6mF8w2FxnM9MqEnIsjrYRmHBxaePAtg8gX7ym2e1RXhLrNk/UE9YzNuq+k289nMUY2xJ7ZO7Xtbni+oJi+1OnwYctmUUsIskDealPXYGYetmRHVQ4=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=HLMjX7cm; arc=pass smtp.client-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="h8h/bxkB"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9F9C19424;
-	Thu, 19 Mar 2026 16:45:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1773938702;
-	bh=73NoJsO+/z35yrR/TMQzJW/S0AITk+AtTa31RbratTI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=h8h/bxkB5VHTi/iXqxQ/BXMMXH75s7zdbgNyDHCiMFDCae2tp9hjAd3scBeRZAk1m
-	 MfUNLHrVzoLv9zstiWNOSyTx7cA9pxOAgNhc2bTn00teZuEY9I1Jycc4+OYEh2Gpa9
-	 wsL8sQOqG56B/DG/w41L1KKpITnKkiaIo64cMw5QbIcGj5hOtfuQmKf3MM99kjNRIR
-	 ixPVB4Ia+4uHfHYAKLWlgxNuMgqnWaTmBKTJB5s8m9sTwVV7OVaJXkZtR/Qx/2dteM
-	 eNsZ4RL52dYMjJUav6XhbOBFjCbKBg15Xlbl8pcls3JC7dz4yI4h+Z2gFYJ2Wl1eMZ
-	 r6MQWCGS4yCUA==
-Date: Thu, 19 Mar 2026 17:44:58 +0100
-From: Alejandro Colomar <alx@kernel.org>
-To: Bhavik Sachdev <b.sachdev1904@gmail.com>
-Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
-	linux-man@vger.kernel.org, ptikhomirov@virtuozzo.com
-Subject: Re: [PATCH v2 2/2] man/man2/statmount.2: Fix incorrect naming of
- STATMOUNT_MNT_{UID,GID}MAP flags
-Message-ID: <abwn8ux0V534QVdx@devuan>
-References: <abnzrP7a2ci_dG4j@devuan>
- <4f6135c8b84b8b291a7145a72f216e77f8cf0103.1773904035.git.b.sachdev1904@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="HLMjX7cm"
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-35a1cc6e478so908415a91.0
+        for <criu@lists.linux.dev>; Thu, 19 Mar 2026 12:03:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773947004; cv=none;
+        d=google.com; s=arc-20240605;
+        b=avER6OC/9F1j54I4A69/Fin4A8y3AO3obP8mFpDVh3OsyI6guH/02SgG/Nn6cUo/Kb
+         W45oFe+B1PuMcI3X4ZYwIQhSBk007TM8kB2ECdw36x4L0XHDK7OvNgIDjejHZ9TAOucu
+         DM5tACJ59IiM9ghijfjOkafZOsmKEeDKtqeuqRgEH1ycSdnxHgKkKSasz9wtGy4f9c3j
+         buJZVyygQ6uAn4gb5aAmOwB9QB7eOhJz5Iraxs43NzPwsFUvgayvF0ReE1JczaLmKWMg
+         7FYh+JH1SQk1nuYVrVFKeI4NO6aCHoDqRoOM3523zOLhvS8xky7+KUB/7CU/XiWdJJmy
+         CRyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=6CqJWKtm0pvqsahBEUwyzBlqEVPNxKMwW0k3SP28pRU=;
+        fh=7ikekvsLWv0ypxjxODngFW0noBKPHONXSym+5upCKss=;
+        b=C5nOzo/FaSCmqTZs/7bW6WSm3LCwwHR8rT2VBpOaG+JCi9larX+SMjnjXKpsdvUJqa
+         vg7lMXHLHRs1BVT4tifFFumymyvVh/klYA+sUuZkCBMOE9dek1I03pd5hz2/v5VvyJzy
+         3qcwuz11cdhcTrCzn+vlRFMX+OtvWmsvzcANOaKnFd+vH/LJhflBZwINbSLhyRargZ66
+         ozP612lY9G1MvQyUyWImqBQypE22eB0lxl9S+zMx4A1Tv02jJl7V6q+NcJjVIcqmk7+F
+         EuSyK/5BS3o3kUqrIzezbSBiZ+TrOgD3qVoQqPdTLeL/URN/E3cX7MRGVf5ZlPiXh760
+         WRZA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1773947004; x=1774551804; darn=lists.linux.dev;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=6CqJWKtm0pvqsahBEUwyzBlqEVPNxKMwW0k3SP28pRU=;
+        b=HLMjX7cmZ4ODbUNRq0RDe4opVHJeyEfgKy7yolIqpFCU96gQTEcPqrylDc06Fi1fNo
+         IZhuyLybf+du3U0iIutPTAWNuRuHfv/b1vUizdKhlUcjZD5RuiSKrFddF4ywYIkqg/Rd
+         psBZVWbD4odF3JEqytCpV8SnkMKNjbIV8Eo+W6Vt0d+j6cF7VdDJGyudffOx/a8uXExO
+         xyzKcUf4nA27E80DhcUTnJ4uez2xCGwXENb4ma2WfvE6H+9jCpntt8Pggawe2Xkmcqy1
+         ekTEgXfB8pW2A5HD98Frgt96CvpuGediDPqKyIZdECxQt5KiJuXb/ogbQEDwRVhOq7J3
+         Kp2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1773947004; x=1774551804;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=6CqJWKtm0pvqsahBEUwyzBlqEVPNxKMwW0k3SP28pRU=;
+        b=glRkH24nAHGRW3MjxUDeMrYnhb2PJtjbBFN2psuY3mhqM60fPQZFDWjivBc30H+q66
+         8pgNL7BiOH1IlZEc2LwqqC/Yt+C2YQakhRznOVfKdPlQyUut8PWV1aj+9wVaOt3dAje5
+         0u7/h4sOAEY6jBvTkSUT3kQ+9e3xBopSaKqRFzQIwFySw4RGDtPFab+E6fndFFxG6jEi
+         poAFZAOK4gn6rtT6ROIhMYrOCUZEyfUcTnDD/DQE56knvW6OoW6py6poE/0Q8hXeANSz
+         uL2YNzwYLZLHTJBMyyDTqTy5w9yMLIUZ17mwwmcVlNKlkdREVm8KCTlUOsX7E8na7U/D
+         M8MA==
+X-Gm-Message-State: AOJu0YzsZS4kWwB7vzRCS5+NwIt4klN2YbTgzi4u75EmRHXIAlzdCaFj
+	OQhmFNU89qwWfAC0ExRnh5nvtLSO2t+P3cytEQnSpE4UMc7inYI2D9oXWubjLgGjpmXPZPVraZ4
+	zG7Xa2uSEse0RUpapRPiwD8mV+w+fwJkZ0g2CEKo=
+X-Gm-Gg: ATEYQzxAi21PegH/yyaIdIEcdG5RUMXcRv0HDiHsFvtluQKoxk8pBd+hldeqH8ikApb
+	qKDcp/PJuh5CmEHMn8MoKpDVYxu/gwcfhSnESnEp/dyvzTnVOSP1ODOZzm2SJclPOTTyUhagqlk
+	xmI4RxGy7Sr1r+uZD8sNmfWDEr71uPGn776+ifgCcj74fq+I7jQjScGQ+IwnYQ164gII4Qc8qEm
+	NOjpNFIPfQbyIjfWuUYOX0JDyesYlqflGcAj6SUTNl+3rGImdfcTdNDjtX/EVK2Ktq4RCrlCqct
+	CUmWkVsBkMkVNXlxiU8=
+X-Received: by 2002:a17:90b:1d0c:b0:35a:24f3:2c8e with SMTP id
+ 98e67ed59e1d1-35bd2bd8941mr221688a91.9.1773947004461; Thu, 19 Mar 2026
+ 12:03:24 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6jcygmezgrbac3ai"
-Content-Disposition: inline
-In-Reply-To: <4f6135c8b84b8b291a7145a72f216e77f8cf0103.1773904035.git.b.sachdev1904@gmail.com>
+From: Murat Toprak <murattoprak2004@gmail.com>
+Date: Thu, 19 Mar 2026 22:03:12 +0300
+X-Gm-Features: AaiRm52AAXZ-K1OeyVwdAB-NdNY5-iK4gmr-tf01SgVIobcQYDO-Aoenf6kFnO8
+Message-ID: <CAM20OacsUrSQ9zHi7Y8gG4R=12gKwqGy4PRWEnViA0dN9Y8LMA@mail.gmail.com>
+Subject: [GSoC 2026] Optimize COW Memory Dumping Proposal
+To: criu@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+Hi,
 
---6jcygmezgrbac3ai
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx@kernel.org>
-To: Bhavik Sachdev <b.sachdev1904@gmail.com>
-Cc: avagin@gmail.com, brauner@kernel.org, criu@lists.linux.dev, 
-	linux-man@vger.kernel.org, ptikhomirov@virtuozzo.com
-Subject: Re: [PATCH v2 2/2] man/man2/statmount.2: Fix incorrect naming of
- STATMOUNT_MNT_{UID,GID}MAP flags
-Message-ID: <abwn8ux0V534QVdx@devuan>
-References: <abnzrP7a2ci_dG4j@devuan>
- <4f6135c8b84b8b291a7145a72f216e77f8cf0103.1773904035.git.b.sachdev1904@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <4f6135c8b84b8b291a7145a72f216e77f8cf0103.1773904035.git.b.sachdev1904@gmail.com>
+Following up on my previous chat with Andrei, I have just submitted my
+draft proposal for the Optimize COW Memory Dumping project on the
+official website.
 
-On 2026-03-19T12:39:12+0530, Bhavik Sachdev wrote:
-> STATMOUNT_UIDMAP is actually STATMOUNT_MNT_UIDMAP and STATMOUNT_GIDMAP
-> is STATMOUNT_MNT_GIDMAP.
->=20
-> Fixes: 9968ead5 (2026-03-05; "man/man2/statmount.2: Document STATMOUNT_{U=
-IDMAP,GIDMAP}")
-> Signed-off-by: Bhavik Sachdev <b.sachdev1904@gmail.com>
-> ---
-> Hey Alex!
+I would really appreciate any feedback or thoughts you might have.
 
-Hi Bhavik,
+I think that project mentors can see proposals, but if you cannot see
+please let me know.
 
-> Found another mistake while replying to your comments!
-
-Thanks!  I've applied both patches.
-
-
-Have a lovely day!
-Alex
-
->=20
-> Thanks,
-> Bhavik
->=20
->  man/man2/statmount.2 | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/man/man2/statmount.2 b/man/man2/statmount.2
-> index 78b6e9be..b6d9dc2a 100644
-> --- a/man/man2/statmount.2
-> +++ b/man/man2/statmount.2
-> @@ -355,7 +355,7 @@ .SS The returned information
->  The number of uid mappings applied on the mount.
->  If
->  .I smbuf.mask
-> -has STATMOUNT_UIDMAP set and this field is 0,
-> +has STATMOUNT_MNT_UIDMAP set and this field is 0,
->  then uid mappings applied on the mount
->  cannot be resolved in the user namespace of the caller.
->  .TP
-> @@ -372,7 +372,7 @@ .SS The returned information
->  The number of gid mappings applied on the mount.
->  If
->  .I smbuf.mask
-> -has STATMOUNT_GIDMAP set and this field is 0,
-> +has STATMOUNT_MNT_GIDMAP set and this field is 0,
->  then gid mappings applied on the mount
->  cannot be resolved in the user namespace of the caller.
->  .TP
-> --=20
-> 2.53.0
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---6jcygmezgrbac3ai
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmm8KAoACgkQ64mZXMKQ
-wqm52A//YAO9Fp8/8yjEGAnEBOEkLQLAvevgfPS5DZyFs8EfOSH6oRaDf8kveW3j
-wYnWbc6twaJkwSd16xTpvUIqnS48dFSczQ30d/GTB9d2h2WD2Rv7GBC7v1i37mpo
-YXw/Vdg7yQn2adjo2/3nP5BctH+RMuhkrOFmguGAGWhtJd1lT/zVrqM18fAOouRF
-ju3QDYpfHXO49FpKEmEm/d5CSWEiezsuqse+p9TamxygCdiq/ZDO0/62Pzioy8Yc
-13jrvPoXWXNNmgoknRKlzqAKRvGYkvdWF4Hho5BQ2nFaL88AFbe/bXkjWD/muBh6
-NY1WFuv4WqQ+KFtncLlPGZXZca9CL0NnXIzJNj7Xjr8Ao5tTiA6kKEpSUMKbZl3j
-ee8aw1invwfvGzhbSpmkB3hX+KVcEDOFS8SwLECxVLy0lsvKu6A6JboRMEv0mHJe
-UlvMNI49z1Rwz3zvUTWewZj2cOMeqoHiQIA0gHad1i8EyjpF80Y+1bj9h12i1zsB
-rOsLeGKisEhWNWgiBTLtAEvSFaPyIbemkLyxsZbXADl2sBzpnvMOmoSKNcdXZhSE
-AchN+ErvWPrWN9pDgOhzbFJ2yRzCQkkpjK5FkUjU6v4ncpakaOoL0T6TG9GLHAUt
-B5VLtnsJjHkNHT88v0KnG+0JiS/G1gRB43O2X9KiT9Dv0hwj8d0=
-=QzB0
------END PGP SIGNATURE-----
-
---6jcygmezgrbac3ai--
+Best Regards,
+Murat
