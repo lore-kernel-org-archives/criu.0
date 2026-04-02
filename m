@@ -1,169 +1,284 @@
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEF81A680A
-	for <criu@lists.linux.dev>; Sun, 29 Mar 2026 17:46:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=74.125.224.44
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6443EFD1A
+	for <criu@lists.linux.dev>; Thu,  2 Apr 2026 17:46:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.160.51
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1774806378; cv=pass; b=Gjue0t80CGjdoYqrBr2g0UjLdh7zNb28pw3t5UHxPiDFyY15PjNHcOzQSeWPIH/ddAJMNuaw6TB4kcblkdmKEZYF9cuM7g6Xzp9QOoRgjKa3K6wisKO7rKMfELf1YNeQrkApJgsTBy8WeYbZuu/cwHhTi1/jt80meUMU1Z7uvVY=
+	t=1775152016; cv=pass; b=D9xopHobZ74Yh0CK6Qcxn4sIcwPtXwYM68XLqd63R6lm8sSxg/9IgLXE9aXH6MWoAeu95ThkLvMAAj0ae8syvHYoIXBSgo9PD700dk0AUTFPztPivZHuIjKKgMey1WQp0uzpVLOHT2ssjkEpwXsaX+CtWmXu5T9XKXDjs0jp8M0=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1774806378; c=relaxed/simple;
-	bh=1+ZaqE6mlQw8UGqbg/HDAHdtm9Lf28U0498X+VEdy+8=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Cc:Content-Type; b=UAtMoet9czV8pAX6HZiniBQ3hoy0nS8ZTuDrc6Y1DXzRS25iO10bt+Dked3q7R8KDhhgxUn4PjfDUOxZWikD8/toalQqlLCfdVXt3HPKCdDM00JRA6UJeYYJjiwv+xaq3gQCT3JRWoneOqR/fMjNStyX0G66Nj9L8wXR9Wg/db8=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=S7kCgrDG; arc=pass smtp.client-ip=74.125.224.44
+	s=arc-20240116; t=1775152016; c=relaxed/simple;
+	bh=vLWME0cnYtbrYL3id4SXNOx/aCqzr9gZTol9fgRzy2o=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=uTaAtYEvZo9S7N57H/NyFREucIqp+XU8gigcM1RQ6PEhOLOm5/Q4hGiO2JWuwZBvfsv8VNGNpKJk8megCwjxvgD+Sgj1VVs8MLduMIBOzOZdYrGpXthbxqKfCenNT/t37KHzhiXkJIZoBMASndpWv73qtT9Yu5bG9Pn/SBAqivY=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=hK0qPEXM; arc=pass smtp.client-ip=209.85.160.51
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="S7kCgrDG"
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-6500040f128so2661219d50.0
-        for <criu@lists.linux.dev>; Sun, 29 Mar 2026 10:46:16 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1774806376; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="hK0qPEXM"
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-40ef10ec84cso918188fac.2
+        for <criu@lists.linux.dev>; Thu, 02 Apr 2026 10:46:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775152014; cv=none;
         d=google.com; s=arc-20240605;
-        b=S+LAqr8iVXtnRdi04QHNDQUsOT7Ua754oh9N+htu4AxFVSmEUbPsyotRGN89JACAcw
-         DO39rnRK7MtiflUOyee/0RT9toi2ehntHJRVXXI1bgP9csKlPNB/uCZW17cIpCpocvnn
-         itcDcpyUrH6y+iwVuevE3fPVAv5K0fS8kZGL7TtyAs22/r8jf0Sqiy3w7Zdg0qReIbTm
-         JLNnxvP0l/TxX2Jg5zkDqJ6zGwgFzTJP8JlZ6k/h+eOyAGyJt3StAb0cUVnIfH7FytSj
-         sBiYmbLjUxmMf5D7QuH5fN8ZMkGyV6vHEnLzR9QhImgfZW4g1xiclhRHDUQpLiNOZOOd
-         Ko4Q==
+        b=DEPsDzOXG4afWPzURN0HlN7eJl6DMqmdBTYooBJjSwBVGvMRYonwXylmZZ7DSvDUyo
+         hM7sLHGypFdYyvx1KIz0QkHIlb7ehCGBTLy7aF9IYBuNA5NSDpLm0tI9N3OviwhEWPSX
+         6MHxHcu+91OVd81uUfT0sOOqjIpb8oc8BfbrhLoQWLZUikHtq3LaLmcgqmjuQxJMC1Ko
+         HHikHaYh1cGrT15ZHWzXGllN255xjdXVNQw5wagEfDTDSskbA0SlP+LIBwh1EoCp5XrJ
+         6Ijv078VyfGJ7d6j5yVx+YDLMaznp1F6vTwS8su7j9FPCwKDM8+KltGg9LPv8N5newzf
+         +iAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=6VH1YgB0Z3N9ZWdeqMMAoF7hlmOrttgjbH1Nj4Ery8U=;
-        fh=AvBc+V7kD+pljLSsx7U0FdrQK1wZwIMXhFn7Lrd154o=;
-        b=LshY54+j6eOEBaFlVXgJWLITVdHoFsXRmyk++wAVb+i4ux2OChZ7JpprTQBZ2+BKGZ
-         G/qdBPrJXdOb2s3pr3/ymBtqGo8+s2kY/v0z7SbJ8GArwGD/hT8gvx81UiRAmFQ20UEx
-         f9RzKPC/K72b2G1CwhLjutiTVXFXPoDx1SL7TV6NPj1xjVc1xJx5PiablNpKpLM7qW8U
-         mzExecY/PrjQ9yad1IxTR6FAXNP8fsMgyGL+TE4UmIywZ+F0evdspLM6amyu6x14lTlw
-         FDdcQ59PfVmjOad5EDs1sgpZH5eyu+kqDr3K0ErBLZrbo12pgvxT0JxdKwhuGmDT+mYQ
-         PLFw==;
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
+        fh=VZeK2lG0UAnftfHUXNStywc8Jc3KtaUlednAU848dsc=;
+        b=Q5ToIEK+L262m3sQ/AL+zF6pt+Lst5pozcqfL6FL/JxJisav/0YzLxpMYJACB50nKV
+         XjZa2Df23+m4od1MjlwE/9Voj9egi1cCb+kSwvGNekzn5O2dAhzOjRFMeZ8SO2WhXu+2
+         YIhsw/n4oKhnX6Z1376D0qWfjvGLkamSvFvYoBUo9Dsn9VCeR3GiuGhFIoecTbr8lIwu
+         Vleth1nGFhUVjG4yR0CN8Nel0s3UxiCAmsoz7+3hrF8y6d3I0T2cTNljAOozhR370Icv
+         MxOd9vp+/4eY6hkKqwCZjSGaDS89CULhB8l3eV0mTkfqlcRFYRYe3mnGsiEbvyAIjJfS
+         5/Ag==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1774806376; x=1775411176; darn=lists.linux.dev;
+        d=gmail.com; s=20251104; t=1775152014; x=1775756814; darn=lists.linux.dev;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=6VH1YgB0Z3N9ZWdeqMMAoF7hlmOrttgjbH1Nj4Ery8U=;
-        b=S7kCgrDGeygy7Bx60ytudQGWAzdjP1boCmx1xE7ayvqThydnFgmj6qBue16kNi9LSS
-         GZIBs2Pzx4N0e8YoCx2FVfgLEmWhUTRQq0ePKiCrdTiQQH4ROITQvFsv/pkLFeniKZ7G
-         agQu5AnOC6np3Yq4rsb/SdWp92AHmyNckBGrDNW1h+rK3w8g5Eqa8eTf1BNxsM+E8ee1
-         gmh+7FASW8KhfZsIiVlX6RjaOo9mu5Ralj8631G8XThwGugVHKEIgZjMMoyt88QpHoCx
-         qG4lJbax6DqxmsutreYTMkasjm/GZyf5Q1GkEkL1FFTJzQ7MoIdXjL9HNv/snhfCjcjU
-         t0+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1774806376; x=1775411176;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :in-reply-to:references:mime-version:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=6VH1YgB0Z3N9ZWdeqMMAoF7hlmOrttgjbH1Nj4Ery8U=;
-        b=Di4SgLIFmykKLKZgpBSJ+D5e3O4gdkQYDSOMIrSGaWunZmve65u2u1BHv72oG56vxr
-         lbPrNZrUoChZsPpd1Hldq/o52FT35R3/JqSb7/W0NEh+taC0dFxsXiMeCp1Va7c+8k6+
-         +XSy3s57Y5Ng1D76zhzpd6m3bWoWqIdtiVMYkNnFb9ODlXj0KKXM3E3SGwe6jOcC08+o
-         KNlQprWWa24JQpmcp8w6kKC7H3jUO7zHi3Y4HrHq6er0HQa/IFuMdwqahEmeG9w/ki9V
-         g3SYboNYq0LIKzh/yIEXF0vAJW4/lg+f0jAzfUmgLC5bgbeTHpo1n3CREPk5W7+YPDqi
-         pKug==
-X-Gm-Message-State: AOJu0YwlUPCaRYz8eP4q+lR1QR+hn8uwLLX2ACTIQjcCcVJq1ifV5YPu
-	5NiptCTSMak4Kn+xdjui1ONtaiIPugjiaPn7u0A43PPgI6p579VpZb3OcCa3cdNOZvaSOJ3J+yk
-	pQbNSHWIXlKqc+AitXrLzDslnpXD0G/a7WAPX
-X-Gm-Gg: ATEYQzzhj7/BMmDkycQL7RAftqqROUVbJHKVa1KykebhPJhY1N9YaX+57PnPr5yquQl
-	ZFVaYGhaID2CAyE9C15bXhXO0qDDGOJEI7wDqk8Fq3btJgCfEzrq8MsFGOSP4+USMvXwTuNOC/3
-	K4+ORvNy3DjxIleHfx2J5gvqRIPXQIPNkIRWFrp1ijjWqwWpDDrXROXuFQpR537XAXhcEmatHWF
-	041DGCMdACjHBc+bnVMtOcI0BcjDQts8/3+sccvrqNbpzfYpAOF38uKm1ZfE/tVqeB4lX2AQoPu
-	zXoyZg1cxE46ZklqP1gG3I7hEi6+xLbA6LnW6Dkn
-X-Received: by 2002:a05:690c:e731:b0:79a:ce46:be11 with SMTP id
- 00721157ae682-79bde2313f3mr83841887b3.58.1774806375648; Sun, 29 Mar 2026
- 10:46:15 -0700 (PDT)
+        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
+        b=hK0qPEXMu/5jKU/mp9GlIBbnOepMvbZGhKySSMuskrbOEqd549vkGTpo6yd9WTbTBU
+         z9eDrFT2h2sWu05BsaMr31yDcF+TsdwXndIzqtLOITiHOLOF/bZIBrVDVGwas1gcS1T9
+         2UYWOVc9gr3pF4A/YJh8rtSZ0uC4LvMStl0f5Pz+PgwEz+h1PDLcqqN9/wZKk/c7fmIl
+         2pb2tyEMatAe6zvL3TWMm8thdd2+VJdqHCVcm4uJj/YrShlhaLha08wYYQey10gh3jVf
+         qolMyxcdvmwAygTA7+y0DHAVqeKjYU2wsDRbHKhjkIdxgefJWh56WOj9I25m+BuZ+p5J
+         7wgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1775152014; x=1775756814;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
+        b=rSFNBJOE+b+7B6SwoLQd1uGPzfm9mGZ/Zi4xFNO2pN9AXp9jXJ3ISRqInqjd8OmRz8
+         QyQmtPK6liEGD7IjZ8EP8s5FOIV4hNfjI/X8sJhPo3TsVa9vaNQuOiEV2QOf5yLhx1J1
+         dqLo/HDLOHucPahuRysGuLmelOoeOSJJFJRhHMEzXlVxpf9JWSW83aMMyUQBrZ5BKQI2
+         miQG5fHCQJmS08ntFSz/QeNskDY7loAHCLiO1Rn5jTvnutx15RWbw2101H6+WMM9aXRZ
+         8tVXN2pyRt77AXpfL3YiCYodn8As/DMSkFTNvdd8kLu5G1bxUbVU6S/e7DBWswWD1MHw
+         TW+w==
+X-Forwarded-Encrypted: i=1; AJvYcCXfJIjB7HBypqDBraLBjQJ6deHdtYYRpUl3dPBL83vN+lVMbldpqbP7iJ1ji/ktk7vLpkgp@lists.linux.dev
+X-Gm-Message-State: AOJu0YyLNHltpbMYUfsudjX8qDWLm7Mghou6YyQqsZoutDgn4wPQ7BC5
+	SK+pqcnqBTSfEAN6ls4GL8gsq0j5beCojxreqFBTJ9W9v4O69UcvUVw2YguOpAFhewsGJxngW7B
+	YdSDNioG/e5u/QFIyp+bmGfpRVMFjivA=
+X-Gm-Gg: ATEYQzxR5ceqJh6hmj/S4ufVuXlmTgVdu1en0CjxQNrbWF3p9Aa3eowu3aGU6DCpur4
+	yQays9nFF/D9+nw3/h29hCBDYUT68xZWQoZUFytx/JvcC9huFMTye122PmUK56i3D15v9NR42YI
+	zNtoRoiH2ba8tE52ZY+LjQcushl118UUWN/IZ7XHjbecLdqpbiKRNR4+l1ClEiN+vZgBvLR4e41
+	u9SBEGCZ1kPIvZ54adrQJsukizF32pWQEmI5thGBF19TPCLWHbmTb/4aR4i4KEbeH8qUBr94yFi
+	CrZy2F4=
+X-Received: by 2002:a05:6870:2323:b0:41b:edc8:7bb1 with SMTP id
+ 586e51a60fabf-422cffec1camr5232458fac.43.1775152013888; Thu, 02 Apr 2026
+ 10:46:53 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-From: Mathura <academic1mathura@gmail.com>
-Date: Sun, 29 Mar 2026 23:16:04 +0530
-X-Gm-Features: AQROBzCUhVtnIKNIkui9m6ahM10HE5iVouBIt_GS-JBPfMuRqDzDpPprkEee3MQ
-Message-ID: <CA+QNo21TbxJKq7i5JO7LaKi2yoxnQQ9Qp-ij0rEWBap7dooqAQ@mail.gmail.com>
-Subject: [RFC] Add new system call for non-destructive peek and inspection to
- posix ipc mqueue
-To: criu@lists.linux.dev
-Cc: Andrei Vagin <avagin@gmail.com>, Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
-	rstoyanov@fedoraproject.org, Mathura <academic1mathura@gmail.com>
+References: <20260402111332.55957-1-tpluszz77@gmail.com> <686134c9-c2e3-444f-b83a-dd229c7b0102@lucifer.local>
+ <389887c2-ddae-4456-b9d2-417aaaa2b340@kernel.org> <5a45a004-9ad1-4503-82b2-cf46b4ed4f9c@lucifer.local>
+ <ea00acf0-e743-453c-aaa3-b688cf87f3e6@kernel.org>
+In-Reply-To: <ea00acf0-e743-453c-aaa3-b688cf87f3e6@kernel.org>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Thu, 2 Apr 2026 10:46:41 -0700
+X-Gm-Features: AQROBzB4xb9cbiOvevc-qc69sOwxlYEMm5dKPC9iiIiSbkUs8mf5C0Pke5hEWyo
+Message-ID: <CANaxB-x+UCqd7YMY=xxV1JJq4FtgBifJJVMrzBmqzp+VVsUgsA@mail.gmail.com>
+Subject: Re: [PATCH] prctl: require checkpoint_restore_ns_capable for PR_SET_MM_MAP
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Cyrill Gorcunov <gorcunov@openvz.org>
+Cc: "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, Qi Tang <tpluszz77@gmail.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Oleg Nesterov <oleg@redhat.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, criu@lists.linux.dev, 
+	Aleksandr Mikhalitsyn <alexander@mihalicyn.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi, Andrei,Pavel and Radostin Stoyanov
+On Thu, Apr 2, 2026 at 7:29=E2=80=AFAM David Hildenbrand (Arm) <david@kerne=
+l.org> wrote:
+>
+> On 4/2/26 16:21, Lorenzo Stoakes (Oracle) wrote:
+> > On Thu, Apr 02, 2026 at 03:55:27PM +0200, David Hildenbrand (Arm) wrote=
+:
+> >> On 4/2/26 15:06, Lorenzo Stoakes (Oracle) wrote:
+> >>>
+> >>> We've had a gaping security hole since 2014 and nobody noticed? I fin=
+d it
+> >>> hard to believe.
+> >>>
+> >>>
+> >>> Hmm there is already:
+> >>>
+> >>>     if (prctl_map.exe_fd !=3D (u32)-1) {
+> >>>             /*
+> >>>              * Check if the current user is checkpoint/restore capabl=
+e.
+> >>>              * At the time of this writing, it checks for CAP_SYS_ADM=
+IN
+> >>>              * or CAP_CHECKPOINT_RESTORE.
+> >>>              * Note that a user with access to ptrace can masquerade =
+an
+> >>>              * arbitrary program as any executable, even setuid ones.
+> >>>              * This may have implications in the tomoyo subsystem.
+> >>>              */
+> >>>             if (!checkpoint_restore_ns_capable(current_user_ns()))
+> >>>                     return -EPERM;
+> >>>
+> >>> And you're proposing _adding_ this check on top of that? Seems super
+> >>> redundant.
+> >>
+> >> Yes, should be moved.
+> >
+> > Well, I don't think this patch should be applied at all...
+> >
+>
+> I mean a v2 would have to do that. Whether we would merge that is
+> another discussion :)
+>
+> >>
+> >>>
+> >>> but also, this seems super-specific buuut... Then again #ifdef
+> >>> CONFIG_CHECKPOINT_RESTORE around this. Ugh.
+> >>>
+> >>> I _hate_ this inteface. HATE HATE HATE it.
+> >>>
+> >>> Anyway, does updating _your own_ auxv really require elevated permiss=
+ions
+> >>> like this?
+> >>>
+> >>> I don't think so? Couldn't you go and manipulate that anyway without
+> >>> elevated anything?
+> >>
+> >> Hard to believe ...
+> >>
+> >> I was wondering whether this could break some users. At least CRIU doc
+> >> states:
+> >>
+> >>     This option tells *criu* to accept the limitations when running
+> >>     as non-root. Running as non-root requires *criu* at least to have
+> >>     *CAP_SYS_ADMIN* or *CAP_CHECKPOINT_RESTORE*. For details about
+> >>     running *criu* as non-root please consult the *NON-ROOT* section.
+> >
+> > Hmm. I wonder if we don't have more users than that though? Hard to rul=
+e out
+> > some weird program somewhere using it for some strange reason.
+>
+> See my LXC example. My gut feeling is that there are more users.
+>
+> Which then raises the question why this is still protected by that
+> kconfig option.
+>
+> Something is off here, maybe :)
+>
+> >
+> > Commit ebd6de681238 ("prctl: Allow local CAP_CHECKPOINT_RESTORE to chan=
+ge
+> > /proc/self/exe") explicitly _only_ restricted the exe link.
+> >
+> > So maybe these comment is in reference to _other_ operations other than=
+ non-exe
+> > changing PR_SET_MM_MAP, PR_SET_MM_MAP_SIZE?
+> >
+> >>
+> >> I mean, the check makes sense given that prctl_set_mm() rejects all
+> >> these operations without CAP_SYS_RESOURCE.
+> >
+> > Hmm but the CAP_SYS_RESOURCE check is only applicable to commands other=
+ than
+> > PR_SET_MM_MAP or PR_SET_MM_MAP_SIZE?
+> >
+> > #ifdef CONFIG_CHECKPOINT_RESTORE
+> >       if (opt =3D=3D PR_SET_MM_MAP || opt =3D=3D PR_SET_MM_MAP_SIZE)
+> >               return prctl_set_mm_map(opt, (const void __user *)addr, a=
+rg4);
+> > #endif
+> >
+> >       if (!capable(CAP_SYS_RESOURCE))
+> >               return -EPERM;
+> >
+> >       ... rest ...
+>
+> My point is that you can perform all these modifications without
+> CAP_SYS_RESOURCE through prctl_set_mm_map().
+>
+> Like PR_SET_MM_AUXV.
+>
+> It's all very inconsistent, that's what I am saying.
+>
+> >
+> >>
+> >>
+> >> CAP_CHECKPOINT_RESTORE was not introduced before
+> >>
+> >> commit 124ea650d3072b005457faed69909221c2905a1f
+> >> Author: Adrian Reber <areber@redhat.com>
+> >> Date:   Sun Jul 19 12:04:11 2020 +0200
+> >>
+> >>     capabilities: Introduce CAP_CHECKPOINT_RESTORE
+> >>
+> >> So at the time PR_SET_MM_MAP was added there simply was no such capabi=
+lity.
+> >>
+> >> Likely, now that we have it, we should indeed use it.
+> >
+> > But we did start using it in the exec_fd !=3D -1 case?
+>
+> The existing ns check was replaced at some point, yes.
+>
+> >
+> > Hmm actually sorry it does more than just manipulating auxv, you can ch=
+ange a
+> > bunch of mm->... stuff.
+> >
+> > But if it's your process does it really matter? You can manipulate memo=
+ry all
+> > over the place in your process...
+>
+> Well, I am wondering why e.g., PR_SET_MM_AUXV etc requires CAP_SYS_RESOUR=
+CE.
+>
+> PR_SET_MM_EXE_FILE I understand. The other not.
+>
+> Extremely inconsistent.
 
-I hope everyone is doing well.
+It was a long time ago, and I was not directly involved in introducing
+PR_SET_MM_MAP. As far as I remember, the PR_SET_MM_{START,END}_ATTR
+commands were introduced first, and they were guarded by the global
+CAP_SYS_RESOURCE capability. I believe these prctl calls were part of
+the first series of patches for user-process Checkpoint/Restore (C/R)
+merged into the Linux kernel.
 
-I would like to start a discussion and gather feedback on my recent
-work regarding kernel interface here,
-As encouraged by Andrei to do review in the criu community first
-before proposing to the wider kernel community
-in our earlier conversation, although initially patch was already
-submitted in the kernel community two weeks ago and
-some of the initial versions a month ago.
+A few years later, as real users started adopting CRIU, there was a demand
+to support user namespaces. There was a discussion about relaxing the
+global CAP_SYS_RESOURCE check. Eric expressed
+concern that this interface didn=E2=80=99t guarantee the consistency of the=
+se
+parameters. That was the moment PR_SET_MM_MAP was introduced. I dug into
+the history and found the relevant discussion:
+https://lkml.iu.edu/hypermail/linux/kernel/1407.1/01621.html
+https://lkml.iu.edu/hypermail/linux/kernel/1407.1/00899.html.
 
-Short Description:
-Evaluated Approach and Constraints:
+```
+Subject: prctl: PR_SET_MM -- Introduce PR_SET_MM_MAP operation
 
-In last 3 month, I studied various documentation, CRIU codebases and
-kernel codebases related with posix queue,
-deeply analysed queue implementation and related existing system call,
-I tried to figure out any clean way to add feature
-but following constraint I faced and reach to some conclusion:
+During development of c/r we've noticed that in case if we need to
+support user namespaces we face a problem with capabilities in
+prctl(PR_SET_MM, ...) call, in particular once new user namespace
+is created capable(CAP_SYS_RESOURCE) no longer passes.
 
-1) In the handler of the existing mq_receive() function given below if
-we add a new flag like MQ_PEEK to it as we can add
-because it still has one vacant args count which make total 6 args
-after adding MQ_PEEK which possible but it surely break existing
-userspace code running or ABI using it, so this idea dropped out.
-static int do_mq_timedreceive(mqd_t mqdes, char __user *u_msg_ptr,
-size_t msg_len, unsigned int __user *u_msg_prio, struct timespec64
-*ts)
+A approach is to eliminate CAP_SYS_RESOURCE check but pass all
+new values in one bundle, which would allow the kernel to make
+more intensive test for sanity of values and same time allow us to
+support checkpoint/restore of user namespaces.
+```
 
-2) Using ioctl () system call on the queue file descriptor and somehow
-tweak the queue but it will be very fragile
-or probably not work like fully non-intrusive. It may trigger
-notification because queue implementation in the virtual file system
-currently also does not have logic to handle this kind of invocation.
-As we know ioctl is purely made to control behaviour with device
-drivers and io.
+The initial implementation of PR_SET_MM_MAP didn't have the capability
+check. It was introduced in 4d28df6152aa ("prctl: Allow local
+CAP_SYS_ADMIN changing exe_file").
 
- 3) One other janky approach by abusing fcntl() system call to do
-operation on a posix queue file descriptor and
-call some function internally to copy data to user space.
-
-Why this is a poor idea as per my thought:
-fcntl() is a global general purpose system call to control file
-related behavior like-
-             1. Getting, Setting file descriptor flags eg
-O_NONBLOCK,O_RDWR e.t.c
-             2. Locking test, duplication like dup2().
-Adding =E2=80=9Cpeek=E2=80=9D feature via fcntl()
-            1.mixes queue semantics with file descriptor control.
-            2. makes the API confusing and non-discoverable.
-
-4) After considering various self intuition and brainstorming I
-decided that the only reliable and clean way left out is
-adding new system calls (but I am still open to discussion and new
-ideas on these problems) and so I proceed with
-adding new system calls.
-
-Implementation details available in patch itself so I am not
-mentioning in depth here-
-The changes are implemented,tested for three common arch x86-64,arm64,
-risc-v with build and calling runtime test
-in some of arch and the final patch is available at:
-https://lore.kernel.org/linux-arch/20260320052340.6696-1-academic1mathura@g=
-mail.com/T/#t
-
-Discussion points:
-1) Does the current design and implementation make sense ?
-2) Are there any additional considerations or improvements we should includ=
-e?
-3) Anything you may want to add.
-
-I would greatly appreciate any feedback or suggestions.
-
-
-Thanks for reviewing and time,
-Mathura_kumar
+Thanks,
+Andrei
