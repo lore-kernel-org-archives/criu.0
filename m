@@ -1,284 +1,177 @@
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6443EFD1A
-	for <criu@lists.linux.dev>; Thu,  2 Apr 2026 17:46:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.160.51
-ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1775152016; cv=pass; b=D9xopHobZ74Yh0CK6Qcxn4sIcwPtXwYM68XLqd63R6lm8sSxg/9IgLXE9aXH6MWoAeu95ThkLvMAAj0ae8syvHYoIXBSgo9PD700dk0AUTFPztPivZHuIjKKgMey1WQp0uzpVLOHT2ssjkEpwXsaX+CtWmXu5T9XKXDjs0jp8M0=
-ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1775152016; c=relaxed/simple;
-	bh=vLWME0cnYtbrYL3id4SXNOx/aCqzr9gZTol9fgRzy2o=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=uTaAtYEvZo9S7N57H/NyFREucIqp+XU8gigcM1RQ6PEhOLOm5/Q4hGiO2JWuwZBvfsv8VNGNpKJk8megCwjxvgD+Sgj1VVs8MLduMIBOzOZdYrGpXthbxqKfCenNT/t37KHzhiXkJIZoBMASndpWv73qtT9Yu5bG9Pn/SBAqivY=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=hK0qPEXM; arc=pass smtp.client-ip=209.85.160.51
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A43773C060C
+	for <criu@lists.linux.dev>; Tue,  7 Apr 2026 15:23:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=217.140.110.172
+ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1775575423; cv=none; b=utVBvmeg4hZslKv2HHsCMo/Vddyu78GaxHgecS7bKjS+yhcKUz+fMK82elKus9khlcQquqS9hTX95JdZrre5EI7H4k2pTCFUID85uHCzDhHW69ArfQ8bCJEDZF0+4v5bIQD/LCzsI83agHPfzc8cuzofCyv1sJk2T+decyxvKgs=
+ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1775575423; c=relaxed/simple;
+	bh=S0KhfM4isL6DUfK/OM+IpENXf/XOYoUfgu5TX4otGBs=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=htGFd2n/bFpPamc06sLISVdgQmWk+L2/xpEBrari4uL0Efc9yioh+TG67/uq4YQp2agec2wq+fkG5LNGrnrHid1pnnnAhmRPJpMqoAuijTaSQXCiqU76j0dEJ7ITQJb27LSw6+zEOLgys/PLcPi5iKcuKW9WbVtwM6OsXC7ZGac=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com; spf=pass smtp.mailfrom=arm.com; dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.b=aefdV1zd; arc=none smtp.client-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="hK0qPEXM"
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-40ef10ec84cso918188fac.2
-        for <criu@lists.linux.dev>; Thu, 02 Apr 2026 10:46:54 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1775152014; cv=none;
-        d=google.com; s=arc-20240605;
-        b=DEPsDzOXG4afWPzURN0HlN7eJl6DMqmdBTYooBJjSwBVGvMRYonwXylmZZ7DSvDUyo
-         hM7sLHGypFdYyvx1KIz0QkHIlb7ehCGBTLy7aF9IYBuNA5NSDpLm0tI9N3OviwhEWPSX
-         6MHxHcu+91OVd81uUfT0sOOqjIpb8oc8BfbrhLoQWLZUikHtq3LaLmcgqmjuQxJMC1Ko
-         HHikHaYh1cGrT15ZHWzXGllN255xjdXVNQw5wagEfDTDSskbA0SlP+LIBwh1EoCp5XrJ
-         6Ijv078VyfGJ7d6j5yVx+YDLMaznp1F6vTwS8su7j9FPCwKDM8+KltGg9LPv8N5newzf
-         +iAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
-        fh=VZeK2lG0UAnftfHUXNStywc8Jc3KtaUlednAU848dsc=;
-        b=Q5ToIEK+L262m3sQ/AL+zF6pt+Lst5pozcqfL6FL/JxJisav/0YzLxpMYJACB50nKV
-         XjZa2Df23+m4od1MjlwE/9Voj9egi1cCb+kSwvGNekzn5O2dAhzOjRFMeZ8SO2WhXu+2
-         YIhsw/n4oKhnX6Z1376D0qWfjvGLkamSvFvYoBUo9Dsn9VCeR3GiuGhFIoecTbr8lIwu
-         Vleth1nGFhUVjG4yR0CN8Nel0s3UxiCAmsoz7+3hrF8y6d3I0T2cTNljAOozhR370Icv
-         MxOd9vp+/4eY6hkKqwCZjSGaDS89CULhB8l3eV0mTkfqlcRFYRYe3mnGsiEbvyAIjJfS
-         5/Ag==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1775152014; x=1775756814; darn=lists.linux.dev;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
-        b=hK0qPEXMu/5jKU/mp9GlIBbnOepMvbZGhKySSMuskrbOEqd549vkGTpo6yd9WTbTBU
-         z9eDrFT2h2sWu05BsaMr31yDcF+TsdwXndIzqtLOITiHOLOF/bZIBrVDVGwas1gcS1T9
-         2UYWOVc9gr3pF4A/YJh8rtSZ0uC4LvMStl0f5Pz+PgwEz+h1PDLcqqN9/wZKk/c7fmIl
-         2pb2tyEMatAe6zvL3TWMm8thdd2+VJdqHCVcm4uJj/YrShlhaLha08wYYQey10gh3jVf
-         qolMyxcdvmwAygTA7+y0DHAVqeKjYU2wsDRbHKhjkIdxgefJWh56WOj9I25m+BuZ+p5J
-         7wgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1775152014; x=1775756814;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to;
-        bh=QCWYfKeXB20MomO0D+y1pxAHdIkqRWaleYo5B5V4Oiw=;
-        b=rSFNBJOE+b+7B6SwoLQd1uGPzfm9mGZ/Zi4xFNO2pN9AXp9jXJ3ISRqInqjd8OmRz8
-         QyQmtPK6liEGD7IjZ8EP8s5FOIV4hNfjI/X8sJhPo3TsVa9vaNQuOiEV2QOf5yLhx1J1
-         dqLo/HDLOHucPahuRysGuLmelOoeOSJJFJRhHMEzXlVxpf9JWSW83aMMyUQBrZ5BKQI2
-         miQG5fHCQJmS08ntFSz/QeNskDY7loAHCLiO1Rn5jTvnutx15RWbw2101H6+WMM9aXRZ
-         8tVXN2pyRt77AXpfL3YiCYodn8As/DMSkFTNvdd8kLu5G1bxUbVU6S/e7DBWswWD1MHw
-         TW+w==
-X-Forwarded-Encrypted: i=1; AJvYcCXfJIjB7HBypqDBraLBjQJ6deHdtYYRpUl3dPBL83vN+lVMbldpqbP7iJ1ji/ktk7vLpkgp@lists.linux.dev
-X-Gm-Message-State: AOJu0YyLNHltpbMYUfsudjX8qDWLm7Mghou6YyQqsZoutDgn4wPQ7BC5
-	SK+pqcnqBTSfEAN6ls4GL8gsq0j5beCojxreqFBTJ9W9v4O69UcvUVw2YguOpAFhewsGJxngW7B
-	YdSDNioG/e5u/QFIyp+bmGfpRVMFjivA=
-X-Gm-Gg: ATEYQzxR5ceqJh6hmj/S4ufVuXlmTgVdu1en0CjxQNrbWF3p9Aa3eowu3aGU6DCpur4
-	yQays9nFF/D9+nw3/h29hCBDYUT68xZWQoZUFytx/JvcC9huFMTye122PmUK56i3D15v9NR42YI
-	zNtoRoiH2ba8tE52ZY+LjQcushl118UUWN/IZ7XHjbecLdqpbiKRNR4+l1ClEiN+vZgBvLR4e41
-	u9SBEGCZ1kPIvZ54adrQJsukizF32pWQEmI5thGBF19TPCLWHbmTb/4aR4i4KEbeH8qUBr94yFi
-	CrZy2F4=
-X-Received: by 2002:a05:6870:2323:b0:41b:edc8:7bb1 with SMTP id
- 586e51a60fabf-422cffec1camr5232458fac.43.1775152013888; Thu, 02 Apr 2026
- 10:46:53 -0700 (PDT)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.b="aefdV1zd"
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C09181BB2;
+	Tue,  7 Apr 2026 08:23:29 -0700 (PDT)
+Received: from J2N7QTR9R3 (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A3BC63F7D8;
+	Tue,  7 Apr 2026 08:23:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1775575415; bh=S0KhfM4isL6DUfK/OM+IpENXf/XOYoUfgu5TX4otGBs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=aefdV1zd4eTc7MvgGtSzxJ6u6nyn6CMFJ8DD0XRkLGfrY33iY2FOoNFww6iazNtBn
+	 wAhikLlDca2j5pDfe4SJfzH1oEwvG3WfHMJS7FKe4QHJTXCAI4y0AQpcswcWdV1YHG
+	 NydN8l/eOnj3UHguIO+FYOOEcR/l3ipZzrQCTm5g=
+Date: Tue, 7 Apr 2026 16:23:26 +0100
+From: Mark Rutland <mark.rutland@arm.com>
+To: Andrei Vagin <avagin@google.com>
+Cc: Will Deacon <will@kernel.org>, Kees Cook <kees@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Cyrill Gorcunov <gorcunov@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, criu@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Chen Ridong <chenridong@huawei.com>,
+	Christian Brauner <brauner@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Eric Biederman <ebiederm@xmission.com>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Michal Koutny <mkoutny@suse.com>,
+	Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>,
+	Linux API <linux-api@vger.kernel.org>
+Subject: Re: [PATCH 1/4] exec: inherit HWCAPs from the parent process
+Message-ID: <adUhbk0sKT0ucWhJ@J2N7QTR9R3>
+References: <20260323175340.3361311-1-avagin@google.com>
+ <20260323175340.3361311-2-avagin@google.com>
+ <acGEonF9I6sPA42B@J2N7QTR9R3.cambridge.arm.com>
+ <acJnOB-rlyt-3jU4@willie-the-truck>
+ <CAEWA0a7iR8YHooqXJfhersV6YhAXGMZDUhib3QQH5XGn=KNowA@mail.gmail.com>
+ <acarA3sGKY4Acozw@J2N7QTR9R3.cambridge.arm.com>
+ <CAEWA0a7AZiuy1F+0LDxtEtJpdu=zA-RKhPb1wcDMpy2tSMFO5g@mail.gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260402111332.55957-1-tpluszz77@gmail.com> <686134c9-c2e3-444f-b83a-dd229c7b0102@lucifer.local>
- <389887c2-ddae-4456-b9d2-417aaaa2b340@kernel.org> <5a45a004-9ad1-4503-82b2-cf46b4ed4f9c@lucifer.local>
- <ea00acf0-e743-453c-aaa3-b688cf87f3e6@kernel.org>
-In-Reply-To: <ea00acf0-e743-453c-aaa3-b688cf87f3e6@kernel.org>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Thu, 2 Apr 2026 10:46:41 -0700
-X-Gm-Features: AQROBzB4xb9cbiOvevc-qc69sOwxlYEMm5dKPC9iiIiSbkUs8mf5C0Pke5hEWyo
-Message-ID: <CANaxB-x+UCqd7YMY=xxV1JJq4FtgBifJJVMrzBmqzp+VVsUgsA@mail.gmail.com>
-Subject: Re: [PATCH] prctl: require checkpoint_restore_ns_capable for PR_SET_MM_MAP
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Cyrill Gorcunov <gorcunov@openvz.org>
-Cc: "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, Qi Tang <tpluszz77@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Oleg Nesterov <oleg@redhat.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, criu@lists.linux.dev, 
-	Aleksandr Mikhalitsyn <alexander@mihalicyn.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEWA0a7AZiuy1F+0LDxtEtJpdu=zA-RKhPb1wcDMpy2tSMFO5g@mail.gmail.com>
 
-On Thu, Apr 2, 2026 at 7:29=E2=80=AFAM David Hildenbrand (Arm) <david@kerne=
-l.org> wrote:
->
-> On 4/2/26 16:21, Lorenzo Stoakes (Oracle) wrote:
-> > On Thu, Apr 02, 2026 at 03:55:27PM +0200, David Hildenbrand (Arm) wrote=
-:
-> >> On 4/2/26 15:06, Lorenzo Stoakes (Oracle) wrote:
-> >>>
-> >>> We've had a gaping security hole since 2014 and nobody noticed? I fin=
-d it
-> >>> hard to believe.
-> >>>
-> >>>
-> >>> Hmm there is already:
-> >>>
-> >>>     if (prctl_map.exe_fd !=3D (u32)-1) {
-> >>>             /*
-> >>>              * Check if the current user is checkpoint/restore capabl=
-e.
-> >>>              * At the time of this writing, it checks for CAP_SYS_ADM=
-IN
-> >>>              * or CAP_CHECKPOINT_RESTORE.
-> >>>              * Note that a user with access to ptrace can masquerade =
-an
-> >>>              * arbitrary program as any executable, even setuid ones.
-> >>>              * This may have implications in the tomoyo subsystem.
-> >>>              */
-> >>>             if (!checkpoint_restore_ns_capable(current_user_ns()))
-> >>>                     return -EPERM;
-> >>>
-> >>> And you're proposing _adding_ this check on top of that? Seems super
-> >>> redundant.
-> >>
-> >> Yes, should be moved.
-> >
-> > Well, I don't think this patch should be applied at all...
-> >
->
-> I mean a v2 would have to do that. Whether we would merge that is
-> another discussion :)
->
-> >>
-> >>>
-> >>> but also, this seems super-specific buuut... Then again #ifdef
-> >>> CONFIG_CHECKPOINT_RESTORE around this. Ugh.
-> >>>
-> >>> I _hate_ this inteface. HATE HATE HATE it.
-> >>>
-> >>> Anyway, does updating _your own_ auxv really require elevated permiss=
-ions
-> >>> like this?
-> >>>
-> >>> I don't think so? Couldn't you go and manipulate that anyway without
-> >>> elevated anything?
-> >>
-> >> Hard to believe ...
-> >>
-> >> I was wondering whether this could break some users. At least CRIU doc
-> >> states:
-> >>
-> >>     This option tells *criu* to accept the limitations when running
-> >>     as non-root. Running as non-root requires *criu* at least to have
-> >>     *CAP_SYS_ADMIN* or *CAP_CHECKPOINT_RESTORE*. For details about
-> >>     running *criu* as non-root please consult the *NON-ROOT* section.
-> >
-> > Hmm. I wonder if we don't have more users than that though? Hard to rul=
-e out
-> > some weird program somewhere using it for some strange reason.
->
-> See my LXC example. My gut feeling is that there are more users.
->
-> Which then raises the question why this is still protected by that
-> kconfig option.
->
-> Something is off here, maybe :)
->
-> >
-> > Commit ebd6de681238 ("prctl: Allow local CAP_CHECKPOINT_RESTORE to chan=
-ge
-> > /proc/self/exe") explicitly _only_ restricted the exe link.
-> >
-> > So maybe these comment is in reference to _other_ operations other than=
- non-exe
-> > changing PR_SET_MM_MAP, PR_SET_MM_MAP_SIZE?
-> >
-> >>
-> >> I mean, the check makes sense given that prctl_set_mm() rejects all
-> >> these operations without CAP_SYS_RESOURCE.
-> >
-> > Hmm but the CAP_SYS_RESOURCE check is only applicable to commands other=
- than
-> > PR_SET_MM_MAP or PR_SET_MM_MAP_SIZE?
-> >
-> > #ifdef CONFIG_CHECKPOINT_RESTORE
-> >       if (opt =3D=3D PR_SET_MM_MAP || opt =3D=3D PR_SET_MM_MAP_SIZE)
-> >               return prctl_set_mm_map(opt, (const void __user *)addr, a=
-rg4);
-> > #endif
-> >
-> >       if (!capable(CAP_SYS_RESOURCE))
-> >               return -EPERM;
-> >
-> >       ... rest ...
->
-> My point is that you can perform all these modifications without
-> CAP_SYS_RESOURCE through prctl_set_mm_map().
->
-> Like PR_SET_MM_AUXV.
->
-> It's all very inconsistent, that's what I am saying.
->
-> >
-> >>
-> >>
-> >> CAP_CHECKPOINT_RESTORE was not introduced before
-> >>
-> >> commit 124ea650d3072b005457faed69909221c2905a1f
-> >> Author: Adrian Reber <areber@redhat.com>
-> >> Date:   Sun Jul 19 12:04:11 2020 +0200
-> >>
-> >>     capabilities: Introduce CAP_CHECKPOINT_RESTORE
-> >>
-> >> So at the time PR_SET_MM_MAP was added there simply was no such capabi=
-lity.
-> >>
-> >> Likely, now that we have it, we should indeed use it.
-> >
-> > But we did start using it in the exec_fd !=3D -1 case?
->
-> The existing ns check was replaced at some point, yes.
->
-> >
-> > Hmm actually sorry it does more than just manipulating auxv, you can ch=
-ange a
-> > bunch of mm->... stuff.
-> >
-> > But if it's your process does it really matter? You can manipulate memo=
-ry all
-> > over the place in your process...
->
-> Well, I am wondering why e.g., PR_SET_MM_AUXV etc requires CAP_SYS_RESOUR=
-CE.
->
-> PR_SET_MM_EXE_FILE I understand. The other not.
->
-> Extremely inconsistent.
+On Fri, Mar 27, 2026 at 05:21:26PM -0700, Andrei Vagin wrote:
+> Hi Mark,
+> 
+> I understand all these points and they are valid. However, as I
+> mentioned, we are not trying to introduce a mechanism that will strictly
+> enforce feature sets for every container. While we would like to have
+> that functionality, as you and will mentioned, it would require
+> substantially more complexity to address, and maintainers would unlikely
+> to pick up that complexity. 
 
-It was a long time ago, and I was not directly involved in introducing
-PR_SET_MM_MAP. As far as I remember, the PR_SET_MM_{START,END}_ATTR
-commands were introduced first, and they were guarded by the global
-CAP_SYS_RESOURCE capability. I believe these prctl calls were part of
-the first series of patches for user-process Checkpoint/Restore (C/R)
-merged into the Linux kernel.
+The crux of my complaint here is that unless you do that (to some
+degree), this is not going to work reliably, even with the constraints
+you outline.
 
-A few years later, as real users started adopting CRIU, there was a demand
-to support user namespaces. There was a discussion about relaxing the
-global CAP_SYS_RESOURCE check. Eric expressed
-concern that this interface didn=E2=80=99t guarantee the consistency of the=
-se
-parameters. That was the moment PR_SET_MM_MAP was introduced. I dug into
-the history and found the relevant discussion:
-https://lkml.iu.edu/hypermail/linux/kernel/1407.1/01621.html
-https://lkml.iu.edu/hypermail/linux/kernel/1407.1/00899.html.
+Further, I disagree with your proposed solution of pushing more
+constraints onto userspace (to also consider HWCAPs as overriding other
+mechainsms, etc).
 
-```
-Subject: prctl: PR_SET_MM -- Introduce PR_SET_MM_MAP operation
+I think that as-is, the approach is flawed.
 
-During development of c/r we've noticed that in case if we need to
-support user namespaces we face a problem with capabilities in
-prctl(PR_SET_MM, ...) call, in particular once new user namespace
-is created capable(CAP_SYS_RESOURCE) no longer passes.
+> Even masking ID registers on a per-container basis would introduce
+> extra complexity that could make architecture maintainers unhappy.
+> There were a few attempts to introduce container CPUID masking on
+> x86_64 in the past.
 
-A approach is to eliminate CAP_SYS_RESOURCE check but pass all
-new values in one bundle, which would allow the kernel to make
-more intensive test for sanity of values and same time allow us to
-support checkpoint/restore of user namespaces.
-```
+> In CRIU, we are not aiming to handle every possible workload. Our goal
+> is to target workloads where developers are ready to cooperate and
+> willing to make adjustments to be C/R compatible. The goal here is to
+> provide developers with clear instructions on what they can do to ensure
+> their applications are C/R compatible. When I say "workloads", I mean
+> this in a broad sense. A container might pack a set of tools with
+> different runtimes (Go, Java, libc-based). All these runtimes should
+> detect only allowed features.
 
-The initial implementation of PR_SET_MM_MAP didn't have the capability
-check. It was introduced in 4d28df6152aa ("prctl: Allow local
-CAP_SYS_ADMIN changing exe_file").
+I do not think that arbitrary applications (and libraries!) should have
+to pick up additional constraints that are unnecessary without CRIU,
+especially where that goes against deliberate design decisions (e.g.
+features in arm64's HINT instruction space, which are designed to be
+usable in fast paths WITHOUT needing explicit checks of things like
+HWCAPs). Note that those typically *do* have kernel controls.
 
-Thanks,
-Andrei
+I think there's a much larger problem space than you anticipate, and
+adding an incomplete solution now is just going to introduce a
+maintenance burden.
+
+> Returning to the subject of this patchset: this series extends the role
+> of hwcaps. With this change, we would establish that hwcaps is the
+> "source of truth" for which features an application can safely use. Any
+> other features available on the current CPU would not be guaranteed to
+> remain available after migration to another machine.
+> 
+> After this discussion, I found that the current version missed one major
+> thing: there should be a signal indicating that hwcaps must be used for
+> feature detection. Since we will need to integrate this interface into
+> libc, Go, and other runtimes, they definitely should not rely just on
+> hwcaps by default, especially in the early stages. This can be solved
+> via the prctl command.  Libraries like libc would call
+> prctl(PR_USER_HWCAP_ENABLED). If this returns true, the runtime knows
+> that only the features explicitly listed in hwcaps should be used.
+
+I do not think we should be pushing that shape of constraint onto
+userspace.
+
+> You are right, the controlled feature set will be limited to features
+> the kernel knows about. And yes, we would need to report CPU features in
+> hwcaps even if the kernel isn't directly involved in handling them.
+
+To be clear, that is not what I am arguing.
+
+As I mentioned before, the way this works on arm64 is that the kernel
+only exposes what it is aware of, even in the ID regs accessible to
+userspace. We usually *can* hide features, and do that for cases of
+mismatched big.LITTLE, virtual machines, etc.
+
+> Honestly, I am not certain if this is the "right" interface for that,
+> and I would be happy to consider other ideas. I understand that these
+> hwcaps will not work right out of the box, but we need a way to solve
+> this problem. Having a centralized API for CPU/kernel feature detection
+> seems like the right direction.
+
+I think that for better or worse the approach you are tkaing here simply
+does not solve enough of the problem to actually be worthwhile.
+
+> As for signal frame size and extended states like SVE/SME, we aware
+> about this problem.  However, it is partly mitigated by the fact that if
+> an application does not use some features, those states are not placed
+> in the signal frame.
+
+That is not true. The kernel can and will create signal frames for
+architectural state that a task might never have touched.
+
+Generally arm64 creates signal frames for features when the feature
+*exists*, regardless of whether the task has actively manipulated the
+relevant state. For example, on systems with SVE a trivial SVE signal
+frame gets created even if a task only uses the FPSIMD registers, and on
+systms with SME a TPIDR2 signal frame gets created even if the task has
+never read/written TPIDR2.
+
+When restoring, an unrecognised signal frame is treated as invalid, and
+we can require that certain signal frames are present.
+
+> In the future, when we construct/reload a signal frame, we could look
+> at a process feature set for a process and generate a frame according
+> to those features...
+
+When you say 'we' here, are you talking about within the kernel, or
+within the userspace C/R mechanism?
+
+Mark.
