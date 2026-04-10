@@ -1,44 +1,44 @@
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D7C3368BA
-	for <criu@lists.linux.dev>; Fri, 10 Apr 2026 18:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6594EAC7
+	for <criu@lists.linux.dev>; Fri, 10 Apr 2026 18:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1775847341; cv=none; b=HATQs2Jc0jz3gZsRY4OhYCZK2JSQ88yXqGTaQjcmtru7bLOvfikw+z6m6VPR1BENAlsCUtbAV6NpGhwZHItH1pqJAn/5AEhExq2KxxOmG5DLbWZpkNTeQJbmBndFAkXGi18DhGBpQSgP+mUrNtxsHlnm73h9BduwBHOI2O0+2nE=
+	t=1775847342; cv=none; b=aRYhkTt2AUIwBLQ6FLi3+PgURUnNSDUpsZWa7mB8NUHnwHyqRsP94Xg8iSL8SIJn8iTEjd7H1BXlBZB6K2gLnGftUgPhaK1d/0hdM5gub+cY4ckIUjKBNhE79iUtVaHNlmvIL3kGMeuRYAdOhW+KrPwSXq+idaltw2aNYXU1mVA=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1775847341; c=relaxed/simple;
-	bh=qIO84N/vNVHrxagsd3n3Xf2ngCtr7+t4FgwfG76zvM4=;
+	s=arc-20240116; t=1775847342; c=relaxed/simple;
+	bh=An2oV5qpqaCrNmNMDxY4yVUF5sQW3pqQeVwRAjy+VqQ=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=kh6VlMcNbiPyRUH04bRY2DSCoXRxm1kDxdVowYpDHT97XYnYP9h/Y6DABgZDakjzEZvQmzg/Xn8iQFla2cazERfzX0pULRWe5ENejhWcHgiC4hwVwtYWzZ9BdDvB43gkIEoHH8fFlp09yfcFVstFA+L7GkSGJS/fSgdPJeREdVI=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=fLHu4CxU; arc=none smtp.client-ip=213.97.179.56
+	 MIME-Version; b=aUdvII8ZZ5t7U3LyeI4I+mCbekElGPlmn6RQPIJ3U66imjDsBLTRKZwvvt+DinKM6ScTXQ0nCqzml93gItNac0gtvMTuNww+tte8qAnNoKFKgJbpP+mBSi6dxV/ymMKg9d4QSSIm5pskk7/r/oQUKkR6C/W2pQoNAZxRIjhW3RQ=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=hVva3GtH; arc=none smtp.client-ip=213.97.179.56
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="fLHu4CxU"
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="hVva3GtH"
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=6vVWy3VGs5cOsQZ4YABDbxk9P9fTlvy+KBUA7WtC9Zo=; b=fLHu4CxUWlK2Iq8c4j3/YcKJgm
-	8h5GiYojvqaq0QDBFxkgwMKmTuPRltUq0fMtAXTdCYpMQy3mNUnYh8iuZ5mHwjj7LVOx7MttkiuEa
-	uIsxY2fXH7bzIhyAWfIpr7e30XhoQ+wLr2Xx2xeX6QSt4m8lix/9xwTizIBTsOvEjH9vPKNnMWRxC
-	LtZzruexncm4xMSdSfr6ou4vyqxZNndomo1+fUhDI+HPyV7UYf4nd7738jDwntizcrteqyGM2o516
-	KUh8NmqIMinYBWg6JsuRLrh7Y5ShXT5ssQqTIAhIaALmL9f9Grus0G/kSNWX8K3HaU8oyhZE5D6w5
-	bkdPY8gg==;
+	bh=5JE3XAnWogOq+yMj9IpE5tER70+98UcxoFHEHRgvCz4=; b=hVva3GtH5Qg9511w4k8EQ+sqGI
+	ZnEbPY8e1T6QxgVbXrGfiO3YHA8CCAE2/MAr3g5H4WzrXQOesCQ78bBhcuMqWDPp1KW+vywEJ8L4+
+	BhXHgLtLZurFFsC5A8mV0I8u4nHY6diK9HmIbX7ksH0xBoOvvkghroWtrTxqThut2RfOTTni8W9My
+	iY8IYkYnT/W7D0o4CfgB85HqpHRj9WYTJTLfyBKLE3ckbARTIvoqy0V3Pt2L3eHJOpKogrP2th0Kl
+	F1b9+6EDtH0FBEQ9oySR2B3ymeCHesqryHXFhaeJwutWE6FdFZ55X6JaUTug/MSKhn18bw6KN7Xlt
+	4qdM4GEQ==;
 Received: from [90.240.106.137] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1wBH10-00EWU7-0l; Fri, 10 Apr 2026 20:55:38 +0200
+	id 1wBH10-00EWUC-OI; Fri, 10 Apr 2026 20:55:38 +0200
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: criu@lists.linux.dev
 Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
 	David Francis <David.Francis@amd.com>
-Subject: [PATCH v2 09/23] plugins/amdgpu: Flatten amdgpu_restore_init a bit
-Date: Fri, 10 Apr 2026 19:55:00 +0100
-Message-ID: <20260410185514.51153-10-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v2 10/23] plugins/amdgpu: Add error handling for seek operations
+Date: Fri, 10 Apr 2026 19:55:01 +0100
+Message-ID: <20260410185514.51153-11-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
 References: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
@@ -50,147 +50,46 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Shallower indentation makes a heavily indented function hopefully a bit
-more readable.
+Extra safety so the calls do not stick out as the only ones with no
+error checking.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Reviewed-By: David Francis <David.Francis@amd.com>
 ---
- plugins/amdgpu/amdgpu_plugin.c | 115 +++++++++++++++++----------------
- 1 file changed, 60 insertions(+), 55 deletions(-)
+ plugins/amdgpu/amdgpu_plugin.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index 1d95c04d1dbd..821881149d6c 100644
+index 821881149d6c..e01fc4b88abe 100644
 --- a/plugins/amdgpu/amdgpu_plugin.c
 +++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -1159,67 +1159,72 @@ out:
- 
- int amdgpu_restore_init(void)
- {
--	if (!shared_memory) {
--		int protection = PROT_READ | PROT_WRITE;
--		int visibility = MAP_SHARED | MAP_ANONYMOUS;
--		int num_handles = 0;
--		CriuRenderNode *rd = NULL;
--		CriuKfd *e = NULL;
--
--		DIR *d;
--		struct dirent *dir;
--		d = opendir(".");
--		if (d) {
--			while ((dir = readdir(d)) != NULL) {
--				unsigned char *buf;
--				size_t img_size;
--				int ret;
--
--				if (strncmp("amdgpu-kfd-", dir->d_name, strlen("amdgpu-kfd-")) == 0) {
--					ret = load_img(dir->d_name, &buf, &img_size);
--					if (ret < 0) {
--						closedir(d);
--						return ret;
--					}
--
--					e = criu_kfd__unpack(NULL, img_size, buf);
--					num_handles += e->num_of_bos;
--					criu_kfd__free_unpacked(e, NULL);
--					xfree(buf);
--				}
--				if (strncmp("amdgpu-renderD-", dir->d_name, strlen("amdgpu-renderD-")) == 0) {
--					ret = load_img(dir->d_name, &buf, &img_size);
--					if (ret < 0) {
--						closedir(d);
--						return ret;
--					}
--
--					rd = criu_render_node__unpack(NULL, img_size, buf);
--					num_handles += rd->num_of_bos;
--					criu_render_node__free_unpacked(rd, NULL);
--					xfree(buf);
--				}
--			}
--			closedir(d);
--		}
-+	int num_handles = 0;
-+	struct dirent *dir;
-+	DIR *d;
-+
-+	if (shared_memory)
-+		return 0;
-+
-+	d = opendir(".");
-+	if (!d)
-+		return -1;
- 
--		if (num_handles > 0) {
--			shared_memory = mmap(NULL, sizeof(shared_memory), protection, visibility, -1, 0);
--			shared_memory->num_handles = num_handles;
--			shared_memory->handles = mmap(NULL, sizeof(struct handle_id) * num_handles, protection, visibility, -1, 0);
-+	while ((dir = readdir(d)) != NULL) {
-+		unsigned char *buf;
-+		size_t img_size;
-+		int ret;
- 
--			for (int i = 0; i < num_handles; i++) {
--				shared_memory->handles[i].handle = -1;
--				shared_memory->handles[i].fdstore_id = -1;
-+		if (strncmp("amdgpu-kfd-", dir->d_name, strlen("amdgpu-kfd-")) == 0) {
-+			CriuKfd *e;
-+
-+			ret = load_img(dir->d_name, &buf, &img_size);
-+			if (ret < 0) {
-+				closedir(d);
-+				return ret;
- 			}
- 
--			shared_memory_mutex = shmalloc(sizeof(*shared_memory_mutex));
--			if (!shared_memory_mutex) {
--				pr_err("Can't create amdgpu mutex\n");
--				return -1;
-+			e = criu_kfd__unpack(NULL, img_size, buf);
-+			num_handles += e->num_of_bos;
-+			criu_kfd__free_unpacked(e, NULL);
-+			xfree(buf);
-+		}
-+		if (strncmp("amdgpu-renderD-", dir->d_name, strlen("amdgpu-renderD-")) == 0) {
-+			CriuRenderNode *rd;
-+
-+			ret = load_img(dir->d_name, &buf, &img_size);
-+			if (ret < 0) {
-+				closedir(d);
-+				return ret;
- 			}
--			mutex_init(shared_memory_mutex);
-+
-+			rd = criu_render_node__unpack(NULL, img_size, buf);
-+			num_handles += rd->num_of_bos;
-+			criu_render_node__free_unpacked(rd, NULL);
-+			xfree(buf);
-+		}
-+	}
-+	closedir(d);
-+
-+	if (num_handles > 0) {
-+		const int protection = PROT_READ | PROT_WRITE;
-+		const int visibility = MAP_SHARED | MAP_ANONYMOUS;
-+
-+		shared_memory = mmap(NULL, sizeof(shared_memory), protection, visibility, -1, 0);
-+		shared_memory->num_handles = num_handles;
-+		shared_memory->handles = mmap(NULL, sizeof(struct handle_id) * num_handles, protection, visibility, -1, 0);
-+
-+		for (int i = 0; i < num_handles; i++) {
-+			shared_memory->handles[i].handle = -1;
-+			shared_memory->handles[i].fdstore_id = -1;
-+		}
-+
-+		shared_memory_mutex = shmalloc(sizeof(*shared_memory_mutex));
-+		if (!shared_memory_mutex) {
-+			pr_err("Can't create amdgpu mutex\n");
-+			return -1;
- 		}
-+		mutex_init(shared_memory_mutex);
+@@ -2300,6 +2300,11 @@ void *parallel_restore_bo_contents(void *_thread_data)
+ 		goto err_sdma;
  	}
+ 	offset = ftell(bo_contents_fp);
++	if (offset < 0) {
++		ret = -errno;
++		pr_perror("Failed to alloc aligned memory. Consider setting KFD_MAX_BUFFER_SIZE.");
++		goto err_sdma;
++	}
  
- 	return 0;
+ 	ret = posix_memalign(&buffer, sysconf(_SC_PAGE_SIZE), buffer_size);
+ 	if (ret) {
+@@ -2314,7 +2319,13 @@ void *parallel_restore_bo_contents(void *_thread_data)
+ 			continue;
+ 
+ 		entry = &restore_cmd->entries[i];
+-		fseeko(bo_contents_fp, entry->read_offset + offset, SEEK_SET);
++		ret = fseeko(bo_contents_fp, entry->read_offset + offset,
++			     SEEK_SET);
++		if (ret < 0) {
++			ret = -errno;
++			pr_err("Failed to seek for BO using sDMA: bo_buckets[%d]\n", i);
++			goto err_sdma;
++		}
+ 		ret = sdma_copy_bo(restore_cmd->fds_write[entry->write_id], entry->size, bo_contents_fp,
+ 				   buffer, buffer_size, h_dev,
+ 				   max_copy_size, SDMA_OP_VRAM_WRITE, false);
 -- 
 2.52.0
 
