@@ -1,430 +1,661 @@
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3604281732
-	for <criu@lists.linux.dev>; Fri, 10 Apr 2026 18:55:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=213.97.179.56
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1775847352; cv=none; b=rXmKHR4NftWJZOi0oDjokZ4BoWQ15oThGoYgYAp/SHrcRF6GBNZzelA1KcGDpQgc9JNwF/WNk0xT6djW9Kyt3DJfEZi/UUeNRTkokxGCf9ZvuCmRsBl2KkVg6u8gRz1Njzyk1182XxBz9Cksfh2xoa+jqFvl4qVkkrcttXwu/6c=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1775847352; c=relaxed/simple;
-	bh=hH3xtFubaWrN4+f8e4G0l00QxG0WBLXufyIFkOzgJ/8=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=E/WLXLxdj+aLxJxfyYLRaJL+Ij/jkATw2AHP+do/D7cntD7zRwM8xYiZ+YiDA3CA7dKlOiMksgyPU7ZZMzLI1trpMqfdLphO+T7rpQ/8P2QgzIhJAUVwxf9lQMrBrwJFLCUu3YEXBmi19KQbNZFRxfx8OapjBSPzOMRoOvcGLBw=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com; spf=pass smtp.mailfrom=igalia.com; dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b=EY0EzX5H; arc=none smtp.client-ip=213.97.179.56
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE93280CFB
+	for <criu@lists.linux.dev>; Mon, 13 Apr 2026 16:34:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.210.47
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1776098090; cv=pass; b=YljDDjRlEATWm1y0gr30yadaYviogUN8El23E7+PFLa+gt4eTV2MEiM8RwDLbMCdcUvDPZyz1Lrj6bIq1dIbs+loPCY6XiH4lgYE+04H7MLQCfhOdIhpFUclTcCWKUZn/tQMiQW52yn/L6M7N6ubLcrVCpE1t4O8xhWr7oMB+0A=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1776098090; c=relaxed/simple;
+	bh=U1xNf/Ln5QbJ0PwqWEvRjnBXZTPxbkiQQrVALlKtEj8=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=ObkbDrqiMDa5RemjIGI3ttFL8CK2MvFhzDQxKns2R4cUopPY1/YG5fWpMC1E4rT4fuWgCJ/oNVXGyqZTjxksCCcEPPqxm+Oijrs8rGuO3JqeiQk1+oG8SUWP5bXzkon9o6q5gsPo8BrgIikGciqSiN7B30ju5YHRcFZpBHMTY/g=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=dh6ibDaO; arc=pass smtp.client-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.b="EY0EzX5H"
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=7QzZm4BQl8JgDYQygY8/XsfkQmACiALt7EmEfbkFPFE=; b=EY0EzX5Hr9yNeFunYkStNFrIM2
-	RwiemdEyOSBZTo/fjclSOtwVJeYuJy6kiDs4dC7+WqBw+OTqEsa/iri8wTYYSb5zNYJXMfTLxzDHN
-	jpOP0D8i11fC+J4zcZj3xtcz8p4RBBPqra0+E7DTQsX8Oq3tANXyPdf0VadhGQYGAN6VZCMViX58f
-	6IPQKVoGPPEhwVXyOQskryNpHwK6sY2akqhWieZeI28KE7/nS631d1ZA4KRmS1StUR8+4lZ8bjhnF
-	kDZ7D6VaYuOeuZqzcLSGBuMjwWrE90LI7UzYvog0BD0E6M30LEqW0a4kxrqlHgM25rF7MAND8Mqt1
-	C185+DQA==;
-Received: from [90.240.106.137] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	id 1wBH1A-00EWW1-9e; Fri, 10 Apr 2026 20:55:48 +0200
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-To: criu@lists.linux.dev
-Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	David Francis <David.Francis@amd.com>,
-	Radostin Stoyanov <rstoyanov@fedoraproject.org>
-Subject: [PATCH v2 23/23] plugins/amdgpu: Fix remaining wrong usages of pr_perror
-Date: Fri, 10 Apr 2026 19:55:14 +0100
-Message-ID: <20260410185514.51153-24-tvrtko.ursulin@igalia.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
-References: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="dh6ibDaO"
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-7dbd1458a77so3634926a34.2
+        for <criu@lists.linux.dev>; Mon, 13 Apr 2026 09:34:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1776098087; cv=none;
+        d=google.com; s=arc-20240605;
+        b=iZCahiQxBg1BgIEbkYH9DX5MD+JjXbbZyZB4NKs16w5vWBKdull460/EKPTtzdVG3T
+         dIPzdT7xjKDT/Nthn104QiGSFT4/EEA6VIvTzF2eP2Xj9Y7FezKbBsdE5x8XpEEc6aXN
+         /tlKh3XzLrDwy8ntJ3UKffk0pLYDhI+g9tQO659TWj6s5yV0kNTJAA3coBV2wSvDfsR9
+         HxDRnjqEqifB/CXCvIAqm9SGtL8MH8EYE3aTatpiELSUdAgbbJC7uDnHhC4OLw5ayDcn
+         Q8TkGTPl4U1a/yXljeA1ixZUMEwPUlc48TJlU9HrACS4VCPL/5WJAtAuK9tSQwCZ7wWs
+         b28A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JHmdEwcna+gXe11ag7tErRsofhTAKpiQChtGRsOc35M=;
+        fh=D+O3kOP6/8D8NUDXICYcEJSoCzatjZqzdlWD0gJS0oY=;
+        b=Zqbg4T07LWjILq9mPGAiIMUQaia0AGkUiyOyrHlgj3dGVuYuKJlW29y5BxKGCSuyjn
+         q8ZQOWaCSXiHTIHxQu98UiSbNTOrbZDOKKdQ2ioBysdt3h62E0jzvuecZ0jK9XTl+oBh
+         Dkb1qlje4yNdkY2popZdBQdW6NYmjf1nc2TBL5CVZlEBgsigO3BC+adxpN2VzaK6T3Dk
+         25Hxn0NELPb+yjFjOEJwlnwnrxyX9W1kcB3ufV9a0qzt3ntfMEgiCXY7M/zZV/KS6kGi
+         KgRaOdzyj3w2K6Reb2sahBAJWsoOVHdAYRM166OokMPwRhVrdI2niO1jeXgdHLxxA+R2
+         abYg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1776098087; x=1776702887; darn=lists.linux.dev;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=JHmdEwcna+gXe11ag7tErRsofhTAKpiQChtGRsOc35M=;
+        b=dh6ibDaOELMG8KgHCdXtk2sSrq4+zSk/Q/MKVIOsYM8JL/GuHV9UaqRu+LO7ESzQ1+
+         24d6xjPAiGULqDDqgiWFvMCn/xyrHhx3IVljmpmx9SDDI8pDtcX20Nmd4GeTdXzxPDBn
+         CRzB7sRpUBGtl0V40JM9yim8rTu8THG7ll4MnM0nd7mPnen4Q+ZXm4ZoYoLWZtMCGQjJ
+         LY+eguPcCNzFPI2nY/tT3PJ4IdxKOcKT4YUkE/lf3RGM65r1UzXacq3lEgDhV3YE9zTo
+         YPkyfITs8Gh9S4ionjJsZ2ursjUbF102IDmZjER7BEDg7mxAttzO4PZujdDKL5mtonzs
+         17zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1776098087; x=1776702887;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=JHmdEwcna+gXe11ag7tErRsofhTAKpiQChtGRsOc35M=;
+        b=DG1nf3bNaSqvRYHFKOtQWnFPk0VKI7SV2mJHX9hxcmjKIhzWH/MSK7PZFhJA0Gx1LY
+         xKal4uZxqrg/AMk3otV/QcB+G7zqC4BDs9OfpmbSAM9RM5SMxddsj5U010QJqO/n6+59
+         0X/QW/KZNahuSPViZShUZLOr/Mys3pZkanubDRYy6jd4sYmdVbizC4LAWsgzAawpJ+b0
+         pyHW7BZgPQfPwTTTS4EQQetCPym3flrYQ9ZTXmRni16YK+ndF2WlAxQizIBaLuA5PiO1
+         Kiezd8g8XLiyzCbVqn9aYpXhSAn6CnxO6d8t/rr659qE2Kln0pvBvZKoXuQJVX0oizX4
+         HnOg==
+X-Gm-Message-State: AOJu0Yy6pgh3kCoQr2yDUtMnK2JHS65mfI4tUh7oy0T5n7mIT4izwVSe
+	ke9qyJBnDIXf1h2P/Iu+BxdYYQo9IwmiSW0JhwqJZ/2KZfIBcAcaKW6s0t/7dmWIxW99Xtfhhwz
+	joMZtoWN9daP4KUAh/0X4JHPFgVyTQLQ=
+X-Gm-Gg: AeBDieuk6m+B5rkHity6O2wRtD+t5bu7kQI78LoIM3RcUYn/EemtOP16YoJgc09wT1a
+	sKepvelu83Iuupq2y4fV/zzBK0Ids4MorZLwTjG9SpMII0KeXt6d+NM8rrTVwdsy7KtSPENw8dj
+	AIP4fcnW8aOtQSlOnta6ndZaie8GycPFQYIEgzDR59ptvIcmX7NaHWhU/k5igQYEv2NVyDGKkx7
+	u7cyliXaQ6IJwhkU04qhPoXg/Ysry9z8Zz+OU3g7VS2ZuE+8y3u4feHc3LAJjZz7EirJ5xy11rG
+	aqTrLKU=
+X-Received: by 2002:a05:6830:8295:b0:7d7:f146:8738 with SMTP id
+ 46e09a7af769-7dc27d0741dmr8679623a34.12.1776098087246; Mon, 13 Apr 2026
+ 09:34:47 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260408095219.26350-1-academic1mathura@gmail.com> <20260408095219.26350-2-academic1mathura@gmail.com>
+In-Reply-To: <20260408095219.26350-2-academic1mathura@gmail.com>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Mon, 13 Apr 2026 09:34:36 -0700
+X-Gm-Features: AQROBzCFI-wabWsC5zeCHAZTYq2ow4k94TtotrissX3GxT0cvGkJEHrdt_bwCG0
+Message-ID: <CANaxB-ytiyRbuiEj51H_UjOg6+D7jrFNYPacXpViDCOrWu9gSA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5]IPC: Added New system call do_mq_timedreceive2()
+ for non-destructive peek on posix mqueue
+To: Mathura_Kumar <academic1mathura@gmail.com>
+Cc: criu@lists.linux.dev, ptikhomirov@virtuozzo.com, 
+	rstoyanov@fedoraproject.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Mostly after calling libdrm functions pr_perror is wrong because calling
-convention there is to return zero or negative error code - errno is not
-guaranteed to be valid. So convert those to pr_err with manually calling
-strerror to log user friendly messages. Same conversion for handling
-errors from some plugin internal functions.
+Hi Mathura_Kumar,
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Reviewed-By: David Francis <David.Francis@amd.com> # v1
-Cc: Radostin Stoyanov <rstoyanov@fedoraproject.org>
----
-v2:
- * Handle newly added pr_perror after amdgpu_device_initialize().
- * Add newlines.
----
- plugins/amdgpu/amdgpu_plugin.c     | 93 ++++++++++++++++++------------
- plugins/amdgpu/amdgpu_plugin_drm.c | 11 ++--
- 2 files changed, 61 insertions(+), 43 deletions(-)
+First of all, please read
+https://www.kernel.org/doc/html/v4.10/process/submitting-patches.html.
 
-diff --git a/plugins/amdgpu/amdgpu_plugin.c b/plugins/amdgpu/amdgpu_plugin.c
-index 9bc7e76f5847..0ce593436239 100644
---- a/plugins/amdgpu/amdgpu_plugin.c
-+++ b/plugins/amdgpu/amdgpu_plugin.c
-@@ -479,7 +479,8 @@ int amdgpu_plugin_handle_device_vma(int fd, const struct stat *st_buf)
- 	/* Determine if input is a DRM device and therefore is supported */
- 	ret = amdgpu_plugin_drm_handle_device_vma(fd, st_buf);
- 	if (ret)
--		pr_perror("%s(), Can't handle VMAs of input device", __func__);
-+		pr_err("Can't handle VMAs of input device - %s\n",
-+		       strerror(-ret));
- 
- 	if (!ret)
- 		ret = amdgpu_add_to_inventory();
-@@ -505,23 +506,23 @@ int alloc_and_map(amdgpu_device_handle h_dev, uint64_t size, uint32_t domain, am
- 	alloc_req.flags = 0;
- 	err = amdgpu_bo_alloc(h_dev, &alloc_req, &h_bo);
- 	if (err) {
--		pr_perror("failed to alloc BO");
-+		pr_err("failed to alloc BO - %s\n", strerror(-err));
- 		return err;
- 	}
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, size, 0x1000, 0, &gpu_addr, &h_va, 0);
- 	if (err) {
--		pr_perror("failed to alloc VA");
-+		pr_err("failed to alloc VA - %s\n", strerror(-err));
- 		goto err_va;
- 	}
- 	err = amdgpu_bo_va_op(h_bo, 0, size, gpu_addr, 0, AMDGPU_VA_OP_MAP);
- 	if (err) {
--		pr_perror("failed to GPU map BO");
-+		pr_err("failed to GPU map BO - %s\n", strerror(-err));
- 		goto err_gpu_map;
- 	}
- 	if (p_cpu_addr) {
- 		err = amdgpu_bo_cpu_map(h_bo, &cpu_addr);
- 		if (err) {
--			pr_perror("failed to CPU map BO");
-+			pr_err("failed to CPU map BO - %s\n", strerror(-err));
- 			goto err_cpu_map;
- 		}
- 		*p_cpu_addr = cpu_addr;
-@@ -585,14 +586,16 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	case SDMA_OP_VRAM_WRITE:
- 		err = amdgpu_create_bo_from_user_mem(h_dev, buffer, src_bo_size, &h_bo_src);
- 		if (err) {
--			pr_perror("failed to create userptr for sdma");
-+			pr_err("failed to create userptr for sdma - %s\n",
-+			       strerror(-err));
- 			return -EFAULT;
- 		}
- 		break;
- 	case SDMA_OP_VRAM_READ:
- 		err = amdgpu_bo_import(h_dev, amdgpu_bo_handle_type_dma_buf_fd, shared_fd, &res);
- 		if (err) {
--			pr_perror("failed to import dmabuf handle from libdrm");
-+			pr_err("failed to import dmabuf handle from libdrm - %s\n",
-+			       strerror(-err));
- 			return -EFAULT;
- 		}
- 		h_bo_src = res.buf_handle;
-@@ -602,12 +605,12 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, src_bo_size, 0x1000, 0, &gpu_addr_src,
- 				    &h_va_src, 0);
- 	if (err) {
--		pr_perror("failed to alloc VA for src bo");
-+		pr_err("failed to alloc VA for src bo - %s\n", strerror(-err));
- 		goto err_src_va;
- 	}
- 	err = amdgpu_bo_va_op(h_bo_src, 0, src_bo_size, gpu_addr_src, 0, AMDGPU_VA_OP_MAP);
- 	if (err) {
--		pr_err("failed to GPU map the source BO (VA: %lx, size: %lx) - %s",
-+		pr_err("failed to GPU map the source BO (VA: %lx, size: %lx) - %s\n",
- 		       gpu_addr_src, src_bo_size, strerror(-err));
- 		goto err_src_bo_map;
- 	}
-@@ -617,7 +620,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	case SDMA_OP_VRAM_WRITE:
- 		err = amdgpu_bo_import(h_dev, amdgpu_bo_handle_type_dma_buf_fd, shared_fd, &res);
- 		if (err) {
--			pr_perror("failed to import dmabuf handle from libdrm");
-+			pr_err("failed to import dmabuf handle from libdrm - %s\n",
-+			       strerror(-err));
- 			goto err_dst_bo_prep;
- 		}
- 		h_bo_dst = res.buf_handle;
-@@ -625,7 +629,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	case SDMA_OP_VRAM_READ:
- 		err = amdgpu_create_bo_from_user_mem(h_dev, buffer, dst_bo_size, &h_bo_dst);
- 		if (err) {
--			pr_perror("failed to create userptr for sdma");
-+			pr_err("failed to create userptr for sdma - %s\n",
-+			       strerror(-err));
- 			goto err_dst_bo_prep;
- 		}
- 		break;
-@@ -634,12 +639,13 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	err = amdgpu_va_range_alloc(h_dev, amdgpu_gpu_va_range_general, dst_bo_size, 0x1000, 0, &gpu_addr_dst,
- 				    &h_va_dst, 0);
- 	if (err) {
--		pr_perror("failed to alloc VA for dest bo");
-+		pr_err("failed to alloc VA for dest bo - %s\n",
-+		       strerror(-err));
- 		goto err_dst_va;
- 	}
- 	err = amdgpu_bo_va_op(h_bo_dst, 0, dst_bo_size, gpu_addr_dst, 0, AMDGPU_VA_OP_MAP);
- 	if (err) {
--		pr_err("failed to GPU map the destination BO (VA: %lx, size: %lx) - %s",
-+		pr_err("failed to GPU map the destination BO (VA: %lx, size: %lx) - %s\n",
- 		       gpu_addr_dst, dst_bo_size, strerror(-err));
- 		goto err_dst_bo_map;
- 	}
-@@ -650,7 +656,7 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	err = alloc_and_map(h_dev, packets_per_buffer * 28, AMDGPU_GEM_DOMAIN_GTT, &h_bo_ib, &h_va_ib, &gpu_addr_ib,
- 			    (void **)&ib);
- 	if (err) {
--		pr_perror("failed to allocate and map ib/rb");
-+		pr_err("failed to allocate and map ib/rb - %s\n", strerror(-err));
- 		goto err_ib_gpu_alloc;
- 	}
- 
-@@ -659,7 +665,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 	resources[2] = h_bo_ib;
- 	err = amdgpu_bo_list_create(h_dev, 3, resources, NULL, &h_bo_list);
- 	if (err) {
--		pr_perror("failed to create BO resources list");
-+		pr_err("failed to create BO resources list - %s\n",
-+		       strerror(-err));
- 		goto err_bo_list;
- 	}
- 
-@@ -679,7 +686,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 			err = img_read(storage_fd, buffer,
- 				       min(bytes_remain, buffer_bo_size));
- 			if (err) {
--				pr_perror("failed to read from storage");
-+				pr_err("failed to read from storage - %s\n",
-+				       strerror(-err));
- 				goto err_bo_list;
- 			}
- 		}
-@@ -726,13 +734,15 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 
- 		err = amdgpu_cs_ctx_create(h_dev, &h_ctx);
- 		if (err) {
--			pr_perror("failed to create context for SDMA command submission");
-+			pr_err("failed to create context for SDMA command submission - %s\n",
-+			       strerror(-err));
- 			goto err_ctx;
- 		}
- 		err = amdgpu_cs_submit(h_ctx, 0, &cs_req, 1);
- 		if (err) {
--			pr_perror("failed to submit command for SDMA IB GPU VA: %" PRIx64 ", size: %d",
--				  gpu_addr_ib, packets_per_buffer * 28);
-+			pr_err("failed to submit command for SDMA IB GPU VA: %" PRIx64 ", size: %d - %s\n",
-+				  gpu_addr_ib, packets_per_buffer * 28,
-+				  strerror(-err));
- 			goto err_cs_submit_ib;
- 		}
- 
-@@ -743,7 +753,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 		fence.fence = cs_req.seq_no;
- 		err = amdgpu_cs_query_fence_status(&fence, AMDGPU_TIMEOUT_INFINITE, 0, &expired);
- 		if (err) {
--			pr_perror("failed to query fence status");
-+			pr_err("failed to query fence status - %s\n",
-+			       strerror(-err));
- 			goto err_cs_submit_ib;
- 		}
- 		if (!expired) {
-@@ -756,7 +767,8 @@ int sdma_copy_bo(int shared_fd, uint64_t size, int storage_fd,
- 			err = img_write(storage_fd, buffer,
- 					buffer_bo_size - buffer_space_remain);
- 			if (err) {
--				pr_perror("failed to write out to storage");
-+				pr_err("failed to write out to storage - %s\n",
-+				       strerror(-err));
- 				goto err_cs_submit_ib;
- 			}
- 		}
-@@ -773,29 +785,31 @@ err_bo_list:
- err_ib_gpu_alloc:
- 	err2 = amdgpu_bo_va_op(h_bo_dst, 0, size, gpu_addr_dst, 0, AMDGPU_VA_OP_UNMAP);
- 	if (err2)
--		pr_perror("failed to GPU unmap the dest BO %lx, size = %lx", gpu_addr_dst, size);
-+		pr_err("failed to GPU unmap the dest BO %lx, size = %lx - %s\n",
-+		       gpu_addr_dst, size, strerror(-err2));
- err_dst_bo_map:
- 	err2 = amdgpu_va_range_free(h_va_dst);
- 	if (err2)
--		pr_perror("dest range free failed");
-+		pr_err("dest range free failed - %s\n", strerror(-err2));
- err_dst_va:
- 	if (!do_not_free) {
- 		err2 = amdgpu_bo_free(h_bo_dst);
- 		if (err2)
--			pr_perror("dest bo free failed");
-+			pr_err("dest bo free failed - %s\n", strerror(-err2));
- 	}
- err_dst_bo_prep:
- 	err2 = amdgpu_bo_va_op(h_bo_src, 0, size, gpu_addr_src, 0, AMDGPU_VA_OP_UNMAP);
- 	if (err2)
--		pr_perror("failed to GPU unmap the src BO %lx, size = %lx", gpu_addr_src, size);
-+		pr_err("failed to GPU unmap the src BO %lx, size = %lx - %s\n",
-+		       gpu_addr_src, size, strerror(-err2));
- err_src_bo_map:
- 	err2 = amdgpu_va_range_free(h_va_src);
- 	if (err2)
--		pr_perror("src range free failed");
-+		pr_err("src range free failed - %s\n", strerror(-err2));
- err_src_va:
- 	err2 = amdgpu_bo_free(h_bo_src);
- 	if (err2)
--		pr_perror("src bo free failed");
-+		pr_err("src bo free failed - %s\n", strerror(-err2));
- 	return err;
- }
- 
-@@ -818,13 +832,14 @@ void *dump_bo_contents(void *_thread_data)
- 
- 	ret = amdgpu_device_initialize(thread_data->drm_fd, &major, &minor, &h_dev);
- 	if (ret) {
--		pr_perror("failed to initialize device");
-+		pr_err("failed to initialize device - %s\n", strerror(-ret));
- 		goto exit;
- 	}
- 
- 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
- 	if (ret) {
--		pr_perror("failed to query gpuinfo via libdrm");
-+		pr_err("failed to query gpuinfo via libdrm - %s\n",
-+		       strerror(-ret));
- 		goto exit;
- 	}
- 
-@@ -910,13 +925,14 @@ void *restore_bo_contents(void *_thread_data)
- 
- 	ret = amdgpu_device_initialize(thread_data->drm_fd, &major, &minor, &h_dev);
- 	if (ret) {
--		pr_perror("failed to initialize device");
-+		pr_err("failed to initialize device - %s\n", strerror(-ret));
- 		goto exit;
- 	}
- 
- 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
- 	if (ret) {
--		pr_perror("failed to query gpuinfo via libdrm");
-+		pr_err("failed to query gpuinfo via libdrm - %s\n",
-+		       strerror(-ret));
- 		goto exit;
- 	}
- 
-@@ -1449,7 +1465,7 @@ int amdgpu_plugin_dump_file(int fd, int id)
- 	/* Check whether this plugin was called for kfd, dmabuf or render nodes */
- 	ret = get_dmabuf_info(fd, &st);
- 	if (ret < 0) {
--		pr_perror("Failed to get dmabuf info");
-+		pr_err("Failed to get dmabuf info");
- 		return -1;
- 	}
- 
-@@ -1539,7 +1555,7 @@ int amdgpu_plugin_dump_file(int fd, int id)
- 
- 	buf = xmalloc(len);
- 	if (!buf) {
--		pr_perror("Failed to allocate memory to store protobuf");
-+		pr_err("Failed to allocate memory to store protobuf");
- 		ret = -ENOMEM;
- 		goto exit;
- 	}
-@@ -1609,7 +1625,7 @@ static int restore_devices(struct kfd_ioctl_criu_args *args, CriuKfd *e)
- 
- 		drm_fd = node_get_drm_render_device(tp_node);
- 		if (drm_fd < 0) {
--			pr_err("Can't open drm render fd for minor %d - %s",
-+			pr_err("Can't open drm render fd for minor %d - %s\n",
- 			       tp_node->drm_render_minor, strerror(-drm_fd));
- 			goto exit;
- 		} else {
-@@ -1856,7 +1872,7 @@ static int amdgpu_plugin_restore_drm_file(int id, bool *retry_needed)
- 
- 	rd = criu_render_node__unpack(NULL, img_size, buf);
- 	if (rd == NULL) {
--		pr_perror("Unable to parse the RenderD image %d", id);
-+		pr_err("Unable to parse the RenderD image %d", id);
- 		xfree(buf);
- 		return -1;
- 	}
-@@ -1963,7 +1979,7 @@ int amdgpu_plugin_restore_file(int id, bool *retry_needed)
- 	ret = img_read(img_fd, buf, img_size);
- 	close(img_fd);
- 	if (ret) {
--		pr_perror("Unable to read from %s", img_path);
-+		pr_err("Unable to read from %s", img_path);
- 		xfree(buf);
- 		return ret;
- 	}
-@@ -2202,13 +2218,14 @@ int init_dev(int dev_minor, amdgpu_device_handle *h_dev, uint64_t *max_copy_size
- 
- 	ret = amdgpu_device_initialize(drm_fd, &major, &minor, h_dev);
- 	if (ret) {
--		pr_perror("Failed to initialize device");
-+		pr_err("Failed to initialize device - %s\n", strerror(-ret));
- 		goto err;
- 	}
- 
- 	ret = amdgpu_query_gpu_info(*h_dev, &gpu_info);
- 	if (ret) {
--		pr_perror("failed to query gpuinfo via libdrm");
-+		pr_err("failed to query gpuinfo via libdrm - %s\n",
-+		       strerror(-ret));
- 		goto err;
- 	}
- 	*max_copy_size = (gpu_info.family_id >= AMDGPU_FAMILY_AI) ? SDMA_LINEAR_COPY_MAX_SIZE :
-diff --git a/plugins/amdgpu/amdgpu_plugin_drm.c b/plugins/amdgpu/amdgpu_plugin_drm.c
-index c6945ced82d2..2e4f9d2b06aa 100644
---- a/plugins/amdgpu/amdgpu_plugin_drm.c
-+++ b/plugins/amdgpu/amdgpu_plugin_drm.c
-@@ -137,9 +137,9 @@ int amdgpu_plugin_drm_handle_device_vma(int fd, const struct stat *st)
- 
- 	snprintf(path, sizeof(path), AMDGPU_DRM_DEVICE, DRM_FIRST_RENDER_NODE);
- 	ret = stat(path, &drm);
--	if (ret == -1) {
-+	if (ret) {
- 		pr_err("Error in getting stat for: %s\n", path);
--		return ret;
-+		return -errno;
- 	}
- 
- 	if ((major(st->st_rdev) != major(drm.st_rdev)) ||
-@@ -170,13 +170,14 @@ static int restore_bo_contents_drm(int drm_render_minor, CriuRenderNode *rd, int
- 
- 	ret = amdgpu_device_initialize(drm_fd, &major, &minor, &h_dev);
- 	if (ret) {
--		pr_perror("failed to initialize device");
-+		pr_err("failed to initialize device - %s\n", strerror(-ret));
- 		goto exit;
- 	}
- 
- 	ret = amdgpu_query_gpu_info(h_dev, &gpu_info);
- 	if (ret) {
--		pr_perror("failed to query gpuinfo via libdrm");
-+		pr_err("failed to query gpuinfo via libdrm - %s\n",
-+		       strerror(-ret));
- 		goto exit;
- 	}
- 
-@@ -389,7 +390,7 @@ int amdgpu_plugin_drm_dump_file(int fd, int id, struct stat *drm)
- 
- 		ret = amdgpu_device_initialize(fd, &major, &minor, &h_dev);
- 		if (ret) {
--			pr_perror("Failed to initialize amdgpu device");
-+			pr_err("Failed to initialize amdgpu device - %s\n", strerror(-ret));
- 			xfree(vm_info_entries);
- 			goto exit;
- 		}
--- 
-2.52.0
+You need to write a detailed commit message for each patch.
 
+Before sending a patch, it is recommended to run checkpatch:
+$ ./scripts/checkpatch.pl `git format-patch HEAD~1`
+WARNING: Missing commit description - Add an appropriate one
+
+WARNING: line length of 107 exceeds 100 columns
+#38: FILE: include/linux/compat.h:805:
++asmlinkage long compat_sys_mq_timedreceive2(mqd_t mqdes, struct
+compat_mq_timedreceive2_args __user *uargs,
+
+WARNING: line length of 128 exceeds 100 columns
+#39: FILE: include/linux/compat.h:806:
++ unsigned int flags, unsigned long index,
+
+WARNING: line length of 131 exceeds 100 columns
+#40: FILE: include/linux/compat.h:807:
++ struct old_timespec32 __user *abs_timeout);
+
+WARNING: Use #include <linux/compat.h> instead of <asm/compat.h>
+#104: FILE: include/uapi/linux/mqueue.h:22:
++#include <asm/compat.h>
+
+WARNING: line length of 122 exceeds 100 columns
+#306: FILE: ipc/mqueue.c:1636:
++ struct compat_mq_timedreceive2_args __user *uargs)
+
+total: 0 errors, 6 warnings, 408 lines checked
+
+
+On Wed, Apr 8, 2026 at 2:53=E2=80=AFAM Mathura_Kumar <academic1mathura@gmai=
+l.com> wrote:
+>
+> Signed-off-by: Mathura_Kumar <academic1mathura@gmail.com>
+> ---
+>  include/linux/compat.h            |   6 +-
+>  include/linux/syscalls.h          |   6 +
+>  include/uapi/asm-generic/unistd.h |   7 +-
+>  include/uapi/linux/mqueue.h       |  14 ++-
+>  ipc/mqueue.c                      | 186 ++++++++++++++++++++++++++++--
+>  ipc/msg.c                         |   2 +-
+>  ipc/msgutil.c                     |  48 ++++----
+>  ipc/util.h                        |   3 +-
+>  kernel/sys_ni.c                   |   1 +
+>  9 files changed, 231 insertions(+), 42 deletions(-)
+>
+> diff --git a/include/linux/compat.h b/include/linux/compat.h
+> index 56cebaff0c91..9f5ca26e76d8 100644
+> --- a/include/linux/compat.h
+> +++ b/include/linux/compat.h
+> @@ -22,6 +22,7 @@
+>  #include <asm/compat.h>
+>  #include <asm/siginfo.h>
+>  #include <asm/signal.h>
+> +#include <linux/mqueue.h>
+>
+>  #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
+>  /*
+> @@ -801,8 +802,9 @@ asmlinkage long compat_sys_pwritev64v2(unsigned long =
+fd,
+>                 const struct iovec __user *vec,
+>                 unsigned long vlen, loff_t pos, rwf_t flags);
+>  #endif
+> -
+> -
+> +asmlinkage long compat_sys_mq_timedreceive2(mqd_t mqdes, struct compat_m=
+q_timedreceive2_args __user *uargs,
+> +                                                                        =
+               unsigned int flags, unsigned long index,
+> +                                                                        =
+               struct old_timespec32 __user *abs_timeout);
+>  /*
+>   * Deprecated system calls which are still defined in
+>   * include/uapi/asm-generic/unistd.h and wanted by >=3D 1 arch
+> diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+> index 02bd6ddb6278..993e570c90ab 100644
+> --- a/include/linux/syscalls.h
+> +++ b/include/linux/syscalls.h
+> @@ -79,6 +79,7 @@ struct mnt_id_req;
+>  struct ns_id_req;
+>  struct xattr_args;
+>  struct file_attr;
+> +struct mq_timedreceive2_args;
+>
+>  #include <linux/types.h>
+>  #include <linux/aio_abi.h>
+> @@ -93,6 +94,7 @@ struct file_attr;
+>  #include <linux/key.h>
+>  #include <linux/personality.h>
+>  #include <trace/syscall.h>
+> +#include <linux/mqueue.h>
+>
+>  #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
+>  /*
+> @@ -746,6 +748,10 @@ asmlinkage long sys_mq_timedsend_time32(mqd_t mqdes,
+>                         const char __user *u_msg_ptr,
+>                         unsigned int msg_len, unsigned int msg_prio,
+>                         const struct old_timespec32 __user *u_abs_timeout=
+);
+> +asmlinkage long
+> +sys_mq_timedreceive2(mqd_t mqdes, struct mq_timedreceive2_args __user *u=
+args,
+> +                    unsigned int flags, unsigned long index,
+> +                    struct __kernel_timespec __user *abs_timeout);
+>  asmlinkage long sys_msgget(key_t key, int msgflg);
+>  asmlinkage long sys_old_msgctl(int msqid, int cmd, struct msqid_ds __use=
+r *buf);
+>  asmlinkage long sys_msgctl(int msqid, int cmd, struct msqid_ds __user *b=
+uf);
+> diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic=
+/unistd.h
+> index a627acc8fb5f..200ee7fde5c4 100644
+> --- a/include/uapi/asm-generic/unistd.h
+> +++ b/include/uapi/asm-generic/unistd.h
+> @@ -863,9 +863,12 @@ __SYSCALL(__NR_listns, sys_listns)
+>  #define __NR_rseq_slice_yield 471
+>  __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+>
+> -#undef __NR_syscalls
+> -#define __NR_syscalls 472
+> +#define __NR_mq_timedreceive2 472
+> +__SC_COMP(__NR_mq_timedreceive2, sys_mq_timedreceive2,
+> +               compat_sys_mq_timedreceive2)
+>
+> +#undef __NR_syscalls
+> +#define __NR_syscalls 473
+>  /*
+>   * 32 bit systems traditionally used different
+>   * syscalls for off_t and loff_t arguments, while
+> diff --git a/include/uapi/linux/mqueue.h b/include/uapi/linux/mqueue.h
+> index b516b66840ad..7cdced63f5d2 100644
+> --- a/include/uapi/linux/mqueue.h
+> +++ b/include/uapi/linux/mqueue.h
+> @@ -18,8 +18,8 @@
+>
+>  #ifndef _LINUX_MQUEUE_H
+>  #define _LINUX_MQUEUE_H
+> -
+>  #include <linux/types.h>
+> +#include <asm/compat.h>
+>
+>  #define MQ_PRIO_MAX    32768
+>  /* per-uid limit of kernel memory used by mqueue, in bytes */
+> @@ -33,6 +33,18 @@ struct mq_attr {
+>         __kernel_long_t __reserved[4];  /* ignored for input, zeroed for =
+output */
+>  };
+>
+> +struct mq_timedreceive2_args {
+> +       size_t msg_len;
+> +       unsigned int  *msg_prio;
+> +       char  *msg_ptr;
+> +};
+> +
+> +struct compat_mq_timedreceive2_args {
+> +       compat_size_t msg_len;
+> +       compat_uptr_t msg_prio;
+> +       compat_uptr_t msg_ptr;
+> +};
+> +
+>  /*
+>   * SIGEV_THREAD implementation:
+>   * SIGEV_THREAD must be implemented in user space. If SIGEV_THREAD is pa=
+ssed
+> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+> index 4798b375972b..78dc414967a2 100644
+> --- a/ipc/mqueue.c
+> +++ b/ipc/mqueue.c
+> @@ -53,6 +53,7 @@ struct mqueue_fs_context {
+>
+>  #define SEND           0
+>  #define RECV           1
+> +#define MQ_PEEK     2
+>
+>  #define STATE_NONE     0
+>  #define STATE_READY    1
+> @@ -1230,6 +1231,115 @@ static int do_mq_timedreceive(mqd_t mqdes, char _=
+_user *u_msg_ptr,
+>         return ret;
+>  }
+>
+> +static struct msg_msg *mq_peek_index(struct mqueue_inode_info *info, int=
+ index)
+> +{
+> +       struct rb_node *node;
+> +       struct posix_msg_tree_node *leaf;
+> +       struct msg_msg *msg;
+> +
+> +       int count =3D 0;
+> +
+> +       /* Start from highest priority */
+> +       node =3D rb_last(&info->msg_tree);
+> +       while (node) {
+> +               leaf =3D rb_entry(node, struct posix_msg_tree_node, rb_no=
+de);
+> +               list_for_each_entry(msg, &leaf->msg_list, m_list) {
+> +                       if (count =3D=3D index)
+> +                               return msg;
+> +                       count++;
+> +               }
+> +
+> +               node =3D rb_prev(node);
+> +       }
+> +
+> +       return NULL;
+> +}
+> +
+> +static int do_mq_timedreceive2(mqd_t mqdes, struct mq_timedreceive2_args=
+ *args,
+> +                              unsigned int flags, unsigned long index,
+> +                              struct timespec64 *ts)
+> +{
+> +       ssize_t ret;
+> +       struct msg_msg *msg_ptr, *k_msg_buffer;
+> +       long k_m_type;
+> +       size_t k_m_ts;
+> +       struct inode *inode;
+> +       struct mqueue_inode_info *info;
+> +
+> +       if (!(flags & MQ_PEEK)) {
+> +               return do_mq_timedreceive(mqdes, args->msg_ptr, args->msg=
+_len,
+> +                                         args->msg_prio, ts);
+> +       }
+> +       audit_mq_sendrecv(mqdes, args->msg_len, 0, ts);
+> +       CLASS(fd, f)(mqdes);
+> +       if (fd_empty(f))
+> +               return -EBADF;
+> +
+> +       inode =3D file_inode(fd_file(f));
+> +       if (unlikely(fd_file(f)->f_op !=3D &mqueue_file_operations))
+> +               return -EBADF;
+> +       info =3D MQUEUE_I(inode);
+> +       audit_file(fd_file(f));
+> +
+> +       if (unlikely(!(fd_file(f)->f_mode & FMODE_READ)))
+> +               return -EBADF;
+> +
+> +       if (unlikely(args->msg_len < info->attr.mq_msgsize))
+> +               return -EMSGSIZE;
+> +       if (index >=3D (unsigned long)info->attr.mq_maxmsg)
+> +               return -ENOENT;
+> +
+> +       spin_lock(&info->lock);
+> +       if (info->attr.mq_curmsgs =3D=3D 0) {
+> +               spin_unlock(&info->lock);
+> +               return -EAGAIN;
+
+should it be ENOENT?
+
+> +       }
+> +       msg_ptr =3D mq_peek_index(info, index);
+> +       if (!msg_ptr) {
+> +               spin_unlock(&info->lock);
+> +               return -ENOENT;
+> +       }
+> +       k_m_type =3D msg_ptr->m_type;
+> +       k_m_ts =3D msg_ptr->m_ts;
+> +       spin_unlock(&info->lock);
+> +
+> +       k_msg_buffer =3D alloc_msg(k_m_ts);
+> +       if (!k_msg_buffer)
+> +               return -ENOMEM;
+> +
+> +       /*
+> +        * Two spin locks are necessary here. We are avoiding atomic memo=
+ry
+> +        * allocation and premature allocation before confirming that
+> +        * a message actually exists to peek.
+> +        */
+
+MSG_COPY doesn't require to lock the spinlock twice, so why can't we
+do the same thing here?
+
+> +       spin_lock(&info->lock);
+> +       msg_ptr =3D mq_peek_index(info, index);
+> +       if (!msg_ptr || msg_ptr->m_type !=3D k_m_type ||
+> +           msg_ptr->m_ts !=3D k_m_ts) {
+> +               spin_unlock(&info->lock);
+> +               free_msg(k_msg_buffer);
+> +               return -EAGAIN;
+> +       }
+> +       if (IS_ERR(copy_msg(msg_ptr, k_msg_buffer, k_m_ts))) {
+> +               spin_unlock(&info->lock);
+> +               free_msg(k_msg_buffer);
+> +               return -EINVAL;
+
+you probably need to return the code returned by copy_msg...
+
+> +       }
+> +       spin_unlock(&info->lock);
+> +
+> +       ret =3D k_msg_buffer->m_ts;
+> +       if (args->msg_prio && put_user(k_m_type, args->msg_prio)) {
+> +               free_msg(k_msg_buffer);
+> +               return -EFAULT;
+> +       }
+> +       if (store_msg(args->msg_ptr, k_msg_buffer, k_m_ts)) {
+> +               free_msg(k_msg_buffer);
+> +               return -EFAULT;
+> +       }
+> +       free_msg(k_msg_buffer);
+> +       return ret;
+> +}
+> +
+>  SYSCALL_DEFINE5(mq_timedsend, mqd_t, mqdes, const char __user *, u_msg_p=
+tr,
+>                 size_t, msg_len, unsigned int, msg_prio,
+>                 const struct __kernel_timespec __user *, u_abs_timeout)
+> @@ -1258,6 +1368,27 @@ SYSCALL_DEFINE5(mq_timedreceive, mqd_t, mqdes, cha=
+r __user *, u_msg_ptr,
+>         return do_mq_timedreceive(mqdes, u_msg_ptr, msg_len, u_msg_prio, =
+p);
+>  }
+>
+> +SYSCALL_DEFINE5(mq_timedreceive2, mqd_t, mqdes,
+> +               struct mq_timedreceive2_args __user *, uargs, unsigned in=
+t,
+> +               flags, const unsigned long, index,
+> +               const struct __kernel_timespec __user *, u_abs_timeout)
+> +{
+> +       struct mq_timedreceive2_args args;
+> +       struct timespec64 ts, *p =3D NULL;
+> +
+> +       if (copy_from_user(&args, uargs, sizeof(args)))
+> +               return -EFAULT;
+> +
+> +       if (u_abs_timeout) {
+> +               int res =3D prepare_timeout(u_abs_timeout, &ts);
+> +
+> +               if (res)
+> +                       return res;
+> +               p =3D &ts;
+> +       }
+> +       return do_mq_timedreceive2(mqdes, &args, flags, index, p);
+> +}
+> +
+>  /*
+>   * Notes: the case when user wants us to deregister (with NULL as pointe=
+r)
+>   * and he isn't currently owner of notification, will be silently discar=
+ded.
+> @@ -1449,6 +1580,17 @@ SYSCALL_DEFINE3(mq_getsetattr, mqd_t, mqdes,
+>         return 0;
+>  }
+>
+> +#ifdef CONFIG_COMPAT_32BIT_TIME
+> +static int compat_prepare_timeout(const struct old_timespec32 __user *p,
+> +                                                               struct ti=
+mespec64 *ts)
+> +{
+> +       if (get_old_timespec32(ts, p))
+> +               return -EFAULT;
+> +       if (!timespec64_valid(ts))
+> +               return -EINVAL;
+> +       return 0;
+> +}
+> +
+>  #ifdef CONFIG_COMPAT
+>
+>  struct compat_mq_attr {
+> @@ -1490,6 +1632,22 @@ static inline int put_compat_mq_attr(const struct =
+mq_attr *attr,
+>         return 0;
+>  }
+>
+> +static inline int get_compat_mq_args(struct mq_timedreceive2_args *args,
+> +                                                                       s=
+truct compat_mq_timedreceive2_args __user *uargs)
+> +{
+> +       struct compat_mq_timedreceive2_args v;
+> +
+> +       if (copy_from_user(&v, uargs, sizeof(v)))
+> +               return -EFAULT;
+> +
+> +       memset(args, 0, sizeof(*args));
+> +       args->msg_len =3D (size_t)v.msg_len;
+> +       args->msg_prio =3D (unsigned int *)compat_ptr(v.msg_prio);
+> +       args->msg_ptr =3D (char *)compat_ptr(v.msg_ptr);
+> +
+> +       return 0;
+> +}
+> +
+>  COMPAT_SYSCALL_DEFINE4(mq_open, const char __user *, u_name,
+>                        int, oflag, compat_mode_t, mode,
+>                        struct compat_mq_attr __user *, u_attr)
+> @@ -1541,19 +1699,30 @@ COMPAT_SYSCALL_DEFINE3(mq_getsetattr, mqd_t, mqde=
+s,
+>                 return -EFAULT;
+>         return 0;
+>  }
+> -#endif
+>
+> -#ifdef CONFIG_COMPAT_32BIT_TIME
+> -static int compat_prepare_timeout(const struct old_timespec32 __user *p,
+> -                                  struct timespec64 *ts)
+> +COMPAT_SYSCALL_DEFINE5(mq_timedreceive2, mqd_t, mqdes,
+> +                      struct compat_mq_timedreceive2_args __user *, uarg=
+s,
+> +                      unsigned int, flags, const unsigned long, index,
+> +                      const struct old_timespec32 __user *, u_abs_timeou=
+t)
+>  {
+> -       if (get_old_timespec32(ts, p))
+> +       struct mq_timedreceive2_args args;
+> +       struct timespec64 ts, *p =3D NULL;
+> +
+> +       if (get_compat_mq_args(&args, uargs))
+>                 return -EFAULT;
+> -       if (!timespec64_valid(ts))
+> -               return -EINVAL;
+> -       return 0;
+> +
+> +       if (u_abs_timeout) {
+> +               int res =3D compat_prepare_timeout(u_abs_timeout, &ts);
+> +
+> +               if (res)
+> +                       return res;
+> +               p =3D &ts;
+> +       }
+> +       return do_mq_timedreceive2(mqdes, &args, flags, index, p);
+>  }
+>
+> +#endif
+> +
+>  SYSCALL_DEFINE5(mq_timedsend_time32, mqd_t, mqdes,
+>                 const char __user *, u_msg_ptr,
+>                 unsigned int, msg_len, unsigned int, msg_prio,
+> @@ -1583,6 +1752,7 @@ SYSCALL_DEFINE5(mq_timedreceive_time32, mqd_t, mqde=
+s,
+>         }
+>         return do_mq_timedreceive(mqdes, u_msg_ptr, msg_len, u_msg_prio, =
+p);
+>  }
+> +
+>  #endif
+>
+>  static const struct inode_operations mqueue_dir_inode_operations =3D {
+> diff --git a/ipc/msg.c b/ipc/msg.c
+> index 62996b97f0ac..6392b11dd7f7 100644
+> --- a/ipc/msg.c
+> +++ b/ipc/msg.c
+> @@ -1156,7 +1156,7 @@ static long do_msgrcv(int msqid, void __user *buf, =
+size_t bufsz, long msgtyp, in
+>                          * not update queue parameters.
+>                          */
+>                         if (msgflg & MSG_COPY) {
+> -                               msg =3D copy_msg(msg, copy);
+> +                               msg =3D copy_msg(msg, copy, msg->m_ts);
+>                                 goto out_unlock0;
+>                         }
+>
+> diff --git a/ipc/msgutil.c b/ipc/msgutil.c
+> index e28f0cecb2ec..c5536ce47cc2 100644
+> --- a/ipc/msgutil.c
+> +++ b/ipc/msgutil.c
+> @@ -51,7 +51,7 @@ static int __init init_msg_buckets(void)
+>  }
+>  subsys_initcall(init_msg_buckets);
+>
+> -static struct msg_msg *alloc_msg(size_t len)
+> +struct msg_msg *alloc_msg(size_t len)
+>  {
+>         struct msg_msg *msg;
+>         struct msg_msgseg **pseg;
+> @@ -122,39 +122,33 @@ struct msg_msg *load_msg(const void __user *src, si=
+ze_t len)
+>         free_msg(msg);
+>         return ERR_PTR(err);
+>  }
+> -#ifdef CONFIG_CHECKPOINT_RESTORE
+> -struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst)
+> +
+> +struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst, size_=
+t len)
+>  {
+> -       struct msg_msgseg *dst_pseg, *src_pseg;
+> -       size_t len =3D src->m_ts;
+> -       size_t alen;
+> +       struct msg_msgseg *src_seg, *dst_seg;
+> +       size_t remaining, chunk;
+>
+> -       if (src->m_ts > dst->m_ts)
+> +       if (len > src->m_ts)
+>                 return ERR_PTR(-EINVAL);
+> -
+> -       alen =3D min(len, DATALEN_MSG);
+> -       memcpy(dst + 1, src + 1, alen);
+> -
+> -       for (dst_pseg =3D dst->next, src_pseg =3D src->next;
+> -            src_pseg !=3D NULL;
+> -            dst_pseg =3D dst_pseg->next, src_pseg =3D src_pseg->next) {
+> -
+> -               len -=3D alen;
+> -               alen =3D min(len, DATALEN_SEG);
+> -               memcpy(dst_pseg + 1, src_pseg + 1, alen);
+> +       chunk =3D min(len, DATALEN_MSG);
+> +       memcpy(dst + 1, src + 1, chunk);
+> +       remaining =3D len - chunk;
+> +       src_seg =3D src->next;
+> +       dst_seg =3D dst->next;
+> +       while (remaining > 0 && src_seg && dst_seg) {
+> +               chunk =3D min(remaining, DATALEN_SEG);
+> +               memcpy(dst_seg + 1, src_seg + 1, chunk);
+> +               remaining -=3D chunk;
+> +               src_seg =3D src_seg->next;
+> +               dst_seg =3D dst_seg->next;
+>         }
+> -
+> +       if (remaining !=3D 0)
+> +               return ERR_PTR(-EINVAL);
+>         dst->m_type =3D src->m_type;
+> -       dst->m_ts =3D src->m_ts;
+> -
+> +       dst->m_ts   =3D src->m_ts;
+>         return dst;
+>  }
+> -#else
+> -struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst)
+> -{
+> -       return ERR_PTR(-ENOSYS);
+> -}
+> -#endif
+> +
+>  int store_msg(void __user *dest, struct msg_msg *msg, size_t len)
+>  {
+>         size_t alen;
+> diff --git a/ipc/util.h b/ipc/util.h
+> index a55d6cebe6d3..374abeee79b3 100644
+> --- a/ipc/util.h
+> +++ b/ipc/util.h
+> @@ -197,8 +197,9 @@ int ipc_parse_version(int *cmd);
+>
+>  extern void free_msg(struct msg_msg *msg);
+>  extern struct msg_msg *load_msg(const void __user *src, size_t len);
+> -extern struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst=
+);
+> +extern struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst=
+, size_t len);
+>  extern int store_msg(void __user *dest, struct msg_msg *msg, size_t len)=
+;
+> +extern struct msg_msg *alloc_msg(size_t len);
+>
+>  static inline int ipc_checkid(struct kern_ipc_perm *ipcp, int id)
+>  {
+> diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+> index add3032da16f..658d6b8274b3 100644
+> --- a/kernel/sys_ni.c
+> +++ b/kernel/sys_ni.c
+> @@ -391,6 +391,7 @@ COND_SYSCALL(setuid16);
+>  /* restartable sequence */
+>  COND_SYSCALL(rseq);
+>  COND_SYSCALL(rseq_slice_yield);
+> +COND_SYSCALL(mq_timedreceive2);
+>
+>  COND_SYSCALL(uretprobe);
+>  COND_SYSCALL(uprobe);
+> --
+> 2.43.0
+>
