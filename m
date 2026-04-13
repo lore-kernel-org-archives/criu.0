@@ -1,178 +1,141 @@
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3600F2D0C7E
-	for <criu@lists.linux.dev>; Mon, 13 Apr 2026 16:36:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.160.48
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352E235A925
+	for <criu@lists.linux.dev>; Mon, 13 Apr 2026 18:23:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.160.172
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1776098219; cv=pass; b=hW9w+43V+Bw5YBy8ZRLL+NyW2UGDXemOvKgIubGgaduoN0M5FQNfO3yb7355C0kcDS3u5i+3n7LqA9hRcWC0ipLrlsfHdHO56w3891P+ECnJeAZ8e51+kFyL1hbnceNYsVHnpZaJdpp4cC+KEvJN9a5DZkwANdpXATNalnJYV/A=
+	t=1776104624; cv=pass; b=b644kbubPETrtTvdEeu08Dj1Z/G6sJDivRO1HwNXRzpTwKQVnlroIpMEnTn0sjiZYVqiCSw7KhqMx4qFE0XzwKXtByH2Q5EQ9sGj/X7chtpWwDE0DN3YsoBkJNMIB7dNsn9fA2+DjtheCOlNXzP99hKTNgsIauMyE1K3tvUUnes=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1776098219; c=relaxed/simple;
-	bh=kl10l8T0WE3rPq1F+fOVKB074wHcOitYhGjr+VUZhR4=;
+	s=arc-20240116; t=1776104624; c=relaxed/simple;
+	bh=4P/9PRmA/ZTNNIbLDeXCgpLYYmNYSs93RN/wlETHsgA=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=M4VHRX4Ypa8UDWwQpB5zxQaZaBp0U5waYhGiP7ukK4eWSq+d/XaSWYpyZfodnKSSmF3WEM/rg/v4DrzAHpBlSFWzK6HlsRCftup3RWTtePkHVkWkhOejqxcLs3XQSosf2avjJH2JRTMHEcM2akQNY+uChQ7TM+Dq7vqqGdxmoDM=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=Kj7Hei7K; arc=pass smtp.client-ip=209.85.160.48
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	 To:Cc:Content-Type; b=p1MQltoLz067XOd/RbiK5Uc6iP9PsB6D+eB6sjly3SEIllkoVeKYY6j/VnlChahJym+EZ3JFcHe5e0ao5D2xnMNMMRCL6USPN+mY6zpmDa8At+Llt1hq0NiVoEWRlE03otDNshBl36gTtGcor2kD7fxnoNI23nxtX3T0sLuX/P4=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=mjOcSwX/; arc=pass smtp.client-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="Kj7Hei7K"
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4152698e745so1731399fac.1
-        for <criu@lists.linux.dev>; Mon, 13 Apr 2026 09:36:58 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1776098217; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="mjOcSwX/"
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-50d836552daso2869721cf.0
+        for <criu@lists.linux.dev>; Mon, 13 Apr 2026 11:23:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1776104621; cv=none;
         d=google.com; s=arc-20240605;
-        b=WB98wm25NqAlYY+jDEujcM6sMLUEIifLM/9vxY2nUOofpmGkVVP/HolYjXNalpcaC+
-         goSDCNXQC6E/ZIswGgoW4oXUCG1P+2U7Z3fAsVc7uQ9YYhJceAzq8NcEa46CbczvfgSZ
-         4yxzwrPtRxBuJdhshf1KbaFga7qcRFxXv+V802nc4whDd7lzhGiW6kopFZf8iLBOKahf
-         PyvaXmjjvBGwnVXmIl4CIC+pCz0gh9OZKlA3a/pKwCkaG4zY/4K/BLQCLZ2MHR6CARdp
-         iup2Ko6+aVWasKV0Tu0UGWeqSpUUWzu3usA0OzenuhhELgBjK5YlQb3KutgLYnjszXmI
-         tEUw==
+        b=ZSDf3Y0W1OLqdU8vbvHO4RlIA3nEpUlKqS0YTLNeR7w4TnVAgOScnHZvJYmJqGtiPO
+         6coYzTPU+cgo5DuIYaU31vaUccZyivJFGeH631Pym4MacxLubcL/Zofyi6titJGmtD2i
+         JvH6Dny1TOY3Ix4V1nNSCcx3WNdvTwfDyx0zCt7IH2cICBT+5Ul0K0eF1RFzgLEx9vnE
+         ENaG0gyFt1AyVZBvhC+upPav0RiZ3C282ZUHs/LtXGfQRp5VCuq7eS2+maFtz6buQg3b
+         kbidGO/aTWaMKf9nqKzAIxt8ljWXR3EYLyw/6eZBj7pH6RxEv4Qy3JqMeIAL3x7zG7S0
+         cVAA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=VS4oXdJQu7LADm8yugewAud+rBJanEdQuGFiL1B1pFw=;
-        fh=D+O3kOP6/8D8NUDXICYcEJSoCzatjZqzdlWD0gJS0oY=;
-        b=cLVpcUFHTT8ircft10leoMOZiw+zwS/hVlYE0id93WGAACG/+am9vhOjx+rNDGQaQJ
-         qHeZYfocTP0L606gxXG0kSQDZZ5RhQTRikCMkhWM8Xw3ZtrexOvSO9zbYMP+YbwfzTcG
-         SEG1ZhitK1W/Wp+6gRs6M1/oiPBXAp25uK6VMwERIEtfGwo/c1VLjYp+hIBEwLvmqMcs
-         CjiUzNWMDNAYecJqhdxQcdos4sVLt/rhKq2+nIWOx4DXK8v6wuXDYwxUjBOavnI9/Kvs
-         nt2M41E2FKlF3Luxl61JEl1BqE9eLW0E73WZzmJFXJRjcqkPjor3MS3tNdy6mAmHjBS9
-         1FUQ==;
+        bh=3aN9xjM7xGHYqL9gGYXVGQs95XMXSEB2oG7C/JkW8NE=;
+        fh=JZRTj0oU2IGzPP7FZpyQ2q3WgVrMttJZ+gPvsBf3ToU=;
+        b=hgrWOlw69g4A4UWDyQ5gxpkvl/D1hPRGZ9nOAjgzFAQ3qf0noeD8qmrUCAs4HndHZn
+         4oQgNsxxY+mw/c1NvSwi3UF0PQOE+TvWdE0hg+x5+LBD8QnwlYX1lvQj+TSSYuLcnBb4
+         49XtSE161/evBsz+fwAVstniOiw2Gcqv+AObpgfh5ucuHDtRxq51BTHrvvKYTRQ9s4kT
+         0TOk4F2KpyOasKrEreGkq18VoDSAh/3/Ym9QfBsuO+vEhDdbmZzLp/TfzKCBGvO+UKG8
+         t744O5LgDD2na0Cs6T+PwnyCY7H3UKg9uaQecCzMrOQxhOinxcUh0xeCSS/er/Pgfckc
+         xjIg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1776098217; x=1776703017; darn=lists.linux.dev;
+        d=google.com; s=20251104; t=1776104621; x=1776709421; darn=lists.linux.dev;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=VS4oXdJQu7LADm8yugewAud+rBJanEdQuGFiL1B1pFw=;
-        b=Kj7Hei7KKHlE+nYp5jVcU8M5hB37mMpWbdEIGscAR04pc3SIjgCw/L399qZ8CHfNee
-         YUZ97dImftER6M1TNgK2eCAJPHwlTWMp1Hh8IswNcyCOH38nDzpX/1PNcNEDMM5KbzFt
-         guIhJWswmDlS9Gc3TqIR5Zc+h4H+fKNiA/d02FxM/O0drWULwrvU3TmBV1odWAM5UP8R
-         3XbR90laM6f/quz3M+81G7jgABnlqHit3QuzNiEB0AnK/RdW8mWKQGhIQKJ8Q9y4B4Tx
-         M1HB0FCfl4KRKozPhf1l/bAZNm6aZk0FFKx20vuP403D9ObjFbTfeqjgSJC5Q5AJ6tgh
-         fEkw==
+        bh=3aN9xjM7xGHYqL9gGYXVGQs95XMXSEB2oG7C/JkW8NE=;
+        b=mjOcSwX/JuK9O/6D4ihN5k1TTHjEX3UNwzqkHGbghUEzqfOb2+rqwTvCAEp0XI2jKC
+         LVv40vYB3F1pUBdZjTFDLhvPbAZLQ+NvdEKVltsZrV/0I5ikxts0o0r/air8ctfueaPZ
+         1Jmy2/lz9qxoZKx2pSwX74tosK3hFyJ8lMAOlJG8iiqq+yhlGv0e4vqcCQXf/1pR0NSz
+         gikXau0ERfMUjF3UIXgE8SxJceOc8sB3oZ5lZYCmllwlNWOuaqo5UB6sKBInNJHHCmtE
+         b8zAWJQu8QiM8E9faymqPhVnX3HeuKNdHEoToMov02PNNZJCtqidIuW+OXLhvXrzx/TZ
+         RsFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1776098217; x=1776703017;
+        d=1e100.net; s=20251104; t=1776104621; x=1776709421;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to;
-        bh=VS4oXdJQu7LADm8yugewAud+rBJanEdQuGFiL1B1pFw=;
-        b=DTuN0M0soHNTx2SwYZPT3CeOfbRL/6Q7DDUi3mvYRDL0oURsuyciy/wShkyWq1SL17
-         syWv0+QjevaHBqdk9Fm9RUumn8pyEjoDyic3UDRg+dOEeYfDdTBTTi/c/dzpjFdSuDjy
-         J3tyTjKKjd+qjYWg1g7IFMa+iafNlHjAz7Uz+VI5ROmCrlcFkPgmZ+nPFJ+cHximv3Tn
-         oq/PMDtFj4Ae6pFZFc3vJEN5MWn8eKv5Tl38sQMsY2lO0W6J5OThl2fdK9odZNe195yL
-         ys2jcF42ZDJUFLA3p25GU9anBxMe6OMYa+RX9oYWW03dTHvInfUMqWg+RjF22ri0rO8E
-         5U/w==
-X-Gm-Message-State: AOJu0YwaugybWa6StaYRh+KoaqufBNffyyBDAITnLsp3q9LwaSfgjiff
-	K4dYAMYQuZSo5KZ++a5aQcOcaMDiLH04d8KnvjTtYUYbN/bwMn7KQCiVJkz32GRcb2vq8dru8QM
-	Q3+fJ6t+hDevVxYJYEaaURDx7tuIw5Ys=
-X-Gm-Gg: AeBDievoFFLo87fqWBLdONCY/uwgnuJBfWLQcurwSJVmyUNQszEIvuDmPJjoy42J5F/
-	yBJ2/Pcyh+Tolw68CbQuFbiIB3Y+jATQxb8gELKnsLkB2bmb9bGIfG+uO79aWrufxWUdU7GZTcL
-	mecghj1CbZjFtWrbmpMsYc90Ffck14O0XgrauLIJ0Tb36NB7+o7CNsukRi9Ud5t3htN61jsy5ZC
-	GRi4mFywwLIqRsu9FYdezU6Vq/NRe5n1youaFfVY3AUdPKDqcPjpdtnYF5y2/HYTnhDiouIXUF1
-	GCuEz00=
-X-Received: by 2002:a05:6808:2202:b0:450:4782:2b0e with SMTP id
- 5614622812f47-4789d03fd6bmr6529581b6e.15.1776098216024; Mon, 13 Apr 2026
- 09:36:56 -0700 (PDT)
+        bh=3aN9xjM7xGHYqL9gGYXVGQs95XMXSEB2oG7C/JkW8NE=;
+        b=WBhe99gCoAZ3UgpkrfohW0DHhVwV2XPDjm8BPoY0UPXX9TM57oQSOwXaDgcmSzRSL8
+         AvZrSvQlIF7HNSHwSLMpr/jVR39qH6KBO3BZ2W+MXwnYOxgkDlgFSIG/q0L+LiIi+CiB
+         RfdghC7Rkeb+rmmLZZks0kkB4irrjqXl4rqSkU+9yB1xFpIDcwQDZAQkucrBKixRqWm9
+         80U26lh2cC18TMztwY67KGdY+7wbZMivVA1rqZkSW6CAbpvuGp3Fdj9vlEzYVgjwTyLT
+         h8DBR9+ydYPJThVp3IiONNnaffTqsgO1Vz+Pl/IXbL5Yp5uLEgJYg06h4DnX6Ob6DhOs
+         gGYg==
+X-Gm-Message-State: AOJu0Yxl+sJTPMXIRCA3QVsWxQwt+GPw0HR74WC6UCu+MN5syGNN0EfG
+	Xk5+gzS0UBJQStc18tr2cWKbRFLkxq0xhzl+RVOZaQ5lCctWd1JEM5bshvwGJsqyzo4jc59Bkp6
+	ncByD2cQZvGZYCW70oBmlaYQULDXQo1h7rZKA4tTu
+X-Gm-Gg: AeBDiesq3raIrlTYqmMDkZzEv8G/IL7+AHn3JDyv1j5YdVbklu7D9VJHEEbr4qRqKtJ
+	euIlbeweDM/STiVVHqdrjYNcSFCwHAk0AgZteguPdEz7D29VKJkCo/kCmJeb7A0umGCOUjB2x31
+	O3M20E8puj/KPdGALsuLIOTvHPtZCMnaw99+J3WOGixeCZblgFSiCcJIO99AD6i5AfxgA3Wk01r
+	u0NgTFYn1H7npZ5YK2E1cFx29fw54yvKodi6QU0ab4HJ/3jFECsw6iKke78CrZehJSYlO9Yzf42
+	EFtVX23k3vAsjMKA3w==
+X-Received: by 2002:ac8:6f1b:0:b0:509:2cd4:b705 with SMTP id
+ d75a77b69052e-50e037ea42amr339121cf.4.1776104620177; Mon, 13 Apr 2026
+ 11:23:40 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260408095219.26350-1-academic1mathura@gmail.com>
-In-Reply-To: <20260408095219.26350-1-academic1mathura@gmail.com>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Mon, 13 Apr 2026 09:36:44 -0700
-X-Gm-Features: AQROBzB19__G2UCT69JfpfMBeLrG50RRMnpb7WZH8NhOj-kDnz3GwtJG7m_U1bg
-Message-ID: <CANaxB-yLxYS43+uJ8Ag7+O9mieqoq6UHd+sXaSOTSDbJ3efCTA@mail.gmail.com>
-Subject: Re: [PATCH v3 0/5] Add new system call for non-destructive peek and
- inspection to posix ipc mqueue
-To: Mathura_Kumar <academic1mathura@gmail.com>
-Cc: criu@lists.linux.dev, ptikhomirov@virtuozzo.com, 
-	rstoyanov@fedoraproject.org
+References: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20260410185514.51153-1-tvrtko.ursulin@igalia.com>
+From: Andrei Vagin <avagin@google.com>
+Date: Mon, 13 Apr 2026 11:23:28 -0700
+X-Gm-Features: AQROBzD0xKuIjWaV43G4qxM-vsFxb_MOBuAhM7oqXpD7IQ1Q6SwcEofvcroKu5k
+Message-ID: <CAEWA0a609NGMDjDXEfPvJABh5E-88VPA8oXrEtok=1kcpZvUpA@mail.gmail.com>
+Subject: Re: [PATCH v2 00/23] Amdgpu plugin cleanups and fixes
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Cc: criu@lists.linux.dev, Radostin Stoyanov <rstoyanov@fedoraproject.org>, 
+	David Francis <David.Francis@amd.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Apr 8, 2026 at 2:53=E2=80=AFAM Mathura_Kumar <academic1mathura@gmai=
-l.com> wrote:
+On Fri, Apr 10, 2026 at 11:55=E2=80=AFAM Tvrtko Ursulin
+<tvrtko.ursulin@igalia.com> wrote:
 >
+> This series is a subset of previously posted as RFC:
+> https://lore.kernel.org/criu/CAEWA0a4ghpPeQjg1ETiQysGj5agfWwJRvMbWzhrYL5r=
+8WZ5H7Q@mail.gmail.com/T/#mfb4ab4866a0cb440961be7170d0e107fab7eedf2
 >
-> Patch series overview:
+> And as v1 cleanups only:
+> https://lore.kernel.org/criu/5e99e181-6e19-4b7d-8c10-a846ed4e74a3@igalia.=
+com/T/#md4284ded141876b7d7b942d2d449d6100bd20a2e
 >
->   1. Add New system call do_mq_timedreceive2() and handler implementation
->   2. Add system call number in all most common arch.
->   3. Prepared Documentation and test
->   4. Add entry in performance tools all most common file
->   5. Add bitmask flag and user struct size as input for extensibility
+> It still only contains the fixes and cleanups with the render node hacks
+> removed.
+>
+> All patches have now been reviewed, although from v1 to v2 it was a diffi=
+cult
+> rebase do upstream movement that happened in the meantime. So I think it =
+would
+> be good to smoke test it in an environemnt other than where I tested usin=
+g my
+> amd_criu IGT.
+>
+> Two patches have been dropped from the series:
+>
+>   plugins/amdgpu: Check images were opened successfully
+>   plugins/amdgpu: Fix error handling in amdgpu_plugin_drm_restore_file()
+>
+> The same fixes have since been implemented in upstream at least in:
+>
+>   611af0188dfe ("plugin/amdgpu: add open_img_file error handling")
+>   16b252ee21a8 ("plugin/amdgpu: add missing xzalloc() NULL checks in drm"=
+)
+>
+> Fingers crossed I have not messed up anything in this relatively extensiv=
+e
+> rebase and ideally we can merge this sooner rather than later and carry o=
+n
+> working on top.
 
-Could you please explain why MSG_COPY can't be used to implement C/R?
-It was introduced by 4a674f34ba04a ("ipc: introduce message queue copy feat=
-ure")
+Tvrtko,
 
->
-> change since v2:
->  - bitmask flag is added and check for valid operation
->  - userspace struct argument size is added for extensibility
->  - new test is added
->  - documentation is updated approximately
->  - increased the total system call count in performance tool as well
->  - v2 Link: https://lore.kernel.org/linux-arch/20260320052340.6696-1-acad=
-emic1mathura@gmail.com/T/#t
->
->
->   Thanks for reviewing.
->
->
->  Documentation/userspace-api/index.rst         |   1 +
->  Documentation/userspace-api/ipc.rst           | 228 +++++
->  arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
->  arch/arm/tools/syscall.tbl                    |   1 +
->  arch/arm64/tools/syscall_32.tbl               |   1 +
->  arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
->  arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
->  arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
->  arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
->  arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
->  arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
->  arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
->  arch/s390/kernel/syscalls/syscall.tbl         |   1 +
->  arch/sh/kernel/syscalls/syscall.tbl           |   1 +
->  arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
->  arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
->  arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
->  arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
->  include/linux/compat.h                        |   6 +-
->  include/linux/syscalls.h                      |   6 +
->  include/uapi/asm-generic/unistd.h             |   7 +-
->  include/uapi/linux/mqueue.h                   |  14 +-
->  ipc/mqueue.c                                  | 211 ++++-
->  ipc/msg.c                                     |   2 +-
->  ipc/msgutil.c                                 |  48 +-
->  ipc/util.h                                    |   3 +-
->  kernel/sys_ni.c                               |   3 +
->  scripts/syscall.tbl                           |   1 +
->  tools/include/uapi/asm-generic/unistd.h       |   6 +-
->  .../arch/alpha/entry/syscalls/syscall.tbl     |   1 +
->  .../perf/arch/arm/entry/syscalls/syscall.tbl  |   1 +
->  .../arch/arm64/entry/syscalls/syscall_32.tbl  |   1 +
->  .../arch/mips/entry/syscalls/syscall_n64.tbl  |   1 +
->  .../arch/parisc/entry/syscalls/syscall.tbl    |   1 +
->  .../arch/powerpc/entry/syscalls/syscall.tbl   |   1 +
->  .../perf/arch/s390/entry/syscalls/syscall.tbl |   1 +
->  tools/perf/arch/sh/entry/syscalls/syscall.tbl |   1 +
->  .../arch/sparc/entry/syscalls/syscall.tbl     |   1 +
->  .../arch/x86/entry/syscalls/syscall_32.tbl    |   1 +
->  .../arch/x86/entry/syscalls/syscall_64.tbl    |   1 +
->  .../arch/xtensa/entry/syscalls/syscall.tbl    |   1 +
->  tools/scripts/syscall.tbl                     |   1 +
->  tools/testing/selftests/ipc/.gitignore        |   1 +
->  tools/testing/selftests/ipc/Makefile          |   9 +-
->  tools/testing/selftests/ipc/mq_peek.c         | 813 ++++++++++++++++++
->  45 files changed, 1343 insertions(+), 45 deletions(-)
->  create mode 100644 Documentation/userspace-api/ipc.rst
->  create mode 100644 tools/testing/selftests/ipc/mq_peek.c
->
-> --
-> 2.43.0
->
+could you please review comments and ci failures:
+https://github.com/checkpoint-restore/criu/pull/2999
+
+Thanks,
+Andrei
