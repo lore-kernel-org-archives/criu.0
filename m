@@ -1,156 +1,131 @@
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FAB3EC2E2
-	for <criu@lists.linux.dev>; Tue, 14 Apr 2026 16:10:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.210.48
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFDA259CB2
+	for <criu@lists.linux.dev>; Tue, 14 Apr 2026 16:40:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.160.180
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1776183051; cv=pass; b=p2D4KOYiEYOINyotU4X/e2py8qdvPa8FZmqSBhoT+hCKBe0y+OEh7Q2Dky6T3O947hLilaUkP27AlRJOUiHlK8xIo62n1YPhXalFlW48y8tZri2xR9rzdNbNp/YqNZjtNgS49PpijKxbIS1UIz8iZ21uh50yw+46sK1uT2Jqzow=
+	t=1776184813; cv=pass; b=Z/Zm+USEHwzg5FiDi2jwOj5BB65B3BsDavPAZXUhcwx4WGInnKJxvjnXtXluSQWk3VzExKDXa0LQesmTEo142LOspI8yowBxNfUOJDrVq8VGRPYGjBkjWlfjIWdBLCJuH9c7SOMTZkmGy1GXr04PyU/Xe1Cnq89pcEvKxdEymfs=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1776183051; c=relaxed/simple;
-	bh=YX++MYxLFsucVyf1JyLFe0+wvm4f1uUa6ld++XlFong=;
+	s=arc-20240116; t=1776184813; c=relaxed/simple;
+	bh=NLl4eaXZd637LJFHcydRD5ilW1x8KAqg0fh9t36dzEY=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=uWS7J0x0e8H3iNQhhl/W8GoIyyVCX+vpxO3QElpVbhn4G5qoiqY3+4Ad38ko7hHPQs8gYU95hj2AMhdnwaoeIMGnkUnuQC7rwt6ZChS0LtOSXkOOo4f3gqeobIji3OapCkSP5BN7WHwdatcpF+dOfCFcfoxAvLaAJsJ2y4Z0AEA=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=oXflQlQ3; arc=pass smtp.client-ip=209.85.210.48
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	 To:Cc:Content-Type; b=Yw5ZBRSYGHVt964BQ8W2JH6mhxxktmW+uzC1vG7hspe1azu58kViWju6VxKxtgq0tJ77z74kiN+c9G0HOG4xMQiRaHJmACQF1zgBDCQ2eLg91OOY6Ju+YDH902Q63hBsyDUSNyJjZZoDjJXS3zCGn3qejqiGeX8CVbs07r1FKm0=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=Nhyx62NF; arc=pass smtp.client-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="oXflQlQ3"
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-7d4be94eeacso6099305a34.2
-        for <criu@lists.linux.dev>; Tue, 14 Apr 2026 09:10:49 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1776183049; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="Nhyx62NF"
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-50d6b393d60so4411641cf.0
+        for <criu@lists.linux.dev>; Tue, 14 Apr 2026 09:40:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1776184811; cv=none;
         d=google.com; s=arc-20240605;
-        b=MOU+qLBFVdPQ5u/wgeh7B/F4054LRkSmInQtfQCAAJOJk6iNos/vLxeanJwPbgMT0R
-         fv5eG+Zax1uPh9aWSloGIho2WRSv3712YlZb0XYVkdL+rtpvHXxUZYFo0wBBCZNBpjE7
-         lkwaiJ1WoPKEre1yIMitiWoFNuOQzNB9JieXER994FkudYKaC10fMuC/FtRA6yJszpQj
-         D81caq+jwNC9Zz8qPdeZW4yzDakhlsOPlGFFnUZbiYeQF7NvcZ5HgY9+kokNgShuyBbx
-         I12AqWOpA8R0HfRxkYDICTFfl1SEloFYvcyOrPxB4QQZOiyfNDCkqEw+sBhBRCd8FSmU
-         tikQ==
+        b=fxJ7KiPiXgwKVjJ0pfZVWr28Qkrut74g3ty1RQUCJOvBnlf5p1fzGS5h63zTFn83zM
+         HsuQoteGyhDY4k4Po3jxMoObv6+zGGszK/z6Z5M3le7rWHYHLhZ1UudR9fiF74DihNSm
+         +eia8GQOBC7rtCu8X7FleRj3jXjND3iQuCONi5aooOldX/s3a0MyXnC6IesVYHAZ6s89
+         0vHQcOSHsegQZCJRckWJiidLtrmxbn6Q2lGyLI2VHPn/WqHXFHVOW+TmjqykfJarV82S
+         xbRE7pFtMiogFCPzFSe8gF4CS2VKvH4aMm0xUDVHMp6SSc7DrTmNS2ZD7qV05G/wMRmG
+         S1NQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=YX++MYxLFsucVyf1JyLFe0+wvm4f1uUa6ld++XlFong=;
-        fh=rWXEFOcwddkSchTrIXBxL9M1majO+rdgLNR2XtR5ycg=;
-        b=GYdcTZ28oTbDwYAZO4G3OE6nv4ZlhBz7kdWeU4hJPAlO5lZoNyKkNX74VN3lilviVj
-         l2n/g9a8Z43HYCdBQkXokxYmATixGJ/BRohF9tyfmWD/IA/XPLeivJtVgltt2iW0rrcw
-         XaiHZADvY7jegP7Vk1jHZOFRS0coHwpfYUk4xej8Cx5qMxEva3nlAHPqILttFtaGyN+j
-         T5IharHn97Nfdd97Otr2y8OmbcQ5GOio8m4QlazGCGEznMV+Gxf9Sw6P/tGxY6bV6Vxg
-         Pghz98biCkYI12IS8wV0/w8VAd39BppVV/L3hE8pnhzJNl6SOQkslI3WTCGFI67NxJI7
-         jNzg==;
+        bh=fakvxY3ZK3oqsklOHMinsQpTU0ADtkPJSbO3VBF4qe8=;
+        fh=AgLZ4TEU78fUfOWMKTwqZJD2/qDy5XZ9OZkCdIgYfG4=;
+        b=IVVlboCAfTIs7YkPzs2SsOmuq+SDEmIZaAtN2Hco/YWXqZU2mZApksHqMszYOxix8p
+         LphYkgQWA6CgVWz0PmkOkOix/ZdAKd7+z8HI3KafcaXcrtFpRtqZ58IMgUQQfdyqJUSf
+         L6s3SnvUsYQaPjzMYCAUtUTBpvsqH+Mxif2TuELagNk0JFcdVE5GmL7EKaWxBVlhldq/
+         wXO95hHz3aLdc0APVNVII7z2Z2Syp8sxJlQ4QYLOZGqfJxS54LDPLEFO70TUUGZTgzrs
+         3S7bcVTLUX/1qhDIxnoe1q83XohPLTdfrYPMdlhcyOPDGRSI3Z1w2aV1P1R3MmBQf4RC
+         Vbuw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1776183049; x=1776787849; darn=lists.linux.dev;
+        d=google.com; s=20251104; t=1776184811; x=1776789611; darn=lists.linux.dev;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=YX++MYxLFsucVyf1JyLFe0+wvm4f1uUa6ld++XlFong=;
-        b=oXflQlQ3aBJ2qD/0ddTMgU2pcBgodJCXMFhjhkkeYAdrwLBtl60YH+xv1s9jBVAwAB
-         tsznxo8cB/Jl2rNk9p5zYXCzmfrKOX/6Amkk7NQJt7E4peQyPE9E8CBDQgCefJMYZ0IZ
-         jTfdOyqnIf4v8C4MU7/qf2ql3oE73/t5eVNl0fNOsKePtzi9BA8YFa9CIk0dvgm+GjPk
-         c86lq78Afu6O8pX+7hK3t37V2w00+IB69snbBg46V4HX435x+klFvpvAsVXMZuNdqcAI
-         p2i4Qp9L+HVnODnck0xg7dy1Jt0+gU/QR+3SfeOG/i5nWDb5Q5stoXVR8f/1KvYZonGu
-         SygQ==
+        bh=fakvxY3ZK3oqsklOHMinsQpTU0ADtkPJSbO3VBF4qe8=;
+        b=Nhyx62NF8CzFMySIn48VL/FTxa8Zh9HI7ZOAQjAdR+Bd3XKoPiQ3MngGjYS7puMtGH
+         PvIuiIEjGf36vhgQ6sWeFErwCxNRnwotBh71Xw3mM8CRptAiIsVoklpe9h6uReSUtZE+
+         yXkZmNnTiZMUnxQWvrdoI8sql67RUPxnJNYxfESIaAvOdBDPWLOFTuZxT6VsfXqZgwFy
+         SH7j+KpIQ/Ca09LCFdHSgqQ4Lms/iFuI4pwpTcDP5jumoVJA+BXephxtrpb9xmIQouS+
+         KQlrihxVI2J8gqQprObnOVXXS9zsfEU0uky63hDZQ/KHZf9VzAyNZDIQ+17vrhVs1Hr7
+         V4dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1776183049; x=1776787849;
+        d=1e100.net; s=20251104; t=1776184811; x=1776789611;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to;
-        bh=YX++MYxLFsucVyf1JyLFe0+wvm4f1uUa6ld++XlFong=;
-        b=cTwu7FFXfcJ5aZxQt384tzA6hj5eWEOwXpOG/1kmiE+9ZRt6ES0eubH04Cl1V7dzm6
-         JuS3sP1EB4TRWhDfECb/WTSlGGTQzcSEs761EMJqEGtNWmszZTIA/cqYqAikXXGvk6Ef
-         e6dJAb6o+9NJyN/xsiexgK2tvOXOs3YqF4E6qojepLVY6S3YQlklY7dvV9y+AvSDz5fK
-         ojsvrwFc4DVLycVGBNMq/rKyu54z80pqsUUy25ml+EG0eFbbado4lGbpkdAD8a/CVfEG
-         0ZiJpB3shV3OT8HTcEyl6Wp2mBwaW1zxXtxAztnrHczWe9H18z8l/URnOpsJzadpyiJO
-         Ktdg==
-X-Gm-Message-State: AOJu0Yxlsg3lKKkrM3RW5bKzM8iBImvXrYIsWi9GIO8Lye9LWnDM0Q/i
-	MJk3HPBgja88VpCCpenMTj3K0R6fbKOAXl1HnOjKUzG0bzqVRO4RHOckeh4rPYVx5sQ+ZLCfDwO
-	VP6WUbiUv89pvOOvSHH3uiJjmlQbvoIwhsKlY
-X-Gm-Gg: AeBDiesEMvqQZ/s0DUWhndDD3ymGXhNhvF7S8a2J41MebQLieideg9kttVASQMphXs5
-	mADohvsr1V+/6RQLggjbZGtaLbvD767KTInzcR9XS8HVzKxexBk8KvneN9tB2gzpQ/Pyy8AsDVy
-	zOQFR4uXMwTWyIP3n1amS8ykjr3yIEQ3S9qaNL+UWjuVhXp+k4Q9iwlhalcW+B4EOkkr4ldUTub
-	Oj2G0xzFmxIay8GT4fkeY177auhPD4TVpDaASQaakFQQco3TYxolXwMZGj/oxxC7TKJerM0g6tS
-	66Dn/wFQ+l59vDfnUw==
-X-Received: by 2002:a05:6830:67cf:b0:7d7:f15b:bdcf with SMTP id
- 46e09a7af769-7dc27f7b5c2mr10880995a34.28.1776183048612; Tue, 14 Apr 2026
- 09:10:48 -0700 (PDT)
+        bh=fakvxY3ZK3oqsklOHMinsQpTU0ADtkPJSbO3VBF4qe8=;
+        b=SORa6i3yP0swSm1g6qVi4AkidtkYkmnklUVhJSXGArzUDrvNokVELOQumGVQyEOA4W
+         XzAYNBZE3zGGgplFjiGADxWI1J5VH6OB1L0PPNhYHgrxQRf9H4yEUziBhLJ6kZ/U3SeB
+         yosOSpczk96cahjDWmqobT23ev/XupSa0kxt/Pq2Dv41P7UfoLpNBNc4/zr/vtfVFjBg
+         bCNkWHtvWVKg6sqm8p8E8o+cotJi/e9IAmOjBr+XFv/pf57mIs9FsI99sru8p3mT4AKv
+         wMXMXV5E1v0wRcOabB11EcLI1SA9kuQkGsuCUteJwfab81rVB46ZUU1H8koGdIK7iqi5
+         KyWg==
+X-Forwarded-Encrypted: i=1; AFNElJ/m7whf2+5q6rS5Vrx80g1XP3xsCPKka2OCxfd0bhCRXjafNy76lxRKpSDPYQP7aY2bm0V/@lists.linux.dev
+X-Gm-Message-State: AOJu0YwRD8P9mT+3Dm+nyE5f/M8ji2heTS9BhRFKMYuZAFQPi7f13Y0a
+	PrHQ7yLmZdg1bN8UQyyoleLq7gnARnXHb/8ydo5EagG649HJgNWUKhOUtDY6k41Ul4dCNXfZ2sE
+	bAFuw/I0MXzIwxrP367D4UJs9aB1psSoeueGfXgRM
+X-Gm-Gg: AeBDieuOPraBt8D2nGxUHcbXI/tFmDT29EQhHB7EDN/WGYTdrBRRX8+guoCU+QEaA1L
+	+M7ppg6rZSJNInFpGEk6PJNkxdZdxLk5yOPDo40btaIRPVCGQXujez0xen8aJNoO8OYlWvdAxEq
+	gs9K97g9F4s6lbEr5UtsL5+kPdDwk0g2x9ZXemrLj5C82V8+FhzRrtLFJWLur+puWxLu1oKewct
+	e1M05aI8aPrCYYiZhbE+PDGZPpm+T93E3G2rHa8OZejCgoKy3WJVyFW3SFiV3/mK6/RbJ1t5GSe
+	D7mM+e/UaT2kGTxmGyoliDZ5fFty
+X-Received: by 2002:a05:622a:4d93:b0:509:15b6:f6a0 with SMTP id
+ d75a77b69052e-50dc267cdf9mr91028401cf.6.1776184810825; Tue, 14 Apr 2026
+ 09:40:10 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <AM0PR08MB5489AC9CED0FF00B9E9E1F37A9252@AM0PR08MB5489.eurprd08.prod.outlook.com>
-In-Reply-To: <AM0PR08MB5489AC9CED0FF00B9E9E1F37A9252@AM0PR08MB5489.eurprd08.prod.outlook.com>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Tue, 14 Apr 2026 09:10:37 -0700
-X-Gm-Features: AQROBzBNr6J_cTfXext4AyddR432DY8nBjgnrVvPSyX5JamjjFAk6yBvm2cVSAs
-Message-ID: <CANaxB-wi=H=iReKKzBOS8_1a9xHE6iL+zNphU4fa3dyR0nnCXQ@mail.gmail.com>
-Subject: Re: Question about compatibility between major kernel upgrades
-To: Tom Aviv <taviv@drivenets.com>
-Cc: "criu@lists.linux.dev" <criu@lists.linux.dev>
+References: <20260408095219.26350-1-academic1mathura@gmail.com>
+ <CANaxB-yLxYS43+uJ8Ag7+O9mieqoq6UHd+sXaSOTSDbJ3efCTA@mail.gmail.com>
+ <CA+QNo220nhDmyazh=JQi0OEfhsGAc7az+GRkM=G5KdZj4+SyNg@mail.gmail.com>
+ <CA+QNo21xqr2+8uHe6FXPgo0213unvDEDFS3Yp5kZw0uU-ZLObQ@mail.gmail.com>
+ <CANaxB-wMBRb9-kJ7kpUiONQuOo+T-pgLCub1m_N_mcqGR_o0Ng@mail.gmail.com> <CA+QNo21u-tbb30fOUROspvHpykTvsdRhSpcLfCnD9e+9+do7yg@mail.gmail.com>
+In-Reply-To: <CA+QNo21u-tbb30fOUROspvHpykTvsdRhSpcLfCnD9e+9+do7yg@mail.gmail.com>
+From: Andrei Vagin <avagin@google.com>
+Date: Tue, 14 Apr 2026 09:39:59 -0700
+X-Gm-Features: AQROBzAz_lKpNRdt6bVxu8PvcOnZqahbCz9_6hj1uDjStbO_6NPhCrJOka1PuAw
+Message-ID: <CAEWA0a6To8dmVXJduSCz8m8ip79MWv0C5-JWHjEpZVKJR9BD5w@mail.gmail.com>
+Subject: Re: [PATCH v3 0/5] Add new system call for non-destructive peek and
+ inspection to posix ipc mqueue
+To: Mathura <academic1mathura@gmail.com>
+Cc: Andrei Vagin <avagin@gmail.com>, criu@lists.linux.dev, 
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, rstoyanov@fedoraproject.org, 
+	Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Tom,
+On Mon, Apr 13, 2026 at 5:40=E2=80=AFPM Mathura <academic1mathura@gmail.com=
+> wrote:
+>
+> Well, I will see that for reference
+> Before that here is quick question from my side-
+> Which better and clean approach
+>
+> 1) Current implementation follows one system call to one msg copy to
+> user space as per priority and FIFO with a given index value from
+> posix IPC RB Tree, this allows us  to go beyond Just from peek to
+> early inspection in some other use case by passing valid index.
+>
+> 2) Just dump everything  and all data in one call to user space.
 
-Thank you for the kind words.
+It probably will not work reliably. I think we can do something
+inspired by recvmmsg:
 
-Regarding your question, CRIU is designed to be backward compatible;
-restoring a checkpoint created on an older kernel onto a newer one is a
-supported and expected use case. However, a 5=E2=80=9310 year gap is longer
-than average, and such a large jump increases the risk of encountering
-edge cases or deprecated kernel features.
+mq_recvmmsg(mqdes, iovec, iovec_len, attrs, attrs_len, flags)
 
-I also want to ensure we are on the same page regarding the userspace:
-CRIU does not allow upgrading userspace libraries of checkpointed
-processes. This means all checkpointed containers must be
-restored using the same root file systems they were dumped with. You
-cannot dump a process and then expect it to run against a newer version
-of libc or other shared libraries upon restore. However, because the
-application's dependencies are isolated within a container, you can safely
-upgrade the host userspace, container engines, and other host-level
-components.
+where attrs is an extandable structure:
+struct mq_recvmmsg_attrs {
+  uint64_t peek_offset; // MSG_PEEK
+  /* new fields can be added in the future */
+}
 
-Regarding the fallback, it should reduce the compatibility risk and it can
-be used as Plan B.
+It is just an idea...
 
 Thanks,
 Andrei
-
-On Tue, Apr 14, 2026 at 5:27=E2=80=AFAM Tom Aviv <taviv@drivenets.com> wrot=
-e:
->
-> Hi,
->
-> First, I'd like to thank you for the amazing work all of the supporters d=
-id for this important project
->
-> I have a question about checkpoint/restore compatibility across major ker=
-nel upgrades.
->
-> My company is evaluating CRIU as part of an OS upgrade flow.
-> The idea is to run a container with the target userspace on the old host =
-OS (so still on the old kernel), prepare our main process in the desired po=
-st-upgrade state, and dump it to disk with CRIU.
-> After upgrading the host OS and kernel, we would restore that process on =
-the upgraded system.
->
-> Our main concern is long upgrade gaps. Some users may upgrade only once e=
-very 5-10 years.
-> In that case, how much can we rely on a CRIU dump created on the old syst=
-em being restorable on the newer kernel?
-> Is restore across major kernel upgrades something that is expected to wor=
-k, or is there no compatibility guarantee for that?
->
-> As a fallback, we are considering running a VM with the target OS on the =
-old system, creating the CRIU dump there, and then restoring after the host=
- upgrade.
-> Would that reduce the compatibility risk compared to using a container wi=
-th the target userspace on the old host?
->
-> For context, the host is Ubuntu LTS, and the container image or guest OS =
-would also be based on Ubuntu LTS.
->
-> Thank you,
-> Tom
