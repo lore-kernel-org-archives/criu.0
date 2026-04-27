@@ -1,49 +1,66 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
+Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022086.outbound.protection.outlook.com [40.107.193.86])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7058339FCBF;
-	Mon, 27 Apr 2026 11:03:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1777287816; cv=none; b=Uo9VDE0C7bjW9b9Ce7lIDmXXvHELmsxhRdjGt8PFE/AjznVcfdzYeHCmMcGNdGGuWv7H1aS4hjah0avh2YbMmCQai5YCuffz/515sDWBTjf5TXDeE/KbERFpEmvp9BkUNNpn5j+lTChBo/8xJ92KCkSmlpy4KsrN13sGpRAjVLA=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1777287816; c=relaxed/simple;
-	bh=mfBAB9FOwkm1Dop7GmMwc5djKkLgtg5prbiveNDEdfI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type; b=IeXZmzCGl5FxKv5BafxHNNsJd6X3+XVPLoFZ8lyuT7yAbaJQQGLw1zJ+gUC8E16DGmPdILEuUuWSJ31fdCGx2bXop3WO4Pw9/G9LeqO+yEVOV3UrZAE0vCzviAG3bBwLJljGSvta4/ZzNHZkyZTTT0IpbMI9+l8jRtUdQHnUSuw=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=otd0/abj; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418D640DFDC;
+	Mon, 27 Apr 2026 18:35:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.client-ip=40.107.193.86
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1777314931; cv=fail; b=jEUBUur/TKHjEIoilHm7/52HisLdcwxjWYssKjC15E80wPiyv6IDR/HqH4UjkJJLCfZY90BNRdPn7sjP7s2ORXKf1zxp+F4DSd64nr/9R7464/xlj9WrJCKbVcWp35IWhK8wMBvX0Qgy4BfSqoYk6HevW9zWb8fFPrg7UcK4Lc0=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1777314931; c=relaxed/simple;
+	bh=oNqjQcN1LS43hug1BMB2LowGv71Rq/YUhNSAvR3rkgQ=;
+	h=Message-ID:Date:Subject:To:Cc:References:From:In-Reply-To:
+	 Content-Type:MIME-Version; b=JCtKk4EfF9/FbenrwMVOsGIWv/4GhAic4leWQoR0uF9LsOoVbk9howqWDrSqkzcODbWoKvFnbsmK/ZgWVca5l95qOEiltuHQnqZlNnMU2uLpbNFvwdqHb+giK5YRzoIhYrud8lyvf3dGXBZkGoaaes4eWFjCgQ/D/WOFhuH3hMU=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com; spf=pass smtp.mailfrom=efficios.com; dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.b=l592UTsh; arc=fail smtp.client-ip=40.107.193.86
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="otd0/abj"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579ACC2BCB6;
-	Mon, 27 Apr 2026 11:03:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1777287816;
-	bh=mfBAB9FOwkm1Dop7GmMwc5djKkLgtg5prbiveNDEdfI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=otd0/abjUvw83JPGQOA2ciEwz7mgMnJ3o+QFjuaxPsN8ubpwpOxV9sHQbzcm8jOv/
-	 2EaWRp+AzJjyJDmuGRGuqtVXjqmLLqRSUYP6qLpo3SmOYNNOUc61RQdmt3SGB/g5D4
-	 Dr0LeH5zkb3vAWr0/LJDfuCVK6FPnLHng4CzEjBemuBmrdVfBeVDQCoyB8ii3Bn6X1
-	 SHgxf1ryl6sPypmZYS+ccHOZWr1+xdFe7fj2EnwJPbT3aYAhXZ2pKHly5nHzURbFoE
-	 8DA0/mz3h362AGfaBATTWHfXod8o5mHpRv3safu6kJ4CvsXEV2xvboDPilL0fE4u/m
-	 tTx+VMWL4/K5w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Florian Weimer <fweimer@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Mathias Stearn
- <mathias@mongodb.com>, Dmitry Vyukov <dvyukov@google.com>, Jinjie Ruan
- <ruanjinjie@huawei.com>, linux-man@vger.kernel.org, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Boqun Feng
- <boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, Chris
- Kennelly <ckennelly@google.com>, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Ingo
- Molnar <mingo@kernel.org>, Blake Oler <blake.oler@mongodb.com>, Rich
- Felker <dalias@libc.org>, Matthew Wilcox <willy@infradead.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Torvalds
- <torvalds@linuxfoundation.org>, criu@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.b="l592UTsh"
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JzEy7iJ3khKeHhuy9XJokuZqq0RoyEEhOrHXI6TiH0kRjmr3Pwf/RgDrk49mTaGugPuUfJa254jJ3xtf0a9tBF7qXxPbxSABZRi1G2kQgUT0OidDmlZvVWAQxHFg1VaZxGK2j7xlJOsiMSusYeaowJBXl+kAvP3QsuN3I4KW2lE5ibdb6ctdm7iRUNtkDKQXdnmHxuemjKXEEss1WkGdfcYRP+VpFNWtyNBiWQN/sYXIcBlPmeP1uDHokm8Z7X8qwflnwAoSHfIbuTOD6y/Pqd7ayDFF++WIrUiPUJRmVhSDdPq2e10Xfn5EQrnZklVGJi3CiALK7rOfv+NEElklZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ly5gsQzW24HcWcrd9A5H/YLEt6HUPzxFH8mX07JWyAU=;
+ b=CsegxrC/fsdgXvDqeEg+po69tRMRRdLIcj6jF/p/s+/oTcE15EvLOyVBlKz9OM3Jth+2npHlGGdZPhdu2NyQ3G+6GsQJj8apUutLugR919bEvaHu5XGsU2wOeWLNcx5+h32uVS+OA9VRk0FlyYjVjg9up7S84k3ERO7ocnc2sJ0wiJDn7Mr8+3ouxErwZ3E/Baqv/BkwZvRd2RAY8GCOmsQmm9r+F7RsYAOXwpEe7DLvG5Uq5y1i0pcpO00ksIo6nIBzokzunue3caXb2D28anR8lCMn4xcuJXnMVi9RM8JOKLL97+SJEWAPHhcdV7t8pIbfVTz2TYNBzMhCDQRv8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ly5gsQzW24HcWcrd9A5H/YLEt6HUPzxFH8mX07JWyAU=;
+ b=l592UTsh1AhrDbPdFRjUWBasWmUlV6UZVxeDUDc85LtWv1kes3Va1V6c4GJdmhMdWEMoJnyazzXzZ/IcSmuKvQLc907rAb8xTg2TTwBpTxsbyEejpRHoGqLHEPX5dzgJArWCQkQL+UEUzHEYIfj5s2VLU7ohH9Hw9CCk32vyf9JvW4Gf+iNUim5vXuVgEK4ByxnneyNI1b/re/HLvJLXZNyqmRE/4s/op836cFIwfjyk3tJjTlzboX9DRuPpwLp+SRUjbuG+9/xr1SM+Wf/vmLNRRDupzXDEtfSVhsNDRZhq6FhTZ+gUME0eC+gBt5Q9OfhK8SQfNk1cEo55qHAbVw==
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM (2603:10b6:b01:be::5)
+ by YT2PR01MB10418.CANPRD01.PROD.OUTLOOK.COM (2603:10b6:b01:dc::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9846.26; Mon, 27 Apr
+ 2026 18:35:26 +0000
+Received: from YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6004:a862:d45d:90c1]) by YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6004:a862:d45d:90c1%3]) with mapi id 15.20.9846.025; Mon, 27 Apr 2026
+ 18:35:25 +0000
+Message-ID: <7f8783a6-1a48-4c92-850c-d285a788b491@efficios.com>
+Date: Mon, 27 Apr 2026 14:35:22 -0400
+User-Agent: Mozilla Thunderbird
 Subject: Re: [REGRESSION] rseq: refactoring in v6.19 broke everyone on arm64
  and tcmalloc everywhere
-In-Reply-To: <lhujyts4zr8.fsf@oldenburg.str.redhat.com>
+To: Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+ Mathias Stearn <mathias@mongodb.com>, Dmitry Vyukov <dvyukov@google.com>,
+ Jinjie Ruan <ruanjinjie@huawei.com>, linux-man@vger.kernel.org,
+ Mark Rutland <mark.rutland@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>,
+ Chris Kennelly <ckennelly@google.com>, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Ingo Molnar <mingo@kernel.org>, Blake Oler <blake.oler@mongodb.com>,
+ Rich Felker <dalias@libc.org>, Matthew Wilcox <willy@infradead.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Linus Torvalds <torvalds@linuxfoundation.org>, criu@lists.linux.dev,
+ Michael Jeanson <mjeanson@efficios.com>
 References: <aekPXvvuKHKlETjm@J2N7QTR9R3.cambridge.arm.com>
  <87wlxy22x7.ffs@tglx> <c5331cd6-76c8-430d-978e-fcad164e48f6@huawei.com>
  <CACT4Y+bxnQyHGdVNE1BYTx+Z2-cscLb38HYS9jBM5gPAz8=4bw@mail.gmail.com>
@@ -56,116 +73,146 @@ References: <aekPXvvuKHKlETjm@J2N7QTR9R3.cambridge.arm.com>
  <20260424150318.GE641209@noisy.programming.kicks-ass.net>
  <87se8kywhb.ffs@tglx> <87jyttz8cf.ffs@tglx>
  <lhujyts4zr8.fsf@oldenburg.str.redhat.com>
-Date: Mon, 27 Apr 2026 13:03:32 +0200
-Message-ID: <87h5owzmuz.ffs@tglx>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <lhujyts4zr8.fsf@oldenburg.str.redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0273.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:109::21) To YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:be::5)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT2PR01MB9175:EE_|YT2PR01MB10418:EE_
+X-MS-Office365-Filtering-Correlation-Id: 40da9610-9bdd-449a-55c6-08dea48bbf52
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|56012099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	Z0hlTubLKMngRV5vUyLpo9gedW+NLJ9bHlVPzb+PuyJAQOY8zeAxIgQaFKE7ON2uIvhubszO4SoUY5iJbwCIP7Pv2Pyrc+8ZnkA/0XE3EyOfDz2gluWX5OZOSZEkYXDU2Gv2pdw4AeqnIlv9FfAynzYT46OyVXGDptBEuDa3VYGiBDpTR/3Bfh+XuxIyAWQpfl9ax3WFwgwSherzKsc+GOioSCnUZ1o/bB32lq6rJhkgtWnR0FWvUgiq0jmMiTtvubaNVDOMBZnU6ZkKd4KIBGFLcuaTEvdNr2kg8U8i12Z71ZDzqNVDo38ImR1WmSEztD1F9lqXr+9zGeibEdvT2MareFOqjLK9yOvbxdrvoEEkWOZcxlw0ZQjfmhOfpfCGW8Gkaqr7ZtnAhd6Xolik9WeuHE5gaNG+W7yFFqUOoAbhqwp+NK28vmZkg0gMaCiqfmUAbEigofmRS3abr+Aeno3Du2w3gHd5eLxvt+SSQqOL/2b2/zuUmrcKR0QWnoJfmwnLN5W81AqWGTNrq44GAsbNzCafhGgIbrEQO9RP/xfyg3NOLwxsnfplyJyN7ampDjP6mc/84GFNgKHiHoV4+8ItJ44BCj72VmOloyQOoEhebxkMPYivt6rIXM6RhCPKq01zG36rGC0VE6wXb5/COCrEO40Wlf2FFCObmddWM5EsWfqTPnb0nagycw35AjYr
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(56012099003)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aGF4MUx5cEg2WWN5MXhEWHBhcGJaNHprb0U1NmVacnovdCtUWHhKT0thb2NC?=
+ =?utf-8?B?aHlUUkExQWdFZVhEQ2hpMURyWHliSTlKTlVFeVVwSG92MFJQYlJIRk5UTU9m?=
+ =?utf-8?B?WS9nelZBek15TDl6TkthVmpWaU5oVTAva1pxR1crbEFIbVhFUmxXUHZMNUI3?=
+ =?utf-8?B?c1pzck5vb2NPZWJadGN1VWRvQ0I1QzhhQ0tReDMyZHBlWnBkTllpUWIyenEz?=
+ =?utf-8?B?NzVIeHNRcjRIVm1vZXU1S2pYSEJBZVhNdWg5OU01ZGhkV1F1L3ZzckpGWWpK?=
+ =?utf-8?B?Ti9hczhIbXo4eml4czhZSGg0TWZ1Vm1ENDlhdlhkdWEvdXlPSDJCcGVMVjVQ?=
+ =?utf-8?B?SkZ6U0ZzK0o5am0zbnFqTkpiS0ZjSzVvcW1rbDBYckdrcDB2dThibmxpbVRC?=
+ =?utf-8?B?RnJyZGN5dUEvMWJ1dUlKMEZYbEtMbEtPMGE2aksxa0hSRUFqZkJ0dHoycFFo?=
+ =?utf-8?B?QyswdW1pVU43U1hUcENpWi9tbzN6TnJDMjk0Y3NUOXQzTjJObkhHU2piWjRy?=
+ =?utf-8?B?Z0hqR09kdWFXV3hlb01DMXJrNmNVdEY3YVZVeGlZTHFLUlRQY2dkN3lxcmp5?=
+ =?utf-8?B?Q2ZVMWlHRnhuK0lHR3ZzU2FIRnhsWVZKVkdWZVFiV3JqVWNIYzArSnZKRjhx?=
+ =?utf-8?B?MEdDaHowRTNYZjV3VXBza080T2lENno0ZGp5Tk1nditlTllmalNRdGhXcHJU?=
+ =?utf-8?B?b0wwNTJxWGJVU0NPS3ZWQUpicllyRTRwdVlNZ2ZmUHFuVCsrYnYxcHVqNk9U?=
+ =?utf-8?B?QWpuU1gyaERBOWFLVnJnRjAxdDRpeTNBOHQza285Z3lZeFR4cFNQYnZRcnRI?=
+ =?utf-8?B?YXFjMnRLMHlqUUtJVG1IY2VDbUFVUUozNS9IbEgwaWVTUlpSbitHd0orOXBn?=
+ =?utf-8?B?RTE5aXVTODFtdG05cmlTRWE5bERVWkVUMEtGSXl0YWRCZTN5RkJKdkFqSHBy?=
+ =?utf-8?B?aTdRSFlHSi9XRUY5eFZWV1BBWXU0QjB4Y0VJM1ZoNk8xc2ZNUFZBeGx5eUd3?=
+ =?utf-8?B?dlJmR3BwRlFNR1JtUGNxYTJST2NDOTFyVy9zaXNrL2NDNFpyemZzbE91MzAr?=
+ =?utf-8?B?WjZ1RUxJZG9nYmtvQ0hUNFlIV0M2K2hnbUtiRVNQOHVVdWRiYmlHa1JuUUNC?=
+ =?utf-8?B?bVpWMlFRL0F1RGdNSHh6akFVL2dOODRIalk1emdpQjVnRkoxaHRHb1lTZ1R0?=
+ =?utf-8?B?YmJsWEJvSGlSejd1Y25vNHNWUHFHZm0xZVJaWkRTTnRIZ0x4TE1xT1p5bVlY?=
+ =?utf-8?B?VW5OTHdWR2NXTTFBZmIvajRINjhSWDNOb1NkUEMyUitXRWxnMm8ycytGTk95?=
+ =?utf-8?B?M1oyS1JyZVQ4R3J2eVZpUXkvOHBUa3RBd00vRlNPYUQySkovaFgxRitsNlhS?=
+ =?utf-8?B?S3FWaGhjQU9RYVdIZUpkNEZKNWtMVjVXejZ3elh0dE1ubHJFMVJBcWl3d2Q2?=
+ =?utf-8?B?WUd5SkIwRFBMZHQzRHVjMkVqbFZKWmdvM2h4Ym1ZNm9Gak8yMXRCaTZJQ29h?=
+ =?utf-8?B?Y0QwdE43aXdqSDZ5L3kxWmR1SytBenl2UkFub1hicUNrOWFuVklGWTdyS1Np?=
+ =?utf-8?B?ZFRFMlNkNVdhTE04NVZtNFRKR0xMQzZ6N0dwS0haYTRaeE9tNFk0VVRkUEo0?=
+ =?utf-8?B?ZDA0UDVtUXpCdWx6a1M5Smt4L2Jtc2w2Y0Q1MVZrRHRMZU5VYkowUHQ5NGV0?=
+ =?utf-8?B?bmdhdmpaQXU3dE5ybGhTS1lZeEkwTHdmV2ZrZDNXUzJRMS9Ea3JUTDVZQXhv?=
+ =?utf-8?B?RzNkVlAycDVESE1mZkR0M1lHeCtHYjJveVNUL2ZjOGxwS3Z1RDMybktabjdV?=
+ =?utf-8?B?V2FPMmlicXdRMVBFbVZGZ0thVm5Xbkh4djU2czAxQzYzR29ad28rbllGNHNs?=
+ =?utf-8?B?dkR1TjRLNGRySUpYY3NDbDY0d3RGcXhiQnhDMmFkZGN4VnoxOFR4M01BR2Fq?=
+ =?utf-8?B?LytOM1RhOUl1eWRUbldJSTEvL3NYYVFOcUJxWUdsbytVT2ZtNkN2TWJiMTYr?=
+ =?utf-8?B?amYxUmN5aWY1OURuNGZPZDB0Z2JJYWtZczAyeTVsN3BRbEcrZTY0K3ZyYlhl?=
+ =?utf-8?B?bHAwU1MrWkJ2VzUvZ3llWjZPcllpb0taUG02R0trckZnbTEyN2RtMm5DY1lW?=
+ =?utf-8?B?REhPb3dibDliSG5acmdscEdJLzdOQXpaSVhLRW9zc0ZNN25veWN4enNrZXkw?=
+ =?utf-8?B?aDZTUHFhellCMlFFOGYvVk5ic3owUFo4Y3NKUzJEZHUzVGZRcUNUenZsZUI4?=
+ =?utf-8?B?WHpCcm0vbUsweCtkQzBicDNOelNRYnhBazZMMEJiZXVBTUJWeW1XVko4dm93?=
+ =?utf-8?B?WThyeDI2ZWk4b3duZk5uYVdYcldwekgrTCt5N2tkWGs2TFhKbEtMQk9UeWZT?=
+ =?utf-8?Q?LsrMq1/YvbWAnSq3Lo4ks5YNYeslNxErxC8E/?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40da9610-9bdd-449a-55c6-08dea48bbf52
+X-MS-Exchange-CrossTenant-AuthSource: YT2PR01MB9175.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Apr 2026 18:35:25.5061
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ks1tL8lX4jXKyjgTsnvPscobwKDM0cisgZf1DBPAAZUDtT0xILFxh6GU5VqnHk4ITfffQYm8e24Pz9mJ//9GwBoooL7sI5VgVulcmQLLyCY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB10418
 
-On Mon, Apr 27 2026 at 09:40, Florian Weimer wrote:
+On 2026-04-27 03:40, Florian Weimer wrote:
 > * Thomas Gleixner:
+> 
 >> The real question is how to differentiate between the legacy and the
 >> optimized mode. I have two working variants to achieve that:
->>
->>    1) The fully safe option requires a new flag for RSEQ
->>       registration. It obviously requires a glibc update. (Suggested by
->>       PeterZ)
->
-> Without glibc changes, RSEQ would keep working, but with the old,
-> problematic performance, right?
-
-Correct.
-
-> If we don't have a notification in the auxiliary vector, we'd have to do
-> two system calls at process start, which isn't ideal, but is probably
-> not a significant issue, either.
->
-> I haven't verified this, but it looks like introducing the flag breaks
-> CRIU?  In dump_thread_rseq, we have this:
->
->         if (rseqc.flags != 0) {
->                 pr_err("something wrong with ptrace(PTRACE_GET_RSEQ_CONFIGURATION, %d) flags = 0x%x\n", tid,
->                        rseqc.flags);
->                 return -1;
->         }
-
-Yeah. That'd need to be fixed or work around.
-
-> I suppose a workaround could make this behavior flag a prctl flag.  CRIU
-> wouldn't dump and restore that until taught about it.  If the new
-> behavior is switched on explicitly by the flag, it would be
-> backwards-compatible, except that restoring with unpatched CRIU would
-> lead to a performance loss.
-
-It's worse. The flag will also enable extended RSEQ features beyond
-mmcid and requires that the registered rseq size is >= offsetof(struct
-rseq, end)'
-
->>    2) Determine the requirements of the registering task via the size of
->>       the registered RSEQ area.
->>
->>       The original implementation, which TCMalloc depends on, registers
->>       a 32 byte region (ORIG_RSEG_SIZE). This region has 32 byte
->>       alignment requirement.
->>
->>       The extension safe newer variant exposes the kernel RSEQ feature
->>       size via getauxval(AT_RSEQ_FEATURE_SIZE) and the alignment
->>       requirement via getauxval(AT_RSEQ_ALIGN). The alignment
->>       requirement is that the registered rseq region is aligned to the
->>       next power of two of the feature size. The kernel currently has a
->>       feature size of 33 bytes, which means the alignment requirement is
->>       64 bytes.
->
-> There are still glibc builds in use that do not use AT_RSEQ_ALIGN, and
-> instead unconditionally reserve a size of 32.  In some builds, the RSEQ
-> area is not aligned to a multiple of 64, which makes glibc
-> indistinguishable from tcmalloc.
-
-That's how it is. So with a size of 32 this will fallback to legacy mode
-and not unlock the extended features independent of the alignment. The
-alignment requirements are:
-
-          Size 32:     32 bytes
-          Size >32:    64 bytes
-
-> You could look at the location of the thread pointer relative to the
-> RSEQ area at registration to tell them apart, but that is perhaps too
-> nasty.
-
-*Blink*
-
+[...]
+> 
 > Switching to the new extensible RSEQ allocation code in older glibc
 > builds is not entirely trivial, and I would prefer not doing that.
 > Registering with a new flag is comparatively simple, and we could
 > backport it, except that it might not be compatible with CRIU.
+A third option would allow the entire range of older libc versions to
+benefit from rseq optimizations, gating the "v2" behavior on:
 
-Neither with CRIU nor with the requirement to support additional
-features which require the registered rseq memory size to be at least as
-large as the kernel requires. That's why we have AT_RSEQ_FEATURE_SIZE.
+   rseq_len > 32 || (flags & RSEQ_FLAG_V2)
 
-Otherwise we'd end up with runtime conditionals for every single
-feature, which just adds more gunk into the hotpaths and ends up in a
-ever growing compatibility nightmare.
+As a result:
 
-So if a process runs on a newer kernel with let's say 40 bytes rseq
-size, then it can't be safely migrated with CRIU to a older kernel with
-32 bytes rseq size as you don't know whether the process uses some of
-the extended features in the newer kernel already. But that's not any
-different from extended syscall features etc.
+- restore compatibility with existing tcmalloc binaries.
 
-So with the size based detection we end up with the following:
+- glibc 2.41+ would benefit from optimization without changes.
 
-  Size 32:             legacy mode no matter whether that's TCMalloc or
-                       glibc. Does not support extended features
-  
-  Size >= kernel size: optimized mode with support for extended features
+- glibc 2.35-2.40 would be able to easily backport minimal changes [*]
+   to benefit from kernel optimizations (flags & RSEQ_FLAG_V2).
+   Likewise for RHEL glibc 2.34 with backported rseq support.
+
+[*] Minimal changes to allow older libc to use the optimized mode
+     involve implementing a new query for getauxval(AT_RSEQ_V2),
+     which would return nonzero when the kernel supports the v2
+     flag, and when supported pass a new RSEQ_FLAG_V2 flag to rseq
+     on registration.
+
+That v2 behavior would:
+
+A) Enforce the ABI contract:
+
+    - RO fields corruption -> kill process,
+
+    - System call within rseq critical section -> kill process,
+
+B) Allow optimization of the rseq field updates (only update relevant
+    fields on migration),
+
+This entirely decouples the feature enablement concern (rseq_len) from
+the strictness/optimization mode (v2).
+
+This keeps compatibility with current tcmalloc binaries because
+tcmalloc always registers a 32 bytes rseq_len without the v2
+flag set. tcmalloc already has its own internal fields at fixed
+offsets from the rseq structure which conflict with extended rseq
+fields, so limiting the tcmalloc work-around behavior to
+rseq_len == 32 seem to align well with the tcmalloc project
+approach towards extensibility and ecosystem inter-compatibility.
+
+Thoughts ?
 
 Thanks,
 
-        tglx
+Mathieu
 
-
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
