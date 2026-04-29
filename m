@@ -1,130 +1,145 @@
-Received: from smtp.kernel.org (aws-us-west-2-korg-mail-1.web.codeaurora.org [10.30.226.201])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-oo1-f73.google.com (mail-oo1-f73.google.com [209.85.161.73])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7316F373BE9;
-	Mon, 27 Apr 2026 21:06:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=10.30.226.201
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B705DB672
+	for <criu@lists.linux.dev>; Wed, 29 Apr 2026 00:06:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.73
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1777323974; cv=none; b=AUG5oOpOUJ7yb4Ns2T09m4J1rFSvFlQbsiDzMt9Q4zN4zLBDza+gJfJZQQ1YKEgJbA/xgvuye6XjqvVX8jeJ0+9rJQViV1kDgrFzxrASQxUm2Lr2yYP35VmioFfIGzNeG+hM6PIrDii+ojOm6rTB0x5AHaBX0MpnEfMz1vbdvxE=
+	t=1777421194; cv=none; b=YiY/Jy084zwwUmH7soH2ykdhV2Cx1c1u7nQYMpB+ZVZya1YAKsFh9IGS02NLBYWmVJ6b9gcrKjtqv4QvsOmo5FLWPtxMqOe0uGQORAR+mBLrL+/ehWBmivQdb+CgS6BT8FykGetuq87BwXjLCZjnWxHXsgGXKoNHKIeZsW4hm3E=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1777323974; c=relaxed/simple;
-	bh=KBRYX6tEB+mYgRW4VfUUMxd2Mz2ql4bOLSZemcFFgzQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type; b=lcZqReaYMI6pnDq921dEyg6oN6NE20Xuov+uTKKO3Zytg5eodmDM/lrn3E9kq+o3xoBOo4sRCh2PAO0o8j6ZqZlFIAOwbpSeNazzZ9EueAfFLwEgbldtnQSb0WXAvGb9Nu0bG08ufaBW8Tk36QJVkrPrdewfaswIxZPN+s7KpaM=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b=JkGn6Kt1; arc=none smtp.client-ip=10.30.226.201
+	s=arc-20240116; t=1777421194; c=relaxed/simple;
+	bh=n0dBxv61kgCZiP6/pcNg8V2oL7fpjyJjwNl78oEnzwU=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=hr+mc0zJJrWFeZJHtEFbHCxItBYsff5kDjwCFB0qlvP+KvBTHR6Tsl8L9KKDLMzpJCnpFPrACqXhL0yUXcasvcKg6ZBzdW3Gra3IUvKxjLQeILiK2HeNIWVHffDgXu9B2GA40LeIWYNdCvmT2n7EJL+3Vk7qYYBbT0JTsCpO/XA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=q+CWPJFJ; arc=none smtp.client-ip=209.85.161.73
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.b="JkGn6Kt1"
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D742AC2BCB5;
-	Mon, 27 Apr 2026 21:06:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
-	s=k20201202; t=1777323973;
-	bh=KBRYX6tEB+mYgRW4VfUUMxd2Mz2ql4bOLSZemcFFgzQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=JkGn6Kt1y6YH2h8fUEmQXSUTStPRDHM2qzazqiwDfzrp6yp3KfOna5pLtvZI56K0/
-	 4smug6gT/MjmzFbaHA7z3V1bFhyMnPQQcKKudIw4h+lcp6MfiU7D7R16jSpsMFkb2n
-	 xULOmLBk0gqKQTrzvS1qWHybmBONUnBnk+2c01fOQUAru014iwvBBtBYWChmrUy4hK
-	 Y/vaPQaYaLPMPvY1O/xsBHqJUIHFaP6HoKicxLjmZLF13PcsjGYbXP0hn3JG2brSIJ
-	 sHKDKx5MOKEkjwpJjWT+/+mTLA5yUMDoFBYokYwNcXKNR+bjt02WD8YYBr58rffEB3
-	 G8gUnHVAXeS6Q==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Florian Weimer
- <fweimer@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Mathias Stearn
- <mathias@mongodb.com>, Dmitry Vyukov <dvyukov@google.com>, Jinjie Ruan
- <ruanjinjie@huawei.com>, linux-man@vger.kernel.org, Mark Rutland
- <mark.rutland@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, Will
- Deacon <will@kernel.org>, Boqun Feng <boqun.feng@gmail.com>, "Paul E.
- McKenney" <paulmck@kernel.org>, Chris Kennelly <ckennelly@google.com>,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Ingo Molnar <mingo@kernel.org>,
- Blake Oler <blake.oler@mongodb.com>, Rich Felker <dalias@libc.org>,
- Matthew Wilcox <willy@infradead.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Linus Torvalds
- <torvalds@linuxfoundation.org>, criu@lists.linux.dev, Michael Jeanson
- <mjeanson@efficios.com>
-Subject: Re: [REGRESSION] rseq: refactoring in v6.19 broke everyone on arm64
- and tcmalloc everywhere
-In-Reply-To: <7f8783a6-1a48-4c92-850c-d285a788b491@efficios.com>
-References: <aekPXvvuKHKlETjm@J2N7QTR9R3.cambridge.arm.com>
- <87wlxy22x7.ffs@tglx> <c5331cd6-76c8-430d-978e-fcad164e48f6@huawei.com>
- <CACT4Y+bxnQyHGdVNE1BYTx+Z2-cscLb38HYS9jBM5gPAz8=4bw@mail.gmail.com>
- <87ik9i0xlj.ffs@tglx>
- <CAHnCjA0UBNXfjHw=Y34OrAyGRNUtVF+zWd3ugyX6pd_mCk8K9w@mail.gmail.com>
- <87a4ut1njh.ffs@tglx>
- <CACT4Y+bBD7uCHXKqGo=epBXeEmsZ67Og2YO9kjNMT3ryjUY_sA@mail.gmail.com>
- <CAHnCjA1LqbaUGkPe79EeP6Mpaki8QWeR-JBSbrG0z6pTm9CmUg@mail.gmail.com>
- <87v7dgzbo7.ffs@tglx>
- <20260424150318.GE641209@noisy.programming.kicks-ass.net>
- <87se8kywhb.ffs@tglx> <87jyttz8cf.ffs@tglx>
- <lhujyts4zr8.fsf@oldenburg.str.redhat.com>
- <7f8783a6-1a48-4c92-850c-d285a788b491@efficios.com>
-Date: Mon, 27 Apr 2026 23:06:09 +0200
-Message-ID: <87bjf4yuym.ffs@tglx>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="q+CWPJFJ"
+Received: by mail-oo1-f73.google.com with SMTP id 006d021491bc7-6949742b3ebso11951395eaf.3
+        for <criu@lists.linux.dev>; Tue, 28 Apr 2026 17:06:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20251104; t=1777421190; x=1778025990; darn=lists.linux.dev;
+        h=cc:to:from:subject:message-id:mime-version:date:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=6FW+L3ubugl0QdPcOsaUMl+x/158JR6QuBxGAIT9xVs=;
+        b=q+CWPJFJcX3QTXj2ZFeFwJrMEtsNn7wSVrztZeHISfiRFyKX/zD2duAS6wUHkTHvgX
+         ysjlMDrNVpfTSxMkzuu2jdX65oH/oWt/39h4LhyQxfYbWGDFTP4XasoQ6I3y5NIfpnog
+         WfDju9ajPyA02Wvw6vwg/stEP062HB4JYqiJDP9MJCxBag6TPXeS+LBPEJUJKQEmNJ5l
+         3FVb6TLNidD7dc9ScI2J79HZ36Xtv6SDrvDEQfXYo/o4Ly5UVZocyZiquFWXjB3K0C0j
+         q2uEzqwDWfMT5Xj+gPcw9hLSXLU+yz7WtMy1xXGF47daOXsHYB6rXJQIDE4L7+LwfcYH
+         0I+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777421191; x=1778025991;
+        h=cc:to:from:subject:message-id:mime-version:date:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=6FW+L3ubugl0QdPcOsaUMl+x/158JR6QuBxGAIT9xVs=;
+        b=KWJow6ajfyCyUiTTtY4dwwx9gY5LYJloYkdNsvZYBtLj1+yU6SzGxJRFgtBiG63hHW
+         k/4adYwQSj+CrkjVcas8pdeH7xgcYwVr0aRyZdFYHvTnVnpKBUBGPtcDNRU6EuBdp4hM
+         0wlc/7aKvX9RJly2Zk99zhssZc8YW7kV92JwYjpETbvqUACvq2N+/kXe+bE8/5D/DeqU
+         J0DeB1aYHVjzBpc5YqqJZXbivx4YrKA3KVYNMo6yTG1skVdUa9Ma89IIOcMXhsKExiUx
+         KgfLeRIG2s9L+fYqvdPa8RRD/aw5dhYfAgjQYXwwruuEJwwpIweYPDg+Nlsy1/r/D0JY
+         44Eg==
+X-Forwarded-Encrypted: i=1; AFNElJ9UpihpvML+mnIxH7AAtFux9sz8WR6BCOyUO3/yKMrOd0FSNIcAckq3eqf5MJDNF/fhayIZ@lists.linux.dev
+X-Gm-Message-State: AOJu0YyPQHlI2jQXtsNkzw28hdo/DAu4FWpl+bmlMOLmKWv2r6c83GHS
+	d/pRQjrGc+WflKT7zfoUQP/5jaJlxznha3PJrHJI4GXlcq/5kn8Mfzpudw1+Zn4Z5sRvNOnOTxk
+	YHgMZTg==
+X-Received: from ilut10.prod.google.com ([2002:a05:6e02:160a:b0:4fc:4c72:e6cc])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:a0b:b0:696:22dc:b4db
+ with SMTP id 006d021491bc7-696684c23afmr946678eaf.41.1777421190478; Tue, 28
+ Apr 2026 17:06:30 -0700 (PDT)
+Date: Wed, 29 Apr 2026 00:06:23 +0000
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.54.0.545.g6539524ca2-goog
+Message-ID: <20260429000623.3356606-1-avagin@google.com>
+Subject: [PATCH] Revert "x86/fpu: Refine and simplify the magic number check
+ during signal return"
+From: Andrei Vagin <avagin@google.com>
+To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev, x86@kernel.org, 
+	Andrei Vagin <avagin@google.com>, "Chang S. Bae" <chang.seok.bae@intel.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Apr 27 2026 at 14:35, Mathieu Desnoyers wrote:
-> On 2026-04-27 03:40, Florian Weimer wrote:
->> Switching to the new extensible RSEQ allocation code in older glibc
->> builds is not entirely trivial, and I would prefer not doing that.
->> Registering with a new flag is comparatively simple, and we could
->> backport it, except that it might not be compatible with CRIU.
-> A third option would allow the entire range of older libc versions to
-> benefit from rseq optimizations, gating the "v2" behavior on:
->
->    rseq_len > 32 || (flags & RSEQ_FLAG_V2)
+This reverts commit dc8aa31a7ac2 ("x86/fpu: Refine and simplify the
+magic number check during signal return").
 
-No. Features beyond mm_cid require optimized mode and a larger rseq
-area. That's not negotiable. See below.
+The reverted commit broke applications that construct signal frames in
+userspace (such as CRIU and gVisor) if the frame's xstate size is
+smaller than the kernel's fpstate->user_size.
 
-> That v2 behavior would:
->
-> A) Enforce the ABI contract:
->
->     - RO fields corruption -> kill process,
+Furthermore, this introduces a critical issue for checkpoint/restore
+tools like CRIU. If a process is checkpointed while inside a signal
+handler, its stack contains a signal frame formatted according to the
+source host's xstate capabilities.  If that process is later restored on
+a destination host with larger xstate capabilities (e.g., a newer CPU
+with more features enabled, resulting in a larger fpstate->user_size),
+the kernel will look for FP_XSTATE_MAGIC2 at the destination host's
+larger user_size offset instead of the offset encoded in the frame's
+fx_sw->xstate_size.  This causes the magic2 check to fail, forcing
+sigreturn to silently fall back to "FX-only" mode. Upon return from the
+signal handler, the process's extended state is reset to initial values
+instead of being restored, leading to silent data corruption.
 
-My patch does that already and the time slice extension muck does so too
-from day one.
+The original commit cited commit d877550eaf2d ("x86/fpu: Stop
+relying on userspace for info to fault in xsave buffer") as
+justification to stop relying on userspace for the magic number check.
+However, these two changes are fundamentally different. The last one
+only changed how much memory the kernel ensures is paged-in before
+running XRSTOR to prevent an infinite loop. It did not change the signal
+frame format or how the layout is validated.
 
->     - System call within rseq critical section -> kill process,
+Reverting this change restores the use of fx_sw->xstate_size for
+locating magic2 and restores the necessary sanity checks, ensuring that
+the signal frame remains self-describing and portable.
 
-No. That's overkill for syscall heavy workloads.
+Cc: Chang S. Bae <chang.seok.bae@intel.com>
+Cc: stable@vger.kernel.org
+Fixes: dc8aa31a7ac2 ("x86/fpu: Refine and simplify the magic number check during signal return")
+Signed-off-by: Andrei Vagin <avagin@google.com>
+---
+ arch/x86/kernel/fpu/signal.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Also it's not a functional correctness problem which affects multiple
-RSEQ users in an application. User space can do even worse things.
+diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
+index c3ec2512f2bb..20b638c507ca 100644
+--- a/arch/x86/kernel/fpu/signal.c
++++ b/arch/x86/kernel/fpu/signal.c
+@@ -27,14 +27,19 @@
+ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
+ 					    struct _fpx_sw_bytes *fx_sw)
+ {
++	int min_xstate_size = sizeof(struct fxregs_state) +
++			      sizeof(struct xstate_header);
+ 	void __user *fpstate = fxbuf;
+ 	unsigned int magic2;
+ 
+ 	if (__copy_from_user(fx_sw, &fxbuf->sw_reserved[0], sizeof(*fx_sw)))
+ 		return false;
+ 
+-	/* Check for the first magic field */
+-	if (fx_sw->magic1 != FP_XSTATE_MAGIC1)
++	/* Check for the first magic field and other error scenarios. */
++	if (fx_sw->magic1 != FP_XSTATE_MAGIC1 ||
++	    fx_sw->xstate_size < min_xstate_size ||
++	    fx_sw->xstate_size > x86_task_fpu(current)->fpstate->user_size ||
++	    fx_sw->xstate_size > fx_sw->extended_size)
+ 		goto setfx;
+ 
+ 	/*
+@@ -43,7 +48,7 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
+ 	 * fpstate layout with out copying the extended state information
+ 	 * in the memory layout.
+ 	 */
+-	if (__get_user(magic2, (__u32 __user *)(fpstate + x86_task_fpu(current)->fpstate->user_size)))
++	if (__get_user(magic2, (__u32 __user *)(fpstate + fx_sw->xstate_size)))
+ 		return false;
+ 
+ 	if (likely(magic2 == FP_XSTATE_MAGIC2))
+-- 
+2.54.0.545.g6539524ca2-goog
 
-      cs_start
-      call foo	// foo uses rseq too ....
-      cs_end
-
-Invoking a syscall from within the critical section is stupid, but at
-least harmless vs. other usage in the same thread as the syscall needs
-to return before anything else can go and use RSEQ in that thread, no?
-
-People who develop RSEQ critical sections can enable debug mode via the
-sysfs knob if they want to prove that their code is correct. That's a
-debug aid, not more.
-
-> B) Allow optimization of the rseq field updates (only update relevant
->     fields on migration),
-
-That's part of the whole combo. Optimized behaviour and new features.
-
-> This entirely decouples the feature enablement concern (rseq_len) from
-> the strictness/optimization mode (v2).
-
-Which causes us to sprinkle more conditionals into the hot paths for
-individual features instead of simply doing unconditional stores and be
-done with it. It's bad enough that we have one, we don't need more.
-
-User space knows the size the kernel expects and if it insists on using
-the original size, so be it. Keep it simple.
-
-Thanks,
-
-        tglx
