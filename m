@@ -1,203 +1,191 @@
-Received: from mail-oa1-f74.google.com (mail-oa1-f74.google.com [209.85.160.74])
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8055494A1A
-	for <criu@lists.linux.dev>; Thu,  4 Jun 2026 16:56:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.160.74
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1780592175; cv=none; b=r4nto2fxsiG/Llf+joTgxLNnZP5pPX0C7IIdagnXazfDlqksU0YAHIoUvyjH6mBvmMXqTJv50HztBBdYMxBUQmkQyyHSNCLS4hsOyE0lhdeIUuyb8HCrRUqrlzTulWQdERgrpGZwrkBygXrN4J9gjuhZWZ9k7dhdwoCMW0K35Xk=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1780592175; c=relaxed/simple;
-	bh=89gFSp3LYbN1yDbqPUvEu3alJDQfZzbkenkTFIOVnVM=;
-	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=VcNMDloBZmwgQkr6OUeJMgLFTtpbNqguAjlhTQOuijgnTerFAuwe8snI2aUGHV35uRTuc1oLHj8SUYofbJlaDnLtk4ayN8Dij3Vgs16QtsmsvJxrVBw39VykG2/FI3sgCOcC4h8/DiXSUMhzI7SNUoWQ16O/IquNQaoZbPs2S1o=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=tsiZnThB; arc=none smtp.client-ip=209.85.160.74
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F8F329E5A
+	for <criu@lists.linux.dev>; Thu,  4 Jun 2026 22:32:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.210.52
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1780612345; cv=pass; b=IeZmFRSHupjCqkDT78KpwSVE62AOOROdu4FickoOggtmR1I76PVoWJiPy1DuxiW8JvGuQbtX2bAYOHFQtl+VRm1+BW3QYd7YpY/ZprhJWfMONqxc8+ATMEvjGDzex1h3wbipexRP3oGIRxGG10mn47LHEY1LWdEZEaJbWdenPtA=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1780612345; c=relaxed/simple;
+	bh=c08LUFKyWLpZK21CWPOkdEG+jXunIOvejDmXWpYXb4c=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=FzjV1AuUr1Sqni2tMguLL5NvaO8MHL00Pv9IhcucJbfnjSfqHhygA2JOI7n4gPUZD8OaVGLeFSOCWhcCVb4ODcPusHDqpnzDsSHM5Xmw3UGwvqwRuQZ1bmn8nPI1+Laui4XdaNvDNYgQH8mdvGulo53ypbRiBgan1b/AXvP4ybU=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=P/1e713h; arc=pass smtp.client-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="tsiZnThB"
-Received: by mail-oa1-f74.google.com with SMTP id 586e51a60fabf-43d129461c9so1993948fac.3
-        for <criu@lists.linux.dev>; Thu, 04 Jun 2026 09:56:12 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="P/1e713h"
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-7e6fdfc8cc6so591622a34.2
+        for <criu@lists.linux.dev>; Thu, 04 Jun 2026 15:32:22 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1780612342; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ZGBsGoQ8fRCqmd/2YGzRdaLqXFILTfTOveGNdrH74D2034Gt+EO+/eXPWsfWOP3IDx
+         sR9j71IAJLBP7JQA73gndBhXanh/nNF40zm5NXB2hYVaOSoKihLyML8T9NNtQiFHXF/j
+         96YQGHUK70PlvhwBg47qFdDMAapPOYjuVlwJ80wrlEvw2jmDgoBazaVInN4W7w5lhtj/
+         qjsjD6weXC308OnReKLMK7WNBvZhR4CHmtxdNPPV1PSrgMMrqGWGCphvS/6FkDjWCoVy
+         mkxlQZUvBKRa97F2J/S2A4OpcWVlQsQr5fXBbplj6Q3vl+FwkqTeBDvOhIZm3dsaBT6l
+         io1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=m3y6n0JF0XN5fAdBVzI60evMR/+ylJh5uud78hPdXl8=;
+        fh=Sn3cSFdU7AGw9xQ554BN83NOyhtnXH/GSeoX3Itw5SI=;
+        b=NKjosD+A2xcajkPGKtft4e2TLAL9Xyi21gyh9DZZEBf3IEdkZLk1vpepHy1v0XYJrz
+         zQ/IRR89BvwM9UbY+Im2BsQYBEUQdLg/guB7URwGKn9DzDALQeNhXaYOp/EVhzdHPWDf
+         IdjVOgYmH8VC+dpGTObfzWXMFRSMSafZgFyXudjFu63q4cuufKQtZHHNYkah4tPs5unz
+         lX9CdevV9qK50bRac8bn1CkEKwY3KPon4BWpuI9i8tINmJqyBOqrRAQVc7p3WBjmnMRN
+         DcesQuojGA91A3JrktQ+5iHx9yLL1rARSHPZsY0K4l2Z89C/ZoMU72qLkx5FRQoODPmt
+         NXZQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1780592171; x=1781196971; darn=lists.linux.dev;
-        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
-         :date:from:to:cc:subject:date:message-id:reply-to;
-        bh=WaIxq3w6aYgqO9bRvTJvHh7gA/sJPH3yio3cl316AWk=;
-        b=tsiZnThB+ryTs/ETS57KwZ5s/2Zi9AewJPlPU0mauDZsmY6qIZDyCRv/e+5OxM3gY7
-         0quqEd9+pNd/0HlpNuFWfXEpV+dAmYvVTBsIY8kCIqPSY8sW8M3rO7t8SkYKyP+0Dqyx
-         FXaP/n+vvNmcProLl+f/dVxpg4bgyIqiPeIkEoBP4/cs9zXPSOxYsgKJ5Vd6OulXrgzC
-         uwWGEnfVAWO/N/JBs66jk2/rocPahFWgMnuqnrwUjmh5hJr77Pa9ll8K9fbAieGC5cHP
-         24iwKWOjTCe0f5nxeMrl/QjsFOcjeRN8rMEGmpCQbFRxO8TscCvpmbP02mzcDuEQmd0b
-         d7Vw==
+        d=gmail.com; s=20251104; t=1780612342; x=1781217142; darn=lists.linux.dev;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=m3y6n0JF0XN5fAdBVzI60evMR/+ylJh5uud78hPdXl8=;
+        b=P/1e713h3ri+PER6qSYxFWCiZG5mxCS3H3MWniTmOwjLZWtb04E4kcgWVLkrRI2m7J
+         xC371amlKGUaFflSkBlg2CcSZhsUoj8wYRcoAxcNWO/bIDTdQuw6DjMuEZ01Sud/rdqY
+         /29+zeDWVIl1uVK0zvkdd/V3xlumIjwWRd+++8yCBGfw5AzdbBsP+2kqlQ9YzxgLuhnv
+         FXWLGufzNvd/Xxn7/oRdW/iG3IzSdRXRgF2C8SXUDpQKSPRfKA3HBWGhDBOj21lF76Ig
+         4P0vaDMtp+Ox40QaMTX/DkH4bDSB1kiSE5EHVzF6BvHvPPNiEnvo/izsFtGeTXBqt5V4
+         oN1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1780592171; x=1781196971;
-        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
-         :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=WaIxq3w6aYgqO9bRvTJvHh7gA/sJPH3yio3cl316AWk=;
-        b=XIwE2es2imA8oVJtcy+dobLV2Z6X1VPHBvegGGtIHWKc2NbttQ0Ee7oy62KX37Xuw+
-         SB1jbzpiBafYUJD/S5yr60ZsrpnXkgmZ8BpkGJuKEujmBEGaIyFAclMCuCbZ+pCGxjyY
-         PDAmZhbEbmFyUIIXAxIm49XCt7c/zvvcZn+kG5IFBJ5AyfcRQD0JyCg5/nlw1MohJSz6
-         8w00tnuSuj+wF3z860sPPuhQ1wW9adSTa/xNnK5slG4J2FgRawdhjeVf9Ay2Vblb8ZHs
-         FWuEb3Vi0dNMkHBSrv9h3xjjB3aIBnMrSUrEtEhulBijpujnK2kGlU3ZZfIoqgcZ9aVn
-         wNgw==
-X-Forwarded-Encrypted: i=1; AFNElJ+6z9x+RGD9zSFEztBBfgV2HNpYxQVTGNgiIzfO4vKoieLsFALTJVkD+czOUkh7KyHVY5K6@lists.linux.dev
-X-Gm-Message-State: AOJu0YztdRRGU6M1fd4HIhI18jmkiVtC7598T52o7/1a3BdVvqByb0Uq
-	RujFxLD0XBW4mBfO2qg4wXWr72VxZen1Jnl7GPu4+tL9d/Hl+E8V1hxYQexfk86l2dv7wXTrBaY
-	71C+I1g==
-X-Received: from ioo22-n1.prod.google.com ([2002:a05:6602:8656:10b0:994:c1d4:29a9])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:2201:b0:69d:e235:8868
- with SMTP id 006d021491bc7-69e4807c400mr4963336eaf.36.1780592171361; Thu, 04
- Jun 2026 09:56:11 -0700 (PDT)
-Date: Thu,  4 Jun 2026 16:56:04 +0000
-In-Reply-To: <20260604165604.1195243-1-avagin@google.com>
+        d=1e100.net; s=20251104; t=1780612342; x=1781217142;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=m3y6n0JF0XN5fAdBVzI60evMR/+ylJh5uud78hPdXl8=;
+        b=mxxuuTC4LLg9g56vbj0+mngi6LL0yF2I0NwRtrpZ3HHJj0KOP0njy1rjd4SDFOmiUP
+         /TbzjgibcsjSFICBxPcoRzmkfB65c71ycC4jbysVAaqzO5F2hguknuVSRkgffu39pKCo
+         PDeKNRxxwA45imbl7+rGwkpJUVTHzYKgwv8mzuKRBbSOpnDuJAJVCvf7tAWdN3WABSqa
+         5CAJX/z7eht+vDm+4le9/duR9R+ywZAeNH+QLmGVF7/E4jSsFmO0mkrENKCyeJCmyCOx
+         1aIxiF3i5mi7npJhRD50CXfXZCQnjnGPDclhV6lTrNlvIuNeYWL7yfXX7S4RYUm1Yd7r
+         ZiTw==
+X-Forwarded-Encrypted: i=1; AFNElJ9BxHpx9mTGviLFbTWu0XgZrF3haOq1fLXadSQxvP76ETm3tiod+YDjMu5Py26BhOSlF6YQ@lists.linux.dev
+X-Gm-Message-State: AOJu0YyxlRy0oo+tEzttNphhr0k5Wn6ERwW848RUrE9wswqmFO7wu+Zt
+	c9B/QdiDaTDlGPDGqTyUv7Lw/sUNJ3LSP/AEcEyDw50s/7fPCfR1ccSw0C1xYfpipPV5qQK14V1
+	K9eKXP9nFcwyXNylnXtP14J33elljlLRpdS0r
+X-Gm-Gg: Acq92OHpydgO3RcQPivsc4lewZWeGg1+jGp7j9PMAAZw16EEtdbxmsxxQuj2Mniu71J
+	XwK4fhT8iSccS8YY17AcWYl0egVdpLVdqOF+VkBxpONefYyK1kTjW/g467EM9Y1bPbivxp7wXKt
+	tgKsAkWQL2UBO6lemJ3DCth0PUVsji2jeqjBfVBAgVaF1/mS+ZRIkDlvIx3f96acr+IiqWHdBGc
+	Sbdvz823W8bpZXmXHwWMHLZmV7GFU6AAGojkHCxng5SyPrMzeWCnp2KrpfG4cLMDGHDKAqowy6c
+	dPYEfu4xBv1+1n4y
+X-Received: by 2002:a05:6830:4acb:b0:7e6:c9eb:535a with SMTP id
+ 46e09a7af769-7e70c64fc5cmr434495a34.6.1780612342008; Thu, 04 Jun 2026
+ 15:32:22 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
-Mime-Version: 1.0
-References: <20260604165604.1195243-1-avagin@google.com>
-X-Mailer: git-send-email 2.54.0.1032.g2f8565e1d1-goog
-Message-ID: <20260604165604.1195243-5-avagin@google.com>
-Subject: [PATCH 4/4] selftests/x86: Add a consistency test for signal frames
-From: Andrei Vagin <avagin@google.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	"Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Andrei Vagin <avagin@google.com>, "H. Peter Anvin" <hpa@zytor.com>
+MIME-Version: 1.0
+References: <20260604165604.1195243-1-avagin@google.com> <20260604165604.1195243-2-avagin@google.com>
+In-Reply-To: <20260604165604.1195243-2-avagin@google.com>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Thu, 4 Jun 2026 15:32:10 -0700
+X-Gm-Features: AVHnY4LEWL7Oje8IRa0jzO_58SrrNw1LDDHXxOhmENBSeIvKyL3_fe1ltCktQt4
+Message-ID: <CANaxB-xZUtTURdaSv8=bv-m4FakmtXxhdDU_fOy0=DBGqBG3Rg@mail.gmail.com>
+Subject: Re: [PATCH 1/4] x86/fpu: Document signal frame portability
+To: Andrei Vagin <avagin@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
+	criu@lists.linux.dev, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Extend sigframe_portability test to include a consistency check.  Verify
-that the kernel correctly rejects signal frames where the xstate_size is
-too small for the enabled features in the xfeatures mask.
+On Thu, Jun 4, 2026 at 10:04=E2=80=AFAM Andrei Vagin <avagin@google.com> wr=
+ote:
+>
+> The x86 signal frame is designed to be self-describing, with the
+> 'xstate_size' field in the software-reserved bytes indicating the actual
+> size of the context. This design is required for portability, allowing a
+> signal frame created on a system with a specific set of xstate features
+> to be restored on a machine with a different (larger) set of features.
+>
+> Document this contract in the uabi headers and Documentation/. This
+> requirement is critical for checkpoint/restore tools like CRIU, which
+> should be able to migrate processes across machines with heterogeneous
+> FPU capabilities. Note that portability is generally limited to CPUs
+> from the same vendor (e.g., Intel vs. AMD) due to potential differences
+> in xstate layouts.
+>
+> Signed-off-by: Andrei Vagin <avagin@google.com>
+> ---
+>  Documentation/arch/x86/xstate.rst      | 14 ++++++++++++--
+>  arch/x86/include/uapi/asm/sigcontext.h | 10 ++++++++++
+>  2 files changed, 22 insertions(+), 2 deletions(-)
+>
+> diff --git a/Documentation/arch/x86/xstate.rst b/Documentation/arch/x86/x=
+state.rst
+> index cec05ac464c1..e27e779bae44 100644
+> --- a/Documentation/arch/x86/xstate.rst
+> +++ b/Documentation/arch/x86/xstate.rst
+> @@ -170,5 +170,15 @@ are extended to control the guest permission:
+>   is going to be rejected. So, the permission has to be requested before =
+the
+>   first VCPU creation.
+>
+> -Note that some VMMs may have already established a set of supported stat=
+e
+> -components. These options are not presumed to support any particular VMM=
+.
 
-Signed-off-by: Andrei Vagin <avagin@google.com>
----
- .../selftests/x86/sigframe_portability.c      | 77 +++++++++++++++----
- 1 file changed, 63 insertions(+), 14 deletions(-)
+My bad, I accidentally deleted those lines. Please ignore that and review
+the other changes.
 
-diff --git a/tools/testing/selftests/x86/sigframe_portability.c b/tools/testing/selftests/x86/sigframe_portability.c
-index 54ba182a792f..04685a1c3aaa 100644
---- a/tools/testing/selftests/x86/sigframe_portability.c
-+++ b/tools/testing/selftests/x86/sigframe_portability.c
-@@ -17,13 +17,14 @@
- #include "xstate.h"
- 
- /*
-- * This test verifies the portability of the signal frame.
-- * It simulates a scenario where a signal frame is created on a system with
-- * fewer xstate features and restored on a system with more features.
-+ * This test verifies the portability and consistency of the signal frame.
-+ * Portability: A frame created on a system with fewer features can be
-+ *              restored on a system with more features.
-+ * Consistency: The kernel rejects frames where xstate_size is insufficient
-+ *              for the features enabled in xfeatures.
-  */
- 
- #define SIGFRAME_XSTATE_HDR_OFFSET	512
--
- #define XSTATE_SSE_ONLY_SIZE	(SIGFRAME_XSTATE_HDR_OFFSET + XSAVE_HDR_SIZE)
- #define XFEATURE_MASK_FPSSE	((1 << XFEATURE_FP) | (1 << XFEATURE_SSE))
- 
-@@ -83,8 +84,7 @@ static void write_ymm0(uint64_t *v)
- 	asm volatile ("vmovdqu %0, %%ymm0" : : "m"  (*(char (*)[32])v));
- }
- 
--
--static void handle_signal(int sig, siginfo_t *si, void *ucp)
-+static void handle_portability(int sig, siginfo_t *si, void *ucp)
- {
- 	ucontext_t *uc = ucp;
- 	void *fp = uc->uc_mcontext.fpregs;
-@@ -119,16 +119,12 @@ static void handle_signal(int sig, siginfo_t *si, void *ucp)
- 		memset(fp + sw->xstate_size + 4, 0, sw->extended_size - sw->xstate_size - 4);
- }
- 
--int main(void)
-+static void test_portability(void)
- {
- 	uint64_t v[4] = {0, 0, 0, 0};
- 
--	ksft_print_header();
--	ksft_set_plan(1);
--
--	check_avx_support();
--
--	sethandler(SIGUSR1, handle_signal, 0);
-+	sig_err_buf[0] = 0;
-+	sethandler(SIGUSR1, handle_portability, 0);
- 
- 	v[0] = 0x1111111111111111ULL;
- 	v[1] = 0x2222222222222222ULL;
-@@ -143,13 +139,66 @@ int main(void)
- 	if (sig_err_buf[0])
- 		ksft_test_result_fail("%s\n", sig_err_buf);
- 	else if (v[2] == TEST_YMMH_VAL && v[3] == (TEST_YMMH_VAL + 1))
--		ksft_test_result_pass("YMM state restored correctly\n");
-+		ksft_test_result_pass("YMM state restored correctly from shrunk frame\n");
- 	else
- 		ksft_test_result_fail(
- 				"Got upper bits: 0x%lx 0x%lx (expected %lx %lx)\n",
- 			       v[2], v[3], TEST_YMMH_VAL, TEST_YMMH_VAL + 1);
- 
- 	clearhandler(SIGUSR1);
-+}
-+
-+static void handle_consistency(int sig, siginfo_t *si, void *ucp)
-+{
-+	ucontext_t *uc = ucp;
-+	void *fp = uc->uc_mcontext.fpregs;
-+	struct _fpx_sw_bytes *sw = get_fpx_sw_bytes(fp);
-+
-+	/* The origin frame contains an AVX state. */
-+	sw->xstate_size = XSTATE_SSE_ONLY_SIZE;
-+
-+	*(uint32_t *)(fp + sw->xstate_size) = FP_XSTATE_MAGIC2;
-+}
-+
-+static void test_consistency(void)
-+{
-+	uint64_t v[4] = {0, 0, 0, 0};
-+
-+	sig_err_buf[0] = 0;
-+	sethandler(SIGUSR2, handle_consistency, 0);
-+
-+	v[0] = 0x1111111111111111ULL;
-+	v[1] = 0x2222222222222222ULL;
-+	v[2] = 0x3333333333333333ULL;
-+	v[3] = 0x4444444444444444ULL;
-+	write_ymm0(v);
-+
-+	raise(SIGUSR2);
-+	v[0] = v[1] = v[2] = v[3] = 0;
-+	read_ymm0(v);
-+
-+	/*
-+	 * When inconsistent, the kernel should have fallen back to
-+	 * FX-only mode, so YMM upper bits should be zero (init state).
-+	 */
-+	if (v[2] == 0 && v[3] == 0)
-+		ksft_test_result_pass("Inconsistent size correctly rejected\n");
-+	else
-+		ksft_test_result_fail("Inconsistent size was NOT rejected: 0x%lx 0x%lx\n",
-+				      v[2], v[3]);
-+
-+	clearhandler(SIGUSR2);
-+}
-+
-+int main(void)
-+{
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	check_avx_support();
-+
-+	test_portability();
-+	test_consistency();
- 
- 	ksft_finished();
- 	return 0;
--- 
-2.54.0.1032.g2f8565e1d1-goog
-
+>
+> +Signal Frame Portability
+> +------------------------
+> +
+> +The signal frame is designed to be self-describing and portable. This is
+> +especially important for checkpoint/restore tools like CRIU, which may r=
+estore
+> +a process on a different host than where it was checkpointed. A signal f=
+rame
+> +created on a machine with fewer CPU features can be successfully restore=
+d on a
+> +machine with more CPU features.
+> +
+> +Note that signal frame portability is generally guaranteed only between =
+CPUs
+> +from the same vendor. Different vendors may use different offsets for th=
+e same
+> +xstate features in the xsave area, making frames incompatible between th=
+em.
+> diff --git a/arch/x86/include/uapi/asm/sigcontext.h b/arch/x86/include/ua=
+pi/asm/sigcontext.h
+> index d0d9b331d3a1..3ea63c29c3d7 100644
+> --- a/arch/x86/include/uapi/asm/sigcontext.h
+> +++ b/arch/x86/include/uapi/asm/sigcontext.h
+> @@ -34,6 +34,16 @@
+>   * fpstate+extended_size-FP_XSTATE_MAGIC2_SIZE address) is set to
+>   * FP_XSTATE_MAGIC2 so that you can sanity check your size calculations.=
+)
+>   *
+> + * The xstate_size field indicates the actual size of the xstate context
+> + * (including the fxregs_state and xstate_header). This size is used in
+> + * conjunction with the fpstate pointer to locate FP_XSTATE_MAGIC2.  Thi=
+s makes
+> + * the signal frame self-describing and portable: a signal frame created=
+ on a
+> + * machine with a certain set of xstate features can be restored on a ma=
+chine
+> + * with a different (larger) set of features, as long as the latter supp=
+orts
+> + * all features present in the frame. Note that this portability is gene=
+rally
+> + * limited to CPUs of the same vendor, as different vendors may use diff=
+erent
+> + * xstate layouts.
+> + *
+>   * This extended area typically grows with newer CPUs that have larger a=
+nd
+>   * larger XSAVE areas.
+>   */
+> --
+> 2.54.0.1032.g2f8565e1d1-goog
+>
+>
