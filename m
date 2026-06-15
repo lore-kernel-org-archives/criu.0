@@ -1,54 +1,54 @@
 Received: from mail-oi1-f201.google.com (mail-oi1-f201.google.com [209.85.167.201])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CAF3AFAEA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1963B27DE
 	for <criu@lists.linux.dev>; Mon, 15 Jun 2026 19:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.201
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1781552254; cv=none; b=ra0c9IaQzyG4FI95gqDXwhktYMZoURNCJ46JBHjyNrcIuDmgCgAWxO1g9aCkU1E1KoQRpSGwsc7yAzprdl4QbDSdooUF+XDHk2onmilC1to7VJuLCgCPGd0ziOalDVMleMCUnRY5W6PR776Ew/j/i05YdUkwrcNsP2TBvXJP1t0=
+	t=1781552257; cv=none; b=NIXBzsKiJ8bstYFNewwDyzvObh/PofLvrh0IOxe7WMaXhIIwTU9jnyNRY2Es3ZI+XH4wp5NYOOGvK4+rvRKBpOdKi53SjC4tizLkfuBJAwq55U0+/L1Gs/An+C/JB9VopFEsIy4tO8BoH3Aztm7SBPNaUo1u1CFciTARZcEhpkY=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1781552254; c=relaxed/simple;
-	bh=wYoQWE5d9j5J4hPgDSIcXpdkkNH9h+1efcmEowuqdq0=;
+	s=arc-20240116; t=1781552257; c=relaxed/simple;
+	bh=1su38JjuN0ZV3xZYZ7Wy5rXOz/0BA0nvseWrCi6Wg6M=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=OEFEnVJL14VHgyo6tZuZZ4cvIF/fiGVBgOkJ4wmPDRLK62XjM8B0vanAke5jCxc6C3sTenwiNpcXTOhDbjzPhHs7Y8IBUrxkBzT7NjHIRS/UmhOO9X87jPS1tlTBnaw4HpvrQDFZCSJE/huKTuFl6J6BGL9m4IFZrNleqzMiBCg=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=OPP4MOXD; arc=none smtp.client-ip=209.85.167.201
+	 To:Cc:Content-Type; b=WF+JrqXq+hsGPB0GN88MYeDOkf+OCAmsadYcuKIuw77doy3Vh7aa5np9auzJfEkGz1xWVdzwYArNT9jhXBQd06zCbthkgHA6TvA5p8GYhi0tcFzx1zIsqC/2mzrQgEA4mdrvgDuHJD0f7pa726MdWba58XxRjbfc57TpkmeUf2Q=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=gp1mMXpV; arc=none smtp.client-ip=209.85.167.201
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="OPP4MOXD"
-Received: by mail-oi1-f201.google.com with SMTP id 5614622812f47-486db2bf46eso4979205b6e.3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="gp1mMXpV"
+Received: by mail-oi1-f201.google.com with SMTP id 5614622812f47-4865626337fso4085060b6e.2
         for <criu@lists.linux.dev>; Mon, 15 Jun 2026 12:37:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1781552251; x=1782157051; darn=lists.linux.dev;
+        d=google.com; s=20251104; t=1781552252; x=1782157052; darn=lists.linux.dev;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:from:to:cc:subject:date:message-id:reply-to;
-        bh=NZ5mMyEOm0dY6i0ikXfFXUA/TA5uItGvTRL3OYslBFg=;
-        b=OPP4MOXDKR9O2VsoyaWWZr6eAJzSi5XgyuxpPohNFu4M0O08y9VylKfLRAEoYD1xGs
-         E2qOR5WUqKCOAepbGBZ2PjmQcxcAeSt/zoyaOmPms3IqPElrueMDBvtSsC59D3l7lktW
-         rsjqQgZN12sJfWSimYebv1bgGjjKdGJ02dB0r6Yu2aBjxjx835nTTpbG9dsadCe03wvz
-         QMppwT/8PncAooqq+XbQb5VqyUeg1TceO9eA68ffuNe4taey4+WD2xGXBQc3LKYLeTtk
-         hKSFVBH28AR4iKLV1yBDutgC/qr1WSRt5X7LnUZBOmcdF2L9UHu3NAOtIA0T+eGJzDJA
-         /YWA==
+        bh=nWOENcT8EknWVrscl2859xhbIpVouhvLcQtiPpDCV4k=;
+        b=gp1mMXpVWWDQZBeV26k9MXqzexJxSIfR8qs2/zUNZMDAylek3kReb7zoYJr+xfovnZ
+         KKU+HeChAoSWsUYUct4HdQPJmP1CNJTFj9rT0iEWZARcLVqvMW2dr6tTUf/7qKVcOvCA
+         cVBr409dv6Rtdpn6s1qcrhbnLe2ssxamJj+BivU2nnwspLr3z1Th0Lf669IFoPHrQd5b
+         i2gRxvAcF2Gx5VL1hrGkISAM0D8NEgiy5zcrFWrtkpKgNc1VJJHXv1mZmHpNx9pwmEl+
+         6IeM3pcScfaOpjzTCK4FT3MuC5INXtKdjJeUa/eW+vKgpVMPH0K6fUxiOa4If7XXpzKH
+         i6OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1781552251; x=1782157051;
+        d=1e100.net; s=20251104; t=1781552253; x=1782157053;
         h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
          :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=NZ5mMyEOm0dY6i0ikXfFXUA/TA5uItGvTRL3OYslBFg=;
-        b=NICw6tTYEpuACVvxhe33n4BEOhIXI/o6dT/ZmWARXS8qVOPLc+hSzXKeLnKB8Z3p2n
-         ZzjpFtEhKInUB06tlZCmcSUk9UfZRmLEje1SMiGl8Y0EjM+fOX/SFA4HQwp52he0AhJ9
-         /jPI3J/jqqEcq/dQ8PY9cv6QqERQifkq3Y27kLBuNAWn15tSgmgR/kozaSpoDnz9uylI
-         S87U3UaCocaWoRfiM6f2+nnhzQhtGGHsypHmGmmvACYGaMAoMWbpOwqC5bjEPMEgF5IZ
-         lpXYKotB182TZOGaPqH5fv6rvj8LZKnlc74PhTK29dZoSnowkZ+xSC87bzVTfK9SIWto
-         xwMw==
-X-Forwarded-Encrypted: i=1; AFNElJ/UYQqWb5WSH5vjArAILmH7pXjJ9qnNXpFeNukDNAWjqJxBONH/0VwzhrE4fX9nYi4JI+XH@lists.linux.dev
-X-Gm-Message-State: AOJu0YySElMUFbm9Z0nWJ7N6X/81ZYisauNX24NjIcGoOVB2mnhq80l9
-	Z+lIIJSLG4WoNgzJfhZb9v+iHvQ3nxW13kaNrBtDE4XjWQiPqR4QiycsPI3pU2BanUlkO8sx9fW
-	rbEmlEA==
-X-Received: from ilki7.prod.google.com ([2002:a05:6e02:ec7:b0:502:125b:8168])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:15a9:b0:479:f7e7:4a81
- with SMTP id 5614622812f47-487416dc1d4mr7431004b6e.0.1781552251042; Mon, 15
- Jun 2026 12:37:31 -0700 (PDT)
-Date: Mon, 15 Jun 2026 19:37:11 +0000
+        bh=nWOENcT8EknWVrscl2859xhbIpVouhvLcQtiPpDCV4k=;
+        b=D/rWCoA6QQTuWPK8H80UXaCcrGGctUoxVrAvdqp1wON9cQaADn3Tmer3LluEmR6DuO
+         tx1DEAc408R6PfH0oQka3VK7U5mTRgAlkaSaEQ+5eObf1RYrbfFm2wrlrSx4gv9S1SuL
+         t/VUAaVrsXbdLdOonw6zw8Z8+mHiGe7DhBtHIbhP0fDteTb60o8zdV1WrhK4LT6B3CxA
+         5tkxfNDXeXHhqrjliAMKQAraOmD+A0Dd3Ohuq0cKlLGoFlsFJ1oLcsI8137jNSdH9dfq
+         h9VqhJgVch5GxpMNqagHsJDEpatowp+JiEhKLfV903VB7dJP9og+LmeKe6Fp13e0ncUC
+         3+IQ==
+X-Forwarded-Encrypted: i=1; AFNElJ/+qWfVZ9iIE6nXfG3RzGLmaOS3MDs1Cvw6YRxYRLE3n0ki/CKdoDLles5pRy15TUDuNx1R@lists.linux.dev
+X-Gm-Message-State: AOJu0YyLNzZ47HUf7rdaR4XoWuv0/TmL4TWUD9Lwaot/nXi5iN7vTBge
+	h9gHKimuUF+RghXp/NXgcSVXwSxoJ4V0z4mggiTjmw99vZuXJCrkiX0ZhmjvFOHWnTFv5xZEOjK
+	TuxbNcQ==
+X-Received: from jafr13-n1.prod.google.com ([2002:a05:6638:afcd:10b0:5e2:636f:6a1c])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6809:11b:10b0:487:500f:ef56
+ with SMTP id 5614622812f47-48750102fedmr4295741b6e.34.1781552252537; Mon, 15
+ Jun 2026 12:37:32 -0700 (PDT)
+Date: Mon, 15 Jun 2026 19:37:12 +0000
 In-Reply-To: <20260615193716.1843340-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -58,8 +58,8 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20260615193716.1843340-1-avagin@google.com>
 X-Mailer: git-send-email 2.54.0.1189.g8c84645362-goog
-Message-ID: <20260615193716.1843340-6-avagin@google.com>
-Subject: [PATCH 05/10] x86/fpu: Fix potential underflow in xstate_calculate_size()
+Message-ID: <20260615193716.1843340-7-avagin@google.com>
+Subject: [PATCH 06/10] selftests/x86: Add a test for signal frame FPU portability
 From: Andrei Vagin <avagin@google.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>
@@ -68,47 +68,266 @@ Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev,
 	Andrei Vagin <avagin@google.com>, "H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-xstate_calculate_size() calculates the size required for a given set of
-xfeatures. It determines the topmost feature by finding the most
-significant bit in xfeatures using fls64(xfeatures) - 1.
+Add a new selftest tools/testing/selftests/x86/sigframe_fpu_portability.c
+that verifies that the kernel correctly restores the xstate context even
+if the frame size has been manually reduced, as long as the
+FP_XSTATE_MAGIC2 marker is correctly placed at the end of the specified
+xstate_size.
 
-If xfeatures is 0, fls64(0) returns 0, and topmost becomes -1.
-Previously, topmost was unsigned int, so -1 underflowed to UINT_MAX.
-This caused the subsequent check `topmost <= XFEATURE_SSE` to fail, and
-the code proceeded to access xstate arrays using topmost (UINT_MAX) as
-an index, leading to an out-of-bounds access.
+This test simulates a scenario where a signal frame is created on a
+system with fewer xstate features and restored on a system with more
+features.
 
-Fix this by checking if xfeatures only contains legacy features (FP/SSE)
-or is empty (xfeatures <= XFEATURE_MASK_FPSSE) before calculating
-topmost.
-
-Fixes: d6d6d50f1e80 ("x86/fpu/xstate: Consolidate size calculations")
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- arch/x86/kernel/fpu/xstate.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ tools/testing/selftests/x86/Makefile          |   5 +-
+ .../selftests/x86/sigframe_fpu_portability.c  | 162 ++++++++++++++++++
+ tools/testing/selftests/x86/xstate.c          |   5 -
+ tools/testing/selftests/x86/xstate.h          |  12 ++
+ 4 files changed, 178 insertions(+), 6 deletions(-)
+ create mode 100644 tools/testing/selftests/x86/sigframe_fpu_portability.c
 
-diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
-index a7b6524a9dea..ed39d7051d0d 100644
---- a/arch/x86/kernel/fpu/xstate.c
-+++ b/arch/x86/kernel/fpu/xstate.c
-@@ -589,12 +589,13 @@ static bool __init check_xstate_against_struct(int nr)
+diff --git a/tools/testing/selftests/x86/Makefile b/tools/testing/selftests/x86/Makefile
+index 434065215d12..72071deda978 100644
+--- a/tools/testing/selftests/x86/Makefile
++++ b/tools/testing/selftests/x86/Makefile
+@@ -19,7 +19,8 @@ TARGETS_C_32BIT_ONLY := entry_from_vm86 test_syscall_vdso unwind_vdso \
+ 			test_FCMOV test_FCOMI test_FISTTP \
+ 			vdso_restorer
+ TARGETS_C_64BIT_ONLY := fsgsbase sysret_rip syscall_numbering \
+-			corrupt_xstate_header amx lam test_shadow_stack avx apx
++			corrupt_xstate_header amx lam test_shadow_stack avx apx \
++			sigframe_fpu_portability
+ # Some selftests require 32bit support enabled also on 64bit systems
+ TARGETS_C_32BIT_NEEDED := ldt_gdt ptrace_syscall
  
- static unsigned int xstate_calculate_size(u64 xfeatures, bool compacted)
- {
--	unsigned int topmost = fls64(xfeatures) -  1;
--	unsigned int offset, i;
-+	unsigned int topmost, offset, i;
- 
--	if (topmost <= XFEATURE_SSE)
-+	if (xfeatures <= XFEATURE_MASK_FPSSE)
- 		return sizeof(struct xregs_state);
- 
-+	topmost = fls64(xfeatures) -  1;
+@@ -138,3 +139,5 @@ $(OUTPUT)/avx_64: CFLAGS += -mno-avx -mno-avx512f
+ $(OUTPUT)/amx_64: EXTRA_FILES += xstate.c
+ $(OUTPUT)/avx_64: EXTRA_FILES += xstate.c
+ $(OUTPUT)/apx_64: EXTRA_FILES += xstate.c
 +
- 	if (compacted) {
- 		offset = xfeature_get_offset(xfeatures, topmost);
- 	} else {
++$(OUTPUT)/sigframe_fpu_portability_64: CFLAGS += -mno-avx -mno-avx512f
+diff --git a/tools/testing/selftests/x86/sigframe_fpu_portability.c b/tools/testing/selftests/x86/sigframe_fpu_portability.c
+new file mode 100644
+index 000000000000..169548892f92
+--- /dev/null
++++ b/tools/testing/selftests/x86/sigframe_fpu_portability.c
+@@ -0,0 +1,162 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define _GNU_SOURCE
++#include <stdio.h>
++#include <signal.h>
++#include <string.h>
++#include <sys/ucontext.h>
++#include <stdlib.h>
++#include <stdint.h>
++#include <stdbool.h>
++#include <cpuid.h>
++#include <unistd.h>
++#include <sys/syscall.h>
++#include <asm/prctl.h>
++#include <stddef.h>
++
++#include "helpers.h"
++#include "xstate.h"
++
++/*
++ * This test verifies the FPU portability of the signal frame.
++ * It verifies that the kernel correctly restores the xstate context even
++ * if the frame size has been manually reduced (shrunk), as long as the
++ * FP_XSTATE_MAGIC2 marker is correctly placed.
++ */
++
++#define SIGFRAME_XSTATE_HDR_OFFSET	512
++
++#define XSTATE_SSE_ONLY_SIZE	(SIGFRAME_XSTATE_HDR_OFFSET + XSAVE_HDR_SIZE)
++#define XFEATURE_MASK_FPSSE	((1 << XFEATURE_FP) | (1 << XFEATURE_SSE))
++
++static uint32_t ymm_offset;
++static uint32_t xstate_size_ymm;
++
++/*
++ * Avoid using printf() in signal handlers as it is not
++ * async-signal-safe.
++ */
++#define SIGNAL_BUF_LEN 1024
++static char sig_err_buf[SIGNAL_BUF_LEN];
++
++static void sig_print(const char *msg)
++{
++	int left = SIGNAL_BUF_LEN - strlen(sig_err_buf) - 1;
++
++	strncat(sig_err_buf, msg, left);
++}
++
++static void check_avx_support(void)
++{
++	struct xstate_info xstate;
++	unsigned long features;
++	long rc;
++
++	/*
++	 * Check if the kernel supports AVX (XFEATURE_YMM).
++	 * This also confirms that the OS has enabled XSAVE.
++	 */
++	rc = syscall(SYS_arch_prctl, ARCH_GET_XCOMP_SUPP, &features);
++	if (rc != 0)
++		ksft_exit_skip("ARCH_GET_XCOMP_SUPP not supported\n");
++
++	if (!(features & (1 << XFEATURE_YMM)))
++		ksft_exit_skip("AVX not supported by kernel/hardware\n");
++
++	xstate = get_xstate_info(XFEATURE_YMM);
++	if (!xstate.size)
++		ksft_exit_skip("AVX not supported by hardware\n");
++
++	ymm_offset = xstate.xbuf_offset;
++	xstate_size_ymm = xstate.xbuf_offset + xstate.size;
++}
++
++#define TEST_YMMH_VAL (0x5656565656565656UL)
++
++__attribute__((target("avx")))
++static void read_ymm0(uint64_t *v)
++{
++	asm volatile ("vmovdqu %%ymm0, %0" : "=m"  (*(char (*)[32])v));
++}
++
++__attribute__((target("avx")))
++static void write_ymm0(uint64_t *v)
++{
++	asm volatile ("vmovdqu %0, %%ymm0" : : "m"  (*(char (*)[32])v));
++}
++
++static void handle_shrunk_xstate_size(int sig, siginfo_t *si, void *ucp)
++{
++	ucontext_t *uc = ucp;
++	void *fp = uc->uc_mcontext.fpregs;
++	struct _fpx_sw_bytes *sw = get_fpx_sw_bytes(fp);
++	struct xsave_buffer *xbuf;
++	uint64_t xfeatures, *ymmh_p;
++
++	if (sw->magic1 != FP_XSTATE_MAGIC1) {
++		sig_print("magic1 is not valid\n");
++		return;
++	}
++
++	xbuf = (struct xsave_buffer *)fp;
++
++	/* Shrink the frame to just YMM size */
++	sw->xstate_size = xstate_size_ymm;
++
++	xfeatures = get_xstatebv(xbuf);
++	xfeatures &= XFEATURE_MASK_FPSSE | (1 << XFEATURE_YMM);
++	set_xstatebv(xbuf, xfeatures);
++	/* Also update sw->xfeatures as the kernel relies on it */
++	set_fpx_sw_bytes_features(fp, xfeatures);
++
++	*(uint32_t *)(fp + sw->xstate_size) = FP_XSTATE_MAGIC2;
++
++	ymmh_p = (uint64_t *)(fp + ymm_offset);
++	ymmh_p[0] = TEST_YMMH_VAL;
++	ymmh_p[1] = TEST_YMMH_VAL+1;
++
++	/* clear everything after MAGIC2. */
++	if (sw->xstate_size + 4 < sw->extended_size)
++		memset(fp + sw->xstate_size + 4, 0, sw->extended_size - sw->xstate_size - 4);
++}
++
++static void test_shrunk_xstate_size(void)
++{
++	uint64_t v[4] = {0, 0, 0, 0};
++
++	sig_err_buf[0] = 0;
++	sethandler(SIGUSR1, handle_shrunk_xstate_size, 0);
++
++	v[0] = 0x1111111111111111ULL;
++	v[1] = 0x2222222222222222ULL;
++	v[2] = 0x3333333333333333ULL;
++	v[3] = 0x4444444444444444ULL;
++	write_ymm0(v);
++
++	raise(SIGUSR1);
++	v[0] = v[1] = v[2] = v[3] = 0;
++	read_ymm0(v);
++
++	if (sig_err_buf[0])
++		ksft_test_result_fail("%s\n", sig_err_buf);
++	else if (v[2] == TEST_YMMH_VAL && v[3] == (TEST_YMMH_VAL + 1))
++		ksft_test_result_pass("YMM state restored correctly from shrunk frame\n");
++	else
++		ksft_test_result_fail(
++				"Got upper bits: 0x%lx 0x%lx (expected %lx %lx)\n",
++			       v[2], v[3], TEST_YMMH_VAL, TEST_YMMH_VAL + 1);
++
++	clearhandler(SIGUSR1);
++}
++
++
++int main(void)
++{
++	ksft_print_header();
++	ksft_set_plan(1);
++
++	check_avx_support();
++
++	test_shrunk_xstate_size();
++	ksft_finished();
++	return 0;
++}
+diff --git a/tools/testing/selftests/x86/xstate.c b/tools/testing/selftests/x86/xstate.c
+index 97fe4bd8bc77..40062b28c001 100644
+--- a/tools/testing/selftests/x86/xstate.c
++++ b/tools/testing/selftests/x86/xstate.c
+@@ -42,11 +42,6 @@ static inline uint64_t xgetbv(uint32_t index)
+ 	return eax + ((uint64_t)edx << 32);
+ }
+ 
+-static inline uint64_t get_xstatebv(struct xsave_buffer *xbuf)
+-{
+-	return *(uint64_t *)(&xbuf->header);
+-}
+-
+ static struct xstate_info xstate;
+ 
+ struct futex_info {
+diff --git a/tools/testing/selftests/x86/xstate.h b/tools/testing/selftests/x86/xstate.h
+index 6ee816e7625a..c531667b66ad 100644
+--- a/tools/testing/selftests/x86/xstate.h
++++ b/tools/testing/selftests/x86/xstate.h
+@@ -3,6 +3,8 @@
+ #define __SELFTESTS_X86_XSTATE_H
+ 
+ #include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+ #include "kselftest.h"
+ 
+@@ -160,6 +162,11 @@ static inline void set_xstatebv(struct xsave_buffer *xbuf, uint64_t bv)
+ 	*(uint64_t *)(&xbuf->header) = bv;
+ }
+ 
++static inline uint64_t get_xstatebv(struct xsave_buffer *xbuf)
++{
++	return *(uint64_t *)(&xbuf->header);
++}
++
+ /* See 'struct _fpx_sw_bytes' at sigcontext.h */
+ #define SW_BYTES_OFFSET		464
+ /* N.B. The struct's field name varies so read from the offset. */
+@@ -175,6 +182,11 @@ static inline uint64_t get_fpx_sw_bytes_features(void *buffer)
+ 	return *(uint64_t *)(buffer + SW_BYTES_BV_OFFSET);
+ }
+ 
++static inline void set_fpx_sw_bytes_features(void *buffer, uint64_t features)
++{
++	*(uint64_t *)(buffer + SW_BYTES_BV_OFFSET) = features;
++}
++
+ static inline void set_rand_data(struct xstate_info *xstate, struct xsave_buffer *xbuf)
+ {
+ 	int *ptr = (int *)&xbuf->bytes[xstate->xbuf_offset];
 -- 
 2.54.0.1189.g8c84645362-goog
 
