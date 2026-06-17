@@ -1,246 +1,141 @@
-Received: from mail-oi1-f201.google.com (mail-oi1-f201.google.com [209.85.167.201])
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 340703B47CF
-	for <criu@lists.linux.dev>; Mon, 15 Jun 2026 19:37:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.201
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1781552266; cv=none; b=SsMc1EjEBVNkn9bqruQbYrpXOQq6edkKkI78Js1WDqn63GykavjTqcRFSsyBm+QgtqzkH0MewY8i7pAK7vuCQpje4LMuftUl7egS8mUD1279ZzMekcO8dHqJC3bBkaNl4SwEGOFB0awh9Bo2igf44ctM7euLF5nfTB7zX7JR1EU=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1781552266; c=relaxed/simple;
-	bh=uzBfL06+0Mojb5eY6VNCrss0cPFTjSrWhL6ZXGes1H8=;
-	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=pZABe7kCdx2MzxUj375vydWPVJ9cyhpDUqkFKIryW4s6xPOLz/SZsx0OMwAKdU8sXFk7TEYZhBbYj0blqOCdhJBwNxBVgEWV18mfBwR6zHX8Gxfc+sZOT+iEaGULXfmeWSuw4MiY8qZkEUwct7oNd7GWqEiZDDk/oucHU3HxMKE=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=IqRkNVY/; arc=none smtp.client-ip=209.85.167.201
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4393B0AF3
+	for <criu@lists.linux.dev>; Wed, 17 Jun 2026 19:57:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.161.45
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1781726254; cv=pass; b=UT/M5j9ghcAWWkCJbjH3GjgznNRABXgEYKuIBsPhughEztlknb4pk2+pBq5jaYV84wMy21hop2h529/GlGedkIwH8cfuD+m1PeEVV+eYMYNAZXgtKzImCcBTOmmUz6125Dhofj2T1d7WJBC1qJjfGE0KZP0YIejV7y7kPPdz73U=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1781726254; c=relaxed/simple;
+	bh=zJ0IUeGHsdJdPluNaERbeBaxMQit3LG3hz6ZGuJa0tY=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=KGyAvaRLpP5bfTekMkdFJZiGEQTcTae89LINpoujAIfmB2hBxBeGblpie531YcMLz2bp6SvbLrP+Yf1cUH8iK0EdP2G2SXhYlWHutbBjqFjEPjY883v3Nd2GLO/rWiWIThVSn5UuTuJqHvmhhMC8/XWRQHJ4Srq+wZMjKBKS5p0=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=CaiTZoYL; arc=pass smtp.client-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="IqRkNVY/"
-Received: by mail-oi1-f201.google.com with SMTP id 5614622812f47-486055c1c6fso3779805b6e.1
-        for <criu@lists.linux.dev>; Mon, 15 Jun 2026 12:37:39 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="CaiTZoYL"
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6a0b1edbe32so188490eaf.1
+        for <criu@lists.linux.dev>; Wed, 17 Jun 2026 12:57:26 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781726246; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ClGngkiy059Sh+gc40mvHeErygz/+dRSmet3x7qqADJA8NfMYWeE9yNNE5BTLwAJrM
+         GT6cZGHRMg/mHQWtFLQNyVzEayuZ3qONEtpEEdb+88ZtkSg+iGC4cv0XPcsGjaWxQFUm
+         fL90yWiSpr5jbwbfIzY9kaJLLd0+cNJhwITDQwFSuKSfRNbC/bIfxg3sKDufFCwfcImO
+         +4LICQijOHkK97r5g756KqP+Pfk2dcjrOiTXTDm3M2kRlGJhx70Dtnzg5sP/zFSsAdJi
+         RYbsajK1iTU41i7D6kLw7v0QQE+QkfbEfOw5W+YE8fZdhHjItF68wA/ybsGpFdtepux/
+         QgOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
+        fh=kZRGrk1S1B4NnghC/D3OJwu9RA6G2YyXcuQqkpJlrgc=;
+        b=CdmLrxRVjPmO8krbOYZF5dPrxLKxh8S0NtWq6x8ywEL8LQNzWKRxBjQj1sgJOqYQFj
+         HAs/37ot25+JRtjwY4kMC1XZ/0nCJz3kqTHuytfLPB/g9WG4Eh2QrCGHQmrKFcJcuYvZ
+         2BjvX7T44P2yxf5aBvQdTyAwDiqYq7fK8NeaMFzr1Pjsh0SfwOJT5LLc/DmC4HcCludy
+         Q1Dh2bL2YvCX54DbOEgX0eiYUu8vjfNzQw4wuXssLDb/FOf/G/TvN8yOTlGiGjI0uG/7
+         fnV0xBiPVXEZUPOEe0JqfJZd4W9ewVrrS+8t92kn0tFqcHvKorWFNo9vDf1MTx9PoA7P
+         kV2A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1781552258; x=1782157058; darn=lists.linux.dev;
-        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
-         :date:from:to:cc:subject:date:message-id:reply-to;
-        bh=l4cPk0x/vPFsbfrrd3SG7nc7RLOqgzITpmKFfEuQCLY=;
-        b=IqRkNVY/JAoZdeLOWm+jpZdNnji7j2/hZdNS7G2vkqbHdQyJpnmOiTvQ7h0Pw88HhP
-         OsY3eGRbCKDr0Z+/1if7eXrfv6sHmIx0k9YVa+r9mKQXp2fvnKOfIKKMaH+DRSoFgX6J
-         5/4GNCtjceGdE+lk1Tj82TNSPqbXcbr8PkRg331bSOXnrReC6PZSIyMcfsj/EcpG9cjw
-         NfBqPUHQ48P/43WDAZD1M/hs9TtwrgO/YbF0zX4ZOZse5ygvRZhFKnxo/0WqL+Y9ML7H
-         YGwOtCSZ5wi4s2VVS7//02emW4iGRREjU2unEWN2CT1jImRqYObDBCsfK257eWpItQ7u
-         GDdg==
+        d=gmail.com; s=20251104; t=1781726246; x=1782331046; darn=lists.linux.dev;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
+        b=CaiTZoYLO0HoZl/P0oTtm9M5wWyU041uYxv0NCPXj0pRR25VxhCnU5NIHY8Aq1EJSo
+         U3sn8Up9OBSHDscNvXbrccy/2m8+m1hJnP/SrWYzs9TW5GSCo6+E8m7detawrN3zH6It
+         +3NnO9w6JK95NY3TZYUkko4QuajrOJIqBzPMgzOHqwT8ajOeiZ+QiFX1BeeZjZxtAfVK
+         0jovjSvTc+v4OlAe7q2eIJxDaoSmxtIVObAB7M9h4Yaqw8TsNcVYmXhR7MHzy4mA3vJD
+         WxlSTDkGazDvTTjMZX/HnATHh3WXujEMzrmC4iszFzZU72dvSjowwpDF4g++yBOrDC1I
+         Mv/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1781552258; x=1782157058;
-        h=cc:to:from:subject:message-id:references:mime-version:in-reply-to
-         :date:x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=l4cPk0x/vPFsbfrrd3SG7nc7RLOqgzITpmKFfEuQCLY=;
-        b=cGlOde7mDKeAfYRy8xAs1m1neKJhSD05yvXof4PKY0vqPyHXMmsn/52xbNqH4W3Ddj
-         na7OTZxuqBbXDod8NUbvzv7QPCYbGJMy3pkvZ40fJAGURiH/iXOnJy6vFZSr0zutwl+j
-         NJACoti1MlX6hhRvL8SiWatsvLmqhfeWJkT9pEBten61SFMBYgQSUeAKU1YCkeKRR/5z
-         Ov/o5OOn81Yj01jkFyC9CCO+rPOBG3i3uvN5xwmUceyhd0BPWmPoG+TjKg/ND0NkshiP
-         5Bav66Sh2MuRrifii+1iDqyqObIrdE4kONb+JjikrdFLINDf7txFxqf8jC1oA+0fWIPE
-         ivNg==
-X-Forwarded-Encrypted: i=1; AFNElJ8i686kytWKKYCZzJPEw+WCRng/dl6IsXQdkAaicjGzYnZqm+6gTH1oypGMWyo6hdD9dmri@lists.linux.dev
-X-Gm-Message-State: AOJu0YwGoQzECHg1qwOf0k4BfQElwVearqfFrW9Jrfa2G4bl9mkK0ZlX
-	ZXVjo3SXD6+V5RLza+B4cGx8ZW7in1P5boz8GcK90sBIvLMREClbc3A8MM2+P5PBQpVWJXnAhrM
-	oo/2WOQ==
-X-Received: from ilbdx6-n2.prod.google.com ([2002:a05:6e02:4206:20b0:502:269d:3313])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6809:303:20b0:487:467e:6eea
- with SMTP id 5614622812f47-487467e7126mr4586317b6e.35.1781552258190; Mon, 15
- Jun 2026 12:37:38 -0700 (PDT)
-Date: Mon, 15 Jun 2026 19:37:16 +0000
-In-Reply-To: <20260615193716.1843340-1-avagin@google.com>
+        d=1e100.net; s=20251104; t=1781726246; x=1782331046;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
+        b=DX1pOeFK50s3MkJJ8lcs4nVDuCxSMbmUeWkWQBrPESZXNVKoT09v6+yXXPAC3Smfw9
+         lgwsHvh/fG7wA6SENPDjofdMuNwy0uoenaNBVU7GeLRxcESlyRjQziAPtjbk1D1KEgQt
+         3JrEi+QkpNyApBT15/gGmwWepWA//aImjovkEPHLtKYTB/NNRx1/LmNt1lJhPALfnnsA
+         1cmWjWa33B989C9ypFRk2YKSCftRKtrXzVLtsny7j57vXptdWIB88VVlcFYF/j/fSpDc
+         imP/RBkR99fdag/SHN6pQ2gExI1w8cPaOFgdUvJ+lKkFadir0f+6fXwN9FPh0ofbejvT
+         7UjQ==
+X-Forwarded-Encrypted: i=1; AFNElJ9FWYxbbieH52R3hkdivtjoPM28TFJOi2t/INVqjnOxh5llcIG8bx/2wZUBDT9wyLXPjgKm@lists.linux.dev
+X-Gm-Message-State: AOJu0Yyathp5PgcbfKqCqs28aDg+HVcz06+iFRGUwLsQzM+pu0acbS92
+	sqQ+v9Hyl3XTHWy+SdIx0r34hQxm+U1KRJk4tq5dJqX8bvu6xyMiSHBn9YRPIUtyU9zwQ3pgqX6
+	dUk30lcHCZf/EP9BHXVIMfiffeVKSIW0=
+X-Gm-Gg: Acq92OHXgLl+6lDRtKo0N8Mhc15dheyNdoOxiu8skiiMYMtqdIJLCzB01nXWWhu9Xn8
+	XA7zmYqg1yQqR4Wb3/qg+cvle3+kogCgWBQMPaqDk9i6aZkNzLy7qV7NgodLXOkMkFzsilEWPQh
+	7zr2bSjRtiJ9erN6me53ujjvfhMnD/qq4VDmvQA/lo6p3gy3DZ57jvPTXMYXhcSUYdpGIkSQeg2
+	sP5XCCKEFORLyR9NLB5kQQ0EP5jaQnNXYTaHU6TC4G151lCw2AfbX8c6IlXhYTjQHu+2g0=
+X-Received: by 2002:a05:6820:1c90:b0:68a:f494:e8fc with SMTP id
+ 006d021491bc7-6a0b60c0b36mr3762306eaf.33.1781726245995; Wed, 17 Jun 2026
+ 12:57:25 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
-Mime-Version: 1.0
-References: <20260615193716.1843340-1-avagin@google.com>
-X-Mailer: git-send-email 2.54.0.1189.g8c84645362-goog
-Message-ID: <20260615193716.1843340-11-avagin@google.com>
-Subject: [PATCH 10/10] selftests/x86: Check restoring FPU state with larger xstate_size
-From: Andrei Vagin <avagin@google.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	"Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Andrei Vagin <avagin@google.com>, "H. Peter Anvin" <hpa@zytor.com>
+MIME-Version: 1.0
+References: <20260531010107.1953702-1-safinaskar@gmail.com>
+ <20260601-enthusiasmus-canceln-anlehnen-0e62317a9784@brauner>
+ <CAHk-=wifX_rrDjRGnDnOqE-usptAukuXKrmuPuVDP5bOCBWzGQ@mail.gmail.com>
+ <20260601173325.GH2636677@ZenIV> <83f05c55-efba-4bf5-abfe-d2ab0819e904@packett.cool>
+ <CAJnrk1Y9egYizkx1H9K0cqxSYuB+7vLvQbV7Tf4C5eHFqnnC-A@mail.gmail.com> <20260617-attest-gewechselt-tragik-7ed473860051@brauner>
+In-Reply-To: <20260617-attest-gewechselt-tragik-7ed473860051@brauner>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Wed, 17 Jun 2026 12:57:14 -0700
+X-Gm-Features: AVVi8CcHFrVPI3Twv4VAYTkdhufN4WGXszz_j2JUYmYPkPtYdrsmDFCM1RURvTg
+Message-ID: <CANaxB-zK5q=Xw6UZTmeFtXsDZjUsPkFk=p485m-wtNTBnf4hgg@mail.gmail.com>
+Subject: Re: [PATCH 0/3] vmsplice: make vmsplice a trivial wrapper for preadv2/pwritev2
+To: Christian Brauner <brauner@kernel.org>
+Cc: Joanne Koong <joannelkoong@gmail.com>, Val Packett <val@packett.cool>, 
+	Al Viro <viro@zeniv.linux.org.uk>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Askar Safin <safinaskar@gmail.com>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-api@vger.kernel.org, netdev@vger.kernel.org, 
+	Matthew Wilcox <willy@infradead.org>, Jens Axboe <axboe@kernel.dk>, 
+	Christoph Hellwig <hch@infradead.org>, David Howells <dhowells@redhat.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Pedro Falcato <pfalcato@suse.de>, Miklos Szeredi <miklos@szeredi.hu>, patches@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
+	Steven Rostedt <rostedt@goodmis.org>, fuse-devel <fuse-devel@lists.linux.dev>, 
+	Bernd Schubert <bernd@bsbernd.com>, Aleksandr Mikhalitsyn <alexander@mihalicyn.com>, 
+	"criu@lists.linux.dev" <criu@lists.linux.dev>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add two new test cases to sigframe_fpu_portability.c:
+On Wed, Jun 17, 2026 at 4:08=E2=80=AFAM Christian Brauner <brauner@kernel.o=
+rg> wrote:
+>
+> > After this patch, step b) is a straight copy which means step d)'s
+> > fixup doesn't modify what's in the pipe. This could be fixed up in
+> > libfuse to not depend on modify-after-vmsplice, but I don't think this
+> > helps for applications using already-released libfuse versions. I
+> > think this patch needs to be reverted.
+>
+> Note, nothing was merged. I deliberately kept in -next though for a long
+> time to see how quickly we'd see regressions.
 
-The first test case (test_larger_xstate_size) verifies that the kernel
-can restore FPU state from a signal frame that has xstate_size larger
-than the current task's fpstate->user_size, but the buffer doesn't
-contain states of any unsupported features. This test case emulates a
-case when a process is migrated from a newer cpu to an older cpu, but
-the process doesn't use any unsupported features.
+The bait worked. CRIU wins a prize in this lottery.
 
-The second test case (test_unsupported_xfeatures) verifies that the
-kernel correctly rejects restoring FPU state from a signal frame if it
-contains states of any unsupported features.
+The CRIU fifo test fails with this change. The problem is that vmsplice
+with SPLICE_F_NONBLOCK to a fifo file descriptor fails with -EOPNOTSUPP.
 
-Signed-off-by: Andrei Vagin <avagin@google.com>
----
- .../selftests/x86/sigframe_fpu_portability.c  | 129 +++++++++++++++++-
- 1 file changed, 128 insertions(+), 1 deletion(-)
+It seems we need a fix like this one:
 
-diff --git a/tools/testing/selftests/x86/sigframe_fpu_portability.c b/tools/testing/selftests/x86/sigframe_fpu_portability.c
-index 462219905303..b349efcf05c3 100644
---- a/tools/testing/selftests/x86/sigframe_fpu_portability.c
-+++ b/tools/testing/selftests/x86/sigframe_fpu_portability.c
-@@ -27,6 +27,14 @@
-  * - test_insufficient_xstate_size:
-  *   Verifies that the kernel rejects a frame if xstate_size is too small for
-  *   the features enabled in xfeatures.
-+ *
-+ * - test_larger_xstate_size:
-+ *   Verifies that the kernel restores state from a frame with xstate_size
-+ *   larger than the current task's size, if no unsupported features are active.
-+ *
-+ * - test_unsupported_xfeatures:
-+ *   Verifies that the kernel rejects a frame if it contains unsupported
-+ *   features in the xsave header.
-  */
- 
- #define SIGFRAME_XSTATE_HDR_OFFSET	512
-@@ -203,15 +211,134 @@ static void test_insufficient_xstate_size(void)
- 	clearhandler(SIGSEGV);
- }
- 
-+static char fpu_buffer[8192] __attribute__((aligned(64)));
-+#define UNSUPPORTED_XFEATURE (1ULL<<62)
-+
-+static void __handle_larger_xstate_size(int sig, siginfo_t *si, void *ucp, bool mod_xhdr)
-+{
-+	ucontext_t *uc = ucp;
-+	void *fp = uc->uc_mcontext.fpregs;
-+	struct _fpx_sw_bytes *sw = get_fpx_sw_bytes(fp);
-+	size_t copy_size;
-+	uint64_t *ymmh_p, xfeatures;
-+	struct xsave_buffer *xbuf;
-+
-+	if (sw->magic1 != FP_XSTATE_MAGIC1) {
-+		sig_print("magic1 is not valid\n");
-+		return;
-+	}
-+
-+	copy_size = sw->xstate_size;
-+	if (copy_size > sizeof(fpu_buffer)) {
-+		sig_print("fpu_buffer is too small\n");
-+		return;
-+	}
-+
-+	memset(fpu_buffer, 0, sizeof(fpu_buffer));
-+	memcpy(fpu_buffer, fp, copy_size);
-+
-+	xbuf = (struct xsave_buffer *)fpu_buffer;
-+	sw = get_fpx_sw_bytes(fpu_buffer);
-+
-+	sw->xstate_size += 64;
-+	sw->extended_size += 64;
-+	xfeatures = get_fpx_sw_bytes_features(xbuf);
-+	set_fpx_sw_bytes_features(fpu_buffer, xfeatures | UNSUPPORTED_XFEATURE);
-+
-+	*(uint32_t *)((char *)fpu_buffer + sw->xstate_size) = FP_XSTATE_MAGIC2;
-+
-+	if (mod_xhdr) {
-+		xfeatures = get_xstatebv(xbuf);
-+		set_xstatebv(xbuf, xfeatures | UNSUPPORTED_XFEATURE);
-+	}
-+
-+	ymmh_p = (uint64_t *)(fpu_buffer + ymm_offset);
-+	ymmh_p[0] = TEST_YMMH_VAL;
-+	ymmh_p[1] = TEST_YMMH_VAL + 1;
-+
-+	/* Update fpregs to point to the new buffer */
-+	uc->uc_mcontext.fpregs = (fpregset_t)fpu_buffer;
-+}
-+
-+static void handle_larger_xstate_size(int sig, siginfo_t *si, void *ucp)
-+{
-+	__handle_larger_xstate_size(sig, si, ucp, false);
-+}
-+
-+static void test_larger_xstate_size(void)
-+{
-+	uint64_t v[4] = {0, 0, 0, 0};
-+
-+	sig_err_buf[0] = 0;
-+	sethandler(SIGUSR1, handle_larger_xstate_size, 0);
-+
-+	v[0] = 0x1111111111111111ULL;
-+	v[1] = 0x2222222222222222ULL;
-+	v[2] = 0x3333333333333333ULL;
-+	v[3] = 0x4444444444444444ULL;
-+	write_ymm0(v);
-+
-+	raise(SIGUSR1);
-+	v[0] = v[1] = v[2] = v[3] = 0;
-+	read_ymm0(v);
-+
-+	if (sig_err_buf[0])
-+		ksft_test_result_fail("%s\n", sig_err_buf);
-+	else if (v[2] == TEST_YMMH_VAL && v[3] == TEST_YMMH_VAL + 1)
-+		ksft_test_result_pass("YMM state restored correctly with larger xstate_size\n");
-+	else
-+		ksft_test_result_fail(
-+				"Got upper bits: 0x%lx 0x%lx (expected %lx %lx)\n",
-+			       v[2], v[3], TEST_YMMH_VAL, TEST_YMMH_VAL + 1);
-+
-+	clearhandler(SIGUSR1);
-+}
-+
-+static void handle_unsupported_xfeatures(int sig, siginfo_t *si, void *ucp)
-+{
-+	__handle_larger_xstate_size(sig, si, ucp, true);
-+}
-+
-+static void test_unsupported_xfeatures(void)
-+{
-+	uint64_t v[4] = {0, 0, 0, 0};
-+
-+	sig_err_buf[0] = 0;
-+
-+	sethandler(SIGUSR1, handle_unsupported_xfeatures, 0);
-+	sethandler(SIGSEGV, handle_segv, 0);
-+
-+	v[0] = 0x1111111111111111ULL;
-+	v[1] = 0x2222222222222222ULL;
-+	v[2] = 0x3333333333333333ULL;
-+	v[3] = 0x4444444444444444ULL;
-+	write_ymm0(v);
-+
-+	if (sigsetjmp(segv_jmpbuf, 1) == 0) {
-+		raise(SIGUSR1);
-+		sig_print("raise(SIGUSR1) returned (expected SIGSEGV)\n");
-+	}
-+
-+	clearhandler(SIGUSR1);
-+	clearhandler(SIGSEGV);
-+
-+	if (sig_err_buf[0])
-+		ksft_test_result_fail("%s\n", sig_err_buf);
-+	else
-+		ksft_test_result_pass("Unsupported feature in xsave header triggered SIGSEGV\n");
-+}
-+
- int main(void)
- {
- 	ksft_print_header();
--	ksft_set_plan(2);
-+	ksft_set_plan(4);
- 
- 	check_avx_support();
- 
- 	test_shrunk_xstate_size();
- 	test_insufficient_xstate_size();
-+	test_larger_xstate_size();
-+	test_unsupported_xfeatures();
- 
- 	ksft_finished();
- 	return 0;
--- 
-2.54.0.1189.g8c84645362-goog
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 429b0714ec57..6fc49e933727 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -1253,6 +1253,7 @@ static int fifo_open(struct inode *inode, struct
+file *filp)
 
+        /* We can only do regular read/write on fifos */
+        stream_open(inode, filp);
++       filp->f_mode |=3D FMODE_NOWAIT;
+
+        switch (filp->f_mode & (FMODE_READ | FMODE_WRITE)) {
+        case FMODE_READ:
