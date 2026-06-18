@@ -1,79 +1,79 @@
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4393B0AF3
-	for <criu@lists.linux.dev>; Wed, 17 Jun 2026 19:57:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.161.45
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B34E318140
+	for <criu@lists.linux.dev>; Thu, 18 Jun 2026 06:34:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.210.50
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1781726254; cv=pass; b=UT/M5j9ghcAWWkCJbjH3GjgznNRABXgEYKuIBsPhughEztlknb4pk2+pBq5jaYV84wMy21hop2h529/GlGedkIwH8cfuD+m1PeEVV+eYMYNAZXgtKzImCcBTOmmUz6125Dhofj2T1d7WJBC1qJjfGE0KZP0YIejV7y7kPPdz73U=
+	t=1781764470; cv=pass; b=Wm5SOvuBy1T98Ujc9M4U2eb+eKSENkWU2IgyKGFAjY9oU1/3cY24z7iEX83O6QXbayklAQNoUMagalE97qmTzOBXKmOiE8n0GZff/g5cIEz2Qv8LzLjgbAr8w5qJF5fXK3gWVT664QL/MCX1Lb7Fwa8msfNz1yfyPqMENdnlxm8=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1781726254; c=relaxed/simple;
-	bh=zJ0IUeGHsdJdPluNaERbeBaxMQit3LG3hz6ZGuJa0tY=;
+	s=arc-20240116; t=1781764470; c=relaxed/simple;
+	bh=3Oo8NBVlLWLPAiABDvAMPw2Gh1H7ACmqAdcOnRERYcA=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=KGyAvaRLpP5bfTekMkdFJZiGEQTcTae89LINpoujAIfmB2hBxBeGblpie531YcMLz2bp6SvbLrP+Yf1cUH8iK0EdP2G2SXhYlWHutbBjqFjEPjY883v3Nd2GLO/rWiWIThVSn5UuTuJqHvmhhMC8/XWRQHJ4Srq+wZMjKBKS5p0=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=CaiTZoYL; arc=pass smtp.client-ip=209.85.161.45
+	 To:Cc:Content-Type; b=JcHxRixwyq857pr4H+sFTpNg2r5yFLBFQ3Nhr40Y4U7pNCia1uDWS1O+ls10TDafwuq+RaLB9gA6paKilSzxYlWnfcC5Ap24iAojoBPD3RICk5xvOXhgesQ3q2P0wAkRLhmUSyuAP5RZvMezTJZm1IByDrsKo2YHsgyFP1D3KD8=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=kRXQ1PhT; arc=pass smtp.client-ip=209.85.210.50
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="CaiTZoYL"
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6a0b1edbe32so188490eaf.1
-        for <criu@lists.linux.dev>; Wed, 17 Jun 2026 12:57:26 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1781726246; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="kRXQ1PhT"
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-7e709dd1ab2so255972a34.1
+        for <criu@lists.linux.dev>; Wed, 17 Jun 2026 23:34:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781764468; cv=none;
         d=google.com; s=arc-20240605;
-        b=ClGngkiy059Sh+gc40mvHeErygz/+dRSmet3x7qqADJA8NfMYWeE9yNNE5BTLwAJrM
-         GT6cZGHRMg/mHQWtFLQNyVzEayuZ3qONEtpEEdb+88ZtkSg+iGC4cv0XPcsGjaWxQFUm
-         fL90yWiSpr5jbwbfIzY9kaJLLd0+cNJhwITDQwFSuKSfRNbC/bIfxg3sKDufFCwfcImO
-         +4LICQijOHkK97r5g756KqP+Pfk2dcjrOiTXTDm3M2kRlGJhx70Dtnzg5sP/zFSsAdJi
-         RYbsajK1iTU41i7D6kLw7v0QQE+QkfbEfOw5W+YE8fZdhHjItF68wA/ybsGpFdtepux/
-         QgOA==
+        b=R06ZX5F2YCfN0aMBHFtNKMUj5aS98B2hik2A84tUyiFQPOawB495rMQbGbL2fkV/IH
+         DugpvNkfdmx2VZ9H5uekh7VjKk88Bl/n2AfeB8pXZe5SSpyOvDz/d+A4ckZ9tBQGkfFR
+         YCqmmaVj6CKojptd8oS2ykgaqUXA0iF6rXeXPA+oQ5uKsKzgL08vxFYhfE+FzPBa8kVd
+         jqMFrhtR46H8CkrFE/K6zT7y0QKjbhXrmmbzfAAJzh0EKaWrmraODOfG5Zu5Jpcug13k
+         9Ewsy/9MsS3DwN7UoQQiFFRjUMR0UnwC6uxEDtD1RlWz4ZGIW8k0YUS8AeNfQQZsi7Rb
+         ZHRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
-        fh=kZRGrk1S1B4NnghC/D3OJwu9RA6G2YyXcuQqkpJlrgc=;
-        b=CdmLrxRVjPmO8krbOYZF5dPrxLKxh8S0NtWq6x8ywEL8LQNzWKRxBjQj1sgJOqYQFj
-         HAs/37ot25+JRtjwY4kMC1XZ/0nCJz3kqTHuytfLPB/g9WG4Eh2QrCGHQmrKFcJcuYvZ
-         2BjvX7T44P2yxf5aBvQdTyAwDiqYq7fK8NeaMFzr1Pjsh0SfwOJT5LLc/DmC4HcCludy
-         Q1Dh2bL2YvCX54DbOEgX0eiYUu8vjfNzQw4wuXssLDb/FOf/G/TvN8yOTlGiGjI0uG/7
-         fnV0xBiPVXEZUPOEe0JqfJZd4W9ewVrrS+8t92kn0tFqcHvKorWFNo9vDf1MTx9PoA7P
-         kV2A==;
+        bh=3Oo8NBVlLWLPAiABDvAMPw2Gh1H7ACmqAdcOnRERYcA=;
+        fh=P7NTSnLRqQ4usx0lVwpUzfOiaSD5OdlpIwQztA7CcO4=;
+        b=TolgKRsqClcRa0fBwW6+//n+zdRcAIih0dfQt9TLIE1WbeY9OSjzF+byW3ELDm1yRm
+         fJ5EPBdEpkxTooTiHSv8lZtw/N7cj8OySN5v2tNUHZwLCogNsX0Z/HNi60AIwCzlwt3T
+         9feDOpi/W+t+H+qxj26bAoXKQ8CGQBNfMW9di9B1Jf9qcKx7OhHHCUJyK4wccKTGdHnL
+         MspZqBqUVJ5gTb1nm/1y4Oo9wu9sxcEyHnS9CgUYhEIFZEf3poYVLrCyfRQY36hplJ8W
+         rQQ4ekcL/HEz90SvXBJ3TOa9jY/UNdw6isVqPdmpVfN7S0/D7X1z3LXpDLC/Z+4+Osvb
+         2uyQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1781726246; x=1782331046; darn=lists.linux.dev;
+        d=gmail.com; s=20251104; t=1781764468; x=1782369268; darn=lists.linux.dev;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
-        b=CaiTZoYLO0HoZl/P0oTtm9M5wWyU041uYxv0NCPXj0pRR25VxhCnU5NIHY8Aq1EJSo
-         U3sn8Up9OBSHDscNvXbrccy/2m8+m1hJnP/SrWYzs9TW5GSCo6+E8m7detawrN3zH6It
-         +3NnO9w6JK95NY3TZYUkko4QuajrOJIqBzPMgzOHqwT8ajOeiZ+QiFX1BeeZjZxtAfVK
-         0jovjSvTc+v4OlAe7q2eIJxDaoSmxtIVObAB7M9h4Yaqw8TsNcVYmXhR7MHzy4mA3vJD
-         WxlSTDkGazDvTTjMZX/HnATHh3WXujEMzrmC4iszFzZU72dvSjowwpDF4g++yBOrDC1I
-         Mv/Q==
+        bh=3Oo8NBVlLWLPAiABDvAMPw2Gh1H7ACmqAdcOnRERYcA=;
+        b=kRXQ1PhTg1H707w6ZBJiJkUpTKC6+ayo72wyUrLb8IwMCp6nbOOt1ApZs0fOiYxeqz
+         lAb3nLHtzGUSrF4WJ8DqZ77SdrMTDJ5KDeYcp9VgVlTnhCufdpTvoU+0O4SfXRiRoScx
+         qRgY1s+lSwUu5sQXKC5qOjDx2rKO8zgR//7q6fnToPZTAaGnh+yKLGRfPlwH+eDY2hMp
+         ZRbnWFaX3F3jVllU7dWiIm6bBSE25WsxufoB5YSZ04pRV9bL22cB8Xbni/lOSZcKvPb1
+         coiUBRzBspYzhRfDZb5RSCEhJm+l6L+56Fkz79+WP2vHOq8WrvQn7DQOFeq3CDSUI8VC
+         gKkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1781726246; x=1782331046;
+        d=1e100.net; s=20251104; t=1781764468; x=1782369268;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to;
-        bh=i6aC/adY0+BnTZkQLrAHVNjq6XIIvBAX4bGpMQTnTwE=;
-        b=DX1pOeFK50s3MkJJ8lcs4nVDuCxSMbmUeWkWQBrPESZXNVKoT09v6+yXXPAC3Smfw9
-         lgwsHvh/fG7wA6SENPDjofdMuNwy0uoenaNBVU7GeLRxcESlyRjQziAPtjbk1D1KEgQt
-         3JrEi+QkpNyApBT15/gGmwWepWA//aImjovkEPHLtKYTB/NNRx1/LmNt1lJhPALfnnsA
-         1cmWjWa33B989C9ypFRk2YKSCftRKtrXzVLtsny7j57vXptdWIB88VVlcFYF/j/fSpDc
-         imP/RBkR99fdag/SHN6pQ2gExI1w8cPaOFgdUvJ+lKkFadir0f+6fXwN9FPh0ofbejvT
-         7UjQ==
-X-Forwarded-Encrypted: i=1; AFNElJ9FWYxbbieH52R3hkdivtjoPM28TFJOi2t/INVqjnOxh5llcIG8bx/2wZUBDT9wyLXPjgKm@lists.linux.dev
-X-Gm-Message-State: AOJu0Yyathp5PgcbfKqCqs28aDg+HVcz06+iFRGUwLsQzM+pu0acbS92
-	sqQ+v9Hyl3XTHWy+SdIx0r34hQxm+U1KRJk4tq5dJqX8bvu6xyMiSHBn9YRPIUtyU9zwQ3pgqX6
-	dUk30lcHCZf/EP9BHXVIMfiffeVKSIW0=
-X-Gm-Gg: Acq92OHXgLl+6lDRtKo0N8Mhc15dheyNdoOxiu8skiiMYMtqdIJLCzB01nXWWhu9Xn8
-	XA7zmYqg1yQqR4Wb3/qg+cvle3+kogCgWBQMPaqDk9i6aZkNzLy7qV7NgodLXOkMkFzsilEWPQh
-	7zr2bSjRtiJ9erN6me53ujjvfhMnD/qq4VDmvQA/lo6p3gy3DZ57jvPTXMYXhcSUYdpGIkSQeg2
-	sP5XCCKEFORLyR9NLB5kQQ0EP5jaQnNXYTaHU6TC4G151lCw2AfbX8c6IlXhYTjQHu+2g0=
-X-Received: by 2002:a05:6820:1c90:b0:68a:f494:e8fc with SMTP id
- 006d021491bc7-6a0b60c0b36mr3762306eaf.33.1781726245995; Wed, 17 Jun 2026
- 12:57:25 -0700 (PDT)
+        bh=3Oo8NBVlLWLPAiABDvAMPw2Gh1H7ACmqAdcOnRERYcA=;
+        b=ernfvxh96y/HEzWGSv9MyAH8GZpgzVASa32QdX4HyC6PRrBetznsQkijmxlLwzjSwM
+         oYLK3ZA6UBBViAMRwi4zdmcoKENqaTyjPTVFLkoce0qC06glSedDpRcz5EzJIFnbIg92
+         yr/f0LRinw78+QPC57/qrfod5mX4TA2GeEYzAS2QQPbLBasASc89Z/izK4cEmAcBzXEa
+         RYXktDoflTgl2CFNnT7LC7tzBFuNeKte56Q5Sh0UWMsayR2nOsObXDhOve9qRG7KwT9h
+         BwYtFXz6lTJA+ey8yX/kqe2nkfi1Xdg8tT8fRgIOHhmWg60ly2a17dYu/Kba0bhRM2C/
+         EK/g==
+X-Forwarded-Encrypted: i=1; AFNElJ9NcmHHEFigozRkgypKSiF7pnbfmEEvNK5ENTClApEgHdntD51KBYkxHTmZms7zImNvPofi@lists.linux.dev
+X-Gm-Message-State: AOJu0YxOWLo9VZdWJBt3E3AO/yC6fQ+jSGTz6f4nKhOuulpogtRqPjs6
+	TvVxSiyONmHCyAB9PLGRlBEplWhpKYjT/xyRKOB5AE1pesGUewsgFaQlO9mkiWm/UTUumKxMt/R
+	unceWMI6HIa6DSASjU1gStqnBSWVhH5c=
+X-Gm-Gg: Acq92OGEONHuyacL75caX4870DpUF4EKqAlLVBSdYivgeFHXPaIXPh9QL52Tv8eidc5
+	Ure/UAlv6CxonqptJ+RDt16BPiUuWI0t3obqLWpwGR2i/y+UiqZcx/pqdCAa7IkFwMsd70Sk+lX
+	qIJykc/Im/UsFFpsG1gvWyaoRi1K81Aj9YJKjGIA6Ur8w+jijdrZa9C9lqaPlxGLIdY8Eb9pG6B
+	6mylBQAN3UQnK2P1AtKP1V4wObymVOCTfF/jecwZ3metnmD8TxXAkh1aMxKSXLggu7BFE4=
+X-Received: by 2002:a05:6830:6d50:b0:7dc:2f4f:17b4 with SMTP id
+ 46e09a7af769-7e90b3dd22emr6348498a34.21.1781764468073; Wed, 17 Jun 2026
+ 23:34:28 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -84,12 +84,13 @@ References: <20260531010107.1953702-1-safinaskar@gmail.com>
  <20260601-enthusiasmus-canceln-anlehnen-0e62317a9784@brauner>
  <CAHk-=wifX_rrDjRGnDnOqE-usptAukuXKrmuPuVDP5bOCBWzGQ@mail.gmail.com>
  <20260601173325.GH2636677@ZenIV> <83f05c55-efba-4bf5-abfe-d2ab0819e904@packett.cool>
- <CAJnrk1Y9egYizkx1H9K0cqxSYuB+7vLvQbV7Tf4C5eHFqnnC-A@mail.gmail.com> <20260617-attest-gewechselt-tragik-7ed473860051@brauner>
-In-Reply-To: <20260617-attest-gewechselt-tragik-7ed473860051@brauner>
+ <CAJnrk1Y9egYizkx1H9K0cqxSYuB+7vLvQbV7Tf4C5eHFqnnC-A@mail.gmail.com>
+ <20260617-attest-gewechselt-tragik-7ed473860051@brauner> <CANaxB-zK5q=Xw6UZTmeFtXsDZjUsPkFk=p485m-wtNTBnf4hgg@mail.gmail.com>
+In-Reply-To: <CANaxB-zK5q=Xw6UZTmeFtXsDZjUsPkFk=p485m-wtNTBnf4hgg@mail.gmail.com>
 From: Andrei Vagin <avagin@gmail.com>
-Date: Wed, 17 Jun 2026 12:57:14 -0700
-X-Gm-Features: AVVi8CcHFrVPI3Twv4VAYTkdhufN4WGXszz_j2JUYmYPkPtYdrsmDFCM1RURvTg
-Message-ID: <CANaxB-zK5q=Xw6UZTmeFtXsDZjUsPkFk=p485m-wtNTBnf4hgg@mail.gmail.com>
+Date: Wed, 17 Jun 2026 23:34:16 -0700
+X-Gm-Features: AVVi8CdkTtlsRp3whjFCRdKN_CHwplubM07nLp2T3ItfxHiU3lLc-EI912kwpts
+Message-ID: <CANaxB-xVCP5HSUNwphFrKPdW0Qh1pA33A6npac60WArkZMFt7w@mail.gmail.com>
 Subject: Re: [PATCH 0/3] vmsplice: make vmsplice a trivial wrapper for preadv2/pwritev2
 To: Christian Brauner <brauner@kernel.org>
 Cc: Joanne Koong <joannelkoong@gmail.com>, Val Packett <val@packett.cool>, 
@@ -107,35 +108,50 @@ Cc: Joanne Koong <joannelkoong@gmail.com>, Val Packett <val@packett.cool>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Jun 17, 2026 at 4:08=E2=80=AFAM Christian Brauner <brauner@kernel.o=
-rg> wrote:
+On Wed, Jun 17, 2026 at 12:57=E2=80=AFPM Andrei Vagin <avagin@gmail.com> wr=
+ote:
 >
-> > After this patch, step b) is a straight copy which means step d)'s
-> > fixup doesn't modify what's in the pipe. This could be fixed up in
-> > libfuse to not depend on modify-after-vmsplice, but I don't think this
-> > helps for applications using already-released libfuse versions. I
-> > think this patch needs to be reverted.
+> On Wed, Jun 17, 2026 at 4:08=E2=80=AFAM Christian Brauner <brauner@kernel=
+.org> wrote:
+> >
+> > > After this patch, step b) is a straight copy which means step d)'s
+> > > fixup doesn't modify what's in the pipe. This could be fixed up in
+> > > libfuse to not depend on modify-after-vmsplice, but I don't think thi=
+s
+> > > helps for applications using already-released libfuse versions. I
+> > > think this patch needs to be reverted.
+> >
+> > Note, nothing was merged. I deliberately kept in -next though for a lon=
+g
+> > time to see how quickly we'd see regressions.
 >
-> Note, nothing was merged. I deliberately kept in -next though for a long
-> time to see how quickly we'd see regressions.
+> The bait worked. CRIU wins a prize in this lottery.
+>
+> The CRIU fifo test fails with this change. The problem is that vmsplice
+> with SPLICE_F_NONBLOCK to a fifo file descriptor fails with -EOPNOTSUPP.
 
-The bait worked. CRIU wins a prize in this lottery.
+Actually, this change introduces a performance and functional
+regression for CRIU.
 
-The CRIU fifo test fails with this change. The problem is that vmsplice
-with SPLICE_F_NONBLOCK to a fifo file descriptor fails with -EOPNOTSUPP.
+Here is a brief overview of how CRIU currently dumps memory pages:
 
-It seems we need a fix like this one:
+CRIU injects a parasite code blob into the target process's address
+space. The parasite invokes vmsplice() with the SPLICE_F_GIFT flag to
+pin physical pages directly inside a pipe without copying them. The main
+CRIU process then takes over from outside the target context, calling
+splice() on the other end of the pipe to stream the data directly into
+checkpoint image files or a remote network socket.
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index 429b0714ec57..6fc49e933727 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -1253,6 +1253,7 @@ static int fifo_open(struct inode *inode, struct
-file *filp)
+I ran a simple test that creates an anonymous mapping and touches every
+page within it:
+Without this patch, CRIU takes 9 seconds to dump the test process.
+With this patch, It takes 18 seconds...
 
-        /* We can only do regular read/write on fifos */
-        stream_open(inode, filp);
-+       filp->f_mode |=3D FMODE_NOWAIT;
+Plus, it obviously introduces some memory overhead.
 
-        switch (filp->f_mode & (FMODE_READ | FMODE_WRITE)) {
-        case FMODE_READ:
+If these changes are merged, we will need to completely rework the
+memory dumping mechanism in CRIU. Using vmsplice() in this proposed form
+no longer makes any sense for our architecture...
+
+Thanks,
+Andrei
