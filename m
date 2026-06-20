@@ -1,69 +1,73 @@
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F356721A92F
-	for <criu@lists.linux.dev>; Sat, 20 Jun 2026 11:24:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.214.170
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64FA21A92F
+	for <criu@lists.linux.dev>; Sat, 20 Jun 2026 11:24:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.216.47
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1781954686; cv=none; b=gWvaGzxonwar7GIUYtxJZXEkLYB0F9oYWtrslrsOTOuIW/BefQ1oKOnrtwMhCEgIURSRsCQYDjmxPVegolktGcLTHb+376xwqKayFqZpSZI65JnKS8oRikOpOgE4LtUap2yBm5L0TW7iFrRyYVtuE+OqzxA4eQ8K/SVHwP2Ukik=
+	t=1781954694; cv=none; b=haei3/tpW+I7B3e6pSHkx5efGPjpG8JAD3quG6+7IA9UmEFusfxlG7LBwaduDPjbb+SPO5hHPplh4cvtfOZDVAsLzdGW/jetryAQLEeT91xVgms1BJ7SfHRgnNvLho5wqbA/cmF4uzzmELSf1dMgqv/kgtspTy0YHt+ULEg4ioY=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1781954686; c=relaxed/simple;
-	bh=QiKr5VqBKXDNFktJ6oX2rr8YBuq0c4tix8GbTIc8U80=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=arSDiTSsSvsmqg539S+I0sdxLyQnYgFsI637CnZomk5txuUKr3p+ADbcvriW0i+1eZOraES5rVm/2t6WA3vVpXCeugcGdQGMA6e1ihKPdS38dq2qLY3dSXWC+Kko7XUE7D4+Mru/AiO5arPOBcabeoLvoQyRW3IUKO5vOW+hiik=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=BVNsbjI4; arc=none smtp.client-ip=209.85.214.170
+	s=arc-20240116; t=1781954694; c=relaxed/simple;
+	bh=mhpAl6IDHvx8+EJlpJ+mJQFFMGR6S62uD/bdNtd39w4=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=dNmEqnq8IUWEOtFdPXauoJVrORsLO3AYDek55F4ph9tSA2LHLLnxnH8hJ/u5gb2tWHj/nMMTz/PYNRKFmy4hz+wlGMlkV36mEZMh9SW1Hmatz9pYY1YM/cKAlU7Q3vr2NO+ISjLjdZv76YXjVqbjqdIdrHVrvk7HYePiqnsi4BI=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=hazyPSer; arc=none smtp.client-ip=209.85.216.47
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="BVNsbjI4"
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2bf1cda2b17so17150685ad.1
-        for <criu@lists.linux.dev>; Sat, 20 Jun 2026 04:24:44 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="hazyPSer"
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-36d630c0e35so2886654a91.3
+        for <criu@lists.linux.dev>; Sat, 20 Jun 2026 04:24:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1781954684; x=1782559484; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to;
-        bh=pZcfd73nPaHUydQ+nWaejIvMQmSY6fkMS/GT1DNnVqY=;
-        b=BVNsbjI4RZVdhtmtCq3i/wAMG4Zns1yKuh2p7//Bfn+XicG4jOZj3z6MGH/BbW2ckK
-         KU5yqBi7IkIMUQ+ZZMTevXVhsJtGbSqb9ObItVWo2Q32RqNDRXbbTcPr/CZZmDMY9lbX
-         rsIw6vCsuYNTjjauZ3g0hJd4Xv3ZmhIycVxxOvZtQ2wI3T3LJfgMDcZo+LTTYhHcIyoN
-         nlbqQH2l2PNZa0zI2n0iuxDQFRc+Q6uegjq6wkSrRB0pe9mMOlwYTaOOtD1GYT/4Kuk7
-         0owCN+XPwTe35paDkpqGeCm+GfrlspTTZ4Ma79+r/ZdXfDZ8FzZS8/xUtyzX6+2JyBgG
-         fBpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1781954684; x=1782559484;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20251104; t=1781954692; x=1782559492; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=pZcfd73nPaHUydQ+nWaejIvMQmSY6fkMS/GT1DNnVqY=;
-        b=gOqGR+36Gpsy2cIkfqQg9DCH9vFypwtJs+R/zn8xiTWHfJyEyHEY+iryHFobgW34Fg
-         K7YGERuf/3aYfSirwi4EqtLRWHYvcrdneDIxdMi4b/T7UzYF1rb155JCKElf36sGOP2d
-         KMuay48fRO+E20o0iSk+nXb2RYOdbUkxbHqFFHGn4qM0VItReeKcwjuk1E2YSjgwLDLA
-         R6L8q88UC0VLjt51fciRtLi9/8U3KtFwSZ99+mT3wIrfqEislAhIEb8exAYUPWzJS8kO
-         akt3AP1GIp/eW9qonsihiKrYcI+S4xrF5X28Q2YUQmbp6yPk01wCBqBn5DODGFpSIJwo
-         GV0Q==
-X-Gm-Message-State: AOJu0YwO8D2XXnGykDw7O7wUp//cNK3E45dl4x2e5/r9KPyCdC9KqYI4
-	glcZSsJtRpRUPfXfjCZi7knH7Vrf5L5fihPlSSDGcztCLw+whjv6SBXQhr+4ngKL
-X-Gm-Gg: AfdE7cmw2unhWDVtd1LQbtxxirF0cdMQkvFxfalyt7zz4+MvwnNVy5ytHwx8nDaVsM8
-	90ptn7PMdy/aoFagx1yZz9PWXMvqcVqOBQveHBuEnSnAWrnGpz1OqcvwXj1dOLHLDUZiEm4AOfi
-	JaYcKAWqkQITFBKp8U9MqYZGksgZRwR8EqlxAUdX7//hpb1invlVSIQIBGSNmeGlicgCNDFJeu/
-	ZXc8RaHTlEBNkXfckKNef9TSUTtdVEGBDtgYFHws26EgAhux7pI74lQglZidHUxwYmZx1UVeFmk
-	1HYahN4IK/z+ANlM2cM7Uf+gnv4sMt21DmwGbkBZ3UtbD0hjSVsA6/Nh0ai9rkLeDpNs9GNiyfz
-	3fqemncacGEV9j578ogEcWclx+XAhx+LfbBazHCx2iTLmQnsgtK7ckdNxzOQ5BzkmD6CfKk6Uaw
-	UPZnszxvRgaxz8ToxOIsE8CdOA
-X-Received: by 2002:a17:903:380d:b0:2bf:22ac:a7d8 with SMTP id d9443c01a7336-2c71950314dmr53864115ad.5.1781954684120;
-        Sat, 20 Jun 2026 04:24:44 -0700 (PDT)
+        bh=LYpwjwMZ4eTvYsdpRpY/NjLXdj+54MqRkzoYEOgdtMY=;
+        b=hazyPSerCNIkyw6MsqVg2536XeB1fs+hTwna2qDzjVktEkbPOu+4fA4kd5nsXVw3tM
+         vXEp0b2Q3B369tl25RMP8zHtnHVy5r9n9AT7ZwG2BjtMedTI3HAS4kZMN/CDiIjjbnA+
+         pnHQfhWoXM34E6iFf3aTer+6CfOsHxYh1TTvjoLNYZJJJ7cSFdANsInjCQE/LZRROkdk
+         Zmj7IFTLsDbPo1mqoFzQw99uvWwDBVbh+fPt/941/B3/4pWVPhJJwUidvBAI177tUfxd
+         zCf/EshVBp9kmgrq6SJ/qsW/PuWPpGm4q824MW/KFG/4V0gUlhXBADm0fTut4ciIw9er
+         kQEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1781954692; x=1782559492;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=LYpwjwMZ4eTvYsdpRpY/NjLXdj+54MqRkzoYEOgdtMY=;
+        b=j1uYsJhnTIWErBn77snNt+quX0U2jkX+mISKLflD1uLsyXc02pLQSQf5TXNuRt7dP4
+         bcOrhZSsBQWnlShBSOjPKh4NfViXwgPwqJDsmWcPsgnuv+4qYHo1jEDd+bXQ4jV3HSpA
+         pacK08doz08xuQEPsopzGjfkNkDg1lgo10ncdtIIGQFigKXkfvyyMXlPPQ59gfty9bqC
+         bK9ly/cGP6w2cX+6YYqr4LnP7aRObDwhZBGke/qZqSRpsXcGyx2SmmpuXUS8ImgJtgjH
+         2wi/q6wZvQ2fwBRNxPmPGdvmGCEUv+fuX/C3TQ2YqAti5+tW4lV6xBIH9CAmPR9PGOkQ
+         yFAQ==
+X-Gm-Message-State: AOJu0YygbJar9KqSD7P5mQLTmdy40d2RAghLinLq/iHFlWejvddZwWAF
+	gbgakkpyg/mLVYXrKYm87ml+c8PbjQw/UsCwABCgASydV2yKylccM1zLxoLe4UFq
+X-Gm-Gg: AfdE7cmSvv/7IXcbNr03D6z8Cei0zmF/cr/inYUqb3bHbcNTf3875Efkf8I2XjvsDET
+	Q1nOYUQqBfnBL75pKtXzJEtpjTmGfx7jwwr+lE4Qzc1zKaD1qcvK73XooHTbtlTv9JTrVXyOiNx
+	OZ+WHC1NLa2/naDo2ab7P/YlCpmcMLNsRZ38N8sp8+N6TT7bMsBGdwl7F4Hfyh64xWRMcvoY0iO
+	zMIy9UaKbaOM0dGe3UNzeOj9+x2BLo1hmG6+QmD6PCVf4fBTQiEwjVGgmQN77/atFtNKzwP6mtZ
+	RA57C+NiuGdJgcBdZcqPYF95oqzh5YeT14T4ngz2IGe2ju1Z3ncnkPFYjdnqqVTSDajzyyUh9fj
+	n2z6XZ1Os6HYDMEczMZzdwYFYKfwcNPmbLuaT6+TW/fdJ6R/rQb4IStc+l401gcpLOgHrwWh0LB
+	a4oe1/lGVB0I0yGb1vz/3xkna2
+X-Received: by 2002:a17:903:acb:b0:2c2:be43:39bc with SMTP id d9443c01a7336-2c718f05187mr79945215ad.22.1781954691720;
+        Sat, 20 Jun 2026 04:24:51 -0700 (PDT)
 Received: from Modern-15.. ([2401:4900:3c7d:6ca9:919a:30ca:483e:1afb])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2c7439f8535sm21187215ad.38.2026.06.20.04.24.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2c7439f8535sm21187215ad.38.2026.06.20.04.24.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 20 Jun 2026 04:24:43 -0700 (PDT)
+        Sat, 20 Jun 2026 04:24:51 -0700 (PDT)
 From: Mathura_Kumar <academic1mathura@gmail.com>
 To: criu@lists.linux.dev
 Cc: academic1mathura@gmail.com,
 	avagin@gmail.com,
 	ptikhomirov@virtuozzo.com
-Subject: [PATCH v3 0/4] Add two new system call mq_recvmmsg() and mq_sendmmsg() to posix ipc mqueue
-Date: Sat, 20 Jun 2026 16:53:55 +0530
-Message-ID: <20260620112403.21792-1-academic1mathura@gmail.com>
+Subject: [PATCH v3 1/4] IPC: Added two new system call mq_recvmmsg() and mq_sendmmsg()
+Date: Sat, 20 Jun 2026 16:53:56 +0530
+Message-ID: <20260620112403.21792-2-academic1mathura@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260620112403.21792-1-academic1mathura@gmail.com>
+References: <20260620112403.21792-1-academic1mathura@gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -72,95 +76,1052 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+Implement two new POSIX message queue system calls, mq_sendmmsg() and
+mq_recvmmsg(), analogous to the existing sendmmsg()/recvmmsg() socket
+system calls.These allow sending and receiving or peek multiple messages in a
+single syscall, reducing the overhead of repeated context switches per discrete
+message.
 
-Patch series overview:
+It contains the core implementation of both system calls as
+part of a larger patchset.
 
-  1. Add New system call mq_recvmmsg(), mq_sendmmsg() and handler implementation.
-  2. Add system call number in all most common architectures.
-  3. Add entries in performance tools.
-  4. Prepared Documentation and test.
+  int mq_sendmmsg(mqd_t mqdes, struct mq_mmsg_attrs  *attrs,
+                unsigned int attrs_len, unsigned long start_idx,
+		const struct __kernel_timespec *u_abs_timeout);
 
+  int mq_recvmmsg(mqd_t mqdes, struct mq_mmsg_attrs *attrs,
+                 unsigned int attrs_len, unsigned int flags,
+                 unsigned long start_idx, const struct __kernel_timespec *u_abs_timeout);
 
-change since v2:
- - iovec is introduced for arguments.
- - since v2 does not contain batch operation and I introduced batch support now
-    in recv or peek, due to that I added one more system call to support 
-    batch during send as well otherwise i don't see any benefites of having
-    batching in consumer side only.
+Implementation complete details available under
+mq_recvmmsg.rst and mq_sendmmsg.rst
 
- - the underlying tree structure used to store messages is augmented by introducing
-   two additional fields on each node. This enables logarithmic-time complexity for
-   peek operations and improves the efficiency of other tree traversals.
+Signed-off-by: Mathura_Kumar <academic1mathura@gmail.com>
+---
+ include/linux/compat.h            |  12 +-
+ include/linux/syscalls.h          |  10 +
+ include/uapi/asm-generic/unistd.h |   9 +-
+ include/uapi/linux/mqueue.h       |  27 +-
+ ipc/mqueue.c                      | 562 ++++++++++++++++++++++++++++--
+ ipc/msg.c                         |   2 +-
+ ipc/msgutil.c                     |  46 ++-
+ ipc/util.h                        |   3 +-
+ kernel/sys_ni.c                   |   6 +
+ 9 files changed, 613 insertions(+), 64 deletions(-)
 
- - some flaws in compat entry path fixed
-
- - styles and formating improved
- - test updated
- - documentation is updated appropriately.
- - v2 Link: https://lore.kernel.org/linux-arch/20260320052340.6696-1-academic1mathura@gmail.com/T/#t
-
-
-  Thanks for reviewing.
-
-
-Mathura_Kumar (4):
-  IPC: Added two new system call mq_recvmmsg() and mq_sendmmsg()
-  IPC: Added system call entry in all of most common architectures
-  IPC: Added system call entry in performance tool
-  Test: Added self-testing and documentation
-
- Documentation/userspace-api/index.rst         |   2 +
- Documentation/userspace-api/mq_recvmmsg.rst   | 205 +++++++
- Documentation/userspace-api/mq_sendmmsg.rst   | 168 ++++++
- arch/alpha/kernel/syscalls/syscall.tbl        |   2 +
- arch/arm/tools/syscall.tbl                    |   2 +
- arch/arm64/tools/syscall_32.tbl               |   3 +
- arch/m68k/kernel/syscalls/syscall.tbl         |   2 +
- arch/microblaze/kernel/syscalls/syscall.tbl   |   2 +
- arch/mips/kernel/syscalls/syscall_n32.tbl     |   2 +
- arch/mips/kernel/syscalls/syscall_n64.tbl     |   3 +
- arch/mips/kernel/syscalls/syscall_o32.tbl     |   2 +
- arch/parisc/kernel/syscalls/syscall.tbl       |   2 +
- arch/powerpc/kernel/syscalls/syscall.tbl      |   2 +
- arch/s390/kernel/syscalls/syscall.tbl         |   3 +
- arch/sh/kernel/syscalls/syscall.tbl           |   2 +
- arch/sparc/kernel/syscalls/syscall.tbl        |   3 +
- arch/x86/entry/syscalls/syscall_32.tbl        |   2 +
- arch/x86/entry/syscalls/syscall_64.tbl        |   3 +-
- arch/xtensa/kernel/syscalls/syscall.tbl       |   2 +
- include/linux/compat.h                        |  12 +-
- include/linux/syscalls.h                      |  10 +
- include/uapi/asm-generic/unistd.h             |   9 +-
- include/uapi/linux/mqueue.h                   |  27 +-
- ipc/mqueue.c                                  | 562 +++++++++++++++++-
- ipc/msg.c                                     |   2 +-
- ipc/msgutil.c                                 |  43 +-
- ipc/util.h                                    |   3 +-
- kernel/sys_ni.c                               |   6 +
- scripts/syscall.tbl                           |   2 +
- tools/include/uapi/asm-generic/unistd.h       |   8 +-
- .../arch/alpha/entry/syscalls/syscall.tbl     |   4 +
- .../perf/arch/arm/entry/syscalls/syscall.tbl  |   3 +
- .../arch/arm64/entry/syscalls/syscall_32.tbl  |   3 +
- .../arch/mips/entry/syscalls/syscall_n64.tbl  |   2 +
- .../arch/parisc/entry/syscalls/syscall.tbl    |   3 +
- .../arch/powerpc/entry/syscalls/syscall.tbl   |   3 +
- .../perf/arch/s390/entry/syscalls/syscall.tbl |   2 +
- tools/perf/arch/sh/entry/syscalls/syscall.tbl |   2 +
- .../arch/sparc/entry/syscalls/syscall.tbl     |   2 +
- .../arch/x86/entry/syscalls/syscall_32.tbl    |   2 +
- .../arch/x86/entry/syscalls/syscall_64.tbl    |   2 +
- .../arch/xtensa/entry/syscalls/syscall.tbl    |   2 +
- tools/scripts/syscall.tbl                     |   2 +
- tools/testing/selftests/ipc/Makefile          |   2 +-
- tools/testing/selftests/ipc/mq_recvmmsg.c     | 391 ++++++++++++
- tools/testing/selftests/ipc/mq_sendmmsg.c     | 360 +++++++++++
- 46 files changed, 1815 insertions(+), 66 deletions(-)
- create mode 100644 Documentation/userspace-api/mq_recvmmsg.rst
- create mode 100644 Documentation/userspace-api/mq_sendmmsg.rst
- create mode 100644 tools/testing/selftests/ipc/mq_recvmmsg.c
- create mode 100644 tools/testing/selftests/ipc/mq_sendmmsg.c
-
+diff --git a/include/linux/compat.h b/include/linux/compat.h
+index 8da0a15c95f4..83db83b2f74f 100644
+--- a/include/linux/compat.h
++++ b/include/linux/compat.h
+@@ -18,10 +18,10 @@
+ #include <linux/aio_abi.h>	/* for aio_context_t */
+ #include <linux/uaccess.h>
+ #include <linux/unistd.h>
+-
+ #include <asm/compat.h>
+ #include <asm/siginfo.h>
+ #include <asm/signal.h>
++#include <linux/mqueue.h>
+ 
+ #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
+ /*
+@@ -428,6 +428,8 @@ struct compat_sysctl_args;
+ struct compat_kexec_segment;
+ struct compat_mq_attr;
+ struct compat_msgbuf;
++struct compat_msg_attrs;
++struct compat_mq_mmsg_attrs;
+ 
+ void copy_siginfo_to_external32(struct compat_siginfo *to,
+ 		const struct kernel_siginfo *from);
+@@ -805,8 +807,12 @@ asmlinkage long compat_sys_pwritev64v2(unsigned long fd,
+ 		const struct iovec __user *vec,
+ 		unsigned long vlen, loff_t pos, rwf_t flags);
+ #endif
+-
+-
++asmlinkage long compat_sys_mq_sendmmsg(mqd_t mqdes, struct compat_mq_mmsg_attrs __user *attrs,
++									  unsigned int attrs_len, unsigned int flags, unsigned long start_index,
++									  const struct __kernel_timespec __user *abs_timeout);
++asmlinkage long compat_sys_mq_recvmmsg(mqd_t mqdes, struct compat_mq_mmsg_attrs __user *attrs,
++									  unsigned int attrs_len, unsigned int flags, unsigned long start_index,
++									  const struct __kernel_timespec __user *abs_timeout);
+ /*
+  * Deprecated system calls which are still defined in
+  * include/uapi/asm-generic/unistd.h and wanted by >= 1 arch
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 4fb7291f54b6..339dc87bfa94 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -9,6 +9,7 @@
+ #ifndef _LINUX_SYSCALLS_H
+ #define _LINUX_SYSCALLS_H
+ 
++#include "linux/mqueue.h"
+ struct __aio_sigset;
+ struct epoll_event;
+ struct iattr;
+@@ -79,6 +80,8 @@ struct mnt_id_req;
+ struct ns_id_req;
+ struct xattr_args;
+ struct file_attr;
++struct mq_msg_attrs;
++struct mq_mmsg_attrs;
+ 
+ #include <linux/types.h>
+ #include <linux/aio_abi.h>
+@@ -93,6 +96,7 @@ struct file_attr;
+ #include <linux/key.h>
+ #include <linux/personality.h>
+ #include <trace/syscall.h>
++#include <linux/mqueue.h>
+ 
+ #ifdef CONFIG_ARCH_HAS_SYSCALL_WRAPPER
+ /*
+@@ -739,7 +743,13 @@ asmlinkage long sys_sysinfo(struct sysinfo __user *info);
+ asmlinkage long sys_mq_open(const char __user *name, int oflag, umode_t mode, struct mq_attr __user *attr);
+ asmlinkage long sys_mq_unlink(const char __user *name);
+ asmlinkage long sys_mq_timedsend(mqd_t mqdes, const char __user *msg_ptr, size_t msg_len, unsigned int msg_prio, const struct __kernel_timespec __user *abs_timeout);
++asmlinkage long sys_mq_sendmmsg(mqd_t mqdes, struct mq_mmsg_attrs __user *attrs,
++							   unsigned int attrs_len, unsigned int flags, unsigned long start_index,
++							   const struct __kernel_timespec __user *abs_timeout);
+ asmlinkage long sys_mq_timedreceive(mqd_t mqdes, char __user *msg_ptr, size_t msg_len, unsigned int __user *msg_prio, const struct __kernel_timespec __user *abs_timeout);
++asmlinkage long sys_mq_recvmmsg(mqd_t mqdes, struct mq_mmsg_attrs __user *attrs,
++							   unsigned int attrs_len, unsigned int flags, unsigned long start_index,
++							   const struct __kernel_timespec __user *abs_timeout);
+ asmlinkage long sys_mq_notify(mqd_t mqdes, const struct sigevent __user *notification);
+ asmlinkage long sys_mq_getsetattr(mqd_t mqdes, const struct mq_attr __user *mqstat, struct mq_attr __user *omqstat);
+ asmlinkage long sys_mq_timedreceive_time32(mqd_t mqdes,
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index a627acc8fb5f..1d06486d3aa5 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -863,9 +863,14 @@ __SYSCALL(__NR_listns, sys_listns)
+ #define __NR_rseq_slice_yield 471
+ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
+ 
+-#undef __NR_syscalls
+-#define __NR_syscalls 472
++#define __NR_mq_recvmmsg 472
++__SC_COMP(__NR_mq_recvmmsg, sys_mq_recvmmsg, compat_sys_mq_recvmmsg)
++
++#define __NR_mq_sendmmsg 473
++__SC_COMP(__NR_mq_sendmmsg, sys_mq_sendmmsg, compat_sys_mq_sendmmsg)
+ 
++#undef __NR_syscalls
++#define __NR_syscalls 474
+ /*
+  * 32 bit systems traditionally used different
+  * syscalls for off_t and loff_t arguments, while
+diff --git a/include/uapi/linux/mqueue.h b/include/uapi/linux/mqueue.h
+index b516b66840ad..836bb77a6758 100644
+--- a/include/uapi/linux/mqueue.h
++++ b/include/uapi/linux/mqueue.h
+@@ -18,8 +18,9 @@
+ 
+ #ifndef _LINUX_MQUEUE_H
+ #define _LINUX_MQUEUE_H
+-
++#include <linux/uio.h>
+ #include <linux/types.h>
++#include <asm/compat.h>
+ 
+ #define MQ_PRIO_MAX 	32768
+ /* per-uid limit of kernel memory used by mqueue, in bytes */
+@@ -33,6 +34,30 @@ struct mq_attr {
+ 	__kernel_long_t	__reserved[4];	/* ignored for input, zeroed for output */
+ };
+ 
++struct mq_msg_attrs {
++	__kernel_size_t msg_len;
++	unsigned int __user *msg_prio;
++	void __user *msg_ptr;
++};
++
++struct mq_mmsg_attrs {
++	struct iovec __user *msg_attrs_vec;
++	__kernel_size_t vlen;
++	int __user  *ret;
++};
++
++struct compat_msg_attrs {
++	compat_size_t msg_len;
++	compat_uptr_t __user msg_prio;
++	compat_uptr_t __user msg_ptr;
++};
++
++struct compat_mq_mmsg_attrs {
++	compat_uptr_t __user msg_attrs_vec;
++	compat_size_t vlen;
++	compat_uptr_t __user ret;
++};
++
+ /*
+  * SIGEV_THREAD implementation:
+  * SIGEV_THREAD must be implemented in user space. If SIGEV_THREAD is passed
+diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+index 4798b375972b..99c0aa3d9c9d 100644
+--- a/ipc/mqueue.c
++++ b/ipc/mqueue.c
+@@ -38,8 +38,10 @@
+ #include <linux/sched/wake_q.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/user.h>
+-
++#include <linux/uio.h>
++#include <linux/uaccess.h>
+ #include <net/sock.h>
++#include <linux/rbtree_augmented.h>
+ #include "util.h"
+ 
+ struct mqueue_fs_context {
+@@ -54,6 +56,10 @@ struct mqueue_fs_context {
+ #define SEND		0
+ #define RECV		1
+ 
++#define MQ_PEEK     0x02
++#define MQ_RECV     0x04
++#define MQ_VALID_FLAGS (MQ_PEEK | MQ_RECV)
++
+ #define STATE_NONE	0
+ #define STATE_READY	1
+ 
+@@ -61,6 +67,8 @@ struct posix_msg_tree_node {
+ 	struct rb_node		rb_node;
+ 	struct list_head	msg_list;
+ 	int			priority;
++	unsigned int msg_count; /* Total messages at exactly this priority */
++	unsigned int subtree_msg_count; /* sum of messages in this node and all descendants */
+ };
+ 
+ /*
+@@ -186,7 +194,41 @@ static struct ipc_namespace *get_ns_from_inode(struct inode *inode)
+ 	return ns;
+ }
+ 
+-/* Auxiliary functions to manipulate messages' list */
++static inline unsigned int get_subtree_count(struct rb_node *node)
++{
++	if (!node)
++		return 0;
++	return rb_entry(node, struct posix_msg_tree_node, rb_node)->subtree_msg_count;
++}
++
++static void msg_tree_propagate_subtree_msg_count(struct rb_node *node, struct rb_node *stop)
++{
++	while (node != stop) {
++		struct posix_msg_tree_node *leaf = rb_entry(node, struct posix_msg_tree_node, rb_node);
++		unsigned int new_count = leaf->msg_count +
++					 get_subtree_count(node->rb_left) +
++					 get_subtree_count(node->rb_right);
++		if (leaf->subtree_msg_count == new_count)
++			break;
++		leaf->subtree_msg_count = new_count;
++		node = rb_parent(node);
++	}
++}
++
++static void msg_tree_copy_subtree_msg_count(struct rb_node *old, struct rb_node *new)
++{
++	struct posix_msg_tree_node *old_leaf = rb_entry(old, struct posix_msg_tree_node, rb_node);
++	struct posix_msg_tree_node *new_leaf = rb_entry(new, struct posix_msg_tree_node, rb_node);
++
++	new_leaf->subtree_msg_count = old_leaf->subtree_msg_count;
++}
++
++static const struct rb_augment_callbacks msg_tree_callbacks = {
++	.propagate = msg_tree_propagate_subtree_msg_count,
++	.copy = msg_tree_copy_subtree_msg_count,
++	.rotate = msg_tree_propagate_subtree_msg_count,
++};
++
+ static int msg_insert(struct msg_msg *msg, struct mqueue_inode_info *info)
+ {
+ 	struct rb_node **p, *parent = NULL;
+@@ -216,13 +258,19 @@ static int msg_insert(struct msg_msg *msg, struct mqueue_inode_info *info)
+ 		INIT_LIST_HEAD(&leaf->msg_list);
+ 	}
+ 	leaf->priority = msg->m_type;
++	leaf->msg_count = 1;
++	leaf->subtree_msg_count = 1;
+ 
+ 	if (rightmost)
+ 		info->msg_tree_rightmost = &leaf->rb_node;
+ 
+ 	rb_link_node(&leaf->rb_node, parent, p);
+-	rb_insert_color(&leaf->rb_node, &info->msg_tree);
++	rb_insert_augmented(&leaf->rb_node, &info->msg_tree, &msg_tree_callbacks);
++	goto common_insert;
+ insert_msg:
++	leaf->msg_count++;
++	msg_tree_propagate_subtree_msg_count(&leaf->rb_node, NULL);
++common_insert:
+ 	info->attr.mq_curmsgs++;
+ 	info->qsize += msg->m_ts;
+ 	list_add_tail(&msg->m_list, &leaf->msg_list);
+@@ -236,8 +284,7 @@ static inline void msg_tree_erase(struct posix_msg_tree_node *leaf,
+ 
+ 	if (info->msg_tree_rightmost == node)
+ 		info->msg_tree_rightmost = rb_prev(node);
+-
+-	rb_erase(node, &info->msg_tree);
++	rb_erase_augmented(node, &info->msg_tree, &msg_tree_callbacks);
+ 	if (info->node_cache)
+ 		kfree(leaf);
+ 	else
+@@ -277,8 +324,11 @@ static inline struct msg_msg *msg_get(struct mqueue_inode_info *info)
+ 		msg = list_first_entry(&leaf->msg_list,
+ 				       struct msg_msg, m_list);
+ 		list_del(&msg->m_list);
++		leaf->msg_count--;
+ 		if (list_empty(&leaf->msg_list)) {
+ 			msg_tree_erase(leaf, info);
++		} else {
++			msg_tree_propagate_subtree_msg_count(&leaf->rb_node, NULL);
+ 		}
+ 	}
+ 	info->attr.mq_curmsgs--;
+@@ -765,7 +815,6 @@ static struct ext_wait_queue *wq_get_first_waiter(
+ 	return list_entry(ptr, struct ext_wait_queue, list);
+ }
+ 
+-
+ static inline void set_cookie(struct sk_buff *skb, char code)
+ {
+ 	((char *)skb->data)[NOTIFY_COOKIE_LEN-1] = code;
+@@ -1034,28 +1083,22 @@ static inline void pipelined_receive(struct wake_q_head *wake_q,
+ 	__pipelined_op(wake_q, info, sender);
+ }
+ 
+-static int do_mq_timedsend(mqd_t mqdes, const char __user *u_msg_ptr,
+-		size_t msg_len, unsigned int msg_prio,
+-		struct timespec64 *ts)
++static ssize_t do_mq_sendmsg(mqd_t mqdes, const char __user *u_msg_ptr,
++						size_t msg_len, unsigned int msg_prio,
++						const struct timespec64 *ts, ktime_t *timeout)
+ {
+ 	struct inode *inode;
+ 	struct ext_wait_queue wait;
+ 	struct ext_wait_queue *receiver;
+ 	struct msg_msg *msg_ptr;
+ 	struct mqueue_inode_info *info;
+-	ktime_t expires, *timeout = NULL;
+ 	struct posix_msg_tree_node *new_leaf = NULL;
+-	int ret = 0;
++	ssize_t ret = 0;
+ 	DEFINE_WAKE_Q(wake_q);
+ 
+ 	if (unlikely(msg_prio >= (unsigned long) MQ_PRIO_MAX))
+ 		return -EINVAL;
+ 
+-	if (ts) {
+-		expires = timespec64_to_ktime(*ts);
+-		timeout = &expires;
+-	}
+-
+ 	audit_mq_sendrecv(mqdes, msg_len, msg_prio, ts);
+ 
+ 	CLASS(fd, f)(mqdes);
+@@ -1139,23 +1182,31 @@ static int do_mq_timedsend(mqd_t mqdes, const char __user *u_msg_ptr,
+ 	return ret;
+ }
+ 
+-static int do_mq_timedreceive(mqd_t mqdes, char __user *u_msg_ptr,
+-		size_t msg_len, unsigned int __user *u_msg_prio,
+-		struct timespec64 *ts)
++static ssize_t do_mq_timedsend(mqd_t mqdes, const char __user *u_msg_ptr,
++						  size_t msg_len, unsigned int msg_prio,
++						  struct timespec64 *ts)
+ {
+-	ssize_t ret;
+-	struct msg_msg *msg_ptr;
+-	struct inode *inode;
+-	struct mqueue_inode_info *info;
+-	struct ext_wait_queue wait;
+ 	ktime_t expires, *timeout = NULL;
+-	struct posix_msg_tree_node *new_leaf = NULL;
+ 
+ 	if (ts) {
+ 		expires = timespec64_to_ktime(*ts);
+ 		timeout = &expires;
+ 	}
+ 
++	return do_mq_sendmsg(mqdes, u_msg_ptr, msg_len, msg_prio, ts, timeout);
++}
++
++static ssize_t do_mq_recvmsg(mqd_t mqdes, char __user *u_msg_ptr, size_t msg_len,
++						unsigned int __user *u_msg_prio, const struct timespec64 *ts,
++						ktime_t *timeout)
++{
++	ssize_t ret;
++	struct msg_msg *msg_ptr;
++	struct inode *inode;
++	struct mqueue_inode_info *info;
++	struct ext_wait_queue wait;
++	struct posix_msg_tree_node *new_leaf = NULL;
++
+ 	audit_mq_sendrecv(mqdes, msg_len, 0, ts);
+ 
+ 	CLASS(fd, f)(mqdes);
+@@ -1230,13 +1281,362 @@ static int do_mq_timedreceive(mqd_t mqdes, char __user *u_msg_ptr,
+ 	return ret;
+ }
+ 
++static ssize_t do_mq_timedreceive(mqd_t mqdes, char __user *u_msg_ptr, size_t msg_len,
++							 unsigned int __user *u_msg_prio, struct timespec64 *ts)
++{
++	ktime_t expires, *timeout = NULL;
++
++	if (ts) {
++		expires = timespec64_to_ktime(*ts);
++		timeout = &expires;
++	}
++
++	return do_mq_recvmsg(mqdes, u_msg_ptr, msg_len, u_msg_prio, ts, timeout);
++}
++
++static struct msg_msg *mq_peek_index(struct mqueue_inode_info *info, unsigned long index)
++{
++	struct rb_node *node;
++	struct posix_msg_tree_node *leaf;
++	struct msg_msg *msg;
++	unsigned int right_count;
++	unsigned int offset;
++	unsigned int i = 0;
++
++	node = info->msg_tree.rb_node;
++	while (node) {
++		leaf = rb_entry(node, struct posix_msg_tree_node, rb_node);
++		right_count = get_subtree_count(node->rb_right);
++
++		if (index < right_count) {
++			node = node->rb_right;
++		} else if (index < (right_count + leaf->msg_count)) {
++			/* Target is at this priority level */
++			offset = index - right_count;
++			list_for_each_entry(msg, &leaf->msg_list, m_list) {
++				if (i == offset)
++					return msg;
++				i++;
++			}
++			break;
++		} else {
++			index -= (right_count + leaf->msg_count);
++			node = node->rb_left;
++		}
++	}
++
++	return NULL;
++}
++
++static ssize_t do_mq_recvmsg2(mqd_t mqdes, struct mq_msg_attrs *args, unsigned int flags,
++						 unsigned long index, const struct timespec64 *ts,
++						 ktime_t *timeout)
++{
++	ssize_t ret;
++	struct msg_msg *msg_ptr, *k_msg_buffer;
++	long k_m_type;
++	size_t k_m_ts;
++	struct inode *inode;
++	struct mqueue_inode_info *info;
++
++	if (flags & MQ_PEEK) {
++		audit_mq_sendrecv(mqdes, args->msg_len, 0, ts);
++
++		CLASS(fd, f)(mqdes);
++		if (fd_empty(f))
++			return -EBADF;
++
++		inode = file_inode(fd_file(f));
++		if (unlikely(fd_file(f)->f_op != &mqueue_file_operations))
++			return -EBADF;
++
++		info = MQUEUE_I(inode);
++		audit_file(fd_file(f));
++		if (unlikely(!(fd_file(f)->f_mode & FMODE_READ)))
++			return -EBADF;
++
++		if (unlikely(args->msg_len < info->attr.mq_msgsize))
++			return -EMSGSIZE;
++
++		if (index >= (unsigned long)info->attr.mq_maxmsg)
++			return -EINVAL;
++
++		spin_lock(&info->lock);
++
++		if (info->attr.mq_curmsgs == 0) {
++			spin_unlock(&info->lock);
++			return -EAGAIN;
++		}
++		msg_ptr = mq_peek_index(info, index);
++		if (!msg_ptr) {
++			spin_unlock(&info->lock);
++			return -ENODATA;
++		}
++		k_m_type = msg_ptr->m_type;
++		k_m_ts = msg_ptr->m_ts;
++
++		spin_unlock(&info->lock);
++
++		k_msg_buffer = alloc_msg(k_m_ts);
++
++		if (!k_msg_buffer)
++			return -ENOMEM;
++		ret = security_msg_msg_alloc(k_msg_buffer);
++		if (ret)
++			return ret;
++
++	/*
++	 * Two spin locks are necessary here. We are avoiding atomic memory
++	 * allocation and premature allocation before confirming
++	 * a message actually exists to peek and retrieving required buffer size
++	 * when first lock was taken.
++	 */
++		spin_lock(&info->lock);
++
++		msg_ptr = mq_peek_index(info, index);
++		if (!msg_ptr || msg_ptr->m_type != k_m_type ||
++			msg_ptr->m_ts != k_m_ts) {
++			spin_unlock(&info->lock);
++			free_msg(k_msg_buffer);
++			return -EAGAIN;
++		}
++		msg_ptr = copy_msg(msg_ptr, k_msg_buffer, k_m_ts);
++		if (IS_ERR(msg_ptr)) {
++			spin_unlock(&info->lock);
++			free_msg(k_msg_buffer);
++			return PTR_ERR(msg_ptr);
++		}
++		spin_unlock(&info->lock);
++
++		ret = k_msg_buffer->m_ts;
++		if (args->msg_prio && put_user(k_m_type, args->msg_prio)) {
++			free_msg(k_msg_buffer);
++			return -EFAULT;
++		}
++		if (store_msg((char *)args->msg_ptr, k_msg_buffer, k_m_ts)) {
++			free_msg(k_msg_buffer);
++			return -EFAULT;
++		}
++		free_msg(k_msg_buffer);
++			return ret;
++	}
++	if (flags & MQ_RECV) {
++		return do_mq_recvmsg(mqdes, (char *)args->msg_ptr, args->msg_len,
++				args->msg_prio, ts, timeout);
++	}
++
++	return -EINVAL;
++}
++
++static int mq_mmsg_copy_attrs_from_user(struct mq_mmsg_attrs *attrs,
++									   const struct mq_mmsg_attrs __user *uattrs,
++									   unsigned int attrs_len)
++{
++	if (unlikely(attrs_len < sizeof(*attrs)))
++		return -EINVAL;
++	if (unlikely(attrs_len > PAGE_SIZE))
++		return -E2BIG;
++	return copy_struct_from_user(attrs, sizeof(*attrs), uattrs, attrs_len);
++}
++
++#ifdef CONFIG_COMPAT
++static int mq_mmsg_copy_compat_attrs(struct mq_mmsg_attrs *attrs,
++									const struct compat_mq_mmsg_attrs __user *uattrs,
++									unsigned int attrs_len)
++{
++	struct compat_mq_mmsg_attrs v = {};
++	int err;
++
++	if (unlikely(attrs_len < sizeof(v)))
++		return -EINVAL;
++	if (unlikely(attrs_len > PAGE_SIZE))
++		return -E2BIG;
++	err = copy_struct_from_user(&v, sizeof(v), uattrs, attrs_len);
++
++	if (err)
++		return err;
++	attrs->msg_attrs_vec = (struct iovec __user *)compat_ptr((unsigned long)v.msg_attrs_vec);
++	attrs->ret = (int *)compat_ptr(v.ret);
++	attrs->vlen = v.vlen;
++	return 0;
++}
++
++static int mq_mmsg_copy_compat_msg_attr(struct mq_msg_attrs *attr,
++									   const struct iovec *desc_iov)
++{
++		struct compat_msg_attrs v = {};
++
++		if (desc_iov->iov_len != sizeof(v))
++			return -EINVAL;
++		if (copy_from_user(&v, desc_iov->iov_base, sizeof(v)))
++			return -EFAULT;
++
++		attr->msg_len = v.msg_len;
++		attr->msg_prio = (unsigned int *)compat_ptr(v.msg_prio);
++		attr->msg_ptr = compat_ptr(v.msg_ptr);
++		return 0;
++	}
++
++#endif
++
++static int mq_mmsg_copy_msg_attr(struct mq_msg_attrs *attr,
++								const struct iovec *desc_iov, bool compat)
++{
++	if (compat)
++		return mq_mmsg_copy_compat_msg_attr(attr, desc_iov);
++	if (desc_iov->iov_len != sizeof(*attr))
++		return -EINVAL;
++	if (copy_from_user(attr, desc_iov->iov_base, sizeof(*attr)))
++		return -EFAULT;
++	return 0;
++}
++
++static inline long mq_mmsg_done_or_error(unsigned int done, int ret)
++{
++	if (ret < 0 && done)
++		return done;
++	return ret;
++}
++
++static ssize_t do_mq_recvmmsg(mqd_t mqdes, const struct mq_mmsg_attrs *attrs,
++							 unsigned int flags, unsigned long start_idx,
++							 struct timespec64 *ts, bool compat)
++{
++	struct iov_iter iter;
++	struct iovec outer_iovstack[UIO_FASTIOV], *free_iov = outer_iovstack;
++	const struct iovec *msg_iov;
++	ktime_t batch_deadline, *timeout = NULL;
++	ssize_t ret = 0;
++	ssize_t batch_success = 0;
++	unsigned long index;
++	unsigned int i;
++
++	if (flags & (~MQ_VALID_FLAGS))
++		return -EINVAL;
++	if ((flags & MQ_RECV) && (flags & MQ_PEEK))
++		return -EINVAL;
++	if (start_idx > attrs->vlen)
++		return -EINVAL;
++	if (!attrs->vlen || attrs->vlen > UIO_MAXIOV)
++		return -EINVAL;
++
++	ret = __import_iovec(ITER_DEST,
++			     attrs->msg_attrs_vec, attrs->vlen,
++			     ARRAY_SIZE(outer_iovstack), &free_iov, &iter,
++			     compat);
++	if (ret < 0)
++		return ret;
++	msg_iov = iter_iov(&iter);
++
++	/* One absolute deadline for the whole batch. */
++	if (ts) {
++		batch_deadline = timespec64_to_ktime(*ts);
++		timeout = &batch_deadline;
++	}
++	for (i = start_idx; i < attrs->vlen; i++) {
++		struct mq_msg_attrs desc = {};
++
++		ret = mq_mmsg_copy_msg_attr(&desc, &msg_iov[i], compat);
++		if (ret < 0)
++			break;
++
++		index = (flags & MQ_PEEK) ? i : 0;
++		ret = do_mq_recvmsg2(mqdes, &desc, flags, index, ts, timeout);
++
++		if (ret < 0) {
++			if (attrs->ret && put_user(ret, attrs->ret)) {
++				kfree(free_iov);
++				return -EFAULT;
++			}
++			break;
++		}
++		batch_success++;
++	}
++
++	if (!(batch_success != attrs->vlen)) {
++		if (attrs->ret && put_user(0, attrs->ret)) {
++			kfree(free_iov);
++			return -EFAULT;
++			}
++	}
++	kfree(free_iov);
++	return mq_mmsg_done_or_error(batch_success, ret < 0 ? ret : batch_success);
++}
++
++static ssize_t do_mq_sendmmsg(mqd_t mqdes, const struct mq_mmsg_attrs *attrs,
++							 unsigned long start_idx, struct timespec64 *ts,
++							 bool compat)
++{
++	struct iov_iter iter;
++	struct iovec outer_iovstack[UIO_FASTIOV], *free_iov = outer_iovstack;
++	const struct iovec *msg_iov;
++	ktime_t batch_deadline, *timeout = NULL;
++	ssize_t ret = 0;
++	ssize_t batch_success = 0;
++	unsigned int i;
++
++	if (!attrs->vlen || attrs->vlen > UIO_MAXIOV || start_idx > attrs->vlen)
++		return -EINVAL;
++
++	ret = __import_iovec(ITER_SOURCE,
++			     attrs->msg_attrs_vec, attrs->vlen,
++			     ARRAY_SIZE(outer_iovstack), &free_iov, &iter,
++			     compat);
++	if (ret < 0)
++		return ret;
++	msg_iov = iter_iov(&iter);
++
++	if (ts) {
++		batch_deadline = timespec64_to_ktime(*ts);
++		timeout = &batch_deadline;
++	}
++	for (i = start_idx; i < attrs->vlen; i++) {
++		struct mq_msg_attrs desc = {};
++		unsigned int msg_prio = 0;
++
++		ret = mq_mmsg_copy_msg_attr(&desc, &msg_iov[i], compat);
++		if (ret < 0)
++			break;
++		if (!desc.msg_prio) {
++			ret = -EINVAL;
++			break;
++		}
++		if (get_user(msg_prio, desc.msg_prio)) {
++			ret = -EFAULT;
++			break;
++		}
++		ret = do_mq_sendmsg(mqdes, desc.msg_ptr, desc.msg_len,
++						   msg_prio, ts, timeout);
++
++		if (ret < 0) {
++			if (attrs->ret && put_user(ret, attrs->ret)) {
++				kfree(free_iov);
++				return -EFAULT;
++			}
++		break;
++		}
++		batch_success++;
++	}
++
++	if (!(batch_success != attrs->vlen)) {
++		if (attrs->ret && put_user(0, attrs->ret)) {
++			kfree(free_iov);
++			return -EFAULT;
++			}
++	}
++	kfree(free_iov);
++	return mq_mmsg_done_or_error(batch_success, ret < 0 ? ret : batch_success);
++}
++
+ SYSCALL_DEFINE5(mq_timedsend, mqd_t, mqdes, const char __user *, u_msg_ptr,
+-		size_t, msg_len, unsigned int, msg_prio,
+-		const struct __kernel_timespec __user *, u_abs_timeout)
++			   size_t, msg_len, unsigned int, msg_prio,
++			   const struct __kernel_timespec __user *, u_abs_timeout)
+ {
+ 	struct timespec64 ts, *p = NULL;
++
+ 	if (u_abs_timeout) {
+ 		int res = prepare_timeout(u_abs_timeout, &ts);
++
+ 		if (res)
+ 			return res;
+ 		p = &ts;
+@@ -1244,13 +1644,36 @@ SYSCALL_DEFINE5(mq_timedsend, mqd_t, mqdes, const char __user *, u_msg_ptr,
+ 	return do_mq_timedsend(mqdes, u_msg_ptr, msg_len, msg_prio, p);
+ }
+ 
++SYSCALL_DEFINE5(mq_sendmmsg, mqd_t, mqdes, struct mq_mmsg_attrs __user *, attrs,
++			   unsigned int, attrs_len, unsigned long, start_idx,
++			   const struct __kernel_timespec __user *, u_abs_timeout)
++{
++	struct mq_mmsg_attrs kattrs = {};
++	struct timespec64 ts, *p = NULL;
++	int ret;
++
++	ret = mq_mmsg_copy_attrs_from_user(&kattrs, attrs, attrs_len);
++	if (ret)
++		return ret;
++	if (u_abs_timeout) {
++		int res = prepare_timeout(u_abs_timeout, &ts);
++
++		if (res)
++			return res;
++		p = &ts;
++	}
++	return do_mq_sendmmsg(mqdes, &kattrs, start_idx, p, false);
++}
++
+ SYSCALL_DEFINE5(mq_timedreceive, mqd_t, mqdes, char __user *, u_msg_ptr,
+-		size_t, msg_len, unsigned int __user *, u_msg_prio,
+-		const struct __kernel_timespec __user *, u_abs_timeout)
++			   size_t, msg_len, unsigned int __user *, u_msg_prio,
++			   const struct __kernel_timespec __user *, u_abs_timeout)
+ {
+ 	struct timespec64 ts, *p = NULL;
++
+ 	if (u_abs_timeout) {
+ 		int res = prepare_timeout(u_abs_timeout, &ts);
++
+ 		if (res)
+ 			return res;
+ 		p = &ts;
+@@ -1258,6 +1681,26 @@ SYSCALL_DEFINE5(mq_timedreceive, mqd_t, mqdes, char __user *, u_msg_ptr,
+ 	return do_mq_timedreceive(mqdes, u_msg_ptr, msg_len, u_msg_prio, p);
+ }
+ 
++SYSCALL_DEFINE6(mq_recvmmsg, mqd_t, mqdes, struct mq_mmsg_attrs __user *, attrs,
++			   unsigned int, attrs_len, unsigned int, flags, unsigned long, start_idx,
++			   const struct __kernel_timespec __user *, u_abs_timeout)
++{
++	struct mq_mmsg_attrs kattrs = {};
++	struct timespec64 ts, *p = NULL;
++	int ret;
++
++	ret = mq_mmsg_copy_attrs_from_user(&kattrs, attrs, attrs_len);
++	if (ret)
++		return ret;
++	if (u_abs_timeout) {
++		int res = prepare_timeout(u_abs_timeout, &ts);
++
++		if (res)
++			return res;
++		p = &ts;
++	}
++	return do_mq_recvmmsg(mqdes, &kattrs, flags, start_idx, p, false);
++}
+ /*
+  * Notes: the case when user wants us to deregister (with NULL as pointer)
+  * and he isn't currently owner of notification, will be silently discarded.
+@@ -1460,7 +1903,7 @@ struct compat_mq_attr {
+ };
+ 
+ static inline int get_compat_mq_attr(struct mq_attr *attr,
+-			const struct compat_mq_attr __user *uattr)
++									const struct compat_mq_attr __user *uattr)
+ {
+ 	struct compat_mq_attr v;
+ 
+@@ -1476,7 +1919,7 @@ static inline int get_compat_mq_attr(struct mq_attr *attr,
+ }
+ 
+ static inline int put_compat_mq_attr(const struct mq_attr *attr,
+-			struct compat_mq_attr __user *uattr)
++									struct compat_mq_attr __user *uattr)
+ {
+ 	struct compat_mq_attr v;
+ 
+@@ -1541,11 +1984,61 @@ COMPAT_SYSCALL_DEFINE3(mq_getsetattr, mqd_t, mqdes,
+ 		return -EFAULT;
+ 	return 0;
+ }
++
++COMPAT_SYSCALL_DEFINE5(mq_sendmmsg, mqd_t, mqdes, struct compat_mq_mmsg_attrs __user *, attrs,
++					  unsigned int, attrs_len, unsigned long, start_idx,
++					  const struct __kernel_timespec __user *, u_abs_timeout)
++{
++	struct mq_mmsg_attrs kattrs = {};
++	struct timespec64 ts, *p = NULL;
++	struct iovec msg_atrrs_vec = {};
++	int ret;
++
++	kattrs.msg_attrs_vec = &msg_atrrs_vec;
++	ret = mq_mmsg_copy_compat_attrs(&kattrs, attrs, attrs_len);
++	if (ret)
++		return ret;
++
++	if (u_abs_timeout) {
++		int res = prepare_timeout(u_abs_timeout, &ts);
++
++		if (res)
++			return res;
++		p = &ts;
++	}
++
++	return do_mq_sendmmsg(mqdes, &kattrs, start_idx, p, true);
++}
++
++COMPAT_SYSCALL_DEFINE6(mq_recvmmsg, mqd_t, mqdes, struct compat_mq_mmsg_attrs __user *, attrs,
++					  unsigned int, attrs_len, unsigned int, flags, unsigned long, start_idx,
++					  const struct __kernel_timespec __user *, u_abs_timeout)
++{
++	struct mq_mmsg_attrs kattrs = {};
++	struct timespec64 ts, *p = NULL;
++	struct iovec msg_atrrs_vec = {};
++	int ret;
++
++	kattrs.msg_attrs_vec = &msg_atrrs_vec;
++	ret = mq_mmsg_copy_compat_attrs(&kattrs, attrs, attrs_len);
++	if (ret)
++		return ret;
++
++	if (u_abs_timeout) {
++		int res = prepare_timeout(u_abs_timeout, &ts);
++
++		if (res)
++			return res;
++		p = &ts;
++	}
++
++	return do_mq_recvmmsg(mqdes, &kattrs, flags, start_idx, p, true);
++}
+ #endif
+ 
+ #ifdef CONFIG_COMPAT_32BIT_TIME
+ static int compat_prepare_timeout(const struct old_timespec32 __user *p,
+-				   struct timespec64 *ts)
++								 struct timespec64 *ts)
+ {
+ 	if (get_old_timespec32(ts, p))
+ 		return -EFAULT;
+@@ -1560,8 +2053,10 @@ SYSCALL_DEFINE5(mq_timedsend_time32, mqd_t, mqdes,
+ 		const struct old_timespec32 __user *, u_abs_timeout)
+ {
+ 	struct timespec64 ts, *p = NULL;
++
+ 	if (u_abs_timeout) {
+ 		int res = compat_prepare_timeout(u_abs_timeout, &ts);
++
+ 		if (res)
+ 			return res;
+ 		p = &ts;
+@@ -1575,14 +2070,17 @@ SYSCALL_DEFINE5(mq_timedreceive_time32, mqd_t, mqdes,
+ 		const struct old_timespec32 __user *, u_abs_timeout)
+ {
+ 	struct timespec64 ts, *p = NULL;
++
+ 	if (u_abs_timeout) {
+ 		int res = compat_prepare_timeout(u_abs_timeout, &ts);
++
+ 		if (res)
+ 			return res;
+ 		p = &ts;
+ 	}
+ 	return do_mq_timedreceive(mqdes, u_msg_ptr, msg_len, u_msg_prio, p);
+ }
++
+ #endif
+ 
+ static const struct inode_operations mqueue_dir_inode_operations = {
+diff --git a/ipc/msg.c b/ipc/msg.c
+index 62996b97f0ac..6392b11dd7f7 100644
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -1156,7 +1156,7 @@ static long do_msgrcv(int msqid, void __user *buf, size_t bufsz, long msgtyp, in
+ 			 * not update queue parameters.
+ 			 */
+ 			if (msgflg & MSG_COPY) {
+-				msg = copy_msg(msg, copy);
++				msg = copy_msg(msg, copy, msg->m_ts);
+ 				goto out_unlock0;
+ 			}
+ 
+diff --git a/ipc/msgutil.c b/ipc/msgutil.c
+index e28f0cecb2ec..f137fb2046a7 100644
+--- a/ipc/msgutil.c
++++ b/ipc/msgutil.c
+@@ -51,7 +51,7 @@ static int __init init_msg_buckets(void)
+ }
+ subsys_initcall(init_msg_buckets);
+ 
+-static struct msg_msg *alloc_msg(size_t len)
++struct msg_msg *alloc_msg(size_t len)
+ {
+ 	struct msg_msg *msg;
+ 	struct msg_msgseg **pseg;
+@@ -122,39 +122,37 @@ struct msg_msg *load_msg(const void __user *src, size_t len)
+ 	free_msg(msg);
+ 	return ERR_PTR(err);
+ }
+-#ifdef CONFIG_CHECKPOINT_RESTORE
+-struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst)
++
++struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst, size_t len)
+ {
+-	struct msg_msgseg *dst_pseg, *src_pseg;
+-	size_t len = src->m_ts;
+-	size_t alen;
++	struct msg_msgseg *src_seg, *dst_seg;
++	size_t remaining, chunk;
+ 
+-	if (src->m_ts > dst->m_ts)
++	if (len > src->m_ts)
+ 		return ERR_PTR(-EINVAL);
+ 
+-	alen = min(len, DATALEN_MSG);
+-	memcpy(dst + 1, src + 1, alen);
++	chunk = min(len, DATALEN_MSG);
+ 
+-	for (dst_pseg = dst->next, src_pseg = src->next;
+-	     src_pseg != NULL;
+-	     dst_pseg = dst_pseg->next, src_pseg = src_pseg->next) {
++	memcpy(dst + 1, src + 1, chunk);
++	remaining = len - chunk;
++	src_seg = src->next;
++	dst_seg = dst->next;
+ 
+-		len -= alen;
+-		alen = min(len, DATALEN_SEG);
+-		memcpy(dst_pseg + 1, src_pseg + 1, alen);
++	while (remaining > 0 && src_seg && dst_seg) {
++		chunk = min(remaining, DATALEN_SEG);
++		memcpy(dst_seg + 1, src_seg + 1, chunk);
++		remaining -= chunk;
++		src_seg = src_seg->next;
++		dst_seg = dst_seg->next;
+ 	}
+-
++	if (remaining != 0)
++		return ERR_PTR(-EINVAL);
+ 	dst->m_type = src->m_type;
+ 	dst->m_ts = src->m_ts;
+-
+ 	return dst;
+-}
+-#else
+-struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst)
+-{
+-	return ERR_PTR(-ENOSYS);
+-}
+-#endif
++
++ }
++
+ int store_msg(void __user *dest, struct msg_msg *msg, size_t len)
+ {
+ 	size_t alen;
+diff --git a/ipc/util.h b/ipc/util.h
+index a55d6cebe6d3..374abeee79b3 100644
+--- a/ipc/util.h
++++ b/ipc/util.h
+@@ -197,8 +197,9 @@ int ipc_parse_version(int *cmd);
+ 
+ extern void free_msg(struct msg_msg *msg);
+ extern struct msg_msg *load_msg(const void __user *src, size_t len);
+-extern struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst);
++extern struct msg_msg *copy_msg(struct msg_msg *src, struct msg_msg *dst, size_t len);
+ extern int store_msg(void __user *dest, struct msg_msg *msg, size_t len);
++extern struct msg_msg *alloc_msg(size_t len);
+ 
+ static inline int ipc_checkid(struct kern_ipc_perm *ipcp, int id)
+ {
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index add3032da16f..8219d76c72a0 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -392,5 +392,11 @@ COND_SYSCALL(setuid16);
+ COND_SYSCALL(rseq);
+ COND_SYSCALL(rseq_slice_yield);
+ 
++/* ipc */
++COND_SYSCALL(mq_recvmmsg);
++COND_SYSCALL_COMPAT(mq_recvmmsg);
++COND_SYSCALL(mq_sendmmsg);
++COND_SYSCALL_COMPAT(mq_sendmmsg);
++
+ COND_SYSCALL(uretprobe);
+ COND_SYSCALL(uprobe);
 -- 
 2.43.0
 
