@@ -1,162 +1,138 @@
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B772F8E91
-	for <criu@lists.linux.dev>; Thu, 25 Jun 2026 03:56:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=74.125.82.178
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9672386C17
+	for <criu@lists.linux.dev>; Thu, 25 Jun 2026 08:54:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.221.43
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782359768; cv=none; b=YHeC4rd9EvsNxSRxOYYMBCmaSZJ96GsFVE40OrSvochtNrLwR0DI/1aQxF+b30BtgVqenv+lQvGV4uonV+lXzBMR+RF2SVrnyM7qwt86GLN4gxNvfAhtUNEzDNVap86RxAuldc93+8c/PSi9qWM/fmOsEpx7tpMpHIfXFPAFnNQ=
+	t=1782377651; cv=none; b=nOAXHBI/gVUGqj8HkzvQs20tPy0n2/NqTlplRPobkLn8YSUuEADE+8ADyn5u8WlLVHFQeDREsF+5x3TIRcYd76v3Hiy1t5iIa0an0aS8cy9D1qYtrs2Bgq44znSsgSF9tcmIF4EvJVU6xvcgngNSMeIASgQz+36OzzUOO7hFBy0=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782359768; c=relaxed/simple;
-	bh=i0aRAUFtI7aqAzKD4q0jr5L562kAcIUmoKjS1lDhZP8=;
-	h=Message-ID:Date:MIME-Version:From:Subject:Cc:To:Content-Type; b=VTZ+heRLQ7/nJs4avFsCFNrTIT6SNJSzi67ax4RkcaOPwJX6K5Iju/6XJxnfLaqCdj1GUoxLuaO8DlPD2pxf9q9RUdEh1xJSvVTFexgPjda6wEu7pAy9zWvmRjkT3KDJimy23TVdoWzVWNHIKhkt1eVSuMmQlbMqWwCa4L20iDQ=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=eyNiBhOL; arc=none smtp.client-ip=74.125.82.178
+	s=arc-20240116; t=1782377651; c=relaxed/simple;
+	bh=07Gz4DVxSchKBz41aocKqPwLf5Q7wYxmqWLTrZ9H6nY=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=U1y9TtBAICVvjHcaMOS9GPkuHi8r2kgpZ16Vure9cWj9jAsDxMqqk7N/s0vk84JOA0NdgHrpyEsizRG7Xr0qCVkKo3+1O5GvHOUqHOyGPGECcXeqvfyXfnJds0hhbOrYLCyjDXCa8NtB7LbcSTceu17UPEfyut88izhaQ9t5OIM=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=QRTH4O77; arc=none smtp.client-ip=209.85.221.43
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="eyNiBhOL"
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-30bf854d5feso4346334eec.0
-        for <criu@lists.linux.dev>; Wed, 24 Jun 2026 20:56:06 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="QRTH4O77"
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-46e335379cbso44447f8f.0
+        for <criu@lists.linux.dev>; Thu, 25 Jun 2026 01:54:09 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1782359766; x=1782964566; darn=lists.linux.dev;
-        h=content-transfer-encoding:to:cc:subject:from:content-language
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+        d=gmail.com; s=20251104; t=1782377648; x=1782982448; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=srhS5i90p9Ok5lxqwOHZkSzHn+Lf7VA0N+H4FT65HJA=;
-        b=eyNiBhOLy0u9LeuzsUmMUSC7hWO/czKUaYiW95WugyqSKyKVYzV1pvxyXVpeDFvoU5
-         FGYIyNdSF14FcHyD1uBGUhq9se8pB05XrHJi977rXc3gBB4XJ056ugyIWRHcK5rNw57+
-         TFHA0iAiq3xAh/Ufp9hTbFH7dIgYk2Vd930o+YlTVuKSOWuHLpAhzSy4X5ZoGklbm2Wr
-         sA9yTGwWCqzWYkf5o6cpScyL2BgeteWihxd50HaFTP0brqjQ4pZXBoF3AS0BBVrVSCb3
-         +6/idRkldbDsF9n8ZW1AK0ZJBPiZSFA6W2dQck5liWz08lp6/hXOYE2+oRuv4uCaQxu/
-         yh7w==
+        bh=/jDoMmJJU0PpNgF+w3Xx9Gr+Xmtdk7u64RSrEr55CTg=;
+        b=QRTH4O77GAhdI69O9C9mWDi3ZQMTEtxzBvZDuBUo6ZM+FkQi6oEP13KvNj3mrFpzhn
+         19/2oTONKPkUgwzwq/9L8K4vxPoUkeIUOe+DG6n/B4hH+QqMqgXNG/eKiEQWuG7RgKmi
+         7BAS8sjiGs0Gxb+Pvgn9R1E8XRjH2WMaxrccoodb8ImskcF7qp/9Wyxil5JNXaB4WsSU
+         LNOr1F7j3FzP1nsk3BtC6PIQifiCyt+HvYzPWZIpP61aBUooE+wXxL6x0mMphpN7vk71
+         qIvDbmZsgLAndAXCkB7QkL3UAIUzO01kguE15PjajVG+HO3jGl+bEQamVFLiXigkKaih
+         6NRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1782359766; x=1782964566;
-        h=content-transfer-encoding:to:cc:subject:from:content-language
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=srhS5i90p9Ok5lxqwOHZkSzHn+Lf7VA0N+H4FT65HJA=;
-        b=YGClaS1Vz7KmGMv9dvGe6fV1g1CXJ/riu8RNsbSdcMZpJGTQ6TAr9BNTkht592uosQ
-         itZ7A25RKvrwqS7218M/mxXK511wN6zWEqGQTcyhI4SWvu5RQphYd3sSFBtCp0ufVZid
-         Vmy4loMU270/S62fRgTP9dp0X9cb1LKP0YZFMNY6sSdjm77EMUfZU533ZtSrRKqbjI3p
-         k8ieLHI6oORvsNWXRRTKl4tFf2iCaSANS3x/8MRBKjT556Rpve5PLJji3dewE74p7GTA
-         2eMUlq/ueSuMP3NmY8B2oLBu8OlAPJu4KeNrPYnk5fEc6X4QA/b0r/yoEJTvdiEJJzB1
-         2HDA==
-X-Forwarded-Encrypted: i=1; AHgh+Rof663YMaa1Rvf1/gBartKpuEH0S3TXjHyCljXnlPB/naeJ/dBu2WDZy6MysxM9znTZdfXn@lists.linux.dev
-X-Gm-Message-State: AOJu0YwnGzMDsY1vJyJUj6/ipZOgYsm+cOpOvmEcskZ4CAVPSR4N9TIs
-	rkpvMY7GE99UM/vvd9o1PWWFdD7O7wFaJsktPzA0lHmQLH37AxDL0i7ihOSrRiVDApY=
-X-Gm-Gg: AfdE7cmo8xqOaRj9+2ftp0Cxcc4RAgelACCCG9DU1/8J3ivgYUfutMgqbZx4/5tcCfh
-	D4LLNpS+laaOMVZqpueg0zjkwUEzVE/vXWeeaN8mK0yBeOjxBqIlQw6A/lOXwOXsNrxf7+8Bo0J
-	gxItZwruaHU4rIT0SocDI5B3JLqRSOv2RGoMsq+ssXpkD92cMf4dbrkIWit3v7qGfqgi2m9XO3u
-	yH/0G/v/KA+o1+Nhm/ik2i7nbqR1x8LVydVM8JdaAk5R/f0aWz3aZ2BQklkQ334sik+inOMXehB
-	gXjSkvDUBFBALl4fWGvEXX18TBnLET0QGAb2rH92OINlPF8QNT0dgy91aJJVqVtzdEuW8OHC6UP
-	dA0TUDrgI7738PxfVfTkkwuc40wHyWX9XE2i9BbfKBd2rrt6dgN+IUvWkLShv0PPDVHhcy7XzgJ
-	sZrP31jv0aAOFOQMO8HmcvL0GH1w==
-X-Received: by 2002:a05:7300:23cb:b0:2c5:b23e:48a6 with SMTP id 5a478bee46e88-30c84dfad18mr1166720eec.23.1782359765690;
-        Wed, 24 Jun 2026 20:56:05 -0700 (PDT)
-Received: from [192.168.0.142] ([49.207.145.141])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-30c7c52c664sm3867938eec.8.2026.06.24.20.56.00
+        d=1e100.net; s=20251104; t=1782377648; x=1782982448;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=/jDoMmJJU0PpNgF+w3Xx9Gr+Xmtdk7u64RSrEr55CTg=;
+        b=svHtyM5cC/R4p7YsNmYPGzy/lrZo1cOOeQRwR+jrqiL4ccMQ52Nbw0pYeLY0BpCITN
+         IH7KRl7bvNNhgW1HO9kG65kpS717dkpAEDungucx7gyPAm0D02uOXfuZf2CXNfsj7kY+
+         NRhjOrBy1p0c0n7ZQWCqYi4X+8ZyQxNLwT5TOa8O4+OWAa1fxjDlFbFXpcZZ7uv9lcc4
+         NqW9ucCD0IUgtVxww0pEVNbSXopwQr1OskYcasn8xSb0ozs5eZx/DHARsDCRwJnnYlau
+         l8K3QoKNmxtSCSu/T+unjUD37xGbwjExPqb55yBMa8TXuk+nt2i+DfhXq/u4jlx00ud5
+         Yz9A==
+X-Forwarded-Encrypted: i=1; AHgh+RoO6sM8mSMnpyNY2bCABHo4/gBiEXe3irdqX1XVuCG4jWcDEbxB9nYsv8H49okbs509HFxJ@lists.linux.dev
+X-Gm-Message-State: AOJu0YwpnZj+d3CNYhqejDpCaywMdm9LgUwGQ3u4hNIQOlAUE5VWZClv
+	yJ65DnJUVpM6yBAbCat5cxWLFcxaOAi2EH6wy0dVrwQLCSPDhQDZeh8I
+X-Gm-Gg: AfdE7ckZNgZWP99sEjLkhx53YetlM8WMu1/pxJzAaRut/zMkawE3whpn3daT2Gjni0g
+	XxkcKRY7U5MCy4zQ1P6FLeSSK/ylYhck4yJUJ842Hlk7Q13HQkVZjJjUMtUqe3lWBiPJoxO0dtC
+	aFNHq/uU6nI1uRS8Xel+gCYXi/768D1/kdEzuA/1v8BE2raGtdyDx5vs+sm1xyW+A2UVFAxJAv1
+	EfAaIUBU8YovN0uWK0SdMOjZ5Xyuw8tbYr4044cHBQCfzxvX3Nzn9zHRKatbr+41GyHfzOEKCMV
+	m7NTC18lzoPaQwui7tgZPsLw6Oq57V3djBGG7BmGx5UWGS4Ce7bGEqpRU+PX9M7PHBCaxjKd1MG
+	+F1UEa1nPRQQStfUck7dTLDrp6v0K1+/IqdN91inQhcN9N6ZaBKXpf3Zc2gOOxq97BIIyUsnzcC
+	wmad/bszm4
+X-Received: by 2002:a5d:64e4:0:b0:460:67b7:54f1 with SMTP id ffacd0b85a97d-46dc30e2c21mr2268492f8f.42.1782377648254;
+        Thu, 25 Jun 2026 01:54:08 -0700 (PDT)
+Received: from localhost ([212.73.77.104])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-46c1ee018e8sm15530598f8f.11.2026.06.25.01.54.05
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 24 Jun 2026 20:56:05 -0700 (PDT)
-Message-ID: <7959ba0b-c39d-4cb3-8269-482d1d593257@gmail.com>
-Date: Thu, 25 Jun 2026 09:25:58 +0530
+        Thu, 25 Jun 2026 01:54:07 -0700 (PDT)
+From: Askar Safin <safinaskar@gmail.com>
+To: avagin@gmail.com
+Cc: akpm@linux-foundation.org,
+	alexander@mihalicyn.com,
+	axboe@kernel.dk,
+	bernd@bsbernd.com,
+	brauner@kernel.org,
+	criu@lists.linux.dev,
+	david@kernel.org,
+	dhowells@redhat.com,
+	fuse-devel@lists.linux.dev,
+	hch@infradead.org,
+	jack@suse.cz,
+	joannelkoong@gmail.com,
+	linux-api@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	miklos@szeredi.hu,
+	netdev@vger.kernel.org,
+	patches@lists.linux.dev,
+	pfalcato@suse.de,
+	rostedt@goodmis.org,
+	safinaskar@gmail.com,
+	torvalds@linux-foundation.org,
+	val@packett.cool,
+	viro@zeniv.linux.org.uk,
+	willy@infradead.org
+Subject: Re: [PATCH 0/3] vmsplice: make vmsplice a trivial wrapper for preadv2/pwritev2
+Date: Thu, 25 Jun 2026 11:53:57 +0300
+Message-ID: <20260625085401.3787887-1-safinaskar@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CANaxB-xUrLQYGiRJZc4Boi+KX=0TJSWymErNovANVko20fMDVA@mail.gmail.com>
+References: <CANaxB-xUrLQYGiRJZc4Boi+KX=0TJSWymErNovANVko20fMDVA@mail.gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: Kamalesh Babulal <kamalesh.babulal@gmail.com>
-Subject: [ANNOUNCE/CFP] Linux Plumbers 2026 Containers and Checkpoint/Restore
- Microconference
-Cc: =?UTF-8?Q?St=C3=A9phane_Graber?= <stgraber@stgraber.org>,
- Mike Rapoport <mike.rapoport@gmail.com>,
- Christian Brauner <christian@brauner.io>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Adrian Reber <adrian@lisas.de>,
- Kamalesh Babulal <kamalesh.babulal@oracle.com>
-To: cgroups@vger.kernel.org, containers@lists.linux.dev, bpf@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-integrity@vger.kernel.org, criu@lists.linux.dev,
- lxc-devel@lists.linuxcontainers.org, fuse-devel@lists.linux.dev
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Andrei Vagin <avagin@gmail.com>:
+> On Wed, Jun 24, 2026 at 12:12 AM Askar Safin <safinaskar@gmail.com> wrote:
+> > Does CRIU actually rely on ability to do SPLICE_F_NONBLOCK vmsplice into
+> > named fifos? Or this is merely a test?
+> 
+> Yes, it does.
 
-We are pleased to announce the Call for Proposals for the Containers and
-Checkpoint/Restore Microconference[0] at Linux Plumbers Conference 2026,
-taking place in Prague, Czechia, from October 5 to 7, 2026.
+I. e. CRIU relies on that named fifo behavior? Okay, I just sent
+v2 version of my fixes. The patchset contains fix for named fifos.
 
-This microconference will focus on current work and open problems in
-containers, checkpoint/restore, kernel interfaces, and related userspace
-tooling. We hope to bring together people working on container
-runtimes, CRIU, init systems, distributions, orchestration systems, and
-the kernel interfaces that make these pieces work together.
+Please, test that this fixes that named fifo problem.
 
-Topics of interest include, but are not limited to:
+> I already explained that this isn't just a perfomance degradation, it
+> actually breaks the pre-dump mechanism in CRIU. vmsplice is invoked from
+> our parasite code within the context of a user process, where execution
+> speed is critical. A heavy performance penalty completely invalidates
+> the pre-dump logic, making the feature useless.
 
-  - New VFS and syscall interfaces relevant to containers, including
-    work around idmapped mounts
+This is very unfortunate. But I still want to remove vmsplice.
 
-  - Closing remaining gaps between cgroup v1 and cgroup v2, and making
-    migration easier
+> At a minimum, we may need to consider a deprecation plan where vmsplice
+> with SPLICE_F_GIFT triggers a warning for a few releases before these
+> changes are applied. Alternatively, we could introduce the proposed
+> behavior alongside a sysctl to fall back to the old behavior and explicitly
+> state that this fallback path will be completely deprecated in a future kernel
+> version.
 
-  - The growing role of eBPF in container runtimes, observability,
-    policy enforcement, and checkpoint/restore
+My patches change not only SPLICE_F_GIFT behavior, but also vmsplice
+behavior in general.
 
-  - Mechanisms for mediating and intercepting increasingly complex
-    system calls
+Let other developers decide what to do (i. e. do nothing, remove
+vmsplice now or implement some deprecation scheme).
 
-  - Lowering the barriers to practical use of user namespaces
-
-  - Attestation, measurement, and other approaches to establishing
-    container integrity
-
-  - Better resource-control interfaces and limits for containerized
-    workloads
-
-  - Keeping CRIU working smoothly on modern Linux distributions
-
-  - Checkpoint/restore support for GPUs and similar accelerators
-
-  - Restoring FUSE daemons and related userspace services
-
-  - Handling restartable sequences correctly during checkpoint and
-    restore
-
-  - Support for newly added kernel features and interfaces
-
-  - Shadow stack support on x86 and arm64
-
-  - Support for madvise(MADV_GUARD_INSTALL) and mseal()
-
-  - pidfd-based checkpoint/restore, including process-exit information
-
-We are also interested in additional topics that may emerge as work
-evolves over the coming months. Ongoing development work, operational
-experience, unresolved kernel API questions, and cross-project
-coordination topics are all welcome.
-
-We encourage you to bring open questions, unresolved issues, or problems
-that would benefit from input from others. In your proposal, please
-include a short description of the topic, what you would like to
-discuss, and what kind of feedback or collaboration would help move the
-work forward.
-
-Allocated time per session is expected to be between 15 and 30 minutes.
-
-Please submit proposals through the LPC 2026 abstracts page by August 7:
-
-        https://lpc.events/event/20/abstracts/
-
-Linux Plumbers Conference 2026 will be a hybrid event. While in-person
-presentation is preferred to help keep the sessions smooth and
-interactive, remote presentation will also be available.
-
-We are looking forward to your proposals and to seeing you in Prague.
-
-[0] https://lpc.events/event/20/contributions/2332/
-
-Thanks,
-Containers & Checkpoint/Restart Microconference Team
+-- 
+Askar Safin
