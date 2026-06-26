@@ -1,90 +1,90 @@
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B336A3644A0
-	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 15:02:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.218.41
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6D237AA79
+	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 15:12:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.218.45
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782486178; cv=pass; b=b9tf/VtYWYAZxddv6lUPhHlxJOEvXU+7yr7NHmEpsqAK4dldVDJ8+LTvRg53H7ujEdvZoQ5mfFVw5hm6y752th10xarUbOftPNDcCotoPiGUgdF7HkepDXbMtkI5xuPoJX2+SG02s9igwEDrRKjLWbasNrRPrLz7RpUEuQezwM8=
+	t=1782486760; cv=pass; b=pcS+ysV9kup1S6aDHUOxehIpXGVkevkYtyUCgrTpSovHUODypQG18ng2ZmuI9iAPOOGCZDUFhfa7VOP3MnY3gn+QYm6IyhtpiuDoCmpSHseaznHymI3Zgj324NzHg4iDUC4SHyEwh+Oo4e3Aa7xH69RJXeMecVpo/bcY+upxwSU=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782486178; c=relaxed/simple;
-	bh=MX6nszjw6FvV+4LbE94KDNBMLJ4n7wXzuduN5214Z0o=;
+	s=arc-20240116; t=1782486760; c=relaxed/simple;
+	bh=k2vmZ0OEt/7Gt5nc7w6Y1rasndwYh5edDavmz7GR7ss=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=fDEdbH3XzTULSrWA5pbvaxrYo8ibSzfuNl6q7Z1NOLEP9Xg7arGFCcRmLF+t6dk56WU2HRAiUq6XE1pqKMHi+hrcD5Xq7qvlmlj0G6U0VdkE7IjPsMh+N3aIE/wj9XpFiN5DPgM+avs/dOzFhalT6EDPcRl/V8920htSmATsxIg=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=AEVPaniv; arc=pass smtp.client-ip=209.85.218.41
+	 To:Cc:Content-Type; b=SvFUpCH4qC4FuEyRLiEN1JrctEYnNXSSa/1rtDe5had35U2xN89qRD92rHTZyIKCKMy7mW3Qdbsu50uU/LDm7ox2XxJxA4FTnk3wyVJxDxEOnWOWtuj4SAnYkocmcyfqOtuykkG+l55A5s/nCofWYIJATByG64x14HhO8+Q42VU=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=c4yKy/n+; arc=pass smtp.client-ip=209.85.218.45
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mihalicyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="AEVPaniv"
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c0bce8840b6so105144766b.2
-        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 08:02:54 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1782486173; cv=none;
+	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="c4yKy/n+"
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c11ff0c5e43so112694666b.0
+        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 08:12:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782486750; cv=none;
         d=google.com; s=arc-20260327;
-        b=enjA5XE2epicv22GngTMKKYZaYZfQrwnAPOb/jBqF5NvbnEPunrKyd3+Tvgu4sPg5T
-         DOTsrZdacD8aqKLYzn1nok06rkaqZr730+dm2ke/xVYjXoJmBlRcpnKpHNElEE7pXvtA
-         CFLYhMsGFLB7jsZNmiWPIwYGdRLgspLbIk2+xf0i8lqe97wP1tv3kYJuZ7ELyfIZ8Un7
-         PFQH/8AA/sKUV6uB+flnJDVE/C13JuJqnn37BBUE3yfm1MzY13nkLTcYldtC6ZnbFjg5
-         yrbCok5TJ/sa4VatsKMgmx8lnZyGJHtzjAjiA9MCHv6XGg227hWLnSsHSZl0IM+XpUhi
-         US4A==
+        b=bnFnulFDAN1Q8rW/m0HWoKg/yZ693w+YezCHJ7Ad3Yv3rdBmC0nzmjttQtAjJyuS1A
+         ODm5GqtUYXk3mYWXNFxpk7jCUz5Gbil8ntsYIiDn1P2igW/AeVZLpm37+IxhHTmq+gJG
+         lFixiAPTdOestTQ+ypyUuf+G41g15/Jgyww4M8Qy0D191XoM78JcToypizkiPz6oKIjR
+         xltjny0LFitKJdc50E4USv8NIjAH4575COaZ9LHCkjDkwR1z7SySO8h2kbSlv7HSIu76
+         Pb36LJBgnrPByllIaFjeSVrGjonk4QN/UWcp1UGYVklhPGgQYjy01RbZPv/Vj/gwYf2n
+         RvwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=zPpu6zscupvTVQ6lkdl56iPEApjBGdXG6E2wt6zKePQ=;
-        fh=SYWHHyeDc5eUSlgeMrHQcljOjoWbb1WnN/gZWHx8vZc=;
-        b=DmeMWnE2Q4ESWPSFWyZB77FuYlqyQW36zqctUuynHW8kc+jdiSUJcPPJy0waDA3WHV
-         cASrSSvbH4Y4ui52oZOdKh+o+3va78io3PFVzUrTnXkgp7SvCR7R+y7AZBan6wor8gD1
-         AR/lEROb/z93mlsmAG+2hi/UoCmc+u3sAJRpH8/PsULf1hn8Zf8TV3YPsgm80ajOB/Jl
-         e2OFtA+NTrDrYIk+odeoo3PyMdj5AZh/bowj2gExJ3HuLLVsO76b/HYO9NJoWOMKX2pS
-         8tE3Weoobba4Sm7ZhEFo/QFAX2+p7PtZFYvoYrLevV55bVhz4m8tq/8hatpAdUIE5DjR
-         Hd1w==;
+        bh=WfaZyIOP8/tGvqgwplS/0GtGmLbsFN2SgdJgOTIuKWc=;
+        fh=nLO9Y5QCMUL23mZ+BF8IpWfFU4Siu4e6VjBHFiMA/sU=;
+        b=WIWzDQ2yFIrYcRbQdaw+AglvOlrn9YMNgkDQY7WNWTdoESiJ6xuOBuqrsBb+q+Xu/Y
+         A3GQPjXOh8/G/NGDCz9phRfuumis9ubN7N3p9j8X9wreCDXo13HNH0PKXQrxUSw8ctAS
+         hKYaRH5F70FTnZIPRv9u/qebiw6s41wgHGfDas3lkssz/X7ZlqMm1U0WS9PG0CYBCnaK
+         fyuRz/eFag0fGJCel7hlfpA8A2CAKPM9sIVxnvg+yN31IDIR+9KK5V6VWDV0MutUk7LG
+         njKxGXi+MnxrBiMz4GUBQqdN7aFA8w5YdHvCRAOTGZx3KltlR9Uj8Uoc168TJUoyRWie
+         ptSA==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mihalicyn.com; s=mihalicyn; t=1782486173; x=1783090973; darn=lists.linux.dev;
+        d=mihalicyn.com; s=mihalicyn; t=1782486750; x=1783091550; darn=lists.linux.dev;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=zPpu6zscupvTVQ6lkdl56iPEApjBGdXG6E2wt6zKePQ=;
-        b=AEVPanivZeVVnwgfCQP3LiwiGZ8IVp56hEd/Mtjgy9aBLz4vJMO7kji2ZaDXErU1xA
-         zCs1socVEgON9mUwaC2vPWjyU5Da+kfHYuOCgO7+zVNBz5kSR9QsfOv63KlEiCwlP4o9
-         oS4JlFATTc2ssijl72JdkT91vOcGx1qvZoTN8=
+        bh=WfaZyIOP8/tGvqgwplS/0GtGmLbsFN2SgdJgOTIuKWc=;
+        b=c4yKy/n+FI6hjgrhTqqWN2IuXpMwcMkQFjCM/WXYatQqDyQkvtgvKQxcA0XbMz3unK
+         wz+EcMQwrKOKu/PGmdqVLNHYBTcG4McDp/2A4Yx4v2gnTpmmedltt4XqayTK8U5xeAJs
+         LldZx4UT7i+Ps97+oSkYGMT5FvGsIIKDo3KXo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1782486173; x=1783090973;
+        d=1e100.net; s=20251104; t=1782486750; x=1783091550;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=zPpu6zscupvTVQ6lkdl56iPEApjBGdXG6E2wt6zKePQ=;
-        b=CDIXAfwmidlLL95wyVd5xZM/q1S1xMLcwzQ4/BJbNYGsOFJC7JwWWXJQVgtJA9/QxS
-         Mm000DCn/cGlia6ZUzx7Y8I/R6W0FU3gLiBqtDCe5jeInw6YQ9x9Uv9DOBWPPZfVTGft
-         bMmzDgKQHhwZTUCa0bFrHBAXd4avFfJ2QWH8JifWWHyPQMCoEFH2mJFzrI2NTyIoUv/p
-         XcCYagS4jC2VXMpLrycQXfNepqa6iEcS9RQS3g/fNtDL5jpwQ9dvlY0Ltgb6jhXqooJ6
-         q/tecPTvMQ8Mu8eLc7bKhC4eg78Gdn6KFVkCbVVyPzSpKPX0gvUaihWb01wbSm5VSY3q
-         Yv2A==
-X-Forwarded-Encrypted: i=1; AHgh+RreWh9VRXQCH/JKpm+47xKm7qXmJzcYkrqTxDkurB9bxLrrfLVkNdND4fqcEF7BapBKEmj0@lists.linux.dev
-X-Gm-Message-State: AOJu0YwRR5V0wP/RZMDE2HEGZQ161uCu2Z07JE0LC7vY6FnnZpYrpnc5
-	X0bj8/xu2MRWV9UnGy+//T5qooL5espcdWjcARpn2wqST+yq7ULBh9KGRGIY2qDB3EvRpsYJQbF
-	E4B7MRgtSYP5UNHvoLfNy+5Ao+0q34t/6wKfMkksmUeuHe9eW3s0+cvgX+Hma
-X-Gm-Gg: AfdE7clEUAu5JPAiIx4xSzLMdjuhidaDT2nquyxI0OzzlkwFgYYpjCcW09BLRmbYz8Z
-	gEnB1D7Cc+t9PM2c+Ic3AKUVDYOVronIAe9ce/Bl3owEsvBpH+liLFiOiJFNd713vPnkn8uBvbL
-	5tS5BVDwyiS8/uNCO5fFNUfFMZN46EijIcDFRpH8Fam+rF9ggxE9/PEm+7uQPUvD9wN8C8nGpFG
-	lWZW1sdCqVCTS5//w364jrwt11nSbIVij5RjIsPXaXCgJaVBAwC8IR15kPolYhHkxY8Q98yqHoA
-	PRo3BnZoD0gKQEqsZlzK7NFa4d9h
-X-Received: by 2002:a17:907:3c8e:b0:c0d:b01b:ea96 with SMTP id
- a640c23a62f3a-c1205f0d4ddmr492286166b.43.1782486172347; Fri, 26 Jun 2026
- 08:02:52 -0700 (PDT)
+        bh=WfaZyIOP8/tGvqgwplS/0GtGmLbsFN2SgdJgOTIuKWc=;
+        b=Tcnwd6+nJwM7pE+Hjwe/EFCLppd3zS/ZZh4sN8FSjV9IxL1mDFJSdMf5vPNLJGn5wJ
+         J2VcsvkupiI8EI3BVZgZPronHkC3eGU0TfYqZCAFVRY+fzNakbAbFaKgg2mZXFKi+Qjx
+         zkvQZZPTG/5R7W4aiZ4NQ/xI13JqjUnFU3IEplmwYwemYkcfnyAbF6HvnsW8Y0VeoIKk
+         IeU3WQkw64xRjB62R9Rbv9rEMdt/KccuzDI9Pt2S4VsqD164r4MtjAWGIlX0diYmRieD
+         p2VtWNu+8njFazLkRPglDOvufji8PEAMFuHp+40AkDq2h1IXVmu6wbjAtwijmo5CSyXr
+         CkOg==
+X-Forwarded-Encrypted: i=1; AFNElJ+3RI3QgKM+1USfV0Gc62yYGt3wJgV9dg9uZM2dZiwQsbegUdRA9T8geNV7fIybuT7fM6Ut@lists.linux.dev
+X-Gm-Message-State: AOJu0YxpmYJI8chwzSlyZA4wPD8iV5Alel9yzw9Dkt3vhWhiGIWfqq5M
+	I4U3PtAlWCdAsM0BzQjZm6ZOgAMIvHe3eQYeE3xkJSplGfLVnz/mpMN3uwC7wzg3/Y5E2CgFIYw
+	qiSOMmPQ3zK0rhN+Dm3NwQNY2dk24aHjM9lPpwf/lNg==
+X-Gm-Gg: AfdE7cnpIsOglTnYGepmXl7UWzT1BtShfN9X3IH/rY/uV1o8jXjait/h5RcJ50/vztz
+	fy1bI8XYcJG2QO9uuoYLrlf9kRpQ1z1fCHKHNiBEYfB7CfveuTjipKL1GvVBy5bCAfRGezCIjEd
+	nRcmlI3A97clpDDfCgb9vswk9kKAySf9MC08BqaVUsWlDDMCVSLXHT5CwlhD6p4oTvlVU/0HlAZ
+	X3kTJXpKIYGtO2nEo9tX97zdKW+boa/dKu8wkZejuQHJFSUTsmhFYbW0w/qjooWEdZkSZHEIJJF
+	wJnRZuTmp9jKBOWwqjnmhBPzlu5z
+X-Received: by 2002:a17:907:1c0c:b0:c12:2375:c077 with SMTP id
+ a640c23a62f3a-c122375ce77mr215070466b.42.1782486749815; Fri, 26 Jun 2026
+ 08:12:29 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-9-avagin@google.com>
-In-Reply-To: <20260615193716.1843340-9-avagin@google.com>
+References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-11-avagin@google.com>
+In-Reply-To: <20260615193716.1843340-11-avagin@google.com>
 From: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Date: Fri, 26 Jun 2026 17:02:40 +0200
-X-Gm-Features: AVVi8CemA5WEQ2mligePy3ULMpgX5O-Hzzuhmh6qJcXplQcp6Wk9zAhgP5ZdWuU
-Message-ID: <CAJqdLrqR7Bbb-b2HVm6CkgAARDBkBFZiee1dKXkEczhG0DEEGA@mail.gmail.com>
-Subject: Re: [PATCH 08/10] selftests/x86: Add a sigframe insufficient
- xstate_size test
+Date: Fri, 26 Jun 2026 17:12:18 +0200
+X-Gm-Features: AVVi8CdWvSM5O-3OhggeLKF3s4e0eIk3__BIEOZJ6OoRMpD8ouvgaAHkqhgkvvc
+Message-ID: <CAJqdLrrWTyeyCVChomhYTx4=Bo7tO-cWV-7npnLBoWAO2gZ_UQ@mail.gmail.com>
+Subject: Re: [PATCH 10/10] selftests/x86: Check restoring FPU state with
+ larger xstate_size
 To: Andrei Vagin <avagin@google.com>
 Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
@@ -92,84 +92,147 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav 
 	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Am Mo., 15. Juni 2026 um 21:40 Uhr schrieb Andrei Vagin <avagin@google.com>:
+Am Mo., 15. Juni 2026 um 21:42 Uhr schrieb Andrei Vagin <avagin@google.com>:
 >
-> Extend sigframe_fpu_portability to include an insufficient xstate_size
-> check (test_insufficient_xstate_size). Verify that the kernel correctly
-> rejects signal frames where the xstate_size is too small for the enabled
-> features in the xfeatures mask.
+> Add two new test cases to sigframe_fpu_portability.c:
+>
+> The first test case (test_larger_xstate_size) verifies that the kernel
+> can restore FPU state from a signal frame that has xstate_size larger
+> than the current task's fpstate->user_size, but the buffer doesn't
+> contain states of any unsupported features. This test case emulates a
+> case when a process is migrated from a newer cpu to an older cpu, but
+> the process doesn't use any unsupported features.
+>
+> The second test case (test_unsupported_xfeatures) verifies that the
+> kernel correctly rejects restoring FPU state from a signal frame if it
+> contains states of any unsupported features.
 >
 > Signed-off-by: Andrei Vagin <avagin@google.com>
 
 Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 
 > ---
->  .../selftests/x86/sigframe_fpu_portability.c  | 68 +++++++++++++++++--
->  1 file changed, 62 insertions(+), 6 deletions(-)
+>  .../selftests/x86/sigframe_fpu_portability.c  | 129 +++++++++++++++++-
+>  1 file changed, 128 insertions(+), 1 deletion(-)
 >
 > diff --git a/tools/testing/selftests/x86/sigframe_fpu_portability.c b/tools/testing/selftests/x86/sigframe_fpu_portability.c
-> index 169548892f92..462219905303 100644
+> index 462219905303..b349efcf05c3 100644
 > --- a/tools/testing/selftests/x86/sigframe_fpu_portability.c
 > +++ b/tools/testing/selftests/x86/sigframe_fpu_portability.c
-> @@ -12,19 +12,24 @@
->  #include <sys/syscall.h>
->  #include <asm/prctl.h>
->  #include <stddef.h>
-> +#include <setjmp.h>
->
->  #include "helpers.h"
->  #include "xstate.h"
->
->  /*
-> - * This test verifies the FPU portability of the signal frame.
-> - * It verifies that the kernel correctly restores the xstate context even
-> - * if the frame size has been manually reduced (shrunk), as long as the
-> - * FP_XSTATE_MAGIC2 marker is correctly placed.
-> + * This test verifies the FPU portability and consistency of the signal frame.
+> @@ -27,6 +27,14 @@
+>   * - test_insufficient_xstate_size:
+>   *   Verifies that the kernel rejects a frame if xstate_size is too small for
+>   *   the features enabled in xfeatures.
 > + *
-> + * - test_shrunk_xstate_size:
+> + * - test_larger_xstate_size:
 > + *   Verifies that the kernel restores state from a frame with xstate_size
-> + *   shrunk to only include active features.
+> + *   larger than the current task's size, if no unsupported features are active.
 > + *
-> + * - test_insufficient_xstate_size:
-> + *   Verifies that the kernel rejects a frame if xstate_size is too small for
-> + *   the features enabled in xfeatures.
+> + * - test_unsupported_xfeatures:
+> + *   Verifies that the kernel rejects a frame if it contains unsupported
+> + *   features in the xsave header.
 >   */
 >
 >  #define SIGFRAME_XSTATE_HDR_OFFSET     512
-> -
->  #define XSTATE_SSE_ONLY_SIZE   (SIGFRAME_XSTATE_HDR_OFFSET + XSAVE_HDR_SIZE)
->  #define XFEATURE_MASK_FPSSE    ((1 << XFEATURE_FP) | (1 << XFEATURE_SSE))
->
-> @@ -148,15 +153,66 @@ static void test_shrunk_xstate_size(void)
->         clearhandler(SIGUSR1);
+> @@ -203,15 +211,134 @@ static void test_insufficient_xstate_size(void)
+>         clearhandler(SIGSEGV);
 >  }
 >
-> +static sigjmp_buf segv_jmpbuf;
+> +static char fpu_buffer[8192] __attribute__((aligned(64)));
+> +#define UNSUPPORTED_XFEATURE (1ULL<<62)
 > +
-> +static void handle_segv(int sig, siginfo_t *si, void *ucp)
-> +{
-> +       siglongjmp(segv_jmpbuf, 1);
-> +}
-> +
-> +static void handle_insufficient_xstate_size(int sig, siginfo_t *si, void *ucp)
+> +static void __handle_larger_xstate_size(int sig, siginfo_t *si, void *ucp, bool mod_xhdr)
 > +{
 > +       ucontext_t *uc = ucp;
 > +       void *fp = uc->uc_mcontext.fpregs;
 > +       struct _fpx_sw_bytes *sw = get_fpx_sw_bytes(fp);
+> +       size_t copy_size;
+> +       uint64_t *ymmh_p, xfeatures;
+> +       struct xsave_buffer *xbuf;
 > +
-> +       /* The origin frame contains an AVX state. */
-> +       sw->xstate_size = XSTATE_SSE_ONLY_SIZE;
+> +       if (sw->magic1 != FP_XSTATE_MAGIC1) {
+> +               sig_print("magic1 is not valid\n");
+> +               return;
+> +       }
 > +
-> +       *(uint32_t *)(fp + sw->xstate_size) = FP_XSTATE_MAGIC2;
+> +       copy_size = sw->xstate_size;
+> +       if (copy_size > sizeof(fpu_buffer)) {
+> +               sig_print("fpu_buffer is too small\n");
+> +               return;
+> +       }
+> +
+> +       memset(fpu_buffer, 0, sizeof(fpu_buffer));
+> +       memcpy(fpu_buffer, fp, copy_size);
+> +
+> +       xbuf = (struct xsave_buffer *)fpu_buffer;
+> +       sw = get_fpx_sw_bytes(fpu_buffer);
+> +
+> +       sw->xstate_size += 64;
+> +       sw->extended_size += 64;
+> +       xfeatures = get_fpx_sw_bytes_features(xbuf);
+> +       set_fpx_sw_bytes_features(fpu_buffer, xfeatures | UNSUPPORTED_XFEATURE);
+> +
+> +       *(uint32_t *)((char *)fpu_buffer + sw->xstate_size) = FP_XSTATE_MAGIC2;
+> +
+> +       if (mod_xhdr) {
+> +               xfeatures = get_xstatebv(xbuf);
+> +               set_xstatebv(xbuf, xfeatures | UNSUPPORTED_XFEATURE);
+> +       }
+> +
+> +       ymmh_p = (uint64_t *)(fpu_buffer + ymm_offset);
+> +       ymmh_p[0] = TEST_YMMH_VAL;
+> +       ymmh_p[1] = TEST_YMMH_VAL + 1;
+> +
+> +       /* Update fpregs to point to the new buffer */
+> +       uc->uc_mcontext.fpregs = (fpregset_t)fpu_buffer;
 > +}
 > +
-> +static void test_insufficient_xstate_size(void)
+> +static void handle_larger_xstate_size(int sig, siginfo_t *si, void *ucp)
+> +{
+> +       __handle_larger_xstate_size(sig, si, ucp, false);
+> +}
+> +
+> +static void test_larger_xstate_size(void)
 > +{
 > +       uint64_t v[4] = {0, 0, 0, 0};
 > +
 > +       sig_err_buf[0] = 0;
-> +       sethandler(SIGUSR1, handle_insufficient_xstate_size, 0);
+> +       sethandler(SIGUSR1, handle_larger_xstate_size, 0);
+> +
+> +       v[0] = 0x1111111111111111ULL;
+> +       v[1] = 0x2222222222222222ULL;
+> +       v[2] = 0x3333333333333333ULL;
+> +       v[3] = 0x4444444444444444ULL;
+> +       write_ymm0(v);
+> +
+> +       raise(SIGUSR1);
+> +       v[0] = v[1] = v[2] = v[3] = 0;
+> +       read_ymm0(v);
+> +
+> +       if (sig_err_buf[0])
+> +               ksft_test_result_fail("%s\n", sig_err_buf);
+> +       else if (v[2] == TEST_YMMH_VAL && v[3] == TEST_YMMH_VAL + 1)
+> +               ksft_test_result_pass("YMM state restored correctly with larger xstate_size\n");
+> +       else
+> +               ksft_test_result_fail(
+> +                               "Got upper bits: 0x%lx 0x%lx (expected %lx %lx)\n",
+> +                              v[2], v[3], TEST_YMMH_VAL, TEST_YMMH_VAL + 1);
+> +
+> +       clearhandler(SIGUSR1);
+> +}
+> +
+> +static void handle_unsupported_xfeatures(int sig, siginfo_t *si, void *ucp)
+> +{
+> +       __handle_larger_xstate_size(sig, si, ucp, true);
+> +}
+> +
+> +static void test_unsupported_xfeatures(void)
+> +{
+> +       uint64_t v[4] = {0, 0, 0, 0};
+> +
+> +       sig_err_buf[0] = 0;
+> +
+> +       sethandler(SIGUSR1, handle_unsupported_xfeatures, 0);
 > +       sethandler(SIGSEGV, handle_segv, 0);
 > +
 > +       v[0] = 0x1111111111111111ULL;
@@ -180,7 +243,7 @@ Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 > +
 > +       if (sigsetjmp(segv_jmpbuf, 1) == 0) {
 > +               raise(SIGUSR1);
-> +               sig_print("Inconsistent size was NOT rejected\n");
+> +               sig_print("raise(SIGUSR1) returned (expected SIGSEGV)\n");
 > +       }
 > +
 > +       clearhandler(SIGUSR1);
@@ -189,26 +252,24 @@ Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 > +       if (sig_err_buf[0])
 > +               ksft_test_result_fail("%s\n", sig_err_buf);
 > +       else
-> +               ksft_test_result_pass("Inconsistent size correctly rejected\n");
-> +
-> +       clearhandler(SIGUSR1);
-> +       clearhandler(SIGSEGV);
+> +               ksft_test_result_pass("Unsupported feature in xsave header triggered SIGSEGV\n");
 > +}
->
+> +
 >  int main(void)
 >  {
 >         ksft_print_header();
-> -       ksft_set_plan(1);
-> +       ksft_set_plan(2);
+> -       ksft_set_plan(2);
+> +       ksft_set_plan(4);
 >
 >         check_avx_support();
 >
 >         test_shrunk_xstate_size();
-> +       test_insufficient_xstate_size();
-> +
+>         test_insufficient_xstate_size();
+> +       test_larger_xstate_size();
+> +       test_unsupported_xfeatures();
+>
 >         ksft_finished();
 >         return 0;
->  }
 > --
 > 2.54.0.1189.g8c84645362-goog
 >
