@@ -1,138 +1,166 @@
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9672386C17
-	for <criu@lists.linux.dev>; Thu, 25 Jun 2026 08:54:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.221.43
-ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782377651; cv=none; b=nOAXHBI/gVUGqj8HkzvQs20tPy0n2/NqTlplRPobkLn8YSUuEADE+8ADyn5u8WlLVHFQeDREsF+5x3TIRcYd76v3Hiy1t5iIa0an0aS8cy9D1qYtrs2Bgq44znSsgSF9tcmIF4EvJVU6xvcgngNSMeIASgQz+36OzzUOO7hFBy0=
-ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782377651; c=relaxed/simple;
-	bh=07Gz4DVxSchKBz41aocKqPwLf5Q7wYxmqWLTrZ9H6nY=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=U1y9TtBAICVvjHcaMOS9GPkuHi8r2kgpZ16Vure9cWj9jAsDxMqqk7N/s0vk84JOA0NdgHrpyEsizRG7Xr0qCVkKo3+1O5GvHOUqHOyGPGECcXeqvfyXfnJds0hhbOrYLCyjDXCa8NtB7LbcSTceu17UPEfyut88izhaQ9t5OIM=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=QRTH4O77; arc=none smtp.client-ip=209.85.221.43
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83BA3E1D05
+	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 13:51:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.218.45
+ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1782481911; cv=pass; b=Dzp71hpxw6SnZn7EvYnnfG68FutFyuYZB902FlzpTGqUOdNAVKOMYYb0XSgpWYFCSDSNyCYOarnKVrFYsmS2tMHpalwahgtby1BfXBBLXRO43n2BTvJMT9cZooFdy1YqHomXff5/zGq4GhJHFEoFlWuP4uyrMFAyxy6DnRi6zhI=
+ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1782481911; c=relaxed/simple;
+	bh=ZaNwVBTMoNQIz+3muKWRXlzcXqTH/802vJivEFNoo8Y=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=XoK+xFrF8yJQ/6ZO96QgaR4pmYkLFg9L/e2C8IU5agUIB9SLzqaHQQd/owKhUSBTtbpFqChVQzYpq22SgR2EI2EfSg2ABuxsrWEf0UC+N+Jtu1Pu2AmQSXznqdfxbzbjs7lBsFxvsUGBmJKh/KObL9hjVMUil3tV0AT80jmYquQ=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=HCbEjHU/; arc=pass smtp.client-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mihalicyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="QRTH4O77"
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-46e335379cbso44447f8f.0
-        for <criu@lists.linux.dev>; Thu, 25 Jun 2026 01:54:09 -0700 (PDT)
+	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="HCbEjHU/"
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c0115a3794bso180167166b.0
+        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 06:51:47 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782481906; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GHNivNQpc6euLWj9zISqb2HqywikX+s7cQ0nuXoD5Ck6XUprewMsaF/CUlsZ+9srmm
+         o/788iyuq/Zv7EjS/oafixqCTdtHb6lDh7DI/GdIAo6YL+ES1VTv6vvbdCE3yFRs1nuQ
+         loBUcWpXUIqu09tPSUthWQowTLNFRVJ9Bfhf2zyA1l33t2Uyr6jztFwTfGCdWN2Ay4MU
+         twOeGVTPxsTMUPA1QMqe1hWbjHeT+xkSxrx01k9pRThtuUE8tM+ijLvSXtnf9HNxBUao
+         eAd9VSna4SGZbBlh3njPCUW91qGgClDHSgpKW99M9lRYl5R2twSzj420wHcHayRP1QIr
+         ICgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
+        fh=enOUg9AYDa6oA6dSBboNVxcGqtGo1FYImvn9oRTh8YU=;
+        b=By7Qp/uQ63tMfjySSpVdm0eODxXErsksvvFIepJ9g4AGEPiR/UgAKxXKj/ktNM6GQL
+         t7mbfBByUEiNh5dY6hhPxNJZRWm7emLYdqycrtgp3ljTLoyCj/Yw8PdUYftwW2lbdIeW
+         HIUmLhPE7cICNjyq8ftzrZptlaCBn5r44DD/ci27rozGhHN0kz8swxNhNAkf3rSNu38L
+         M1dOKhZa5YPr0Sr7aNhT4GWHGmKQgEAhP8IyqLC56PvOHF21dRhHfeEWeZ6gwVjTqIMN
+         mAkwjSevaQzejhjMCawKuT7yJD1wJu7xjEK15IG7i6FQK8yxul8CrlZtyduZJO8L2asZ
+         w9Eg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1782377648; x=1782982448; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=/jDoMmJJU0PpNgF+w3Xx9Gr+Xmtdk7u64RSrEr55CTg=;
-        b=QRTH4O77GAhdI69O9C9mWDi3ZQMTEtxzBvZDuBUo6ZM+FkQi6oEP13KvNj3mrFpzhn
-         19/2oTONKPkUgwzwq/9L8K4vxPoUkeIUOe+DG6n/B4hH+QqMqgXNG/eKiEQWuG7RgKmi
-         7BAS8sjiGs0Gxb+Pvgn9R1E8XRjH2WMaxrccoodb8ImskcF7qp/9Wyxil5JNXaB4WsSU
-         LNOr1F7j3FzP1nsk3BtC6PIQifiCyt+HvYzPWZIpP61aBUooE+wXxL6x0mMphpN7vk71
-         qIvDbmZsgLAndAXCkB7QkL3UAIUzO01kguE15PjajVG+HO3jGl+bEQamVFLiXigkKaih
-         6NRA==
+        d=mihalicyn.com; s=mihalicyn; t=1782481906; x=1783086706; darn=lists.linux.dev;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
+        b=HCbEjHU/3j8LMxTZjwwU+sf5ZY/tBX1PP8djctVT1jaypmKy3pW0aatDrrCwiv0gjV
+         NeSqgq2yi6DBWDzeyy3jCx9FAL8rKg7OgZeLzQpSO2V18PfhBMk28L1yCJvu/ECGBCit
+         sL+N/0SNprwkELV/motCpj79/0yyTrySdrwPI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1782377648; x=1782982448;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to;
-        bh=/jDoMmJJU0PpNgF+w3Xx9Gr+Xmtdk7u64RSrEr55CTg=;
-        b=svHtyM5cC/R4p7YsNmYPGzy/lrZo1cOOeQRwR+jrqiL4ccMQ52Nbw0pYeLY0BpCITN
-         IH7KRl7bvNNhgW1HO9kG65kpS717dkpAEDungucx7gyPAm0D02uOXfuZf2CXNfsj7kY+
-         NRhjOrBy1p0c0n7ZQWCqYi4X+8ZyQxNLwT5TOa8O4+OWAa1fxjDlFbFXpcZZ7uv9lcc4
-         NqW9ucCD0IUgtVxww0pEVNbSXopwQr1OskYcasn8xSb0ozs5eZx/DHARsDCRwJnnYlau
-         l8K3QoKNmxtSCSu/T+unjUD37xGbwjExPqb55yBMa8TXuk+nt2i+DfhXq/u4jlx00ud5
-         Yz9A==
-X-Forwarded-Encrypted: i=1; AHgh+RoO6sM8mSMnpyNY2bCABHo4/gBiEXe3irdqX1XVuCG4jWcDEbxB9nYsv8H49okbs509HFxJ@lists.linux.dev
-X-Gm-Message-State: AOJu0YwpnZj+d3CNYhqejDpCaywMdm9LgUwGQ3u4hNIQOlAUE5VWZClv
-	yJ65DnJUVpM6yBAbCat5cxWLFcxaOAi2EH6wy0dVrwQLCSPDhQDZeh8I
-X-Gm-Gg: AfdE7ckZNgZWP99sEjLkhx53YetlM8WMu1/pxJzAaRut/zMkawE3whpn3daT2Gjni0g
-	XxkcKRY7U5MCy4zQ1P6FLeSSK/ylYhck4yJUJ842Hlk7Q13HQkVZjJjUMtUqe3lWBiPJoxO0dtC
-	aFNHq/uU6nI1uRS8Xel+gCYXi/768D1/kdEzuA/1v8BE2raGtdyDx5vs+sm1xyW+A2UVFAxJAv1
-	EfAaIUBU8YovN0uWK0SdMOjZ5Xyuw8tbYr4044cHBQCfzxvX3Nzn9zHRKatbr+41GyHfzOEKCMV
-	m7NTC18lzoPaQwui7tgZPsLw6Oq57V3djBGG7BmGx5UWGS4Ce7bGEqpRU+PX9M7PHBCaxjKd1MG
-	+F1UEa1nPRQQStfUck7dTLDrp6v0K1+/IqdN91inQhcN9N6ZaBKXpf3Zc2gOOxq97BIIyUsnzcC
-	wmad/bszm4
-X-Received: by 2002:a5d:64e4:0:b0:460:67b7:54f1 with SMTP id ffacd0b85a97d-46dc30e2c21mr2268492f8f.42.1782377648254;
-        Thu, 25 Jun 2026 01:54:08 -0700 (PDT)
-Received: from localhost ([212.73.77.104])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-46c1ee018e8sm15530598f8f.11.2026.06.25.01.54.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 25 Jun 2026 01:54:07 -0700 (PDT)
-From: Askar Safin <safinaskar@gmail.com>
-To: avagin@gmail.com
-Cc: akpm@linux-foundation.org,
-	alexander@mihalicyn.com,
-	axboe@kernel.dk,
-	bernd@bsbernd.com,
-	brauner@kernel.org,
-	criu@lists.linux.dev,
-	david@kernel.org,
-	dhowells@redhat.com,
-	fuse-devel@lists.linux.dev,
-	hch@infradead.org,
-	jack@suse.cz,
-	joannelkoong@gmail.com,
-	linux-api@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	miklos@szeredi.hu,
-	netdev@vger.kernel.org,
-	patches@lists.linux.dev,
-	pfalcato@suse.de,
-	rostedt@goodmis.org,
-	safinaskar@gmail.com,
-	torvalds@linux-foundation.org,
-	val@packett.cool,
-	viro@zeniv.linux.org.uk,
-	willy@infradead.org
-Subject: Re: [PATCH 0/3] vmsplice: make vmsplice a trivial wrapper for preadv2/pwritev2
-Date: Thu, 25 Jun 2026 11:53:57 +0300
-Message-ID: <20260625085401.3787887-1-safinaskar@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CANaxB-xUrLQYGiRJZc4Boi+KX=0TJSWymErNovANVko20fMDVA@mail.gmail.com>
-References: <CANaxB-xUrLQYGiRJZc4Boi+KX=0TJSWymErNovANVko20fMDVA@mail.gmail.com>
+        d=1e100.net; s=20251104; t=1782481906; x=1783086706;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
+        b=mMRNlI62FPLmBk3QLTmiprAmni+nkC+bz0MRBSG1Y670/oJWUAxU6abwNvZJzQPeYL
+         4cpygZOrZc3PukxX1HyQhLQPO5Z9Qw0TmdGTpMZjLnB00XiGYW8xFhy78jgeUMrNP3mF
+         +hjfb7h6RWXEL97+TG9iNPP5JzY6WULBrEBTiDgSxoNVFTIwuo1KzBJFFJ7HdPIFVNWM
+         2eHBHxwNEbSTDjLs3HWTB4FXEeozKFZVqGyxH5TZ+QkzSuCx15li6j7JBQ+8ga2HXWhv
+         HQOxn/Ww2C1DkTXIyCDjwz0nsFzCOiHJw2aH53EIuGQg1XP405lpxMSIUXTwphtQfD2e
+         /bQg==
+X-Forwarded-Encrypted: i=1; AHgh+RoalY2ZpjLViBC34HLxK+iDha7vO4JkHIYzD5/UOdCdg/GOWPnJCHAzBX60SlfgOGgCvqOy@lists.linux.dev
+X-Gm-Message-State: AOJu0Ywx1OCDa3tymYzdKoc1fbZQQKSkfygAPO3YQV81FISlIZRn0Tgb
+	vxNn9X5sHk92ZQe/FxbDZzLK0HDAxi/OoyHYtjORnSyFeJDknbKFHgUDHf9oukliLruZYtMo7oD
+	rbBUtn37Zz+EIWrd/vofwEQ3J15jnGfP+Y3Nd/Sl2AA==
+X-Gm-Gg: AfdE7cm3YJBGA7OV5ZyAa6SM9QQBJtq//oeEo0CzPCXHtsaTbyV8TIH6b+5ZBmYBSMC
+	Tt8/dHxXtde2RYbuUzf5F7aHFvUDiZN2wPGQE3gaUAgb0TDT3uyPfTVt/z330WPo8rghG1ZAyL2
+	dOuZeciVA7ZShdeQhszt5z7jcTP5QJPvAVUGkaryKTfyvoem2VXwi2x4oWQ+NjUJNrlYH6sWQ3F
+	QP9SMnMQbTzGVwbFHFk7DZlHnxCiuITTlYq7ihMlo4h5n5H3lfg7OeTA4JbRupJDGbQEUajngsq
+	akbOHIBsZwENUG8/XulOjEITfo7G
+X-Received: by 2002:a17:906:f58c:b0:c12:34ec:ad1f with SMTP id
+ a640c23a62f3a-c1234ecbf4cmr24001566b.59.1782481906107; Fri, 26 Jun 2026
+ 06:51:46 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-2-avagin@google.com>
+In-Reply-To: <20260615193716.1843340-2-avagin@google.com>
+From: Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Date: Fri, 26 Jun 2026 15:51:34 +0200
+X-Gm-Features: AVVi8CekFhgeV688-g4G2o4KQ8eedoTQgXtbfLPWVvjKELofTcHRinSeQJD5vBs
+Message-ID: <CAJqdLrrtjreaPomsoBbyNC3X7L4-JYho1GUXjKKfPVyJAdVRcA@mail.gmail.com>
+Subject: Re: [PATCH 01/10] x86/fpu: Document signal frame portability
+To: Andrei Vagin <avagin@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
+	criu@lists.linux.dev, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Andrei Vagin <avagin@gmail.com>:
-> On Wed, Jun 24, 2026 at 12:12 AM Askar Safin <safinaskar@gmail.com> wrote:
-> > Does CRIU actually rely on ability to do SPLICE_F_NONBLOCK vmsplice into
-> > named fifos? Or this is merely a test?
-> 
-> Yes, it does.
+Am Mo., 15. Juni 2026 um 21:37 Uhr schrieb Andrei Vagin <avagin@google.com>:
+>
+> The x86 signal frame is designed to be self-describing, with the
+> 'xstate_size' field in the software-reserved bytes indicating the actual
+> size of the context. This design is required for portability, allowing a
+> signal frame created on a system with a specific set of xstate features
+> to be restored on a machine with a different (larger) set of features.
+>
+> Document this contract in the uabi headers and Documentation/. This
+> requirement is critical for checkpoint/restore tools like CRIU, which
+> should be able to migrate processes across machines with heterogeneous
+> FPU capabilities. Note that portability is generally limited to CPUs
+> from the same vendor (e.g., Intel vs. AMD) due to potential differences
+> in xstate layouts.
+>
+> Signed-off-by: Andrei Vagin <avagin@google.com>
 
-I. e. CRIU relies on that named fifo behavior? Okay, I just sent
-v2 version of my fixes. The patchset contains fix for named fifos.
+Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 
-Please, test that this fixes that named fifo problem.
-
-> I already explained that this isn't just a perfomance degradation, it
-> actually breaks the pre-dump mechanism in CRIU. vmsplice is invoked from
-> our parasite code within the context of a user process, where execution
-> speed is critical. A heavy performance penalty completely invalidates
-> the pre-dump logic, making the feature useless.
-
-This is very unfortunate. But I still want to remove vmsplice.
-
-> At a minimum, we may need to consider a deprecation plan where vmsplice
-> with SPLICE_F_GIFT triggers a warning for a few releases before these
-> changes are applied. Alternatively, we could introduce the proposed
-> behavior alongside a sysctl to fall back to the old behavior and explicitly
-> state that this fallback path will be completely deprecated in a future kernel
-> version.
-
-My patches change not only SPLICE_F_GIFT behavior, but also vmsplice
-behavior in general.
-
-Let other developers decide what to do (i. e. do nothing, remove
-vmsplice now or implement some deprecation scheme).
-
--- 
-Askar Safin
+> ---
+>  Documentation/arch/x86/xstate.rst      | 13 +++++++++++++
+>  arch/x86/include/uapi/asm/sigcontext.h | 13 +++++++++++++
+>  2 files changed, 26 insertions(+)
+>
+> diff --git a/Documentation/arch/x86/xstate.rst b/Documentation/arch/x86/xstate.rst
+> index cec05ac464c1..facd97b26bf1 100644
+> --- a/Documentation/arch/x86/xstate.rst
+> +++ b/Documentation/arch/x86/xstate.rst
+> @@ -172,3 +172,16 @@ are extended to control the guest permission:
+>
+>  Note that some VMMs may have already established a set of supported state
+>  components. These options are not presumed to support any particular VMM.
+> +
+> +Signal Frame Portability
+> +------------------------
+> +
+> +The signal frame is designed to be self-describing and portable. This is
+> +especially important for checkpoint/restore tools like CRIU, which may restore
+> +a process on a different host than where it was checkpointed. A signal frame
+> +created on a machine with fewer CPU features can be successfully restored on a
+> +machine with more CPU features.
+> +
+> +Note that signal frame portability is generally guaranteed only between CPUs
+> +from the same vendor. Different vendors may use different offsets for the same
+> +xstate features in the xsave area, making frames incompatible between them.
+> diff --git a/arch/x86/include/uapi/asm/sigcontext.h b/arch/x86/include/uapi/asm/sigcontext.h
+> index d0d9b331d3a1..d52313345f21 100644
+> --- a/arch/x86/include/uapi/asm/sigcontext.h
+> +++ b/arch/x86/include/uapi/asm/sigcontext.h
+> @@ -34,6 +34,19 @@
+>   * fpstate+extended_size-FP_XSTATE_MAGIC2_SIZE address) is set to
+>   * FP_XSTATE_MAGIC2 so that you can sanity check your size calculations.)
+>   *
+> + * The xstate_size field indicates the actual size of the xstate context
+> + * (including the fxregs_state and xstate_header). This size is used in
+> + * conjunction with the pointer to the xstate context to locate
+> + * FP_XSTATE_MAGIC2. Note that on 32-bit systems, the fpstate pointer points
+> + * to a legacy struct fregs_state (112 bytes) that precedes the xstate
+> + * context, so the xstate context starts at fpstate + 112. This makes
+> + * the signal frame self-describing and portable: a signal frame created on a
+> + * machine with a certain set of xstate features can be restored on a machine
+> + * with a different (larger) set of features, as long as the latter supports
+> + * all features present in the frame. Note that this portability is generally
+> + * limited to CPUs of the same vendor, as different vendors may use different
+> + * xstate layouts.
+> + *
+>   * This extended area typically grows with newer CPUs that have larger and
+>   * larger XSAVE areas.
+>   */
+> --
+> 2.54.0.1189.g8c84645362-goog
+>
+>
