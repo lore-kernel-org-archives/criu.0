@@ -1,89 +1,89 @@
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83BA3E1D05
-	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 13:51:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.218.45
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A429932A3FE
+	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 14:22:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.218.42
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782481911; cv=pass; b=Dzp71hpxw6SnZn7EvYnnfG68FutFyuYZB902FlzpTGqUOdNAVKOMYYb0XSgpWYFCSDSNyCYOarnKVrFYsmS2tMHpalwahgtby1BfXBBLXRO43n2BTvJMT9cZooFdy1YqHomXff5/zGq4GhJHFEoFlWuP4uyrMFAyxy6DnRi6zhI=
+	t=1782483765; cv=pass; b=pHCCUpNMOW8ltsRtZeFh+Tmkjz7hAvY6ya74HvuwQBCBRenDDJImu6xlJmDw5k5iqVAg3RbNQ7MKlTziWt9nz/XAP3HOjLLg6qGwBejVMkUZoDT9ydUOKu9dZiHyHkqs4Myan8KLTtXaNEfi357j0zz6pQDiM1HUQFCMrBOQOqA=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782481911; c=relaxed/simple;
-	bh=ZaNwVBTMoNQIz+3muKWRXlzcXqTH/802vJivEFNoo8Y=;
+	s=arc-20240116; t=1782483765; c=relaxed/simple;
+	bh=XK6C8whkHV2M1MgKxFbmvPtF+C3XjomMl1a0DLg3zYc=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=XoK+xFrF8yJQ/6ZO96QgaR4pmYkLFg9L/e2C8IU5agUIB9SLzqaHQQd/owKhUSBTtbpFqChVQzYpq22SgR2EI2EfSg2ABuxsrWEf0UC+N+Jtu1Pu2AmQSXznqdfxbzbjs7lBsFxvsUGBmJKh/KObL9hjVMUil3tV0AT80jmYquQ=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=HCbEjHU/; arc=pass smtp.client-ip=209.85.218.45
+	 To:Cc:Content-Type; b=OfmeInIfOVudGd/Qg/cpsRVIg9+3i2r+zAgG36NRm+0Elaucplzq9mQWbN8h6aMcPayh+f0zH8N7Xq3nVuFF32LrBlTSY3tzNL9Nn+6ebtgYrNXUp+nxI7OKgoIKTOsEb/OvsysfcOD3C2DJjL2BNVP/2/3HaSSeoU3W+mG0LSg=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=LBGnEROw; arc=pass smtp.client-ip=209.85.218.42
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mihalicyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="HCbEjHU/"
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c0115a3794bso180167166b.0
-        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 06:51:47 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1782481906; cv=none;
+	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="LBGnEROw"
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c0d6c75c58cso175575266b.1
+        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 07:22:43 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782483762; cv=none;
         d=google.com; s=arc-20260327;
-        b=GHNivNQpc6euLWj9zISqb2HqywikX+s7cQ0nuXoD5Ck6XUprewMsaF/CUlsZ+9srmm
-         o/788iyuq/Zv7EjS/oafixqCTdtHb6lDh7DI/GdIAo6YL+ES1VTv6vvbdCE3yFRs1nuQ
-         loBUcWpXUIqu09tPSUthWQowTLNFRVJ9Bfhf2zyA1l33t2Uyr6jztFwTfGCdWN2Ay4MU
-         twOeGVTPxsTMUPA1QMqe1hWbjHeT+xkSxrx01k9pRThtuUE8tM+ijLvSXtnf9HNxBUao
-         eAd9VSna4SGZbBlh3njPCUW91qGgClDHSgpKW99M9lRYl5R2twSzj420wHcHayRP1QIr
-         ICgA==
+        b=kSvpUqg+M3SULntrzAE9JLl173shR6lMXjv1at9wQNILJZIyDh+BNajRz6J7j6kp/w
+         30wqeKJpuCYsJRMphaOSytrFFESP3fWSuSjVGs1jUY5rFm/Mxrw0tv/GdOqKbi2VQGPK
+         NAmlYrnZLdDPXsltDWULSViXCuKpBy9mJHs4hDYK92dck5FbnmBF+UU1e4seTLUM5qwp
+         XSCeLUutAVoKyktW+PMuqsKxmgMPD/0QJ9yawKVMzICKZkV6zpUvPxYq9Y7LLp8qbZZ8
+         BMIJEt3BBLBHEIZD343Bib3O7Y+nmUL9lmB3YmvgZ/mOVMXYQHKA2V6A/Br7UQUJM5Du
+         snsg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
-        fh=enOUg9AYDa6oA6dSBboNVxcGqtGo1FYImvn9oRTh8YU=;
-        b=By7Qp/uQ63tMfjySSpVdm0eODxXErsksvvFIepJ9g4AGEPiR/UgAKxXKj/ktNM6GQL
-         t7mbfBByUEiNh5dY6hhPxNJZRWm7emLYdqycrtgp3ljTLoyCj/Yw8PdUYftwW2lbdIeW
-         HIUmLhPE7cICNjyq8ftzrZptlaCBn5r44DD/ci27rozGhHN0kz8swxNhNAkf3rSNu38L
-         M1dOKhZa5YPr0Sr7aNhT4GWHGmKQgEAhP8IyqLC56PvOHF21dRhHfeEWeZ6gwVjTqIMN
-         mAkwjSevaQzejhjMCawKuT7yJD1wJu7xjEK15IG7i6FQK8yxul8CrlZtyduZJO8L2asZ
-         w9Eg==;
+        bh=G/QPV+NKer35pMgkp2RicRJ5J0aTKo9d7BujyrXBCIc=;
+        fh=SPji2VDmKZi4dEPjeri1DE/9SUoG6e3uIRmuvp65VFU=;
+        b=Qj8FrP/KXUcV0JxYojl1AcTQFQqtE+SZY/DX1WTGs+jnR2R0ADr/yyCEEiK2hlFrpF
+         dt4zJoCoX66Zs7eRgDK+/8Ad+5HVfqZTejUOHtGBtfnFNHwSjaVGV1mO2vCrI0uDmN2H
+         308VF32+WLKChhhXlA+VNkqQHbl/pPLO0h2M6sCqWYR/OL/5uTQ7cTTFIIjP2sLauqya
+         9j+gArITAsbpRcTIut+Qa5IOIPAvgnQ/gC9Fq9z9NBpnbK0XoXUXENHeCro6upt/hWLW
+         J6N8EaU0+xOPd72sbJAmXU55c8GdvDMA9n/zqTKMhJ5nQoMdeIUOhaWu6ZEyrDtPsZ8N
+         BZ3w==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mihalicyn.com; s=mihalicyn; t=1782481906; x=1783086706; darn=lists.linux.dev;
+        d=mihalicyn.com; s=mihalicyn; t=1782483762; x=1783088562; darn=lists.linux.dev;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
-        b=HCbEjHU/3j8LMxTZjwwU+sf5ZY/tBX1PP8djctVT1jaypmKy3pW0aatDrrCwiv0gjV
-         NeSqgq2yi6DBWDzeyy3jCx9FAL8rKg7OgZeLzQpSO2V18PfhBMk28L1yCJvu/ECGBCit
-         sL+N/0SNprwkELV/motCpj79/0yyTrySdrwPI=
+        bh=G/QPV+NKer35pMgkp2RicRJ5J0aTKo9d7BujyrXBCIc=;
+        b=LBGnEROwSFZNPmyFWV1XL0r45NCPx5sdx5Z7RGMbxX3xoW6U9N2bFIry+u+9CmCEnT
+         4rLaRFYMwM2cgvW7yNzPJhLAdda5H0rGxemXEN9Mw0Uqo+9YaWG/LSaKg4ibizK1ebey
+         Ai2Gzb2hnrogOJCI5L1rxCfb0pHLGjegHrqZY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1782481906; x=1783086706;
+        d=1e100.net; s=20251104; t=1782483762; x=1783088562;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to;
-        bh=dCktafZ9yYQVLXN7VBMlVTncxJK+tv9LoKBLUxtvaio=;
-        b=mMRNlI62FPLmBk3QLTmiprAmni+nkC+bz0MRBSG1Y670/oJWUAxU6abwNvZJzQPeYL
-         4cpygZOrZc3PukxX1HyQhLQPO5Z9Qw0TmdGTpMZjLnB00XiGYW8xFhy78jgeUMrNP3mF
-         +hjfb7h6RWXEL97+TG9iNPP5JzY6WULBrEBTiDgSxoNVFTIwuo1KzBJFFJ7HdPIFVNWM
-         2eHBHxwNEbSTDjLs3HWTB4FXEeozKFZVqGyxH5TZ+QkzSuCx15li6j7JBQ+8ga2HXWhv
-         HQOxn/Ww2C1DkTXIyCDjwz0nsFzCOiHJw2aH53EIuGQg1XP405lpxMSIUXTwphtQfD2e
-         /bQg==
-X-Forwarded-Encrypted: i=1; AHgh+RoalY2ZpjLViBC34HLxK+iDha7vO4JkHIYzD5/UOdCdg/GOWPnJCHAzBX60SlfgOGgCvqOy@lists.linux.dev
-X-Gm-Message-State: AOJu0Ywx1OCDa3tymYzdKoc1fbZQQKSkfygAPO3YQV81FISlIZRn0Tgb
-	vxNn9X5sHk92ZQe/FxbDZzLK0HDAxi/OoyHYtjORnSyFeJDknbKFHgUDHf9oukliLruZYtMo7oD
-	rbBUtn37Zz+EIWrd/vofwEQ3J15jnGfP+Y3Nd/Sl2AA==
-X-Gm-Gg: AfdE7cm3YJBGA7OV5ZyAa6SM9QQBJtq//oeEo0CzPCXHtsaTbyV8TIH6b+5ZBmYBSMC
-	Tt8/dHxXtde2RYbuUzf5F7aHFvUDiZN2wPGQE3gaUAgb0TDT3uyPfTVt/z330WPo8rghG1ZAyL2
-	dOuZeciVA7ZShdeQhszt5z7jcTP5QJPvAVUGkaryKTfyvoem2VXwi2x4oWQ+NjUJNrlYH6sWQ3F
-	QP9SMnMQbTzGVwbFHFk7DZlHnxCiuITTlYq7ihMlo4h5n5H3lfg7OeTA4JbRupJDGbQEUajngsq
-	akbOHIBsZwENUG8/XulOjEITfo7G
-X-Received: by 2002:a17:906:f58c:b0:c12:34ec:ad1f with SMTP id
- a640c23a62f3a-c1234ecbf4cmr24001566b.59.1782481906107; Fri, 26 Jun 2026
- 06:51:46 -0700 (PDT)
+        bh=G/QPV+NKer35pMgkp2RicRJ5J0aTKo9d7BujyrXBCIc=;
+        b=Q0CC+dBGyLZtc1n1PM2Vr6a7J/eZOXd3wk4sxMjnjYWiLT+FfREZ/pTPsvBC9QfFCj
+         DoJYlQiayQv9C12RJy2tJr9TJ0hCvA20/6PAlCPb2VnkIamiX6Pt1Eax3so95AjFmQcM
+         9a+XGMc05J7gL6EgO+wAPu6ABi/3ue2aQBKu3rKnZiZmEPaiXYGjDWNKI4PKDQ1mmD6f
+         YWoo4Ky0ZcpO4NgKjEGPpc3Yo/UItnE/iKpQxhz5pILKXxL3F9mIRPpyRlg1iLZeI8Ly
+         3JbGwafJRSEOh4vUtbcOjpbntKvngpxDcfLH2L8sHc9hn3MTDiqKEY8UAbiiojJRWIn/
+         m0cg==
+X-Forwarded-Encrypted: i=1; AHgh+RokBtJzuLEGYKrBr7F9x5KSvfAjP3hf3G9S6aPu5Si/kiYWybnZ8naTs17AxUuWYzvR8APg@lists.linux.dev
+X-Gm-Message-State: AOJu0Yz1JQJXFf9EhPHNLloziBz3mTO9PN9qD5z8ZNUqag7mOUZvMFxY
+	ebh9z91YnX7Teyldybpd7NFca3Kpw2m/7BRP9WHb031PRY/z6mVJri6G1wzZ6s5IjdO5+9O1N0+
+	TffE330WZeFwfPM4EJ+Am/f0e1npkimkV/NVJ+A0QmQ==
+X-Gm-Gg: AfdE7ckkvaHDpGCe1G4c2qWxcBZGYAVQrra7YPEltfFpHq2mS41Ih9x+dlMV/CqAoFw
+	kNC3oWAglXpAxrJtrloMZR0wyvEFzqkyPCrgKk5WHOtmFlUmC9Q7GAOQsxuPf0LXuUZEsEn8HYN
+	mTsKC45igctYI/7+q6WnRjhRiQ1FaARN+M94/kREGP3iIQIj9SPCnSOK4gYP3hEZLCFv7mpOZJ0
+	rRUheBzrZdmjxRRaKmug7CwWIN1MAcurbFWTVwz2DGSrXmD9iHFx0OCaXxGcYIEdubl9Zh5t31U
+	W/6b+W412Muu69jCJCVNIc52nXP7zZ/mKYuoN9U=
+X-Received: by 2002:a17:907:981:b0:bfe:ed25:c562 with SMTP id
+ a640c23a62f3a-c1233753957mr44560766b.51.1782483761817; Fri, 26 Jun 2026
+ 07:22:41 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-2-avagin@google.com>
-In-Reply-To: <20260615193716.1843340-2-avagin@google.com>
+References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-5-avagin@google.com>
+In-Reply-To: <20260615193716.1843340-5-avagin@google.com>
 From: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Date: Fri, 26 Jun 2026 15:51:34 +0200
-X-Gm-Features: AVVi8CekFhgeV688-g4G2o4KQ8eedoTQgXtbfLPWVvjKELofTcHRinSeQJD5vBs
-Message-ID: <CAJqdLrrtjreaPomsoBbyNC3X7L4-JYho1GUXjKKfPVyJAdVRcA@mail.gmail.com>
-Subject: Re: [PATCH 01/10] x86/fpu: Document signal frame portability
+Date: Fri, 26 Jun 2026 16:22:30 +0200
+X-Gm-Features: AVVi8Cfp4P1wPhdcsdAUklt4x0b6XeMDNT-vbLY_i9rw_19LWNxQ2gprODDaHXY
+Message-ID: <CAJqdLrriLqn425jNfLxduVphgnLzgqyoPMKtzST-5doDRNku7g@mail.gmail.com>
+Subject: Re: [PATCH 04/10] x86/fpu: Document reasoning of FX-only fallback
 To: Andrei Vagin <avagin@google.com>
 Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
@@ -91,75 +91,50 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav 
 	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Am Mo., 15. Juni 2026 um 21:37 Uhr schrieb Andrei Vagin <avagin@google.com>:
+Am Mo., 15. Juni 2026 um 21:39 Uhr schrieb Andrei Vagin <avagin@google.com>:
 >
-> The x86 signal frame is designed to be self-describing, with the
-> 'xstate_size' field in the software-reserved bytes indicating the actual
-> size of the context. This design is required for portability, allowing a
-> signal frame created on a system with a specific set of xstate features
-> to be restored on a machine with a different (larger) set of features.
+> Add a comment to check_xstate_in_sigframe() to explain reasoning behind
+> falling back to the FX-only state when signal frame metadata is
+> inconsistent.
 >
-> Document this contract in the uabi headers and Documentation/. This
-> requirement is critical for checkpoint/restore tools like CRIU, which
-> should be able to migrate processes across machines with heterogeneous
-> FPU capabilities. Note that portability is generally limited to CPUs
-> from the same vendor (e.g., Intel vs. AMD) due to potential differences
-> in xstate layouts.
+> The fallback is intended to preserve backward compatibility with legacy
+> user-space processes that are not aware of XSAVE states and might only
+> fill or copy just the legacy FP state.
+>
+> This fallback is dangerous as it can trigger silent corruptions of
+> user-space state by resetting extended registers if the process was
+> using them but the frame metadata was malformed.
+>
+> XSAVE was introduced 15 years ago, we may need to consider removing this
+> fallback entirely or introducing a sysctl to enable/disable it.
 >
 > Signed-off-by: Andrei Vagin <avagin@google.com>
 
 Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
 
 > ---
->  Documentation/arch/x86/xstate.rst      | 13 +++++++++++++
->  arch/x86/include/uapi/asm/sigcontext.h | 13 +++++++++++++
->  2 files changed, 26 insertions(+)
+>  arch/x86/kernel/fpu/signal.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
 >
-> diff --git a/Documentation/arch/x86/xstate.rst b/Documentation/arch/x86/xstate.rst
-> index cec05ac464c1..facd97b26bf1 100644
-> --- a/Documentation/arch/x86/xstate.rst
-> +++ b/Documentation/arch/x86/xstate.rst
-> @@ -172,3 +172,16 @@ are extended to control the guest permission:
+> diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
+> index 6a14b528ac7f..85021c5ea649 100644
+> --- a/arch/x86/kernel/fpu/signal.c
+> +++ b/arch/x86/kernel/fpu/signal.c
+> @@ -54,6 +54,14 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *buf_fx,
+>         if (likely(magic2 == FP_XSTATE_MAGIC2))
+>                 return true;
+>  err_setfx:
+> +       /*
+> +        * The fallback to FX-only state is used to preserve backward
+> +        * compatibility with user-space processes that are not aware of xsave
+> +        * states.
+> +        *
+> +        * In all other cases, returning false (to trigger SIGSEGV) is
+> +        * preferred to avoid silent user-space state corruption.
+> +        */
+>         trace_x86_fpu_xstate_check_failed(x86_task_fpu(current));
 >
->  Note that some VMMs may have already established a set of supported state
->  components. These options are not presumed to support any particular VMM.
-> +
-> +Signal Frame Portability
-> +------------------------
-> +
-> +The signal frame is designed to be self-describing and portable. This is
-> +especially important for checkpoint/restore tools like CRIU, which may restore
-> +a process on a different host than where it was checkpointed. A signal frame
-> +created on a machine with fewer CPU features can be successfully restored on a
-> +machine with more CPU features.
-> +
-> +Note that signal frame portability is generally guaranteed only between CPUs
-> +from the same vendor. Different vendors may use different offsets for the same
-> +xstate features in the xsave area, making frames incompatible between them.
-> diff --git a/arch/x86/include/uapi/asm/sigcontext.h b/arch/x86/include/uapi/asm/sigcontext.h
-> index d0d9b331d3a1..d52313345f21 100644
-> --- a/arch/x86/include/uapi/asm/sigcontext.h
-> +++ b/arch/x86/include/uapi/asm/sigcontext.h
-> @@ -34,6 +34,19 @@
->   * fpstate+extended_size-FP_XSTATE_MAGIC2_SIZE address) is set to
->   * FP_XSTATE_MAGIC2 so that you can sanity check your size calculations.)
->   *
-> + * The xstate_size field indicates the actual size of the xstate context
-> + * (including the fxregs_state and xstate_header). This size is used in
-> + * conjunction with the pointer to the xstate context to locate
-> + * FP_XSTATE_MAGIC2. Note that on 32-bit systems, the fpstate pointer points
-> + * to a legacy struct fregs_state (112 bytes) that precedes the xstate
-> + * context, so the xstate context starts at fpstate + 112. This makes
-> + * the signal frame self-describing and portable: a signal frame created on a
-> + * machine with a certain set of xstate features can be restored on a machine
-> + * with a different (larger) set of features, as long as the latter supports
-> + * all features present in the frame. Note that this portability is generally
-> + * limited to CPUs of the same vendor, as different vendors may use different
-> + * xstate layouts.
-> + *
->   * This extended area typically grows with newer CPUs that have larger and
->   * larger XSAVE areas.
->   */
+>         /* Set the parameters for fx only state */
 > --
 > 2.54.0.1189.g8c84645362-goog
 >
