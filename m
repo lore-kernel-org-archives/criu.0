@@ -1,149 +1,204 @@
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6F437C103
-	for <criu@lists.linux.dev>; Fri, 26 Jun 2026 17:32:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.208.49
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64850382365
+	for <criu@lists.linux.dev>; Tue, 30 Jun 2026 19:23:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.client-ip=198.175.65.15
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1782495158; cv=pass; b=iPATcE97woMZbAgoBQ+SyBIcH3jNUb9x4kBYFWdxrG98+ytf61etm8gwKg4GkhjsINMPSABwQjHgcaqAxkK5BjLnCBWZFdMv0iRsyxV49LAzNHr9HkGoWbyo/3iMCzxJZqc9NuMpuToNciWey4rg0yQSSLqJYfj7Zp37Zr1Znao=
+	t=1782847428; cv=fail; b=Yxf1hjRU2fGMhpcWL9rV2iR8KtBkmEKaVHRROCGKMXEp5SuHNKMjaXzFSNNEl51svuUAAHFrOWbBx61J6DMPle6FsNMnsY5/vu+q5dOsV9tDC0x09jW6FQMewUgB2pN7zhZ2XWGxv7it+h8+3dettpRGVIPL/UkcV/JA5S3d/hk=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1782495158; c=relaxed/simple;
-	bh=6pQm3d8g04jTtaZRypHgItPDP7cxXmg4SvzHDOsDaRo=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=YebmE2rk3+vy3JUh4YiOq3hS6tBxBMtozQM1bOn0IAY7YaG4kIQE9MSGcg416L8W2E+w31CGc4Ajyplt8dl9mvYcSPoi6lHogu7HRCKHyit93mE5SmACZDM/DGGgjOvxIYKdp3t9dZOB40vktfW+4cBZppBF1y0tOZJcFQqOVGw=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com; spf=pass smtp.mailfrom=mihalicyn.com; dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b=bqIBBGGo; arc=pass smtp.client-ip=209.85.208.49
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mihalicyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mihalicyn.com
+	s=arc-20240116; t=1782847428; c=relaxed/simple;
+	bh=beDUgu9CaPToT7dFR5J0MNs+gbsRcTDdLDxr3ghHqbU=;
+	h=Message-ID:Date:Subject:To:CC:References:From:In-Reply-To:
+	 Content-Type:MIME-Version; b=cHf8C5qIM7q9YBEkPNCq61Q2Cz6+00qjsO6l+J64TUCvgB4CKGh0E4UuIijoU3hzJAAnPvMaObxijOW4C4on9hHol15isIl0Ag+cJHkE1CLaZ+vq8ucbjYbL7ShAJqKNrH2jZjOLhHe+OBdGjwY3ZEhJKWfdvrYQgaXZpNJLyvs=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com; spf=pass smtp.mailfrom=intel.com; dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.b=XU0bs7fU; arc=fail smtp.client-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mihalicyn.com header.i=@mihalicyn.com header.b="bqIBBGGo"
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-693c51a8a19so2326770a12.3
-        for <criu@lists.linux.dev>; Fri, 26 Jun 2026 10:32:36 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1782495155; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SQXLmhWit3Kbvs3OFgE/9+oRPTlrw8/8i5YHescAPxb6/iAGUXsrE92E9nPLX9aqUO
-         tQpMHuKVg6ms27DZbKpr/Jr9I/Gr9Ch4QexhN3ImADOWtXQxbwD9ZtY4xfFyb0cNHiPs
-         gU5G7m+tv0WmqHmwnVaQ5Db64dDj/Vh+1kAcmT8Nj38455dfHDiQGUORLaP321BLeCmQ
-         ChvndpRuDmVhErFOX1yUmNJVqdPT3bImaNuhEfAWnb2URQ4CfBph9EFqF+JUAuGX7xcu
-         gruTZ31SwGb0C1Zux6mmme6WnIEV+yGsAWuHgoLu+PAhIsNC7A7l6Ld2SYF6Nbm/wfz8
-         ijhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QtbSd6M+rtjV2bS3P34YeWKoooVNm5hHQetNtKI3R6Q=;
-        fh=TDxSGeAPnX45F1PqfPu0UNE+IJtZJDBWZHyXuMzjNUk=;
-        b=dEnowfpxBIVAR/cyV5N5fYwp3prZgvX8EDow28g5MpKWXJJfXtFCaJAJRLeYSy3lh+
-         +k9n97hoFiJhLz04nvmPcswlFC/l70wmSZNAevEkvbz0F2d9rWbrlHASASjxfOQng8zt
-         CFP9t9RimOIOUZxxaJWHydhpsIx/OF5Z4rmVf8oWyWV8tYBGwbdSSB+7ZRWPeDq9D4gW
-         +9kLOXYKL8CfbokL3p6PF8amM9VTLGEy9iu54QHYfMjrNYKBG9nGtC3laOfdcCAijWdV
-         KJiK4cbqKp7jf30SvVwi2b2ZEjbzH/fO4gGTjR1PEa38wIDg9xS4sMSgMKGVo9UcB4ix
-         fuAw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mihalicyn.com; s=mihalicyn; t=1782495155; x=1783099955; darn=lists.linux.dev;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=QtbSd6M+rtjV2bS3P34YeWKoooVNm5hHQetNtKI3R6Q=;
-        b=bqIBBGGo9pCCTpM5sSxpqA2KMGmwKZoYleTemt1zgWHJa2GghXPI/gnr+neK38q5L+
-         xCAtoV1Hwf3hwf3Nxt1r98x2YUNQbLn2v34+8MVxh85S60IoYIOlWs7LR0ffJQQAPC1Q
-         urw8fHsyl9utXYWJFT+5KbpNYuJv9fqQh7EFU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1782495155; x=1783099955;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to;
-        bh=QtbSd6M+rtjV2bS3P34YeWKoooVNm5hHQetNtKI3R6Q=;
-        b=QMUtFHzjmslJ+IG9/7qW4fQ1VPqTrTrhBA4MH+zo3uTVqr21ZogNjAuCBDAPsi+OWD
-         sLeVoG2OQNTR6q6HnB1+BOKKgSwqskadq5xkI4r7x+aDozX42a1mCb4BZpnAe+sMB+3v
-         d7MYCfqth3COUhTbT+dc4af4aN+uxo7wYEJTpCBpf+tPHSkIfvrBN8oohxI1jyQYLRM0
-         dVy2KITyD6Iz18Erm6vGLlhyoG5zvK7RVHngr79Rv3Tb/XGWcB2/qSahecUM3PuYq0DS
-         pIqBD8QO9lLJtM3ZJ6sVu75bMVVOn7nuzV815a6Tr3PiU9Pvdl9nzNGC1jBqW2KtL/yg
-         gNsQ==
-X-Forwarded-Encrypted: i=1; AHgh+RqKt8rNPprQ+QErabqjSjW74zyCZGyXAk660SLKjtaVSXMaKEeywUMQXVjg6V7UW10pmQar@lists.linux.dev
-X-Gm-Message-State: AOJu0YwAf4xxwWjOWXkY+ZYXvW0QK3wozVpldHp3a8BTv4/6TIzFKsyk
-	ZX0vbmx7UCSwqXIhlZoq/bIO2BPAUKOWQEmsUlzRn4zTOto964PBPV4roRoWsNy6WRw8ZQ6mXpl
-	gVMrFpUYBQUbB4zhOjhUvW0eb5k8/7lmc4J4cj8ypDg==
-X-Gm-Gg: AfdE7cmzjBNzQnehNl13o1K3PcnlecMq3ouf1gm+mp2wdY6Fwzg0p4YeXrFY3Kz3Okt
-	PBikFwmvo3mHp6prVfL+21i1P1GZYXKTGuHX6KMSyi5M1EyBzR/oAKajY/3Y1C0dcNQtolNuVbp
-	XEAtB+o5Uk0J7sAktxzpME438MA7ZwsPPCQ8edc478nl5llVb/SoQcNcDYxLYurrJIwdzmOPqCW
-	Auhewa+B2OYpTQIma3CbFagk/XPT86GPoaWze8q6NEAcKHUeqr5vDvXZcVXn/p9FAsoQ/rnn5OF
-	M/DFi7uQ5Dl9svmSWbiVlG2jpjlX
-X-Received: by 2002:a17:907:c248:b0:c12:354f:d56f with SMTP id
- a640c23a62f3a-c12354fe10emr68090466b.3.1782495154791; Fri, 26 Jun 2026
- 10:32:34 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.b="XU0bs7fU"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1782847426; x=1814383426;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=beDUgu9CaPToT7dFR5J0MNs+gbsRcTDdLDxr3ghHqbU=;
+  b=XU0bs7fUc5QvIFMRDfJcN3ChZ7NUzissFNnv/NuFWSSRPHWC95PXAaPT
+   IWKPKnM7wlhwbscFT5yz6ndMuVI0W67S+Ozx3Cnh9TK11QThBedhsdwk2
+   osHBDcJS+Ne8gf5b7SiyD3oAPEvfM3KmiYpOIkk9LeHt8RwvzulanzLe1
+   YqL7uMLrBTF52zlvI1RWAIfQMvkQsFt92KNihZwNdEeI3nkRwiv/MEb/v
+   ugiFSc00NODFJAuEsbMJhwjwubnQW6DWHIoHz4ogoqbG0QdRD4Q5gD3VB
+   9c74OU4e3kAUtoOp35RGeeV16U08amlQLe1crYv1AKYihSU9zlPui+et5
+   Q==;
+X-CSE-ConnectionGUID: 7Qqxjpt/SoOZRLOLaKBY4Q==
+X-CSE-MsgGUID: o8hQhK9tQxGP9CPQ1mJthA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11833"; a="87253320"
+X-IronPort-AV: E=Sophos;i="6.24,234,1774335600"; 
+   d="scan'208";a="87253320"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Jun 2026 12:23:46 -0700
+X-CSE-ConnectionGUID: 9Nawm6lcTn2O11i5ObHiow==
+X-CSE-MsgGUID: XpxfBxbaRL29/h3readtDw==
+X-ExtLoop1: 1
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Jun 2026 12:23:46 -0700
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.43; Tue, 30 Jun 2026 12:23:45 -0700
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.43 via Frontend Transport; Tue, 30 Jun 2026 12:23:45 -0700
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.42) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.43; Tue, 30 Jun 2026 12:23:45 -0700
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=I1C/7cmH9aCMZB8qFkrNAOSAF8fvExzjp3QJM0c6SnJpPFtfQ+vgbeJEN+w9CME+t3F0qdlPt0EknqycA4biYP1IUiWtPXAOmPVch3MJOiJg2At964wMJFnm8UNAPuYWtJFqT8UUPLfLYA4rWqkrhrlMMudkYwf0sOAZo5CA24bPQHfImngSz97QrLp3rhE4D4m5TXFoyIxmh2kmprMUbl4S82enuBUxpycjf8AOLTFFNdmwNfACsZyZ36svfNrfmY+HegW5hwOLkrBCjx74GmiRb9zqNyCgX+VHz1MZEYiWQcOofEZOpR4ir4Gs81B7930VxPHs0Qd3dDV1FWehFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WvqZxTnxfUxf3eKftU4iDUM5TMAFRDkKsj/tZ7Je0bw=;
+ b=pHRuqSnZ3xe/x426C3JdtGV8BZw3hWgfjEfjjxgGRQZ4MEf4VpiRHB0aD256nPOm6nH0Wl4pR4DzE93qAnxeGad1CnI6ZEREjPhB46qI+x/CCDgbJLewz6rRouIy8Q5KRMep34nTd1LSrYsNuB22V7h/frFDTgS28szGOCVO+g13CXHsP/DtAc5UNJTVr4TUHW/PZ1l1vZKnstS39Mpi+ImYpIfVFO4eCJrjkI5DV5VOc653v3Fyc7HMDWzd4uWGgAPDo9Q1vTbgfCdz0x8jg0UU97RgD5ikI1MfK+um972vgDipromlGkYlLv/353+07OH5eIOITtmCmi7Z6e0xJw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS0PR11MB7925.namprd11.prod.outlook.com (2603:10b6:8:f8::18) by
+ PH0PR11MB4886.namprd11.prod.outlook.com (2603:10b6:510:33::22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.159.16; Tue, 30 Jun 2026 19:23:43 +0000
+Received: from DS0PR11MB7925.namprd11.prod.outlook.com
+ ([fe80::60af:89a0:65dc:9c84]) by DS0PR11MB7925.namprd11.prod.outlook.com
+ ([fe80::60af:89a0:65dc:9c84%3]) with mapi id 15.21.0159.018; Tue, 30 Jun 2026
+ 19:23:43 +0000
+Message-ID: <b2a71a4c-052a-4d19-8f07-18b7c0ff661e@intel.com>
+Date: Tue, 30 Jun 2026 12:23:37 -0700
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/10] x86/fpu: Document signal frame portability
+To: Andrei Vagin <avagin@google.com>, Thomas Gleixner <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>
+CC: <linux-kernel@vger.kernel.org>, <criu@lists.linux.dev>, Dave Hansen
+	<dave.hansen@linux.intel.com>, <x86@kernel.org>, "H. Peter Anvin"
+	<hpa@zytor.com>
+References: <20260615193716.1843340-1-avagin@google.com>
+ <20260615193716.1843340-2-avagin@google.com>
+Content-Language: en-US
+From: "Chang S. Bae" <chang.seok.bae@intel.com>
+In-Reply-To: <20260615193716.1843340-2-avagin@google.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY3PR04CA0006.namprd04.prod.outlook.com
+ (2603:10b6:a03:217::11) To DS0PR11MB7925.namprd11.prod.outlook.com
+ (2603:10b6:8:f8::18)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-10-avagin@google.com>
-In-Reply-To: <20260615193716.1843340-10-avagin@google.com>
-From: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Date: Fri, 26 Jun 2026 19:32:23 +0200
-X-Gm-Features: AVVi8Ceic0MiC7DrdLHLhmWlvGPcNmZlg2mU6qbvA3absNz6s7aLr99BrG7uecI
-Message-ID: <CAJqdLrrN-FeeOWcc7UXXcFxneUM_d0DhaK62my+ArU2_VPgtQw@mail.gmail.com>
-Subject: Re: [PATCH 09/10] x86/fpu: Allow restoring signal frames with larger xstate_size
-To: Andrei Vagin <avagin@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
-	criu@lists.linux.dev, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7925:EE_|PH0PR11MB4886:EE_
+X-MS-Office365-Filtering-Correlation-Id: fa1aea6b-65f0-404e-fc58-08ded6dd18cf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|6133799003|4143699003|11063799006|56012099006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: qLfpPtw0wBWKnpEu+mqyhm1NikidIfUvpZWpuamDuYnsmvrEH3SZwbdr1DWG8SE6LFUWc887VWlds/OGY4er/1LrxlvBy3YvVFnBFh53A6YczMw0qUYKXVLF3YFgEd994EcflyNIhYy5d9PSPA84QdxXaIBGqaOVg+qjMDJSEIMkRc9iM5zR28vi1nqXAxeSHiqE85wBEtFsP4DVEXeQF7Cl0U7TLrJ4VR2YIW4edjx3eMTtNMB+8JWUjJvuEiUnhbb0loQva4lPxVQF+Qhrq0sEDZ8TSqVj3m/ydHN8qbvLDFpYdzORImQ4dlkeoDh4gFToilhMR+1ag2DOylvcvN4yj6ZkGbwZYjM8Md81oWHNyBtvZcCzK+fsA9cqZoXavDSAphiHlkSgWhfwMA60+eVQ1dUsjbCQUjIOh9MB0683X4RS559+aYkkpJs4CIrLxDrbs+ELiDtH4cSFYWkB9huIzWTu5YvASFM60bv4UFtWLDtw6kIEE58dVWoF3qcPf6faMHrb57Q6HQJrPzU28SCo0qCrDZ2RwdnnZXA5EGy48G/KTVDWcVYPlRh8QeGi8YylNo+wyNci17pYjDcdhqZgpbEVuulXLgQSs5c7jnl9j3Hz51HWlHBe/Y93lotcc/mw7VSt+IRfQHbiBK2UsVRHyaSEYOFqrNrKzFU2r7M=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB7925.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(6133799003)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?blYxRDFBV3BoazN5anVPeStHS1V6U0ZqakZaNnJnc3Y0MENNUktaMENpY1Y0?=
+ =?utf-8?B?RHBqb1BPMnVsay8xNnNuVC9iRFpxU01EYnlVd3U5SXFRNUI3YnNUNHZ6cWFs?=
+ =?utf-8?B?TTZOVkdlaEYvaHhkeEhmc0VKNHFJak9oRzZCU0wvTWwzbklvWkRYR0Nmbm4x?=
+ =?utf-8?B?djVEbzdEeDUzdjVxQjVBNy9TN3dBeU5BbkVIRzl2YWVpRzB4UUJ3ZVpiWnVC?=
+ =?utf-8?B?UnlXSmd2ZFBRZGRWTmhxcmtlT3pxeFlYS1JXeGZSdFBadHpoNW1ydzlJbTVQ?=
+ =?utf-8?B?Q1c0eXBnWnAxUEdtMnNid2lVTTBYb0d0cUJTaVl1YjNUMGd1RjBqTTBMQVVP?=
+ =?utf-8?B?Q0h2QjhXMll2YnZhdjdtcVExQS8wY1dNNVo3d3VDYmhjcFdWU0xPMGdUSGhR?=
+ =?utf-8?B?YUpoNVFrS0dPVUhEUXpUd1JWTkpkRWZtTndJenZISDZPalU5aG5OVTdnKzBE?=
+ =?utf-8?B?ZWNMU3UyVVR3bzk0UHpaV09ZY3J1MldMNnFIV0k1dTJXbWRqaEFzMGdJazVW?=
+ =?utf-8?B?SDlodFJGMlFCUDZFaHAxZ1MxVGlGYUhUVE93ZE51VjhhS3VLZ21wQ1RRVkwz?=
+ =?utf-8?B?WkFxUjBubTR0Qk01RGEyWVcvTE5JMnNNWitSR3B6R2xqK2V3VTlBUU95a3RM?=
+ =?utf-8?B?Q2hTYjk4M3IrSVhVWGd0Q3dhNGNPS2dvbFd2Q25XZ0YyTko0VGh3cEpBV3Rp?=
+ =?utf-8?B?amYwcnFvOXk4ekxpcXh2OHREQml1RHBTeTA1QjhQcEh2Q3JQYjM2dm1OWUVa?=
+ =?utf-8?B?UGorZG1ETWhGb1lQTTRTMWpSeW51TnpMVHRVYlB4MmxRcXRFOHFtSHVyc2RD?=
+ =?utf-8?B?b3owU3lTc3JwVEdKUzFCT1FEbnMwaUgwQTMyZ2g4TTVtd0VmamV3cmhkS0Fi?=
+ =?utf-8?B?TmNNRVI3UUJKR0dNZzhJenFFT2ZsdC9vV2luYUFUS05PRnRObWhBeERDeVZm?=
+ =?utf-8?B?ZUFqeXJUMjFBaGYwT25wdHNMZmFyTU1kWHVIbTV2bEJ1OGJ1UGFnQXpGemxp?=
+ =?utf-8?B?ZWtXOXJwOWNjOWJZV0x2WXRzSzhFWGtOMFlIZWRtWnh1T0M5UmdJRitFYkhk?=
+ =?utf-8?B?Z1dVbnlFUC9GTGEzWXJaZmRLRUdOVUgyOGpvSUFTQ21TOWF5Wi9YWGtUWTht?=
+ =?utf-8?B?aDFlMHpVdGd4NVRaRzBEUHBiVU1XakNWY2drcFFyZStuQXowWnZXek56QjlY?=
+ =?utf-8?B?c2w4M3k3TGQvMjN3ckVWWXNyaThwc1lKL1M1OE9VWElUOHhFZWJuY1RrZkFl?=
+ =?utf-8?B?cjhCT2pSQ0dKQjN3c0N4TGdWTmdYK1pia3BwUmxjQW05TFRoeEFEajY0YUdq?=
+ =?utf-8?B?QUgyU1Z4ZHY5N09waHpmSnE2YU1ETzNrMVprY0hYb0diYyswSlJPN2FUMlVP?=
+ =?utf-8?B?cjh6Tlg3MFdyWnF2TGZFdHk5TldxOVcrSWtYRmZ5eEx0eGMxVGlCNWhGT2JC?=
+ =?utf-8?B?eG9lN1dmQzJzN3BBYVg0eFpnY2FQbEhsSFVZZFV4anRRMWt4SGxXYUZKK2NT?=
+ =?utf-8?B?SUI4ZFFNQ1hUcGwzVFJJZFIvV05XQndxdTRFTHJjaElBb24wWUlBR21YSHda?=
+ =?utf-8?B?NkFLMFFCVC9WZVJ4R0RNa2VOZytXek9ZbW9uQ0RFb2FpT3pCRkUrcmRQWWtD?=
+ =?utf-8?B?ZFNFaXBWY0lIVFQ3L3ZvZlZIaXoyMVVXa2E5MnFzL2srRENOTWUrTGh5clgy?=
+ =?utf-8?B?VEYyL215NzhhUHNvdko3bUI2VUtuR3ZLL3kyemdwQUp0TmdrWk4vaE04a3Za?=
+ =?utf-8?B?NXdzQnp2S0c0K0hTY1JBMUhQdnFDTm9wYVlPMnYxWmRVZVNqZGJrVkg3bnRa?=
+ =?utf-8?B?MzMvTFg0SjFKdU5VOGt2Vk53YWNUeTFLdkxHR2JWNERoQmVKQVZQbmhOY2Z1?=
+ =?utf-8?B?UnlHTjlwWGdUTXg5bVpUaGk2TVFYREFtTk9LV3lSMGE5TTlIN0lhVGw5bVhs?=
+ =?utf-8?B?WS9jL1U2MkxRMmRYL3g3Z05wbFQzMitQUDQrZXJHWTRVcUdIbkFwWFVZRUpl?=
+ =?utf-8?B?KzJVNXlmd2pOLzRRWEh0cXZNbGlBOTBHM0d3VFg2ejdncEszaHNQd0I0UTFI?=
+ =?utf-8?B?ZmExV1EyNjBSMlFQdXI2WUZ2WXU2dkdLRHhlWUc3cVl0TkZRMXN3WnhibGh1?=
+ =?utf-8?B?dWF0TXZFc2ZlYmVIUnlIb1owZ0taaS96dS9ZbDB5azlrNjRBK1I2eXZOQXlY?=
+ =?utf-8?B?cUMydzlpSFFMbjR5dWtyV3R5SGRuR3d4NzVWY0dzMlJ5Mk5EZFVJK2puVnVX?=
+ =?utf-8?B?STZhMS8zUFo5a0g4Q2VibE1qWDdDVjgxb1RrWnF4M0h3elh0dGJ6NXVydFZx?=
+ =?utf-8?B?NlRjSG1ZUmpWUm1Ja0R2c2U2NXNhdW9oUFVNbDVHUm9kYmpxRVpFdz09?=
+X-Exchange-RoutingPolicyChecked: fAbVIU4mXenz7xAEFSo0rDQbxHntFwlOKbfB0HXhNf496gYjLlAVeMA/1sorwjkVp+4gfe2Y6T+3M4d67ha6WCHT+uyW2Qjro4DY4aNUZTmRt+ZcFhgqMvT0tSXvOaNjPpLCaDfR5+JgytbSsbQwT2Nuju/D5QwQRK/AyGbkrFnXeQkF/Q7QkR+oBPJmmerejXLF5BVp/0TU/GOATuWtgsSS3+ZUuAic002pDAt3gJDoel14vQVpAFmNNbhMOGBNagxxQGwWiCbKfiIs5aojXWPwQjRO2jPnr0AJb/omlACMeyCJuyCsM5D8tvt9AU0nT/xuSRDFa5sTDeIbmD22qQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa1aea6b-65f0-404e-fc58-08ded6dd18cf
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7925.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Jun 2026 19:23:43.1372
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: o+t7o7dwE8sJVsd+2namsFNs4iiHftW8N3Bp6LDLqLgF7NL+xaKo352CDfkz3LCY4YCgtRuM9ZXyCrcGZQh/k4VQ13GVIsSkbnnZrrZFLmw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4886
+X-OriginatorOrg: intel.com
 
-Am Mo., 15. Juni 2026 um 21:41 Uhr schrieb Andrei Vagin <avagin@google.com>:
->
-> The kernel previously enforced that the xstate_size in the signal frame
-> must not exceed the current task's fpstate->user_size. This prevents
-> restoring signal frames that were saved on another CPU (in case of
-> container/process migration) with a different (larger) set of enabled
-> xstate features, even if the features to be restored are compatible.
->
-> Relax this restriction by removing the strict check against user_size.
-> The previous commit introduced infrastructure to calculate the actual
-> required size based on the intersection of requested and supported
-> features.  We now rely on that validation and only require that the
-> provided xstate_size is sufficient for the active features.
->
-> Signed-off-by: Andrei Vagin <avagin@google.com>
-
-Reviewed-by: Alexander Mikhalitsyn <aleksandr.mikhalitsyn@futurfusion.io>
-
-> ---
->  arch/x86/kernel/fpu/signal.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
-> index 1e7cc114c186..083f03d2d002 100644
-> --- a/arch/x86/kernel/fpu/signal.c
-> +++ b/arch/x86/kernel/fpu/signal.c
-> @@ -36,14 +36,23 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *buf_fx,
->         if (__copy_from_user(fx_sw, &buf_fx->sw_reserved[0], sizeof(*fx_sw)))
->                 return false;
->
-> -       /* Check for the first magic field and other error scenarios. */
-> +       /* Check for the first magic field and other error scenarios.
-> +        *
-> +        * Do not enforce that fx_sw->xstate_size matches the task's
-> +        * fpstate->user_size. The frame could be saved on another CPU with a
-> +        * different set of xtate features. The actual set of used features is
-> +        * defined in the xsave header. If the buffer contains any unsupported
-> +        * feature states, it will be rejected.
-> +        */
->         if (fx_sw->magic1 != FP_XSTATE_MAGIC1 ||
->             fx_sw->xstate_size < min_xstate_size ||
-> -           fx_sw->xstate_size > fpstate->user_size ||
->             fx_sw->xstate_size > fx_sw->extended_size ||
->             fx_sw->extended_size - fx_sw->xstate_size < FP_XSTATE_MAGIC2_SIZE)
->                 goto err_setfx;
->
-> +       if (!access_ok(buf_fx, fx_sw->extended_size))
-> +               goto err_setfx;
+On 6/15/2026 12:37 PM, Andrei Vagin wrote:
 > +
->         /*
->          * Check for the presence of second magic word at the end of memory
->          * layout. This detects the case where the user just copied the legacy
-> --
-> 2.54.0.1189.g8c84645362-goog
->
->
+> +Signal Frame Portability
+> +------------------------
+> +
+> +The signal frame is designed to be self-describing and portable. This is
+> +especially important for checkpoint/restore tools like CRIU, which may restore
+> +a process on a different host than where it was checkpointed. A signal frame
+> +created on a machine with fewer CPU features can be successfully restored on a
+> +machine with more CPU features.
+> +
+> +Note that signal frame portability is generally guaranteed only between CPUs
+> +from the same vendor.
+
+
+For XSTATE, I think the kernel is constrainted by the XSAVE architecture 
+because it adopts the hardware-defined format directly.
+
+This statement was once true before APX. With APX, however, an XSAVE 
+image from older Intel MPX systems cannot be migrated directly to a 
+newer Intel system where that region has been repurposed for APX.
+
+Historically, newer XSTATE components happened to be introduced at 
+higher offsets, and the kernel once had that assumption. However, that 
+isn't an architectural guarantee ever. Commit 031b33ef1a6a 
+("x86/fpu/xstate: Remove xstate offset check") clarified that fact 
+before APX.
+
+Similarly, although AMX significantly increased the XSAVE size, it is 
+also impractical to assume the XSAVE image can continue growing 
+indefinitely given the context-switching overheads.
+
+If higher offsets were a strict architectural requirement, every future 
+state would effectively need to become another XFD-backed dynamic state, 
+which would also mandate larger frame size regardless of its actual use.
+
+Given that all, repurposing deprecated region for new states seems to be 
+an option in the architecture evolution. If so, the doc may want to 
+clarify that the portability is constrained by the architectural XSAVE 
+layout (even within same vendor).
+
+Thanks,
+Chang
