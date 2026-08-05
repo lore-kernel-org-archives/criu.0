@@ -1,187 +1,129 @@
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+Received: from mail-wr2-f2.google.com (mail-wr2-f2.google.com [74.125.225.66])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5E6430CC8
-	for <criu@lists.linux.dev>; Tue,  4 Aug 2026 20:30:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=209.85.167.181
-ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1785875433; cv=pass; b=J4t1/Q7Cgi04KvMxLNrcsgsb74dAFIcYz7P6US+XuCgjS9mWRwxG0zOJSvgOyzk/3SJ5qKKk+m+dj6CWLitUznlxXl3aguTHQUT8pnh2k9Bvilaaju7H04rxcTYGFo/qa+PNAS4z3P8Cnfz+slddscSxezhWF/hVS9uxDXh7+uk=
-ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1785875433; c=relaxed/simple;
-	bh=0KcwUJvtm6YV8rKf4g0Kw0o5i1F1Q3V72Nr4BI5LMsY=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=ICAHw5KbwfOvSkljlrkIa3pI/5JDEb5Fz8uUeoZBXRAM8zcMLJKgQwXSTavPQ+J3mRk1ZUx2liPlKfYW3NTB/PquQourFaGsEDqWU4pFs5ssWfDVLcxOl9183rjVlKLgCLgL9gQzbelKjCrQekJ7DtcQsRUJxakK3QuXlPcuzPw=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=m+eDKjFg; arc=pass smtp.client-ip=209.85.167.181
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE89429CE0
+	for <criu@lists.linux.dev>; Wed,  5 Aug 2026 16:50:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=74.125.225.66
+ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1785948636; cv=none; b=jJD6KflG+n7kI/5M1NrCv3ZQRKvsGsOIFyiw58lB14nDS3vEErmIt6RziL5E/iPCMr+q/3SWcvcbBaAd3VMP9puUiQNCRss8K3eXKMWUKqPAaXPClsOqOSC/1btWuZx+6vfZv5tbuKPXnqvgBosGi+zxqoXvrP4F6s0GkHR6W0Q=
+ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1785948636; c=relaxed/simple;
+	bh=BszZ6KBeKZ6Qg3CtgvJEAnRrVNmYR4/7gcB+znjO7EI=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=RZpXd/NU1Rq5sAAcjhfdCQ3G9LDjl1ukEbZdw2+/fEQ1X8PRVjdWwaZAThNIMLp03AYdT/VHT25v8XQS2d50YnJsv3MLH7Hvk/zhEmWcchv+pN87mre7FJcMLdO3NEq2JEr7B+fYZqV4nLusnsuvlvGKaAC6OzWb3Z+2oA+v/qY=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com; spf=pass smtp.mailfrom=suse.com; dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.b=EqiCPOn0; arc=none smtp.client-ip=74.125.225.66
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="m+eDKjFg"
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so191004b6e.0
-        for <criu@lists.linux.dev>; Tue, 04 Aug 2026 13:30:31 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1785875430; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EyYoOcXOqbyldjokpa//2RCVI6KA0dhq3bO3hfXPIy7Iazw2sE0oZV7cqECpGX2cAt
-         1ZVkItpNeJUyBkNsLl47nc/MX+kvA3GHDBPjmZV3uU3tMbQeENSDpNjtzXsrn57v+hOM
-         2Yh5bsxreRN3t4e40yUZZPRoQOsE13KsCfcWqnFpOIEENuWWARx5tRs4FTTsTCLouZGv
-         8JRBVZAMJJD20lj8J0wHY5ngI4fL5TGqCOWMe9wXSyp9fWiTA75qGBU2aUkOmMAFogKi
-         7sSzcF+eriU4fe6c0UVqJ9E1XV6LNVvlq011hwrw3qrgNlSuZ+jCKlrjtEUUFf1ERn39
-         NzEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=95lFPG029abKxUALmlgIiAduf3dpKeoTrilthYGidBU=;
-        fh=n59SaaaE+YDyGZR2aq4plEMXh4Kdo+5mdMLtWoJ7CcU=;
-        b=kZML4IW05wINqMf7XXFFdCbrFVWAphVTUJJki2t0PLm3Jcz6ePaABFgQMWLYYxwKFI
-         Lh00xxoUame03GUdW5aZSBxyzut/wxjUgGb7Q7j3u4EQHLoPlN0nuvb1q86XV3uf42Oy
-         HXEXxB1p8+32MpUMA1oFIbZ3Wdn+ltaAa7qrgOZ9EROG0AEs8T/xR397q92597q0h3z2
-         sAAzTWV5wMdma0g10m2PlU74/gTdQFP6rQjWrIEDFkzgihzJpa68eJZztSINmbkfyn6c
-         5rH3k/67y1tue+WUuWLlkq/XmRbKkZ5av8QEHjBPdRL4gprCRbw54YXKnf2Jy2ebK5QJ
-         L+Nw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.b="EqiCPOn0"
+Received: by mail-wr2-f2.google.com with SMTP id ffacd0b85a97d-47f7f93b3d4so222235f8f.1
+        for <criu@lists.linux.dev>; Wed, 05 Aug 2026 09:50:34 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1785875430; x=1786480230; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=suse.com; s=google; t=1785948632; x=1786553432; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=95lFPG029abKxUALmlgIiAduf3dpKeoTrilthYGidBU=;
-        b=m+eDKjFgz5ophWZfVya+TWaZ/gyDN987Nesda8zykekxjsrpLQWlqpgY2mH7hBNe2A
-         hy+GZTB/BYpUjRbUaWNsJD75qxDjsAuSdVn9LmUef0QbXOGXu7x90d6LwbXh1ay2fzzd
-         Te4xOOOp0FO00SHW05C5RGmKs6bhatnoH8PuFGYyKZAbJmpWKp8BdDT/Hbjfn1yJycsF
-         UTwvPwNbzflJbUBwwcJIGMSyswOFCZqC/I/5W1LO8EowiHVmcGMFikEd8QnnOh9iD2mW
-         5sGuGxjroPT07W2NgMUud9nEYyUDezsAaIG+d93xKp9CecZdtrKBE4+lRdlo+riGesKl
-         gH2A==
+        bh=d+VuNurPstAmXmltuo2GrH5As/aKoCfWEX/g2T2jGFE=;
+        b=EqiCPOn0ErFHvD8Aqb9uCoVTSMleR8CHG6j1miVYVlnYfz8xtKv77S7El7/q+VpDur
+         n1surGiA9b9N6S3Vo8hJUzfX5E8W0KXLvndApY3yU2gwwERLbRibZGyImkK6u5hsJlwh
+         bDK76/0KBdCjqijFuaPQKQ1NUoruOYSzUwgc6saKVt3L7S39yMGssKmFeX5SVU9JoBd9
+         ThcSFUYQQGbbJDtJOq/2z4q7uVaXpvMJPXEonFymjs8IzAbWOLqAO0z/OHctVLONopg1
+         Jg6rzyKM0kzQwlQz6I0CxQOlxO6QSUu0EoBUcrxetOIXLwl9265WJ59ryANaH9pNT/8m
+         shSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20251104; t=1785875430; x=1786480230;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20251104; t=1785948632; x=1786553432;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=95lFPG029abKxUALmlgIiAduf3dpKeoTrilthYGidBU=;
-        b=Ro+A+auB0l1ym8aLnR2mkYvsxOy5W7RD4Ff0BHgvidOGT8PbP0NHx8U48Hw++vyXbn
-         tj15KtB3Jy5j5K4wEwlh7wY/6D9vAlWwpEh68kc9YXXcxvLhMEA5JUvGtnpRd+FYx2in
-         9tlJLKl4N14iGBFyiWJzWI2hBGjJ9rDKhJFdUloqXdOSka+KYk6rVq9RX35x7AVE9cpl
-         QihNCevy57vSfSOCenFvjYe5elIutTilW7KC6Kn5c0j4vyLmJlHCRJ+xxKmfljXr0mz4
-         eDvWF6n0xUD0mO2uFblKxDJjUvvSZPZyCLqngBmK5K6OHIK6cQFpTEEaJP9u6wqBycJr
-         fStw==
-X-Forwarded-Encrypted: i=1; AHgh+RpS5EZfZJh9y6g0CfkW46DccfB5dYLrwsjXwvnjjA8Irj9dV2EV34cHMOtdsrlQntxqqoXM@lists.linux.dev
-X-Gm-Message-State: AOJu0YxebxrGvz+RE48SDSSrcs2+kKVKXx0XLMUKOCUwWnPqPP4MIhqf
-	TupjRQzkeYgn8+A7XFOErpXQx9u5QAh9aU5LV6mnIIkTCQ31WaW6QQrc/w2CKigCoHFXGKloljO
-	Q//LVOG0F5Xkt97VbsNLsFH23MhHcOUk=
-X-Gm-Gg: AR+sD13w0sRWOhP/fa5DhngwZRqo1Cv4olWkvpWVVzglFV0iUoKoUzDS2zcPJX9jvhf
-	o7K742jdmkVvEItaCueZE17hf/WPpHXyGLqlzi2v9j932sE7GHhZSUCmVn1e2I6S/skqroBL/pX
-	0MJ5C6FmSPLu/B0Yx8magreTX2vWU5nwoKGt4JP7Jivr3DNs+AMUwT3CH+VvO4CYWbxvWhCC8VS
-	CdUI4QELoOpusKTyCGkGCkRk48IgzY113CZOPUE4zUiHlJlBqK/5GPdQTZ7/xZBC7PJA/zc78Y2
-	hI13IwH30duXDwm/ONZlXM9heEL/NY3tPRtgNRmbv1U=
-X-Received: by 2002:a05:6808:50a7:b0:495:f79d:8bd5 with SMTP id
- 5614622812f47-4afae09f3d9mr709116b6e.12.1785875429662; Tue, 04 Aug 2026
- 13:30:29 -0700 (PDT)
+        bh=d+VuNurPstAmXmltuo2GrH5As/aKoCfWEX/g2T2jGFE=;
+        b=qmjupFhvjBMbNDYtbQVjR/z597BfdiEceIkUXlaYAJD+IL0UARtJfO7X9zSKFpCzvW
+         kjC9X1eGjus79dfcKE81sMEtOkV0XDAhRHZS6QE1EmIy9gPJ6qwQ9F3hw1fFU1DIba9Z
+         DT8tGlbOMhNNkypNNiYNbGgOkNjAJvAs2quFykrYNn1Z++PWSd8osgFRipSZYxfCVSL0
+         BidMklecoiZoWk082wUwxz7oRZCf+Pcs+3WrRnw/L7xr3N0DgdCTba4z2h+QGXfPLejB
+         zs18lth1wDbPOuHdnd+Y7FmvwUZEUNgW5VC7+Ov7DGQ7IneRZ0lUS9fbciffRWbvFgEd
+         sJew==
+X-Forwarded-Encrypted: i=1; AHgh+Ro7rfunJ1uOOVWakIPWQalgXC1SjDLeaG0oHs2XgYW4x9JfGgFWf/dyylYgDnhcHISJU+YE@lists.linux.dev
+X-Gm-Message-State: AOJu0YwUk7JkShKE1Yfb7T3ssAp794UFMmpW1Uk2DTCqfngZq9rV0vD4
+	6JqGL0fs6rR+SSE2h1jqgrdQSqANRq6NbYL/Nyy0I0APg0WCsdInpaEPNd99F4AycJo=
+X-Gm-Gg: AR+sD113wYKx7HmXY6KUA5jCL7KHYU/EE/M/AIi/lqY9+f4Z/nszlHHhNfFABOltaKY
+	nRQl4pCloKq4kM6pfM3fXVn0SYAeNSZoU0gvAtETxX8kBmB0lNKC9WzzpsDf1+ZSkBNoOLmzpPD
+	018qRlhhPbwNeXIpc8NiqDdPZrlCIuqmIhUDH3tXcF1ttizACehABuVbT4VI2aOYhPdy4F5rVu5
+	Mh+XWRk0otR7+vLV/1IqrB1ZptJBf5+oN2BVnMyYE17N/7CYJG5S6eaFM4haLmc2ssE9x4PHiHo
+	ljjRPvmFhirpMKPdhOlbhdQUP24ceqKSE1wI1GxcP1L9cLLVR8W57muXWdjPskNgdGfi22tn4F4
+	sEAzk707Q9b6lt4cVml62+PwM/SmQG2mEN7w4vhynqGHFO0z0mxmXkQgwKSP5N0SOo/vSo12/IA
+	azDWKVg6ybwBUPYqId02NcgnJ4GiiyOul9SH3DYC/mNIp8hQvJFwrdMCoJexG1yWBW
+X-Received: by 2002:a05:6000:d4f:b0:47f:9d0e:f8f with SMTP id ffacd0b85a97d-47fec627a65mr12452020f8f.26.1785948632621;
+        Wed, 05 Aug 2026 09:50:32 -0700 (PDT)
+Received: from localhost.localdomain ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-47febf7e5bdsm9821153f8f.0.2026.08.05.09.50.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 05 Aug 2026 09:50:31 -0700 (PDT)
+Date: Wed, 5 Aug 2026 18:50:30 +0200
+From: Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>
+To: cgroups@vger.kernel.org, containers@lists.linux.dev, 
+	criu@lists.linux.dev
+Cc: Kamalesh Babulal <kamalesh.babulal@gmail.com>, bpf@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	lxc-devel@lists.linuxcontainers.org, fuse-devel@lists.linux.dev, 
+	=?utf-8?B?U3TDqXBoYW5l?= Graber <stgraber@stgraber.org>, Mike Rapoport <mike.rapoport@gmail.com>, 
+	Christian Brauner <christian@brauner.io>, Adrian Reber <adrian@lisas.de>, 
+	Kamalesh Babulal <kamalesh.babulal@oracle.com>
+Subject: Re: [ANNOUNCE/CFP] Linux Plumbers 2026 Containers and
+ Checkpoint/Restore Microconference
+Message-ID: <anNn1INJrRef2ViZ@localhost.localdomain>
+References: <7959ba0b-c39d-4cb3-8269-482d1d593257@gmail.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260615193716.1843340-1-avagin@google.com> <20260615193716.1843340-10-avagin@google.com>
- <a4cd65c6-da2f-4ea8-96d0-993abde004e5@intel.com> <CAEWA0a47n5VUKsMTOOuXMwOZgPDMAt+1kBzbHLELAaK7oc8OkQ@mail.gmail.com>
- <358834b6-86da-4f7f-b2b8-cda31663682d@intel.com> <CAEWA0a7_5++M+aqpnzxK0PkiiaS=hT1cCBrEKYhFMydzxFC3yw@mail.gmail.com>
- <b3ecd9ab-fc00-4e6e-94b3-9f7c351edc97@intel.com> <CANaxB-xp9wfpmueemd4vz13h0E7yWHNCzYtNG5=W00oycbuGVw@mail.gmail.com>
- <CANaxB-w3m4jps=SWH8Nw19nFRSnvAhuiN=FtpebYJcULB7NXUg@mail.gmail.com> <1bc74033-ba54-49e1-b548-6742deedf1bf@intel.com>
-In-Reply-To: <1bc74033-ba54-49e1-b548-6742deedf1bf@intel.com>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Tue, 4 Aug 2026 13:30:17 -0700
-X-Gm-Features: AUfX_mwBFEIImRVO_0Cl2Cod2caYdYs9K1I58UscgsgpVd3bs2ZInLcN3DGK-G8
-Message-ID: <CANaxB-yGA+vy5TiKqAOfN82EeXEcgMWrKrYGx-A6Tw-hJ_GEpg@mail.gmail.com>
-Subject: Re: [PATCH 09/10] x86/fpu: Allow restoring signal frames with larger xstate_size
-To: "Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: Andrei Vagin <avagin@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7ozpukrxhw32oga7"
+Content-Disposition: inline
+In-Reply-To: <7959ba0b-c39d-4cb3-8269-482d1d593257@gmail.com>
+
+
+--7ozpukrxhw32oga7
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [ANNOUNCE/CFP] Linux Plumbers 2026 Containers and
+ Checkpoint/Restore Microconference
+MIME-Version: 1.0
 
-On Fri, Jul 31, 2026 at 5:49=E2=80=AFPM Chang S. Bae <chang.seok.bae@intel.=
-com> wrote:
->
-> On 7/30/2026 2:26 PM, Andrei Vagin wrote:
-> > On Tue, Jul 21, 2026 at 5:35=E2=80=AFPM Andrei Vagin <avagin@gmail.com>=
- wrote:
-> >>   On Thu, Jul 9, 2026 at 2:15=E2=80=AFPM Chang S. Bae <chang.seok.bae@=
-intel.com> wrote:
-> >>> On 7/7/2026 1:27 PM, Andrei Vagin wrote:
-> >>>>
-> >>>> Dynamic XSTATE components (like Intel AMX) require a process to
-> >>>> explicitly request permission via arch_prctl(ARCH_REQ_XCOMP_PERM, ..=
-.).
-> >>>> During the checkpoint, CRIU detects which dynamic features have been
-> >>>> enabled for each thread and saves this configuration as part of the
-> >>>> process image. During the restore, CRIU invokes arch_prctl() on thre=
-ads
-> >>>> to request the identical dynamic XSTATE permissions. If the target
-> >>>> machine doesn't support a specific dynamic state, the restore will f=
-ail.
-> >>>
-> >>> The permission request itself does not expand a task's fpstate -- it
-> >>> does not reallocate a larger XSAVE buffer or update its size/xfeature=
-s
-> >>> attributes.
-> >>>
-> >>> Assuming the target task has never touched the dynamic state, if
-> >>> fx_sw->xstate_size > fpstate->user_size is permitted, while
-> >>> fx_sw->xfeatures is still used directly as the XRSTOR RFBM, I think i=
-t
-> >>> may be possible to trigger an ugly #NM in the kernel along the way wh=
-en
-> >>> CONFIG_X86_DEBUG_FPU=3Dn. If CONFIG_X86_DEBUG_FPU=3Dy, xfd_validate_s=
-tate()
-> >>> could guard this by clearing the bit as part of its consistency check=
-.
-> >>
-> >> We never pass fx_sw->xfeatures directly to XRSTOR as the RFBM. In
-> >> __restore_fpregs_from_user(), the restore mask is explicitly restricte=
-d:
-> >>          xrestore_mask &=3D fpu->fpstate->user_xfeatures;
->
->
-> You're right. I misread that path last time. Sigh...
->
-> So, to summarize the implication with this patch:
->
-> When migrating a user thread with a larger XSTATE layout, unless
-> userspace prepares the destination (e.g., first touching the dynamic
-> states to allocate the necessary backing storage), the side effect would
-> be missing user data. There will be no notion of crash.
+Hello.
 
-I think you are right. I missed that. Thanks for pointing it out.
+On Thu, Jun 25, 2026 at 09:25:58AM +0530, Kamalesh Babulal <kamalesh.babula=
+l@gmail.com> wrote:
+> We are pleased to announce the Call for Proposals for the Containers and
+> Checkpoint/Restore Microconference[0] at Linux Plumbers Conference 2026,
+> taking place in Prague, Czechia, from October 5 to 7, 2026.
+=2E..
+> Please submit proposals through the LPC 2026 abstracts page by August 7:
+>=20
+>         https://lpc.events/event/20/abstracts/
 
-To solve this, we can  enable the required dynamic features before
-restoring the state. The nice thing about dynamic features is that
-fx_sw->xfeatures includes them only if the task ever used them on the
-source machine. Essentially, this means all requested   features must be
-supported and permitted on the current machine in order for the restore
-to succeed.
+Just a quick reminder that the CfP for the MC [1] topics is just around
+the corner. There is a chance to bring up topics of _your_ liking.
 
-We can do something like this in check_xstate_in_sigframe():
-unenabled =3D fx_sw->xfeatures & ~fpstate->user_xfeatures;
-unenabled &=3D xstate_get_host_group_perm() & XFEATURE_MASK_USER_DYNAMIC;
-if (unenabled) {
-        if (xfd_enable_feature(unenabled))
-                return false;
-        fpstate =3D x86_task_fpu(current)->fpstate;
-}
+Regards,
+Michal
 
-Alternatively, we could omit the xstate_get_host_group_perm() masking
-and simply require all proposed dynamic features to be enabled
-successfully.
 
->
-> Also, relaxing the size check nonetheless still means the signal frame
-> has sufficient space to hold the states fitting into the destination
-> task storage, correct?
+[1] https://lpc.events/event/20/sessions/267/
 
-We are restoring only the state supported by the current tasks, so
-I don't think we have this problem. Do I miss something?
+--7ozpukrxhw32oga7
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Thanks,
-Andrei
+-----BEGIN PGP SIGNATURE-----
+
+iJEEABYKADkWIQRCE24Fn/AcRjnLivR+PQLnlNv4CAUCanNp0RsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwyLDIACgkQfj0C55Tb+Ajh6gEA+JVKvBO47pbrAwGAdZKn
+odfo4fAHSl0NLd8LTjOZA9ABAPg+Z9QFz4yhF4juz/IqW3AL7DcP/4GylW4G2PcG
+K90I
+=KTnA
+-----END PGP SIGNATURE-----
+
+--7ozpukrxhw32oga7--
