@@ -1,133 +1,94 @@
-Received: from mail-oi2-f43.google.com (mail-oi2-f43.google.com [74.125.231.235])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A948397949
-	for <criu@lists.linux.dev>; Fri, 18 Sep 2026 19:34:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=74.125.231.235
-ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1789760064; cv=pass; b=iiNV9cRwG0T88Ir+pief+VooWhrm/goOGNDqX+tPof8ag+hLxtekuSW065nCd2+W4ObR7rcke+ESZi8cDa4BbWOs/VstO/oiFaKI+wVD+EGqJcqXhC9dEPTZgHA09RJ5gGhb3fxR9+O5iaBEdGFBf1BXPo1ietNjQeWHIUFKQSs=
-ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1789760064; c=relaxed/simple;
-	bh=UQgain9xD/FybNBG7EdHUaTe5mXW4SmgmoWH0dHKlGk=;
-	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=LEaw7TbBxQXAGiqLmlMImG4Lo4Ik91D68jNDIYYnfQUPg2qCBRjFTycnhYibbwTkzNq4Yw8skNoIt9IN+Mrg+JPhgQH8ItAJ/3ekgX66MI3soKyiLFZYmsaPB4ydmaR2z0BkLe9ScXmCwCe6HkCqVLMc+R/4sBVdSoM36If0u6s=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=iztyTFh0; arc=pass smtp.client-ip=74.125.231.235
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC9A345749
+	for <criu@lists.linux.dev>; Tue, 22 Sep 2026 00:46:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=65.109.113.108
+ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1790037989; cv=none; b=VdVwd0m9Z4Xf/xLhpSf+Efye0Kc1JGgfTe3/dE6gG7oiAhSuldhcvG0l58iUFIkEg/KVaDPEq7usTi/E6g/niUehVCqBjC7NPJ7rx9ouCpMoyRzShRohaafoGJpa7jvFD0jBvUMosk2GqLhUYE/iNfZhS5q00R3PpAGZq1BNfiw=
+ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1790037989; c=relaxed/simple;
+	bh=vKtCm9XTjkRQb9SfW4f7ls/hU2zKhYJWUzRnnXGUYXM=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=fIV3E03yGePUutpSBxaxgu22y8fcarVJdWS97A2vCvSPpxAEg4uJO3RJA6IG58fOm3VDcWKePirzIj/m6XBwmKrGFzokto5IywrrYuqCQOtSXbhD6/q0/5xl83S808rwC9J8qtm9ZVj3bVY5NOKbs6yFZjzT81hLDsctx17xOi8=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de; spf=pass smtp.mailfrom=alien8.de; dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b=amLSiIt+; arc=none smtp.client-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="iztyTFh0"
-Received: by mail-oi2-f43.google.com with SMTP id 46e09a7af769-7f4f0d298ccso410356a34.3
-        for <criu@lists.linux.dev>; Fri, 18 Sep 2026 12:34:20 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1789760057; cv=none;
-        d=google.com; s=arc-20260327;
-        b=btdzlROTfTBb/jh09jxSX2w0cpfcKWCvU306I+7Iynq0SWPoQvMitBe+uJ9DEbdoXZ
-         5Ev9vM5vMDGqofOlU8VXW6Ujy3GP8JEuKhzygQ6IMzn3J6EKTTotJoB8W8g8YCU/Xa0L
-         5iI01Htqluq3/RV5ZYAew54ATIf/OyDjkHpEEKTKVZ/FEjOCm5iItW6XdBWtT1ck4p9O
-         T0cgbeZHWhZkislo4bJk+2o4SlCXq7YPJx5zC/oIEGl+Hfxpia6BpHYcAeipRvb12H7g
-         VZeljLFopY5QwrjtZCb0wrKYES6SJf/6OwAcd/gN8tsSwws3N2FfAyDRWhfTcu5B8Z/M
-         UkZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HEBRqIsSTQzd9rKLEVseklIX+CL9gWoia7ir8tJPSpA=;
-        fh=mgYniGPKdnZiB0984YeDn+wYPCijwSVmgYoq88B4kEU=;
-        b=mSsZEp57F+4qYfYjk+M/traHNTJX1fhAJoX89NEvAiBnS92FOxGG0yV6PijFGqE9FN
-         KhyRXvetgzAp/mvD9MeuRAGu6eD5pz7Y5mRh1FF6EoiYWMyrnC9psVXT4stGZZeUlEvy
-         D8S1deDshNAI+kz4WMXqR2IN7qpErlZld2s/HK8AbJyO5Ki1q7XHqIwQw9kQY100Ong4
-         9zh0wLIYADKKO5qbmK/0Mxx8KxYfym1C24wTOD0ZHwlh6ojPumfa5ahnNoYmbmWmLeYH
-         lYifb6C9bR2LdAAHFbSSoakbKkJxT657S/T3DP/F9eqY3R9E+Ts6gUP+VbKsET4Yu7Iu
-         OGMQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1789760057; x=1790364857; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HEBRqIsSTQzd9rKLEVseklIX+CL9gWoia7ir8tJPSpA=;
-        b=iztyTFh0GuFnRU9wgU+10zY0XQ5bFEUM25HjS/y1rby1wB+Iw7HNR7KmsghIhz4RUa
-         r7FcRPMPK0OYn+9JOs/qAZtEh7zR7+cZimcrEmpz7dMlaok5kUxwWcCsRL+SCfNXgJDy
-         bXINVBEz0cQBFYfSUN99j4lu2fSQejucIWR9L4BZbxIQchioXxyg2ifSW0pEx/NCCJAr
-         SRB8PN1F/S3SmjiKcZyacMa/ARztP6SweukDNnV/0WDxif9Zy51OMjnBjxKx0cXll7lR
-         2SqGZqhhLZOMu7iB7GKsigLtV7sDbQpN0UmkoGBczhd6fiTpKCR4BSxccW/4OtI82IDH
-         Yf0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1789760057; x=1790364857;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HEBRqIsSTQzd9rKLEVseklIX+CL9gWoia7ir8tJPSpA=;
-        b=iqUjtRIHehuA5JEf8RnKEQCAyJb8mDi5dpOBwXY3OJTkqCViW9STf5O5wFu1OTbh5p
-         I9nlkaNv9vZblTOYP2Wi00XBAINS9BScPT1Vnm6Sc5LoikAgzjMIBu5iQGNkoobMIY35
-         ou+KSCl9mGqQPEultwg5mFy/zgjEB2V5aSLvDE5ZWZegvrlLWqMIgAFjlqJSrT5yty6x
-         3tzYP6y2AsM2xoVfoExD5SnJcBaeUq9PQTNRfuLoYvDOexGzFUzt2G3SD1HH47rKYtpe
-         ropj6R5+SW+mpPS0YJcvarskfk/fvr1F9hIAzbnH1mECVzk1QmXVUVZ2a90yzRtCPq27
-         CxKw==
-X-Forwarded-Encrypted: i=1; AKwUvBy050KByeuc+cuJi27b9SlCkPehwAcaowhqobyyj2SGPrOXlVkcOmSt9VFbmlKKkh/2thKi@lists.linux.dev
-X-Gm-Message-State: AFuF++mo5rypyauLo3On1VIGWG31QTasIsspKx8ZN5bwNBiaI7e+u2EQ
-	eqPAlb2ITIeZx5UzY/rZh8VF6XTGiYJwnjwgvA5jEGStYWYw5F43YfdMaUzKYVdaz+CNWVjRML+
-	KQ7hncwFDpvbaxeXEGE9Th7yoV7jxhMAiLXCl
-X-Gm-Gg: AYBFou2tfXhFUiCHSLiRWtINcO/rInSWN6f2rKTjCTQztOc1kz+LyD+wTcqTWfXz0gA
-	n99naslc12aZgKM62XUGvVDzmwyvCN9R04n7aJrNpApCIHjiC6jzzXza9unwpd0N3ble7XD7PvF
-	81nrVY64/yhOEojIPqsi+RUqRHLpk5y07uvC9HfsjlpZQg3zbl54VNhH4vFUmP8ZRGPsMS1UMTa
-	GbofWP9VoI/SPjgp4XIuaY9pCY5blkfEAiZvnu9javbk0uANNp2DY7LYxatqyWlLIOAf7mYON35
-	lYScocTdqK2ShduMaGHfH7ii9WomYzW2ivTwt6v3HE5dM3km54SHKg==
-X-Received: by 2002:a05:6830:442b:b0:80a:3b3b:8ac6 with SMTP id
- 46e09a7af769-80de21ccc78mr3969164a34.14.1789760056866; Fri, 18 Sep 2026
- 12:34:16 -0700 (PDT)
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b="amLSiIt+"
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 80B2740E00E8;
+	Tue, 22 Sep 2026 00:46:23 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id g-LcIrRPDDmk; Tue, 22 Sep 2026 00:46:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1790037973; bh=alLEgG3Mvb7R5zvWzg29bTIj32mdD3BXsRGDk4es6hE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=amLSiIt+Ffrfz0nIhEWJhQXQb7YNdp/CO9wXQ2BxZg1yLpCV6X9eoUIXY2oyKz0Ow
+	 RZ4vx0tTKmK2l+OF3dRUmH/V3MwlavpDcOlV/NxhO5DiyolsalDh29Kze1aApWjIKj
+	 yGJQTuuq3LkJzLAfnTwXaNpzhN7WcIbXi8UV8uTdimafCIEil3Z8prXFmfvCWq9GVN
+	 uSJ4ESefPdB8eFPg3ll71+cLI91wjO84CO5eW50h1LURSs/cxczb5h8g8SS6T94MOO
+	 uRxNLsUqYVuws8iWIIi3oQVTFquDkphC00iIiuRRqfpbEsgOpoZIlrzD54YX6MGO6G
+	 sntL2Ct7ViYNqCtPLhJgpPPFluVRaeBx0XG6qW1c6VcAOrLSlpQGU7ZAprHI7TGwF3
+	 Aw+tqqrph7/qsqImuiV+E26kUQZNTvyJwjWtoPCYS2xvwfUsCpzptp4HZL0meoagOb
+	 XPvQMaX9Bf3MbrlXWtquu70W2XM7ZAkhnExESO0rLCfAvIWc8zfPZa1rj1qbbuDJzK
+	 z7KoUr/Izet6N2rGTWEQKiE4AaNeg9Tp2b6bZ6oNxjNMoWVCqftD+b2yVWgZBKHCiF
+	 r7NSEy7zlvAdjAGN+ghPxr+O8QCbbmoIRi2b3E5Qsg9EhvOjWlhskTNAMellnHhRVk
+	 W5BGlq1RVAJW0CvhUTMpio6g=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::e])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 11C8640E015B;
+	Tue, 22 Sep 2026 00:46:02 +0000 (UTC)
+Date: Mon, 21 Sep 2026 17:45:59 -0700
+From: Borislav Petkov <bp@alien8.de>
+To: Andrei Vagin <avagin@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	"Chang S. Bae" <chang.seok.bae@intel.com>,
+	linux-kernel@vger.kernel.org, criu@lists.linux.dev,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	"H. Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH 3/7] x86/fpu: Extract restore_from_ia32_fxstate() and
+ clean up fpu__restore_sig()
+Message-ID: <20260922004559.GAarHPx9ttq-TzP2WG@fat_crate.local>
+References: <20260916232310.490786-1-avagin@google.com>
+ <20260916232310.490786-4-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260916232310.490786-1-avagin@google.com>
-In-Reply-To: <20260916232310.490786-1-avagin@google.com>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Fri, 18 Sep 2026 12:34:05 -0700
-X-Gm-Features: AcwNN1XBjtAY4JmZL80hB75m38P2dFxrS_EkCVTxa576ED4_RWNFA_zjY0lNJ3U
-Message-ID: <CANaxB-xJYd+RQ+-a7TOE4=_FkTL_PjRSHcvLRWnNubY-XTMSjw@mail.gmail.com>
-Subject: Re: [PATCH v6 0/7] x86/fpu: Restore and reinforce signal frame portability
-To: Andrei Vagin <avagin@google.com>, Borislav Petkov <bp@alien8.de>, 
-	"Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, linux-kernel@vger.kernel.org, 
-	criu@lists.linux.dev, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20260916232310.490786-4-avagin@google.com>
 
-On Wed, Sep 16, 2026 at 4:27=E2=80=AFPM Andrei Vagin <avagin@google.com> wr=
-ote:
->
-> The x86 signal frame is designed to be self-describing. The xstate_size
-> field in the software-reserved bytes indicates the actual size of the
-> xstate context and is used by the kernel to locate the FP_XSTATE_MAGIC2
-> marker during signal return.
->
-> This design is required to provide portability of signal frames across
-> different machines. For example, a process checkpointed on a system with
-> fewer xstate features and restored on a system with more features will
-> have a signal frame on its stack that is smaller than the destination
-> host's default. By relying on the frame's internal xstate_size, the
-> kernel can correctly validate and restore such frames.
->
-> This series restores and improves signal frame portability. The goal is
-> to allow process migration across CPUs with heterogeneous FPU
-> capabilities, as long as the process only uses features supported by
-> both systems. This version addresses the original issues by pre-faulting
-> only the required size of the xstate buffer (rather than the default
-> task size), and includes cleanups requested by Ingo Molnar.
->
-> v6:
->   - Clarify struct _fpstate_32 layout and reformat documentation per
->     Borislav comments.
->   - Add Reviewed-by tags from Chang S. Bae.
+On Wed, Sep 16, 2026 at 11:23:06PM +0000, Andrei Vagin wrote:
+> diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
+> index cd7db6dc819b..db069947bdb8 100644
+> --- a/arch/x86/kernel/fpu/signal.c
+> +++ b/arch/x86/kernel/fpu/signal.c
+> @@ -325,32 +325,24 @@ static bool restore_fpregs_from_user(void __user *buf, u64 xrestore_mask, bool f
+>  	return true;
+>  }
+>  
+> -static bool __fpu_restore_sig(void __user *buf_f, void __user *buf_fx,
+> -			      bool ia32_fxstate)
+> +#if defined(CONFIG_X86_32) || defined(CONFIG_IA32_EMULATION)
 
-Sashiko reported no issues, all patches are green:
-https://sashiko.dev/#/patchset/20260916232310.490786-1-avagin%40google.com
+We didn't need that ugly ifdeffery and the stub until now. Can we use
+IS_ENABLED instead and return false early?
 
-I think this series is ready to merge. Thanks to everyone involved.
+Thx.
 
-Thanks,
-Andrei
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
