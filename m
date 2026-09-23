@@ -1,51 +1,51 @@
 Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC9A345749
-	for <criu@lists.linux.dev>; Tue, 22 Sep 2026 00:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 224D040B364
+	for <criu@lists.linux.dev>; Wed, 23 Sep 2026 23:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=65.109.113.108
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790037989; cv=none; b=VdVwd0m9Z4Xf/xLhpSf+Efye0Kc1JGgfTe3/dE6gG7oiAhSuldhcvG0l58iUFIkEg/KVaDPEq7usTi/E6g/niUehVCqBjC7NPJ7rx9ouCpMoyRzShRohaafoGJpa7jvFD0jBvUMosk2GqLhUYE/iNfZhS5q00R3PpAGZq1BNfiw=
+	t=1790207847; cv=none; b=QhDLVpXDEiTV/61z3PWjA5nE/oykF9EZsaRHPhJpesUXJTJIse/aOql3f2c1UFVK/yJvhSRkU+qdOsfoPRx9QGEPOY5f5GNkJETgAvgER8Qe7XSFoEV5ZbNzByEJcn8QctUt2JfXsZ3LrTK7jqe7ck+i6iMry4FRwRGdkKw4xpI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790037989; c=relaxed/simple;
-	bh=vKtCm9XTjkRQb9SfW4f7ls/hU2zKhYJWUzRnnXGUYXM=;
+	s=arc-20240116; t=1790207847; c=relaxed/simple;
+	bh=+IL7Tzvq3KcfLEaw4OP5IrwOuJkSe4KhPiVbBl2aB2k=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=fIV3E03yGePUutpSBxaxgu22y8fcarVJdWS97A2vCvSPpxAEg4uJO3RJA6IG58fOm3VDcWKePirzIj/m6XBwmKrGFzokto5IywrrYuqCQOtSXbhD6/q0/5xl83S808rwC9J8qtm9ZVj3bVY5NOKbs6yFZjzT81hLDsctx17xOi8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de; spf=pass smtp.mailfrom=alien8.de; dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b=amLSiIt+; arc=none smtp.client-ip=65.109.113.108
+	 Content-Type:Content-Disposition:In-Reply-To; b=DP3Bdr3uI1p0uJK3rUBGirqD9AKtUG7fItQIVdWGS88XwpL6o4sO0lOwZVtQTYIyAbQeQfJeiKpnkSUHRm1NELtFYsfhxRIsEgnbTf3IpOaMdIk87yRuq0EnI5+jPrpSPhqeAULpdkrYfE0Xwp5pd8kYVtzZxuiSxC2tBsn8/M0=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de; spf=pass smtp.mailfrom=alien8.de; dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b=Rzi0ngmp; arc=none smtp.client-ip=65.109.113.108
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b="amLSiIt+"
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b="Rzi0ngmp"
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 80B2740E00E8;
-	Tue, 22 Sep 2026 00:46:23 +0000 (UTC)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BA93B40E0173;
+	Wed, 23 Sep 2026 23:57:13 +0000 (UTC)
 X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
 Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
 	header.d=alien8.de
 Received: from mail.alien8.de ([127.0.0.1])
 	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id g-LcIrRPDDmk; Tue, 22 Sep 2026 00:46:13 +0000 (UTC)
+	with ESMTP id xsxdvwjdnxMO; Wed, 23 Sep 2026 23:57:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1790037973; bh=alLEgG3Mvb7R5zvWzg29bTIj32mdD3BXsRGDk4es6hE=;
+	t=1790207823; bh=bOHtXNMMkEBwN4x+OxdS7o69Cq9RgfPdC06EDtw6Yy4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=amLSiIt+Ffrfz0nIhEWJhQXQb7YNdp/CO9wXQ2BxZg1yLpCV6X9eoUIXY2oyKz0Ow
-	 RZ4vx0tTKmK2l+OF3dRUmH/V3MwlavpDcOlV/NxhO5DiyolsalDh29Kze1aApWjIKj
-	 yGJQTuuq3LkJzLAfnTwXaNpzhN7WcIbXi8UV8uTdimafCIEil3Z8prXFmfvCWq9GVN
-	 uSJ4ESefPdB8eFPg3ll71+cLI91wjO84CO5eW50h1LURSs/cxczb5h8g8SS6T94MOO
-	 uRxNLsUqYVuws8iWIIi3oQVTFquDkphC00iIiuRRqfpbEsgOpoZIlrzD54YX6MGO6G
-	 sntL2Ct7ViYNqCtPLhJgpPPFluVRaeBx0XG6qW1c6VcAOrLSlpQGU7ZAprHI7TGwF3
-	 Aw+tqqrph7/qsqImuiV+E26kUQZNTvyJwjWtoPCYS2xvwfUsCpzptp4HZL0meoagOb
-	 XPvQMaX9Bf3MbrlXWtquu70W2XM7ZAkhnExESO0rLCfAvIWc8zfPZa1rj1qbbuDJzK
-	 z7KoUr/Izet6N2rGTWEQKiE4AaNeg9Tp2b6bZ6oNxjNMoWVCqftD+b2yVWgZBKHCiF
-	 r7NSEy7zlvAdjAGN+ghPxr+O8QCbbmoIRi2b3E5Qsg9EhvOjWlhskTNAMellnHhRVk
-	 W5BGlq1RVAJW0CvhUTMpio6g=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::e])
+	b=Rzi0ngmp52kT8aXCll5udkX29NwifuHQp/VydO6v1PegNg3gRWaaN2jpAYj5efvQN
+	 g4fiRjLes6US+u2EDED1+9jlhn06U+QLSkCJ/H9cC9TjMUCKpCMmf5Ks0M5mfvHZyM
+	 HSp24LQaaclf2GndGk1YxAMBv49Sln1KwbFxp4LZpeTsxfThg6pvf0wqvdnl0YsVzx
+	 Z4/cL9N38sRUXn3bEbA/ER6mR+Uj+/JTqFuOV+p844MKQFNeb+J9nnMxeuQjsgdjMt
+	 F4wj4L8UyfHS7ji84X1QOPfYWvAtNKeweVievjOCgtztloJv+uC2Sp8ySgkL0EvoVh
+	 e/Qy98SXvx+UQzPvAFKDUatWozHT9/+yyv2Nordz4T717vh8ORYNCEx1iCGAxzcKh4
+	 8C/2dolDcngfdtDI2uIU0XWuvrZr4OxK9vWHd0gX9NQJOzbZSYmT3rxXSoha3r1b5h
+	 0Wt7PNy5NasWxQBc/ia/gkJ65SQgrw/A4hMfciEewAJlNRQnz3H+aiPP7oTK2Elo6+
+	 jd6ru1akeCSPPlpSpXT3fZnC3StdEMbzwBW6mfmovZD4OfegaS63EiVK4O/ZjbKIDh
+	 uhr8Sf3d1XXrtGvQJ40jPGgfGRnGpz8KH3I/EHIQfbSY77Ch5sPSBK/uEvb9FmhenE
+	 NdllqFbJGiYnZTfH8xHacsu4=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 11C8640E015B;
-	Tue, 22 Sep 2026 00:46:02 +0000 (UTC)
-Date: Mon, 21 Sep 2026 17:45:59 -0700
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A8AA40E016C;
+	Wed, 23 Sep 2026 23:56:52 +0000 (UTC)
+Date: Wed, 23 Sep 2026 16:56:48 -0700
 From: Borislav Petkov <bp@alien8.de>
 To: Andrei Vagin <avagin@google.com>
 Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
@@ -54,11 +54,11 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
 	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
 	"H. Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH 3/7] x86/fpu: Extract restore_from_ia32_fxstate() and
- clean up fpu__restore_sig()
-Message-ID: <20260922004559.GAarHPx9ttq-TzP2WG@fat_crate.local>
+Subject: Re: [PATCH 6/7] x86/fpu: Pre-fault only required size of xstate
+ buffer
+Message-ID: <20260923235648.GDarRnQEsqvjRrA9yN@fat_crate.local>
 References: <20260916232310.490786-1-avagin@google.com>
- <20260916232310.490786-4-avagin@google.com>
+ <20260916232310.490786-7-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
@@ -67,25 +67,51 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20260916232310.490786-4-avagin@google.com>
+In-Reply-To: <20260916232310.490786-7-avagin@google.com>
 
-On Wed, Sep 16, 2026 at 11:23:06PM +0000, Andrei Vagin wrote:
+On Wed, Sep 16, 2026 at 11:23:09PM +0000, Andrei Vagin wrote:
+> The kernel previously used the default task FPU state size (user_size)
+> to fault in the user buffer when restoring FPU registers from a signal
+> frame. This can lead to attempting to fault in memory past the end of
+> the actual frame if the frame was smaller than the default size.
+> 
+> Introduce consistency checks to calculate the actual required size for
+> the features enabled in the xfeatures mask, ensure that the provided
+> xstate_size is sufficient, and shrink it to the actual required size.
+> Use this validated size to fault in the user buffer.
+> 
+> Keep the strict check that the provided xstate_size does not exceed the
+> default user_size for now.
+> 
+> Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
+> Reviewed-by: Chang S. Bae <chang.seok.bae@intel.com>
+> Signed-off-by: Andrei Vagin <avagin@google.com>
+> ---
+>  arch/x86/kernel/fpu/signal.c | 38 +++++++++++++++++++++++++++---------
+>  arch/x86/kernel/fpu/xstate.h |  2 ++
+>  2 files changed, 31 insertions(+), 9 deletions(-)
+> 
 > diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
-> index cd7db6dc819b..db069947bdb8 100644
+> index 050e58691964..1c4d83f3c44b 100644
 > --- a/arch/x86/kernel/fpu/signal.c
 > +++ b/arch/x86/kernel/fpu/signal.c
-> @@ -325,32 +325,24 @@ static bool restore_fpregs_from_user(void __user *buf, u64 xrestore_mask, bool f
->  	return true;
->  }
->  
-> -static bool __fpu_restore_sig(void __user *buf_f, void __user *buf_fx,
-> -			      bool ia32_fxstate)
-> +#if defined(CONFIG_X86_32) || defined(CONFIG_IA32_EMULATION)
+> @@ -29,7 +29,8 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *buf_fx,
+>  {
+>  	int min_xstate_size = sizeof(struct fxregs_state) +
+>  			      sizeof(struct xstate_header);
+> -	void __user *fpstate = buf_fx;
+> +	struct fpstate *fpstate = x86_task_fpu(current)->fpstate;
+> +	void __user *buf = buf_fx;
+>  	unsigned int magic2;
 
-We didn't need that ugly ifdeffery and the stub until now. Can we use
-IS_ENABLED instead and return false early?
+Reverse fir tree ordering pls:
 
-Thx.
+	struct fpstate *fpstate = x86_task_fpu(current)->fpstate;
+  	int min_xstate_size = sizeof(struct fxregs_state) +
+  			      sizeof(struct xstate_header);
+	void __user *buf = buf_fx;
+ 	unsigned int magic2;
+
 
 -- 
 Regards/Gruss,
