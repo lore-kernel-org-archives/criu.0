@@ -1,56 +1,56 @@
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68233F166A
-	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 04:16:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.210.71
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7709140861C
+	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 04:16:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.200
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790223371; cv=none; b=E1550Usg2CAgXkepo0wY/FtVY1YhI3AERLeqkJeUp75LSoDX9M4HbGlraGC4pjhMzu1wVpmxNYnBxZGx7bBT8aEM4+40VVHNguobgCHnph1OrqSIYf0NtLBaRl0IlOWbkqZWTEgSlr14h73WYVtwW4N2pQgGPsJ3hivoEv2ZS1w=
+	t=1790223372; cv=none; b=geK1lqKJaj+speCziJVDjN5jSxTIhPtzZEqkYjwFdCvqC1GO8sPsUaNMNO4a3Seg60zmDKLzPxWgc4Op0MsAu0b2ElH7TRh5qfWvH7+DzsavROAzZRzcKCvREeHIfwQRpCCRiVOJyBdZlssSlTulE/W7Cjro4EpAEYLqqb8Ed0Y=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790223371; c=relaxed/simple;
-	bh=aImIUW6y9yKf8Bc7UWxcZcK4+SQfkQEiUJbPLmaDGGk=;
+	s=arc-20240116; t=1790223372; c=relaxed/simple;
+	bh=zpTsHsdhvX0iPTlbayTEc1FmShanIfURQhpU//AP8tI=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=umhvZ9GJZBqPwJ1IKGggTF9GDNHm+dsq99I/ZhvUfWnN10hgwMweeQ+d0ZBlRlpcA5W40ibD0Ltc62WHx6jHbV+y/is1RlocgZzjI2VdwdVg6N0oLMhm9rtmkXRP3F920wUJrUtv/09y5ZzNCtVMN5abetTtwjH9cnO1vcIL2gs=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=sWRO7wuT; arc=none smtp.client-ip=209.85.210.71
+	 To:Cc:Content-Type; b=ntm2mZ12KfM5Fw6OjXEyFrqVog5hsIZUEGfHDUYJ3agAe1bZaTsl3qB4a0PSUeB8ZCQvqlwmZ9ZDMoKzDAFXerZCTU+wV40ma2RE2XDbB5QbEMbKqWNGJLOdPcemdGW+Ds9UWIIOUyJ9vKkAj0r9Rt+5CQ5QvxhW0AsICAe0JjM=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=jWbfJcJZ; arc=none smtp.client-ip=209.85.167.200
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="sWRO7wuT"
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-815f2b1ecc3so2441339a34.2
-        for <criu@lists.linux.dev>; Wed, 23 Sep 2026 21:16:09 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="jWbfJcJZ"
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4a41f46d629so2833953b6e.3
+        for <criu@lists.linux.dev>; Wed, 23 Sep 2026 21:16:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1790223368; x=1790828168; darn=lists.linux.dev;
+        d=google.com; s=20251104; t=1790223369; x=1790828169; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AjuLd/aZUXW8lBEMkItWaOZzC7szGVpoIVkdc9ox1Io=;
-        b=sWRO7wuTFF8bFz8k/7Hl9idTLTDVMxggq/4/3sPuZa5h54BH211xnyHjNXPRK/DrtD
-         iFZDg4Jw57wDrpZCbm4v+3Hh/2YGquQv2oLvsx+6CEiU4PdOqk29UBuG8+XdG36Q/X+2
-         G8x9SO3V5bE7mb/dYYkZmAdLNpYKE3KRzR1M45TGz4ptT0dlLxFzP+VrHL2hxIEBAAqu
-         KXb2bKmT4BcFHw3A8dyPD/BzbybEI5oNS8sjOO7k8mjVlXtowJ6r96SHjklaXvOVV2gG
-         GVeSKF/37vLNs3aOm/9bU0SjM4plBzgw9hhps1kqYfa+3G32PQWOTS8zMVyZ9i7JzouK
-         FiRA==
+        bh=xcw9Mgm3kBNox5yRvORKHD3/cac/jIReOJZK/oYGkSs=;
+        b=jWbfJcJZwVr5Y6V1tEmjUbO5+mAMG/WuBJ4FGqIk8gWa1/2pVnQEGX63NxJcrKw+M2
+         hYCmGwm3FDtLXY652z6sb0a81c5SR7W3kCOocJI4w1JV/A3IZc5/fjn5e4oHka40P22E
+         TdoEYl4MrbqBduBRCdPUYor2tUwjCqK8hmvoNqOR5+tGpTOaevTct0Dkv3R7g4U06NG2
+         RoXbinzLZYAlzQk4OmPq8HUo28u1WXcYiRzyA6upW0X+8UPKq0eBd6Gl2a2w/otnR3Vn
+         awjaoUURvHOOCH/CmA6dRoXEDcYxI/jhSYCtv6ozy2fbAmqyobUcXCnqbLEmJzGBv6Mj
+         p6JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1790223368; x=1790828168;
+        d=1e100.net; s=20260707; t=1790223369; x=1790828169;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AjuLd/aZUXW8lBEMkItWaOZzC7szGVpoIVkdc9ox1Io=;
-        b=Y4aP/M5KEtAlmSuLw1yuU9sPRqbl7NHNIchbXSMup8C9nQMmwCPw+EVumXlgZvGfAs
-         qQwTZvwHPaYn7HLcxk3lmHyi1GFReCL4RBI81+KM1THMOdvYCUOCfDGIasOvj1DGAvx+
-         RFzGwcyqvmLX8785WpHnGdVSr0Z7h9UND58jpKQ7ivQKPI5+B64GxUlLIR2BJO1klHm6
-         6rPeBowvrVjVkszhDtvZ+7GN6vR1JZ82PMEtVYv9g//jU+764l0J5sPw4JGnxXJAurUb
-         TH/qnanB9B+54U0+Q9UVYxV4LLQteDwb2IzQb2Hk8OxND5GAljcKe4qkYaa8MZT7j9lY
-         v0Lg==
-X-Forwarded-Encrypted: i=1; AKwUvBxK+rxRF2th0glyugUwX826aKPSSw8t4z09v3s7eeDMZg6YWpYQtWQp6e81SmG2WRS9dSgl@lists.linux.dev
-X-Gm-Message-State: AFuF++mZwY29sX7hmf4T6YkDOibnfMk7mV1Zg/1uHH2HHE2dvTn22yxT
-	0zwqmc20o0POnVrf6Ryt6M++qN55K04nOvhd9VQMYShR3QZqyem27ahmx1mQKEDwFELC1S3wOSw
-	jpMwY0A==
-X-Received: from jabfq3.prod.google.com ([2002:a05:6638:6503:b0:5f3:4cc3:520e])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4494:b0:4c3:440f:d7e
- with SMTP id 5614622812f47-4d72c042e68mr1355578b6e.13.1790223367759; Wed, 23
- Sep 2026 21:16:07 -0700 (PDT)
-Date: Thu, 24 Sep 2026 04:15:58 +0000
+        bh=xcw9Mgm3kBNox5yRvORKHD3/cac/jIReOJZK/oYGkSs=;
+        b=wflVLEr2La3V3b8Iikddu8sEgwe45RLzXd+AwpAPqkklZTTKMnGuAyovD57A5Dqxmw
+         o97/etezmJHyOLoY8eJCQdcHiHHJCEVjf/hJdKPjOVQrMq0XXo9etSKbhorJC2rjX2FS
+         GDgKJtmZ0BsT4oq4SCC2XPu3XHc+9gtxJTpz2dpVvgZGyu56e48xu+P2nHwco9DDMhoB
+         6nlX4ppfVZwRmGjGCfzNbq8wKghVgO95OZnkMdCswSNP9B6ANsEvwgfJrCXohyzo5PqK
+         fNsChjKdZKTXjWAvKiirf2C4xOLJox7CHGftmriUc8wHocO8PE40Ce+d3iB5ba4NrSHB
+         4GIQ==
+X-Forwarded-Encrypted: i=1; AKwUvBxH84ityrSVjy5DDNxtH7B6Iql7mBfqk6d8Xi5Y+OmGProLk5QqqL+yiTwEDH2WuKk/fNoH@lists.linux.dev
+X-Gm-Message-State: AFuF++mANPV/5wJiuacsjJa0yBlcWetq3Xq7w+cO+DBhmuKt8MQcccNw
+	S7WFsW3SZNpHJWT3v0vdmr8RWd++8lpDEOorxF/rvb4wJ5jKYBvkT/bCa/PwiK6tYiqVRt8vQ7q
+	CGTbrjg==
+X-Received: from ioxv7.prod.google.com ([2002:a05:6602:587:b0:9c3:8639:712f])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:238e:b0:4d6:9153:2965
+ with SMTP id 5614622812f47-4d72b63ec49mr1377005b6e.54.1790223368785; Wed, 23
+ Sep 2026 21:16:08 -0700 (PDT)
+Date: Thu, 24 Sep 2026 04:15:59 +0000
 In-Reply-To: <20260924041604.3209659-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -60,182 +60,133 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20260924041604.3209659-1-avagin@google.com>
 X-Mailer: git-send-email 2.56.0.rc1.310.g51773c2048-goog
-Message-ID: <20260924041604.3209659-3-avagin@google.com>
-Subject: [PATCH 2/7] x86/fpu: Clean up and rename variables in signal frame handling
+Message-ID: <20260924041604.3209659-4-avagin@google.com>
+Subject: [PATCH 3/7] x86/fpu: Extract restore_from_ia32_fxstate() and clean up fpu__restore_sig()
 From: Andrei Vagin <avagin@google.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>
 Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
 	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
 	Andrei Vagin <avagin@google.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@kernel.org>
+	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Clean up signal frame handling code by renaming several variables for
-clarity and consistency, and moving masking logic closer to its usage.
+When restoring an FPU signal frame for a 32-bit or IA32-compat task on
+FXSR-enabled systems, a legacy 32-bit FP frame is present alongside the
+FX/XSAVE frame. Because the legacy FP frame duplicates the FP state
+portion of the FX/XSAVE frame, for backward compatibility it is treated
+as the source of truth, and its state is folded into the FX/XSAVE state
+before restoring the registers.
 
-- Rename 'fxbuf' to 'buf_fx' in check_xstate_in_sigframe() for consistency.
-- Rename label 'setfx' to 'err_setfx' in check_xstate_in_sigframe() to
-  indicate it is an error path.
-- In __restore_fpregs_from_user(), rename 'ufeatures' to 'task_xfeatures'
-  and 'xrestore' to 'xrestore_mask'.
-- Move the masking logic 'xrestore_mask &= task_xfeatures' from
-  restore_fpregs_from_user() into __restore_fpregs_from_user().
-- Rename 'xrestore' to 'xrestore_mask' in restore_fpregs_from_user() to
-  match the name in __restore_fpregs_from_user() and __fpu_restore_sig().
-- In __fpu_restore_sig(), rename 'buf' to 'buf_f' to distinguish it from
-  'buf_fx', and 'user_xfeatures' to 'xrestore_mask'.
+Currently, most of __fpu_restore_sig() is dedicated to handling this
+32-bit legacy/compat fpstate, while the native direct restore path lives
+in restore_fpregs_from_user(). Having the compat handling intermixed
+with the main signal restoration flow makes it tricky to quickly see
+what code is doing what.
 
-No functional changes.
+Extract the 32-bit legacy/compat FPU restore handling into a separate
+helper function, restore_from_ia32_fxstate(), and inline the remainder
+of __fpu_restore_sig() directly into fpu__restore_sig().
 
-Suggested-by: Ingo Molnar <mingo@kernel.org>
 Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Reviewed-by: Chang S. Bae <chang.seok.bae@intel.com>
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- arch/x86/kernel/fpu/signal.c | 41 ++++++++++++++++++------------------
- 1 file changed, 21 insertions(+), 20 deletions(-)
+ arch/x86/kernel/fpu/signal.c | 56 +++++++++++++++++++++---------------
+ 1 file changed, 33 insertions(+), 23 deletions(-)
 
 diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
-index 33e1284bf3e4..cd7db6dc819b 100644
+index cd7db6dc819b..b9dcd0cd0e41 100644
 --- a/arch/x86/kernel/fpu/signal.c
 +++ b/arch/x86/kernel/fpu/signal.c
-@@ -24,15 +24,15 @@
-  * Check for the presence of extended state information in the
-  * user fpstate pointer in the sigcontext.
-  */
--static inline bool check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
-+static inline bool check_xstate_in_sigframe(struct fxregs_state __user *buf_fx,
- 					    struct _fpx_sw_bytes *fx_sw)
- {
- 	int min_xstate_size = sizeof(struct fxregs_state) +
- 			      sizeof(struct xstate_header);
--	void __user *fpstate = fxbuf;
-+	void __user *fpstate = buf_fx;
- 	unsigned int magic2;
- 
--	if (__copy_from_user(fx_sw, &fxbuf->sw_reserved[0], sizeof(*fx_sw)))
-+	if (__copy_from_user(fx_sw, &buf_fx->sw_reserved[0], sizeof(*fx_sw)))
- 		return false;
- 
- 	/* Check for the first magic field and other error scenarios. */
-@@ -40,7 +40,7 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
- 	    fx_sw->xstate_size < min_xstate_size ||
- 	    fx_sw->xstate_size > x86_task_fpu(current)->fpstate->user_size ||
- 	    fx_sw->xstate_size > fx_sw->extended_size)
--		goto setfx;
-+		goto err_setfx;
- 
- 	/*
- 	 * Check for the presence of second magic word at the end of memory
-@@ -53,7 +53,7 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
- 
- 	if (likely(magic2 == FP_XSTATE_MAGIC2))
- 		return true;
--setfx:
-+err_setfx:
- 	trace_x86_fpu_xstate_check_failed(x86_task_fpu(current));
- 
- 	/* Set the parameters for fx only state */
-@@ -240,15 +240,18 @@ bool copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size, u
+@@ -325,32 +325,26 @@ static bool restore_fpregs_from_user(void __user *buf, u64 xrestore_mask, bool f
  	return true;
  }
  
--static int __restore_fpregs_from_user(void __user *buf, u64 ufeatures,
--				      u64 xrestore, bool fx_only)
-+static int __restore_fpregs_from_user(void __user *buf, u64 task_xfeatures,
+-static bool __fpu_restore_sig(void __user *buf_f, void __user *buf_fx,
+-			      bool ia32_fxstate)
++/*
++ * Restore FPU state from a signal frame when a legacy 32-bit FP frame
++ * (buf_f) is present.
++ *
++ * The legacy FP frame duplicates the FP state portion of the FX/XSAVE
++ * frame (buf_fx). For backward compatibility, the legacy FP frame is
++ * treated as the source of truth, and its state is folded into the
++ * FX/XSAVE state before restoring the registers.
++ */
++static bool restore_from_ia32_fxstate(void __user *buf_f, void __user *buf_fx,
 +				      u64 xrestore_mask, bool fx_only)
  {
- 	if (use_xsave()) {
--		u64 init_bv = ufeatures & ~xrestore;
-+		u64 init_bv;
- 		int ret;
+ 	struct task_struct *tsk = current;
+ 	struct fpu *fpu = x86_task_fpu(tsk);
+ 	struct user_i387_ia32_struct env;
+-	bool success, fx_only = false;
+ 	union fpregs_state *fpregs;
+-	u64 xrestore_mask = 0;
+-
+-	if (use_xsave()) {
+-		struct _fpx_sw_bytes fx_sw_user;
+-
+-		if (!check_xstate_in_sigframe(buf_fx, &fx_sw_user))
+-			return false;
+-
+-		fx_only = !fx_sw_user.magic1;
+-		xrestore_mask = fx_sw_user.xfeatures;
+-	} else {
+-		xrestore_mask = XFEATURE_MASK_FPSSE;
+-	}
++	bool success;
  
-+		/* Restore enabled features only. */
-+		xrestore_mask &= task_xfeatures;
-+		init_bv = task_xfeatures & ~xrestore_mask;
- 		if (likely(!fx_only))
--			ret = xrstor_from_user_sigframe(buf, xrestore);
-+			ret = xrstor_from_user_sigframe(buf, xrestore_mask);
- 		else
- 			ret = fxrstor_from_user_sigframe(buf);
+-	if (likely(!ia32_fxstate)) {
+-		/* Restore the FPU registers directly from user memory. */
+-		return restore_fpregs_from_user(buf_fx, xrestore_mask, fx_only);
+-	}
++	if (!IS_ENABLED(CONFIG_X86_32) && !IS_ENABLED(CONFIG_IA32_EMULATION))
++		return false;
  
-@@ -266,20 +269,18 @@ static int __restore_fpregs_from_user(void __user *buf, u64 ufeatures,
-  * Attempt to restore the FPU registers directly from user memory.
-  * Pagefaults are handled and any errors returned are fatal.
-  */
--static bool restore_fpregs_from_user(void __user *buf, u64 xrestore, bool fx_only)
-+static bool restore_fpregs_from_user(void __user *buf, u64 xrestore_mask, bool fx_only)
+ 	/*
+ 	 * Copy the legacy state because the FP portion of the FX frame has
+@@ -450,10 +444,11 @@ static inline unsigned int xstate_sigframe_size(struct fpstate *fpstate)
+ bool fpu__restore_sig(void __user *buf, int ia32_frame)
  {
  	struct fpu *fpu = x86_task_fpu(current);
- 	int ret;
+-	void __user *buf_fx = buf;
++	bool success = false, fx_only = false;
+ 	bool ia32_fxstate = false;
+-	bool success = false;
++	void __user *buf_fx = buf;
+ 	unsigned int size;
++	u64 xrestore_mask;
  
--	/* Restore enabled features only. */
--	xrestore &= fpu->fpstate->user_xfeatures;
- retry:
- 	fpregs_lock();
- 	/* Ensure that XFD is up to date */
- 	xfd_update_state(fpu->fpstate);
- 	pagefault_disable();
- 	ret = __restore_fpregs_from_user(buf, fpu->fpstate->user_xfeatures,
--					 xrestore, fx_only);
-+					 xrestore_mask, fx_only);
- 	pagefault_enable();
- 
- 	if (unlikely(ret)) {
-@@ -324,7 +325,7 @@ static bool restore_fpregs_from_user(void __user *buf, u64 xrestore, bool fx_onl
- 	return true;
- }
- 
--static bool __fpu_restore_sig(void __user *buf, void __user *buf_fx,
-+static bool __fpu_restore_sig(void __user *buf_f, void __user *buf_fx,
- 			      bool ia32_fxstate)
- {
- 	struct task_struct *tsk = current;
-@@ -332,7 +333,7 @@ static bool __fpu_restore_sig(void __user *buf, void __user *buf_fx,
- 	struct user_i387_ia32_struct env;
- 	bool success, fx_only = false;
- 	union fpregs_state *fpregs;
--	u64 user_xfeatures = 0;
-+	u64 xrestore_mask = 0;
- 
- 	if (use_xsave()) {
- 		struct _fpx_sw_bytes fx_sw_user;
-@@ -341,14 +342,14 @@ static bool __fpu_restore_sig(void __user *buf, void __user *buf_fx,
- 			return false;
- 
- 		fx_only = !fx_sw_user.magic1;
--		user_xfeatures = fx_sw_user.xfeatures;
+ 	if (unlikely(!buf)) {
+ 		fpu__clear_user_states(fpu);
+@@ -482,10 +477,25 @@ bool fpu__restore_sig(void __user *buf, int ia32_frame)
+ 		success = !fpregs_soft_set(current, NULL, 0,
+ 					   sizeof(struct user_i387_ia32_struct),
+ 					   NULL, buf);
++		goto out;
++	}
++
++	if (use_xsave()) {
++		struct _fpx_sw_bytes fx_sw_user;
++
++		if (!check_xstate_in_sigframe(buf_fx, &fx_sw_user))
++			goto out;
++
++		fx_only = !fx_sw_user.magic1;
 +		xrestore_mask = fx_sw_user.xfeatures;
  	} else {
--		user_xfeatures = XFEATURE_MASK_FPSSE;
+-		success = __fpu_restore_sig(buf, buf_fx, ia32_fxstate);
 +		xrestore_mask = XFEATURE_MASK_FPSSE;
  	}
  
- 	if (likely(!ia32_fxstate)) {
- 		/* Restore the FPU registers directly from user memory. */
--		return restore_fpregs_from_user(buf_fx, user_xfeatures, fx_only);
-+		return restore_fpregs_from_user(buf_fx, xrestore_mask, fx_only);
- 	}
- 
- 	/*
-@@ -356,7 +357,7 @@ static bool __fpu_restore_sig(void __user *buf, void __user *buf_fx,
- 	 * to be ignored for histerical raisins. The legacy state is folded
- 	 * in once the larger state has been copied.
- 	 */
--	if (__copy_from_user(&env, buf, sizeof(env)))
-+	if (__copy_from_user(&env, buf_f, sizeof(env)))
- 		return false;
- 
- 	/*
-@@ -420,7 +421,7 @@ static bool __fpu_restore_sig(void __user *buf, void __user *buf_fx,
- 		 *
- 		 * Preserve supervisor states!
- 		 */
--		u64 mask = user_xfeatures | xfeatures_mask_supervisor();
-+		u64 mask = xrestore_mask | xfeatures_mask_supervisor();
- 
- 		fpregs->xsave.header.xfeatures &= mask;
- 		success = !os_xrstor_safe(fpu->fpstate,
++	if (ia32_fxstate)
++		success = restore_from_ia32_fxstate(buf, buf_fx, xrestore_mask, fx_only);
++	else
++		success = restore_fpregs_from_user(buf_fx, xrestore_mask, fx_only);
+ out:
+ 	if (unlikely(!success))
+ 		fpu__clear_user_states(fpu);
 -- 
 2.56.0.rc1.310.g51773c2048-goog
 
