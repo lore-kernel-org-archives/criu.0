@@ -1,148 +1,131 @@
-Received: from mail-oo2-f37.google.com (mail-oo2-f37.google.com [74.125.231.165])
+Received: from mail-oo2-f39.google.com (mail-oo2-f39.google.com [74.125.231.167])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC0E4A4834
-	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:10:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=74.125.231.165
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E643B6354
+	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:50:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass smtp.client-ip=74.125.231.167
 ARC-Seal:i=2; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790284212; cv=pass; b=ZPNcK1pRQQTk6z0cGCEtV18UhulqE1z+mf5z3yJt2vvt2wfD1LWkHI5apsaI6lTmRfY1E5Uo+BYxlaUijyjjLPlywgwv9gOh+DN9pokbCZefE9nKWmNdlBckkJwsAPOaVFg4nYA7fsfZyRfMZtMK5TutTYpA8seYAzo7QlTvq5Q=
+	t=1790286631; cv=pass; b=H9As+SV1mGh2+rgZrAg4k9Jb+3Hp1EbfD8EENYEemEAYKNHyA9oPByEQvQmXUmGhoyblVoHDavMXykDNQ31CNkT6JhImGaUBPxKp9MEit29phAYJARH0PDRG+pu5SqVqc01iQqwG8SqNoo9wb4y2f3fwpSVNERXRVvbSWfNKW4U=
 ARC-Message-Signature:i=2; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790284212; c=relaxed/simple;
-	bh=3yo5oIEYlMca4EoPsyPFlcJYhqFB4gK5zMT/i2Oybck=;
+	s=arc-20240116; t=1790286631; c=relaxed/simple;
+	bh=clHezw7lNcTBnAgv3tP/vBGWmKfAk8upqO3gMWmQtoU=;
 	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
-	 To:Cc:Content-Type; b=u3nDGLJNNlK85SafQUvMa4zr8i89xbpHgGdQCLXXUkHO94sBQibwJ/0G5hGdEtaf3lnitgwKK+F/kjhFHwBLuayaZcRQGo9h8Hw3f5OpcPxtRmkKctm/v3EvRSkOZvPLPK7ri7+vNHQoIWkf7RHk7+L6aV24o2kcPDJDGmz2xY4=
-ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=A1smcAaw; arc=pass smtp.client-ip=74.125.231.165
+	 To:Cc:Content-Type; b=Opbg3RskReQUL7I2uwrlf5MfqDHKAyvc8stm/7jQOdj5TRFMVPW0DaOG5cyapuNlmfn+FyIZd8DQA2Z84NmLYG8Qd4Q7G5XlpQk8CZI/iKk9PviyRbOugFf2T2YjYa9QekclTdWy4829YfC5rKFDHAOY4Or9+DPWoDPGA+EZJ/s=
+ARC-Authentication-Results:i=2; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=G6PpDXuX; arc=pass smtp.client-ip=74.125.231.167
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="A1smcAaw"
-Received: by mail-oo2-f37.google.com with SMTP id 46e09a7af769-8137b129131so143884a34.2
-        for <criu@lists.linux.dev>; Thu, 24 Sep 2026 14:10:10 -0700 (PDT)
-ARC-Seal: i=1; a=rsa-sha256; t=1790284210; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="G6PpDXuX"
+Received: by mail-oo2-f39.google.com with SMTP id 46e09a7af769-7f4f0d298caso157564a34.0
+        for <criu@lists.linux.dev>; Thu, 24 Sep 2026 14:50:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790286629; cv=none;
         d=google.com; s=arc-20260327;
-        b=ElOW6FN58ZARJ1fjT9WmuXPyEm6bTFvjqluALXysJHStb7KpF6R8BuDymWI9XeTB/A
-         yd4oqTWxE7QHOOpWF3L7sJ4k63/gnwAXqBmtq+TRvRCsz3im6Y0JDGxmxVwiPcxFOm9j
-         wqI3OWJKMu9cziar+FrV2IcyNxVSXP6Ma4syLtqbfJ5oFKcJMf1sv5LeLGn7I07S5rxs
-         bU41TvPst+v4c4mzgWsg1MsX8XEMe0TeE3ePDJr4Z09W+3CNCGUXsLE/x4DFkwb/Fw0k
-         JboNUAHjihziVuRBqyyfddOvrvw+kB+HfYbB9517EkEtz4FZBrOpM4q7LOlPVBMaLdxR
-         +J2A==
+        b=IZKsWv6etBYRTDIa27scOJOJXl52a3vAYCrpbaVxriN8Vg6l+SPotvcixRIKw2tfZk
+         gI2x9G/DwR8sVBod0tclo+s0EyXOiljWqr/7nd0Q1gvX9anWoIaOo4MnlMDIYlFGPRsj
+         3KnNUsWJtflM0X6TegI2/Ne+ywVSveq2kuDAZ3CzTTbpOpN9S0DKkq8JRp6582OnVQgC
+         Cy/ZFRnUPCACpkItUHy9HKd5H4eXBQ39bPLtsJLWhjM0gyn2mNM6LaedBP3JXhn13/tg
+         8T7ld5fbTCyv8S6l3A6uc6zgUecWm/t2U+mSKutRExY5Ls4syoD03aXL7skt/+UAKkaL
+         5W5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=3/Kxhh+79/4x/LEoqCrUUyKZ1r0/KT+GWkhZ5N9V7vM=;
-        fh=/mV50eiTY96JeMwnbFgS/njLb886EucWoJs5W+Sw6Mc=;
-        b=o4kHtYI3jeShZg8uAXLr2do9aH/mx8FVn+k2MnA8DzIb3KDM0vHneb1HWWDf6tkW8q
-         GgkcPHHZTgzpq3z0xSSHQ6W+OS41RLCl4WsdREgIyMBQxLD9QwWTk7ZXBYDTcevwRzVd
-         PdXaBhX2vSUpz08/6KXaL1v7E6YWu7f46E7BWrhdHLPU2R2d37Wd5m/QFEOr24/wQHc9
-         kfhbXr/CvUM8Fi+52bLLJCig3hBV0ZvAFfnUrmsBq3boQtvtkv17OBspKkM/YZZBbdHN
-         47cPCS5ZLLzpVitPl9r4DABk5aHbRVvnZiBxmMRKd4y/i27jDrzdMKxpyclEzeRI5i4U
-         iw9A==;
+        bh=vVXM0TTLAF09LIzVmTXQ/UKWy6xS4wCg51jRPUVpoQQ=;
+        fh=DbCDaq05cJoNdSBkJOhMmvIRSdnHe/hgQ8hWvGDxzPk=;
+        b=S7fOSTbMiQE1YMSP1yDVEgBOYjWsi/aSKkryMcXBmpXOYBnV3qnGKCXN0w7327O8sV
+         Zkd9bQYoK4EPelANXqdcgMzoLbpWOT4r4fFvWQujstyPTTKjL8dWpscHJ43eMw+W/Cze
+         JHaGZr1rtvTt76y08u18Dv42+Upr7YRp5QoAk+3wqWdYvJkHI+kPVlU5p/soGFb8R/pE
+         VDVtvEmmNoNVty0UwaPw+Pp1CO/aPQP5Zlhp900LgaDPzFaqG5abIi1YTqsw0lHGANQ5
+         raePK2Dx6RSqdHkH4pRvLxkXnZ8ZKZC82iixLZQ00oslG13ey8LC95rygExVyDSWdGr5
+         xbcw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20251104; t=1790284210; x=1790889010; darn=lists.linux.dev;
+        d=gmail.com; s=20251104; t=1790286629; x=1790891429; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3/Kxhh+79/4x/LEoqCrUUyKZ1r0/KT+GWkhZ5N9V7vM=;
-        b=A1smcAaw4MCZ4BBiBWdqqKxjVZU8fWAyCmaOiy8Tg4sUkAz2EM+SSEwDhLSmrMa9Rx
-         okTQ/9AKmDcBZD8aa+ZXW/mVOEg1H6U3Wj+xl7b4J5CcaiJzirGmGPiivUnVizcSKIXG
-         6ftcYl3B8xGnh+5udQTp3ba1HkCOx4F9kU1dxJpXUhVoJ3OkfbeP63o/xdr5YDJj3n19
-         +S2YnSbhg5QosLYN5PzZRdm5ZdU7870pgLkGm5LtiMRTPt4TK62siOLHnglWeEIignJS
-         Z2kMtYLg+/opMIgyOcUFufL64nMNZHdGBsRrd8SRSbf+6fvxQxNn6YJAGvG+wZPCR2Ru
-         T6oA==
+        bh=vVXM0TTLAF09LIzVmTXQ/UKWy6xS4wCg51jRPUVpoQQ=;
+        b=G6PpDXuXTG7dBbs1n9+RPj3GeS+11Ly7lHVA3kHaLo4iuefVwI/g2ljQB1uC1+Fwe/
+         SSrooInOfoj5aZbd2Bv6q+DwVSiou+exn5PInNWJ4JnPgDvm4/IU/EC8wFkvdP8NQFOK
+         CenpCAqFQorWIXz6JPkCl88x7puK/H6pB2TimdiA4w3rHNYGEQvPawIa96g3ikbB8Q0z
+         z5vRGClXZjeUKZl7b5UdqDa4eQIhQ0NcXbm8JKPVR5Xk5l+nnBTUGeZOsLbjlU9KQRZh
+         m6pXeDO+mqtRuEVsBGFaP7PHzifADfLFmdDACvAHbLsSMtwAR9AJ2S7rmnLRsAXBaiTx
+         dW6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1790284210; x=1790889010;
+        d=1e100.net; s=20260707; t=1790286629; x=1790891429;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3/Kxhh+79/4x/LEoqCrUUyKZ1r0/KT+GWkhZ5N9V7vM=;
-        b=xQIw/uTkL87kCff+lQ+km2NKVYAmF8yQVEiUSYCI5JmePu4+gUlbT4bSi+lHf3aCcE
-         FPb66ImdSKImMxIH755LCiK0tto5pGhmw2Uy+oQAJooczUSIzJhOXio5lgOyBU/iNZGf
-         vFzG583kxz9wGMSlUgFYD0ger+S1Ay5qlTr84aM1i7pSFQ68hxaevJbVHao4uOnKzfR8
-         fEOr4gacWDm4JnFmVNmGNwwv3dcJODK96JCvdii33fo/cVcn6Fkmt2nPXFe5i3b+bhO0
-         NJDEZV2yIBc0kjM/qskgk383UglGW/rTUSfv1wtI9292QCj1FBovIlggE6R51m1WJ8t4
-         wChQ==
-X-Forwarded-Encrypted: i=1; AKwUvBwTPoud99UhL1nNtjNzhg7u2YtYtnMeXsGXr/JIKeaLtbCjBSu2sHy59as6jjm/PjohjwXd@lists.linux.dev
-X-Gm-Message-State: AFuF++kTB7n2Nx4lfWOF3nA7tjGIo4p6DPnpanmZSowkGbITvneMqn0B
-	5T+gaiB7ELjK7cPggXnz0HjZWJ/QbiS8NNZtpkBHL8Y32p1W2Nsq/VHudk4rfg2lQvpoLDzMvng
-	yY5LvW7PThPQRzeAKwhRw9deqVapcbSY=
-X-Gm-Gg: AYBFou1yAA2Lqe/NnwSruFajse9Wxms9dyAqiSMnBPZDl0srYJDmxcy7UKKWjlBnOQH
-	zWbImyhhWd3IhGO83NhRgT5w98xkRTl8938StfjVCqCnB3dBJVM0VxzYsZLDQgteGnId4PkRBSX
-	ManQDJF1AEFIXcU8OlO5UaiiihuV7srktrILrRdWafwdKQzxE1NZKUijOb71POBzOB9I4Dm/CC1
-	QS47VssCuM2tE51hw/CTrnqOAvxDiKS68a8u2p6ROUXWmMuXgulmQEsDHiobJJLEy74rPR9dy0q
-	pydTCG7XtaPaG3PfNW2J/BrMY/wl1v3EtEtLlWr7eRboyxxXB8UkkQ==
-X-Received: by 2002:a05:6820:16a2:b0:6ca:453c:b001 with SMTP id
- 006d021491bc7-6d4411d1c2emr3781223eaf.46.1790284209753; Thu, 24 Sep 2026
- 14:10:09 -0700 (PDT)
+        bh=vVXM0TTLAF09LIzVmTXQ/UKWy6xS4wCg51jRPUVpoQQ=;
+        b=UiyFyGPyeMQ/Eos+30DjlYcLOKKM+/GLiJyqvlFNZB7BKAXPOmLe0e/QsiHz7eER9X
+         PG3ydmfcTe1dZBNzu/gHpqiEM0zwUpTYK7cpVnyJr+z6YybzQbGpIRnl/P7gmkmKE3UH
+         3Zuk67FuA8/DDwNgpdtrfFSdW0XeTi0jiFN2QmkcTQyTU/hg0FNYIDaBcX4XR9LIYGw5
+         Ax0g+b2R6RciTbOe9s9WtMBU6r3TGgmrcnlVPWuSXDTunGwYX8jBDMx28jAxPUHonQO2
+         F+WZjxapmWY4e37EDXbDWWj8cT5W39wpvbrJcl1dA6ut9bd7mvTFOTnyb4sN3elzDSyK
+         yEDw==
+X-Forwarded-Encrypted: i=1; AKwUvBwISRLJwYt6OttaLsL9o96sn0mGE9+dp+AB3ARWv9OP+M2AfdFeXYjrBEeAqRBadj5tK6KS@lists.linux.dev
+X-Gm-Message-State: AFuF++nup3knRPM/sfDBuYm9AO8UOqL8l7E/CJAy6pttLj2gEBDLR7r5
+	SA9o+g+TE9yAqJDjw5621ItvkFZNENx27UpuSgGVq5braLgikPExR9k+h36JjKOQH0+elitYpP3
+	TvAHsdedP8EE2xd/Pxm45nqlMn71Ujms=
+X-Gm-Gg: AYBFou01kH5eV6GvN/7Py7m0xvOqJKujBdw8jwpP1Y1JhoYlLryxr90NoWZosN5ecB1
+	4IU4gQ8Xbmus12DMsikamDhFm0GtXv3b4WHEWz4/VpbPikkXM6U2sKq3HMJinjVZtzbVTVCFqT3
+	hEMry7ByL9kql9+wzQEjfWgk5vGKvLDFN3AIDrha89EhyV9YgN5ai/Fy36ngXk03z81OM3RS+fN
+	GQjM1Em5qhjqQMQ7T2SGwNaomsQdou+QgLoOzu1MUz12qpl8p4CGt/U1BTzsjGqQdmF4BnMKWoP
+	WeeiMDz3b5Xn0zaD4pqWSP2ASjgvxzlb2hjeWMIYQIE0GpIIuepu+is=
+X-Received: by 2002:a05:6830:6ae7:b0:7e9:eb13:d042 with SMTP id
+ 46e09a7af769-81780f98346mr3972638a34.8.1790286629265; Thu, 24 Sep 2026
+ 14:50:29 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20260924041604.3209659-1-avagin@google.com> <20260924041604.3209659-8-avagin@google.com>
- <20260924184707.GAarVwK1eLHWLrIuag@fat_crate.local>
-In-Reply-To: <20260924184707.GAarVwK1eLHWLrIuag@fat_crate.local>
+References: <20260924210121.87032-1-avagin@google.com>
+In-Reply-To: <20260924210121.87032-1-avagin@google.com>
 From: Andrei Vagin <avagin@gmail.com>
-Date: Thu, 24 Sep 2026 14:09:56 -0700
-X-Gm-Features: AclHuK-DxmHv-xVrRdn_cNZVc9cfjb8aRW222NvS2nw2LvTOOE1Srz9Sb33akLk
-Message-ID: <CANaxB-xP7b5=2aFF5oDvJfFPWJ0VKtwD8txZF77TTkA6Zub3YA@mail.gmail.com>
-Subject: Re: [PATCH 7/7] selftests/x86: Add tests for signal frame FPU portability
+Date: Thu, 24 Sep 2026 14:50:17 -0700
+X-Gm-Features: AclHuK_CXvl8UOd3XjKPautfeLtYEeast_Wrlhx5oTa4-IdhIApjUEZBzjtbrmY
+Message-ID: <CANaxB-y9BBG6Dz3s9mqH4v+2g=6O-MHYW=AVFSkvcTNA9DnAeA@mail.gmail.com>
+Subject: Re: [PATCH v8 0/7] x86/fpu: Restore and reinforce signal frame portability
 To: Borislav Petkov <bp@alien8.de>
-Cc: Andrei Vagin <avagin@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>, linux-kernel@vger.kernel.org, 
 	criu@lists.linux.dev, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andrei Vagin <avagin@google.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Sep 24, 2026 at 11:54=E2=80=AFAM Borislav Petkov <bp@alien8.de> wro=
-te:
+On Thu, Sep 24, 2026 at 2:03=E2=80=AFPM Andrei Vagin <avagin@google.com> wr=
+ote:
 >
-> On Thu, Sep 24, 2026 at 04:16:03AM +0000, Andrei Vagin wrote:
-> > Add a new selftest tools/testing/selftests/x86/sigframe_fpu_portability=
-.c
-> > to verify signal frame portability and consistency when the xstate size
-> > is shrunk:
-> >
-> > - test_valid_shrunk_xstate_size: Verifies that the kernel correctly
-> >   restores the xstate context from a signal frame where xstate_size has
-> >   been manually shrunk to only cover active features, as long as the
-> >   FP_XSTATE_MAGIC2 marker is correctly placed. This simulates migrating
-> >   a process created on a host with fewer xstate features to a host with
-> >   more features.
-> >
-> > - test_invalid_shrunk_xstate_size: Verifies that the kernel rejects
-> >   (via SIGSEGV) a signal frame where xstate_size is smaller than requir=
-ed
-> >   by the enabled features in the xfeatures mask.
-> >
-> > Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-> > Reviewed-by: Chang S. Bae <chang.seok.bae@intel.com>
-> > Signed-off-by: Andrei Vagin <avagin@google.com>
-> > ---
-> >  tools/testing/selftests/x86/Makefile          |   5 +-
-> >  .../selftests/x86/sigframe_fpu_portability.c  | 246 ++++++++++++++++++
-> >  tools/testing/selftests/x86/xstate.c          |  12 -
-> >  tools/testing/selftests/x86/xstate.h          |  20 ++
-> >  4 files changed, 270 insertions(+), 13 deletions(-)
-> >  create mode 100644 tools/testing/selftests/x86/sigframe_fpu_portabilit=
-y.c
+> The x86 signal frame is designed to be self-describing. The xstate_size
+> field in the software-reserved bytes indicates the actual size of the
+> xstate context and is used by the kernel to locate the FP_XSTATE_MAGIC2
+> marker during signal return.
 >
-> Sashiko has a comment which sounds valid to me but I haven't looked at th=
-e
-> surrounding code:
+> This design is required to provide portability of signal frames across
+> different machines. For example, a process checkpointed on a system with
+> fewer xstate features and restored on a system with more features will
+> have a signal frame on its stack that is smaller than the destination
+> host's default. By relying on the frame's internal xstate_size, the
+> kernel can correctly validate and restore such frames.
 >
-> https://sashiko.dev/#/patchset/20260924041604.3209659-1-avagin%40google.c=
-om
+> This series restores and improves signal frame portability. The goal is
+> to allow process migration across CPUs with heterogeneous FPU
+> capabilities, as long as the process only uses features supported by
+> both systems. This version addresses the original issues by pre-faulting
+> only the required size of the xstate buffer (rather than the default
+> task size), and includes cleanups requested by Ingo Molnar.
+>
+> v8: Address Sashiko's comments:
+>   - Combine %ymm0 load/store and syscall into a single inline assembly
+>     block.
 
-Thank you for pointing this out. Sashiko didn't report anything on the
-v6 version, and this test hasn't been changed since then. I combined
-%ymm0 load/store and the kill syscall into a single inline assembly,
-so I think it should address Sashiko's concerns. I've sent v8, let's see
-what Sashiko reports on it.
+Sashiko hasn't reported any issues:
+https://sashiko.dev/#/patchset/20260924210121.87032-1-avagin%40google.com
 
-Thanks,
+--
 Andrei
