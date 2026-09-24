@@ -1,56 +1,56 @@
 Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96653429036
-	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:01:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DC24DA540
+	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.198
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790283693; cv=none; b=GIIrfvV+jRB0yGNtefmfHWw3necUSToFMiojq/WfOem4/VCT7kmV5ynHl36C6N9yP5GBdVNTg8ajFGqSJIh9Z10P5uP9HAdudEmdhgG1qrUuGpgxarVXVrV+q0Ki6KhdJKDE2XZztISpnxsMNUyOXi2S4kUnfrDxiWeADReEXl4=
+	t=1790283694; cv=none; b=eRePgs4wOFVJCqrcCI3ZpzeyyepXuSofAyDhCddmNR2AztszzOrx6Cf/87fgIE2EKL3aPJ6+8JV/byWWedrSkgJ/KdMCkctf/WUaHQYdf3batyBo9aucm1MtaugFKO5jh1fuArJRrVJB9wgdGUDq3nZOZnbf0I1pS94SeYumK0I=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790283693; c=relaxed/simple;
-	bh=mj3SdbpcuVXLFrrUIf3KbnkVRVxd21IkNwP+DxYDJxk=;
+	s=arc-20240116; t=1790283694; c=relaxed/simple;
+	bh=eWdNXYkzpEGoLypYsfkXKKnEba4CgKEPV8FCoFIGb5o=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=QhMrE4Q9zmECznZ9bzgVJAcF+gGMyoN4zqvGZa293kVYj4xtuc2R2TFlOCF0YY0CFvW/dPu3d9m56ix+4xKX9cVm02OQk4laADi3yXFr1UVQlBusZYBDNMQbUSVp1dpXiO9KU3nIYdkkgkshUFHFq10QAoU0tz6ajMoe9l7eU1A=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=TOK4dpou; arc=none smtp.client-ip=209.85.167.198
+	 To:Cc:Content-Type; b=fhZjHGjB9ndsHisHtZqJStUy4SCJ6GoTa1FpXhwp9PDXxdQI9e2xzVOzARrb7HvuO4g4VWHaLYhZZR7sJH4PL3raWtSZWpiGcwez3G0OTzi6CXV5vl037WjUuKU6lCNw9Nuw+wd5AOhj/0WffwsPt56VrlHzh2mmruNg87htJqQ=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=XDV0r7cq; arc=none smtp.client-ip=209.85.167.198
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="TOK4dpou"
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b2d1eb484aso514894b6e.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="XDV0r7cq"
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c307941971so573531b6e.1
         for <criu@lists.linux.dev>; Thu, 24 Sep 2026 14:01:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1790283689; x=1790888489; darn=lists.linux.dev;
+        d=google.com; s=20251104; t=1790283690; x=1790888490; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MtHl8hYmoYmzTRn6TIDSWRUdJUOUFOpNuKrI1Eig3qY=;
-        b=TOK4dpou/60ImWBrTfsZhGjV91M6zIGGod5YekomtUvfQoN0oQlXjuPSF9Y6jxXBce
-         ++6V90Ffg/G3j7pBzZqMOvo3gx6kOm1uXSk/LOoKmAnoH+I+IZHnybTScCftQXkLw+K5
-         FqblVFPsLRlyCT3MUGcEal1WBFbajHkcChQ0N+ZmLX9RX4zClQdkLuzypU85EwSyHBU+
-         CQGQlg1BPEBuZwE+lpIjqdPBd/4Ct+zMKlz50VpVEB+K5hax+Om3sKHwzNrE4tRV7ay/
-         EV+zoqlfnDmqfrBO/LhwY/5DFBBpcZWON19Io125FKwdIHeSVDVtbD+62qItZxEjGBo1
-         PK3w==
+        bh=dwQiHsyrLWUzsxzNSVYlkwXiHkF2i4EcK7GZMOAbO5Y=;
+        b=XDV0r7cqGD0JfpZUw7/ZwUQ3+aFDVtf80dUNk7lRxw77yPFz6qVGJ7YxZKd0R2oh/Y
+         IAeNIqVwcv4kdP32oR4wAVaNc90j1AlucC2nF9y6/vVUyZot+EpNu6BP3wtyTXO+vNM+
+         1IyYrawnchg3Qqdhkajn2wMQvxNvL1WCe3kza4QBieA4fb2jj7DvfGGxY0D0k/YFQ4Q3
+         s4U9GgEOqfynh8/fND/Q4Ge7NKdBSlG4no7CA6qvkEyYFNbuwhxHUwJRX2kjwhd/upT2
+         txHhoHorlX70Qksr8NCqjmxEg2Pke38xVZ0uo9LMhXt+XQK6isuRJe+JKN9cqAz8qxOG
+         Lfbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1790283689; x=1790888489;
+        d=1e100.net; s=20260707; t=1790283690; x=1790888490;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MtHl8hYmoYmzTRn6TIDSWRUdJUOUFOpNuKrI1Eig3qY=;
-        b=qn8svSGVUgnagFRhxqC7vHMxxJrbHIDaKHGZepMJKV1o53gLu1scI2sXRghBC1DYqD
-         snpjVvi8TASYh2efgWpOWeSmm+MyU5z+iqbMoQQZzDJFPctDwtG3oIfFi/5+tLHltkdV
-         7A33gZgo9zYTiyCpS5Yla68w0FQZVfMJ5vNYxWCpebOnQKhFQE4IWf0X/aaGWOqN8YLy
-         uRQ3tMH95JyBtKGm7qGkzqfRb11no0xkLD4cgPj4ZFmNR36Zt96a4qu22zV7Qfv+GZp3
-         xreCOVBFZSpaZpKVoGUPCziqBD8aGjN2B2s7wQgxtBxMTWysuZDaKNRG3OJKqAuZeeZt
-         mpSw==
-X-Forwarded-Encrypted: i=1; AKwUvByS9JzF7xfAgmYUDYMexpwwbuuSFfFuNxCkxoHzW5IeQ4tJv/Nqg8Oe3lAU4Cb1vx6LTMxX@lists.linux.dev
-X-Gm-Message-State: AFuF++kU8ue+UFMlZy+yvPCdS86zGVLO1/fLQ/EGInAEBBiVp0JJeK7v
-	790nJAy58HGVfjAyfszcQlSlzz/DsdFkR+L8ZmJMvvhUuR8b/yviH1UQD3Obz2x9OGueJajtrR2
-	V0kpFAA==
-X-Received: from jaar2.prod.google.com ([2002:a05:6638:c082:b0:5f1:d3d4:268d])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:3090:b0:4b9:e65b:8c39
- with SMTP id 5614622812f47-4d72aa5ad53mr4530494b6e.39.1790283688845; Thu, 24
- Sep 2026 14:01:28 -0700 (PDT)
-Date: Thu, 24 Sep 2026 21:01:18 +0000
+        bh=dwQiHsyrLWUzsxzNSVYlkwXiHkF2i4EcK7GZMOAbO5Y=;
+        b=J3aqO0ay3DY8n9ZyewkyKLdrsO1Lu8ByvcmIBGE6bahwEPH7I4qpQnRfAIMm9deXPJ
+         4f9GgeZ/gpWnwuiO4jWpnDixpiC3sRzdUGnC9DORnEZ5jDKaLS5/hR8NEgqnBBSuxmgQ
+         D7g6a4wfHXRUn2nYF7Z2NsAkYMLqfRgCrhngrnfjeEFURB7do/5VPb5sFr13DoDvKrHP
+         Rf8OBgMJTbh5J+1eXvqQ0lK4Ow6ccMXHyY1WSg37pUbmAFO2mmceqfddY1ZqMLs8G571
+         Fx1wXtkF96qDJG6/hcSD8lQ6AsOZl7/TzJToEwziekT9HBrY4Vt7YBSJ9H8WrxZD6mkE
+         SYhw==
+X-Forwarded-Encrypted: i=1; AKwUvBwzPzIC3Q84HgnKTIg/Mt++eARPAaai++b17MuvPKlfjoLpOVB/elDmHN7MVeto86CN4wHP@lists.linux.dev
+X-Gm-Message-State: AFuF++mAaEQ5gn/pgM1APt7ZY2MOXqwOhocBBnKaW8t9dt9u0mXtIurD
+	y3AfjeAy/CmtfosWp23lJ5hhr2M7oi/6lEN7xXajGGeR4UKvyI/O8gl34obwErgR9rTGOdzTYRA
+	lp+Evvw==
+X-Received: from iobdo19.prod.google.com ([2002:a05:6602:4613:b0:9c3:8c1f:2a18])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:10c7:b0:4d6:48c4:a819
+ with SMTP id 5614622812f47-4d72cb41616mr3405681b6e.29.1790283689932; Thu, 24
+ Sep 2026 14:01:29 -0700 (PDT)
+Date: Thu, 24 Sep 2026 21:01:19 +0000
 In-Reply-To: <20260924210121.87032-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
@@ -60,8 +60,8 @@ List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
 References: <20260924210121.87032-1-avagin@google.com>
 X-Mailer: git-send-email 2.56.0.rc1.315.gc6ed9934b7-goog
-Message-ID: <20260924210121.87032-5-avagin@google.com>
-Subject: [PATCH 4/7] x86/fpu: Document reasoning of FX-only fallback
+Message-ID: <20260924210121.87032-6-avagin@google.com>
+Subject: [PATCH 5/7] x86/fpu: Fix potential underflow in xstate_calculate_size()
 From: Andrei Vagin <avagin@google.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>
@@ -71,45 +71,49 @@ Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev,
 	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a comment to check_xstate_in_sigframe() to explain the reasoning behind
-falling back to the FX-only state when signal frame metadata is
-inconsistent.
+xstate_calculate_size() calculates the size required for a given set of
+xfeatures. It determines the topmost feature by finding the most
+significant bit in xfeatures using fls64(xfeatures) - 1.
 
-The fallback is intended to preserve backward compatibility with legacy
-user-space processes that are not aware of XSAVE states and might only
-fill or copy the legacy FP state.
+If xfeatures is 0, fls64(0) returns 0, and topmost becomes -1.
+Previously, topmost was unsigned int, so -1 underflowed to UINT_MAX.
+This caused the subsequent check `topmost <= XFEATURE_SSE` to fail, and
+the code proceeded to access xstate arrays using topmost (UINT_MAX) as
+an index, leading to an out-of-bounds access.
 
-However, this fallback should be avoided whenever possible. If a process
-was actively using extended features, falling back to the FX-only state
-silently resets those extended registers to their initial state, which
-can lead to silent user-space state corruption.
+Fix this by checking if xfeatures only contains legacy features (FP/SSE)
+or is empty (!(xfeatures & ~XFEATURE_MASK_FPSSE)) before calculating
+topmost.
 
+Fixes: d6d6d50f1e80 ("x86/fpu/xstate: Consolidate size calculations")
 Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
 Reviewed-by: Chang S. Bae <chang.seok.bae@intel.com>
 Signed-off-by: Andrei Vagin <avagin@google.com>
 ---
- arch/x86/kernel/fpu/signal.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/x86/kernel/fpu/xstate.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
-index b9dcd0cd0e41..d56819fe491e 100644
---- a/arch/x86/kernel/fpu/signal.c
-+++ b/arch/x86/kernel/fpu/signal.c
-@@ -54,6 +54,14 @@ static inline bool check_xstate_in_sigframe(struct fxregs_state __user *buf_fx,
- 	if (likely(magic2 == FP_XSTATE_MAGIC2))
- 		return true;
- err_setfx:
-+	/*
-+	 * The fallback to FX-only state is used to preserve backward
-+	 * compatibility with user-space processes that are not aware of xsave
-+	 * states.
-+	 *
-+	 * In all other cases, returning false (to trigger SIGSEGV) is
-+	 * preferred to avoid silent user-space state corruption.
-+	 */
- 	trace_x86_fpu_xstate_check_failed(x86_task_fpu(current));
+diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
+index 3e7f5fb5bfaf..362df13a88cf 100644
+--- a/arch/x86/kernel/fpu/xstate.c
++++ b/arch/x86/kernel/fpu/xstate.c
+@@ -589,12 +589,13 @@ static bool __init check_xstate_against_struct(int nr)
  
- 	/* Set the parameters for fx only state */
+ unsigned int xstate_calculate_size(u64 xfeatures, bool compacted)
+ {
+-	unsigned int topmost = fls64(xfeatures) -  1;
+-	unsigned int offset, i;
++	unsigned int topmost, offset, i;
+ 
+-	if (topmost <= XFEATURE_SSE)
++	if (!(xfeatures & ~XFEATURE_MASK_FPSSE))
+ 		return sizeof(struct xregs_state);
+ 
++	topmost = fls64(xfeatures) -  1;
++
+ 	if (compacted) {
+ 		offset = xfeature_get_offset(xfeatures, topmost);
+ 	} else {
 -- 
 2.56.0.rc1.315.gc6ed9934b7-goog
 
