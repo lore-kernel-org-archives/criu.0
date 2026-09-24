@@ -1,63 +1,67 @@
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71554CC604
-	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:01:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.199
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4EE4D8D80
+	for <criu@lists.linux.dev>; Thu, 24 Sep 2026 21:01:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.198
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790283690; cv=none; b=nvBIS5NlIX9j4Jk1hgj96H4suSDX8Sy5yX1s3tZwByl9fpJ4yF5/BbpdvdTKqrqg70V6hz6oCUoWK5yiWz35Q6OsoVxQIfSXsPk2V5PY1dW62yfcfffQeFPGUz10ceYjS26lWaufaHiZ2v0svH3JMLJiBkPROElHUt73SadAATk=
+	t=1790283691; cv=none; b=nmhkNzG9vTGK4earabjq1hLLP+loX9dm5xjTXadbr5FD69X+CQQTu1rYg7NO4A78N9fQi/D1AVv13z0xgJxrSUuS4mKMqHle5Un9hdAEbPEcveMdAoIRzttflEv7gGzr0HSRpbIbWBF+53+UwZfMig/xObR2i9XX8m69nWYwLFY=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790283690; c=relaxed/simple;
-	bh=+akfvf/2L6+wROOVIeYyALD35Eq+t0R3V1wVbYA7uAQ=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=R/DRtVj2neQfZtXlxqAKJNRUsdGF2rOfxq/TJGAQjThS3GvP0j4a8+KF0GH7ptSBZA/HecaDr/osazglZU8vkfJW6J7R7NXZB0R+ehY6u5CUlWuxxEGDqCxav5+2MCSwHRZns9n+6mLkTO+3y77Q2uF1quyl2nGuiRuSLfYqyfQ=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=GTpBad3e; arc=none smtp.client-ip=209.85.167.199
+	s=arc-20240116; t=1790283691; c=relaxed/simple;
+	bh=MFHgjRUFrURWMuBfH/7m+QQEwb6KSPJcfIBqBGQPZlI=;
+	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
+	 To:Cc:Content-Type; b=uj9jYVFc0fG9uQou2m1ZDHYOM2dFXgUxqS2EgX0YyOU4O0lMI3nJFvhxlbuO+Yh6lLqkKFGPYejCM/8kScgV/cyFQ5BnUKEpq7WaaUBJvzXxeYAfZNXrDkolwwz8myoOojNhfTzuc+CZhWlsAHBECWwBm6Tb3139Cwqeopdcehs=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=bx5a8wXH; arc=none smtp.client-ip=209.85.167.198
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="GTpBad3e"
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4a7de733fa9so579887b6e.3
-        for <criu@lists.linux.dev>; Thu, 24 Sep 2026 14:01:26 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="bx5a8wXH"
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b37620eb73so544603b6e.1
+        for <criu@lists.linux.dev>; Thu, 24 Sep 2026 14:01:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20251104; t=1790283684; x=1790888484; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gm00+Wasm053LlmEKI95Bv/4aOHMNCH9NV7fJ5dy5wc=;
-        b=GTpBad3eyTUTp58LBkE8wf3iJ38ZjIBEIYOOC26ugC1g3GWksXPnSwrYmiSfgaatX2
-         zjmxPvjj5b9MTw3OwdOS1q5u95u+DVrzjjcoKtpwsTNDHfhsHL6MnTu1w2BMkI01AnfU
-         K+BZt6Meju6fzjR/Eklmgem/aLK8edN1Edmn12HDZd2qoXFYdTdUxmLiaSzDxwMKx5ky
-         yJU/GEoDa9Ttkq5CzL62zbze6yTz4t4hKjzUUPU1v8siTakYBK6Vja49kwVCTZIMoUT4
-         maGnfdH76jg9O8XovQkzh+eULXIvFHCFXetlauamtYDKVK9MXZkaZ7V5dGKBsP540m3s
-         U4zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1790283684; x=1790888484;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20251104; t=1790283685; x=1790888485; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gm00+Wasm053LlmEKI95Bv/4aOHMNCH9NV7fJ5dy5wc=;
-        b=yDxANLeOOrL7Odn+4TM6MlNxl1h/6cFhMvhN0lLY8kpNtrBPo3C0/fEWM8UotzXoJJ
-         9vge7q3H71du6YnRXTG/adRbUjUbIvpmGCRLVN1XZ2QeO9Q616iZbkvSkWNI9cXKyWaO
-         5/rQLk9iMBpfn7dLR1jb1JKxqhtDUrbNIiJTFd0s1Bjvj7ajQs0f8N69sq+Mzaph/mAL
-         7THJ87uA3jv05fCYSkq1wt7rWilUYkVUCnLQmx5VqqLjY4EC88yafJ9snHUmemYx+J5V
-         7zCjIjhAOPljvZsym7MLM2zEcwmzKAFvf3RUeLeMHVAQ13CCpwPM2e/U34005r/Lihd2
-         ReXA==
-X-Forwarded-Encrypted: i=1; AKwUvBxfcJgS56Z20fRmOyo4XDirbal53+GSKtC44phX2CpwMvvgFvzBUjch9rmrmtI16vtYxDgj@lists.linux.dev
-X-Gm-Message-State: AFuF++mFYpC1MafnnwPissJy5qekUuXvP2jBPJrSE/4TYIyfmoD+7mui
-	9graG16qa5MqUFS4UXm4/X3rXIxtUqH2ZUQYd4nMv9jUmvhDCcaiLqwn5XqEjl4PpNnKFo39kaa
-	iFs/AyQ==
-X-Received: from iofh3.prod.google.com ([2002:a05:6602:6fc3:b0:9c4:a4f8:640])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1a06:b0:4b9:a829:f010
- with SMTP id 5614622812f47-4d72cb3e29fmr3569902b6e.28.1790283684138; Thu, 24
- Sep 2026 14:01:24 -0700 (PDT)
-Date: Thu, 24 Sep 2026 21:01:14 +0000
+        bh=VWY43kpRw2o5ypwDPUlrvSnRFUL6IMLWNwvSOplpeh0=;
+        b=bx5a8wXHMLEUViGQHcIFXqpmdRJ275tTv/gLvg8eqQhrN5JShSw6UeuCTPXcUGihd7
+         SL7xBYJ2129Q02cTXKcR+alVKNDBPyfcEj+ZtXP4CpvWOb72V6yvzAj6zk44+r4I8vtp
+         KDDM5OH4dskKfgXhmhO+biF5o3k4NuZFaWXxdwFmXTocy2HU1VyGNHRnIdVdnYAUsf0M
+         6aJTY2U87Vulg86mNn8YEgvYOVWrMth2ydvwv0WoNl+iY/fyLKJbKMjG2hzLy3gt3qF0
+         7s8qfylEEh9q8aWsdfnDl39i62+Mft133AP36b+Wvvxxrmqp4DNfVybRTwC2T+fASDey
+         etGA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1790283685; x=1790888485;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VWY43kpRw2o5ypwDPUlrvSnRFUL6IMLWNwvSOplpeh0=;
+        b=j6F3bxZHtgm4X/PJkO6jXyP/jJ5Nc+EzaoFPynv6cSrkTqOoCt8YPOegQmFZeUJ1ry
+         Tgj1MnDLHpBA9JpBTtJhbrNmtgyKo2aqk8/c2r9wdKItUQiFsiZApzlBQJyTLNTWYm0G
+         XIHNqTIZQfYibEXoGxqLb5PvFxJANzrc1jRBnq/P4Cp2C/FSJZH4PxNovgVe14/IvtpZ
+         1fzUJaZs4HM0mdnUPwOZzBPe3vJK3QpvTgk/vMMh1cxZNUsQrt3bK4wdObwYVV5eNVjK
+         3kcZ14BdH1lvd7oMGlIsiEQ5fb7n1mXAD3ikkzp83Y3rrJNa40WfsztgZKbHIBwouO92
+         CcUQ==
+X-Forwarded-Encrypted: i=1; AKwUvBx09vi8uMkFWmaEC7b8AdmMzcGMf3zt66gt2k9pXK1juS9UyE4N5GqwhmCaTctwdV2TfZvZ@lists.linux.dev
+X-Gm-Message-State: AFuF++kh2KaYRW9HRBvY4207EXE6dU/M19uzou6fUnQbGUuy0AZTCD17
+	P+3Go4oE0k00bnBRe9NwDt322lAMq8s4oXdmMe7leKZr3h/Kue+y6T7vWI2gE/q4k6mruVaFAs/
+	PIeAOlQ==
+X-Received: from iodl4.prod.google.com ([2002:a05:6602:69c4:b0:9c4:bdf1:40e5])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6a98:b0:4b5:5bfb:f25b
+ with SMTP id 5614622812f47-4d72e8622fdmr4395052b6e.20.1790283685167; Thu, 24
+ Sep 2026 14:01:25 -0700 (PDT)
+Date: Thu, 24 Sep 2026 21:01:15 +0000
+In-Reply-To: <20260924210121.87032-1-avagin@google.com>
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
 Mime-Version: 1.0
+References: <20260924210121.87032-1-avagin@google.com>
 X-Mailer: git-send-email 2.56.0.rc1.315.gc6ed9934b7-goog
-Message-ID: <20260924210121.87032-1-avagin@google.com>
-Subject: [PATCH v8 0/7] x86/fpu: Restore and reinforce signal frame portability
+Message-ID: <20260924210121.87032-2-avagin@google.com>
+Subject: [PATCH 1/7] x86/fpu: Document signal frame layout and portability
 From: Andrei Vagin <avagin@google.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
 	"Chang S. Bae" <chang.seok.bae@intel.com>
@@ -67,97 +71,107 @@ Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev,
 	"H. Peter Anvin" <hpa@zytor.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The x86 signal frame is designed to be self-describing. The xstate_size
-field in the software-reserved bytes indicates the actual size of the
-xstate context and is used by the kernel to locate the FP_XSTATE_MAGIC2
-marker during signal return.
+The x86 signal frame is designed to be self-describing, with the
+'xstate_size' field in the software-reserved bytes indicating the actual
+size of the context. This design is required for portability, allowing a
+signal frame created on a system with a specific set of xstate features
+to be restored on a machine with a different (larger) set of features.
 
-This design is required to provide portability of signal frames across
-different machines. For example, a process checkpointed on a system with
-fewer xstate features and restored on a system with more features will
-have a signal frame on its stack that is smaller than the destination
-host's default. By relying on the frame's internal xstate_size, the
-kernel can correctly validate and restore such frames.
+Reviewed-by: Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Signed-off-by: Andrei Vagin <avagin@google.com>
+---
+ Documentation/arch/x86/xstate.rst      | 54 ++++++++++++++++++++++++++
+ arch/x86/include/uapi/asm/sigcontext.h | 15 +++++++
+ 2 files changed, 69 insertions(+)
 
-This series restores and improves signal frame portability. The goal is
-to allow process migration across CPUs with heterogeneous FPU
-capabilities, as long as the process only uses features supported by
-both systems. This version addresses the original issues by pre-faulting
-only the required size of the xstate buffer (rather than the default
-task size), and includes cleanups requested by Ingo Molnar.
-
-v8: Address Sashiko's comments:
-  - Combine %ymm0 load/store and syscall into a single inline assembly
-    block.
-v7: Address Borislav's comments:
-  - Replace #ifdefs and stub for restore_from_ia32_fxstate() with an
-    early return using IS_ENABLED().
-  - Use reverse fir tree variable declaration ordering in
-    check_xstate_in_sigframe().
-v6:
-  - Clarify struct _fpstate_32 layout and reformat documentation per
-    Borislav comments.
-  - Add Reviewed-by tags from Chang S. Bae.
-v5: Address Chang's comments:
-  - Documentation:
-    - Expanded Documentation/arch/x86/xstate.rst with a dedicated
-      section describing struct _fpx_sw_bytes, 32-bit vs 64-bit frame
-      layout differences, and architectural portability constraints.
-    - Trimmed the comment in <uapi/asm/sigcontext.h> and added a
-      reference to xstate.rst.
-  - x86/fpu core:
-    - Renamed the 32-bit helper to restore_from_ia32_fxstate() and
-      inlined the remaining native path directly into
-      fpu__restore_sig().
-  - Selftests:
-    - Consolidated the shrunk-frame and insufficient-size test cases.
-v4:
-    - Update documentation to describe architectural XSAVE layout
-      constraints and feature repurposing (e.g. MPX vs APX).
-    - The patch "x86/fpu: Allow restoring signal frames with larger
-      xstate_size" will be sent in a separate series.
-    - Address sashiko comments.
-
-v3:
-    - Include cleanups and refactoring of signal frame handling code
-      as requested by Ingo Molnar.
-    - Fix potential underflow in xstate_calculate_size()
-
-v2:
-    - Address sashiko comments.
-    - 44eeff9bc467 ("Revert "x86/fpu: Refine and simplify the magic
-      number check during signal return"") has been merged.
-
-Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: "Chang S. Bae" <chang.seok.bae@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: "H. Peter Anvin" <hpa@zytor.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-
-Andrei Vagin (7):
-  x86/fpu: Document signal frame layout and portability
-  x86/fpu: Clean up and rename variables in signal frame handling
-  x86/fpu: Extract restore_from_ia32_fxstate() and clean up
-    fpu__restore_sig()
-  x86/fpu: Document reasoning of FX-only fallback
-  x86/fpu: Fix potential underflow in xstate_calculate_size()
-  x86/fpu: Pre-fault only required size of xstate buffer
-  selftests/x86: Add tests for signal frame FPU portability
-
- Documentation/arch/x86/xstate.rst                  |  54 +++++
- arch/x86/include/uapi/asm/sigcontext.h             |  15 ++
- arch/x86/kernel/fpu/signal.c                       | 127 +++++++----
- arch/x86/kernel/fpu/xstate.c                       |   7 +-
- arch/x86/kernel/fpu/xstate.h                       |   2 +
- tools/testing/selftests/x86/Makefile               |   5 +-
- .../selftests/x86/sigframe_fpu_portability.c       | 235 +++++++++++++++++++++
- tools/testing/selftests/x86/xstate.c               |  12 --
- tools/testing/selftests/x86/xstate.h               |  20 ++
- 9 files changed, 417 insertions(+), 60 deletions(-)
- create mode 100644 tools/testing/selftests/x86/sigframe_fpu_portability.c
-
+diff --git a/Documentation/arch/x86/xstate.rst b/Documentation/arch/x86/xstate.rst
+index cec05ac464c1..e2944f744255 100644
+--- a/Documentation/arch/x86/xstate.rst
++++ b/Documentation/arch/x86/xstate.rst
+@@ -172,3 +172,57 @@ are extended to control the guest permission:
+ 
+ Note that some VMMs may have already established a set of supported state
+ components. These options are not presumed to support any particular VMM.
++
++Signal Frame Layout and Portability
++-----------------------------------
++
++The signal frame is designed to be self-describing and portable. This is
++especially important for checkpoint/restore tools like CRIU, which may restore
++a process on a different host than where it was checkpointed. A signal frame
++created on a machine with fewer CPU features can be successfully restored on a
++machine with more CPU features, but not vice-versa.
++
++Signal Frame Software Reserved Bytes
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++On CPUs supporting XSAVE, bytes 464..511 in the 512-byte FXSAVE/FXRSTOR frame
++are reserved for software use and contain ``struct _fpx_sw_bytes`` (defined in
++``<uapi/asm/sigcontext.h>``)::
++
++    struct _fpx_sw_bytes {
++        __u32 magic1;
++        __u32 extended_size;
++        __u64 xfeatures;
++        __u32 xstate_size;
++        __u32 padding[7];
++    };
++
++- ``magic1``: Set to ``FP_XSTATE_MAGIC1`` (``0x46505853U``) if an extended
++  xstate context is present; 0 for a legacy frame.
++- ``extended_size``: The total size allocated on the stack for the frame,
++  measured from the ``fpstate`` pointer. In 32-bit signal frames, this also
++  includes the 112-byte legacy FPU state prefix of ``struct _fpstate_32``.
++- ``xfeatures``: The mask of xstate features saved in the frame.
++- ``xstate_size``: The actual size of the xstate context for the enabled
++  features (including the 512-byte FXSAVE area and the 64-byte XSAVE header).
++
++The kernel uses ``xstate_size`` in conjunction with the pointer to the xstate
++context to locate the ``FP_XSTATE_MAGIC2`` (``0x46505845U``) marker right after
++the xstate context (at ``xstate_context + xstate_size``). In 64-bit signal frames,
++the ``fpstate`` pointer points directly to the xstate context. In 32-bit signal
++frames (including 32-bit compat tasks on 64-bit kernels), the ``fpstate``
++pointer points to ``struct _fpstate_32``, which contains the 112-byte legacy
++FPU state followed by the 512-byte FXSR state (and any extended xstate). Since
++there is no standalone UAPI structure defined for just the 112-byte legacy
++state, the xstate context starts at ``fpstate + 112`` (and ``extended_size``
++spans the entire allocation from ``fpstate``).
++
++Portability Constraints
++^^^^^^^^^^^^^^^^^^^^^^^
++
++Signal frame portability is constrained by the architectural XSAVE layout.
++Restoration is supported only if the destination host supports all features
++present in the frame and uses matching component offsets and sizes for them.
++While layout compatibility is generally maintained across CPUs from the same
++vendor, differences can occur across vendors or if the XSAVE space of a
++deprecated feature (e.g. MPX) is repurposed for a newer feature (e.g. APX).
+diff --git a/arch/x86/include/uapi/asm/sigcontext.h b/arch/x86/include/uapi/asm/sigcontext.h
+index d0d9b331d3a1..cff01406c0f4 100644
+--- a/arch/x86/include/uapi/asm/sigcontext.h
++++ b/arch/x86/include/uapi/asm/sigcontext.h
+@@ -34,6 +34,21 @@
+  * fpstate+extended_size-FP_XSTATE_MAGIC2_SIZE address) is set to
+  * FP_XSTATE_MAGIC2 so that you can sanity check your size calculations.)
+  *
++ * The xstate_size field indicates the actual size of the xstate context
++ * (including the 512-byte FXSAVE area and the 64-byte XSAVE header struct
++ * _header). This size is used in conjunction with the pointer to the xstate
++ * context to locate FP_XSTATE_MAGIC2.
++ *
++ * In 64-bit signal frames, the fpstate pointer points directly to the xstate
++ * context. In 32-bit signal frames (including 32-bit compat tasks on 64-bit
++ * kernels), the fpstate pointer points to struct _fpstate_32, which contains
++ * the 112-byte legacy FPU state followed by the 512-byte FXSR state (and any
++ * extended xstate), so the xstate context starts at fpstate + 112.
++ *
++ * This makes the signal frame self-describing and portable across machines
++ * with different xstate features. See Documentation/arch/x86/xstate.rst
++ * for details on signal frame portability and its architectural constraints.
++ *
+  * This extended area typically grows with newer CPUs that have larger and
+  * larger XSAVE areas.
+  */
 -- 
-2.55.0.979.g7e5102b832-goog
+2.56.0.rc1.315.gc6ed9934b7-goog
 
