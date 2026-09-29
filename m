@@ -1,147 +1,108 @@
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C2F137923
-	for <criu@lists.linux.dev>; Sat, 26 Sep 2026 00:14:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=65.109.113.108
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8533A0E99
+	for <criu@lists.linux.dev>; Tue, 29 Sep 2026 23:26:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.167.197
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1790381678; cv=none; b=R4WmgKgZcqrE/vOPmFFy8OPka+w+3zJ6gxW/+0wFbtWiFQn4TC5OGqYCpjO1Ij8BUuFsiw2jGeeMA0+YBtETxyrkS4676W+D6a6Xylq2+opjH/21nrJJDOoyMEAFRiZ5ArmbmUZGLV3FtEPBJ2pFsGbCUGcGTTlDCMKSINDlyCY=
+	t=1790724388; cv=none; b=JLbATZ1qONXMrXlB6DPkWxd5cT0uo2PtGK/50v00Z9yG4KfA7T0hIzUGUJdoosiSK9z1BtqwPoGYxlJEnXHkm7abxep9y7H4Zr2sDGYNDjExNlmvtA2Khrc7dAOaijJ4k64aROpLl6rhgivdu88rqcXaNw9rAB/q4gVfQbz9kC8=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1790381678; c=relaxed/simple;
-	bh=H7RozWkCVzbh/yTIvT4DuXpKYcGai/XMg5Nd4pvdD4k=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=nK1D9Ap0xIJJJW4b89gfsKflWvVScTm2oZ8A41VVxUFdWUd5TG62ll/etqO22rGlVgcodqs6aN891qvE6EnNeKsu65LVkYqWw5zeASY6nazKYB4BTGwSk/t1FvMCxirLkz+y/Ieti/o1NnMadmL7UiTS5mAp8JC3TPHbLqELWT0=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de; spf=pass smtp.mailfrom=alien8.de; dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b=E+paFzA4; arc=none smtp.client-ip=65.109.113.108
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	s=arc-20240116; t=1790724388; c=relaxed/simple;
+	bh=tSh75QPcfog1DneI/ac3y54u2JUwSin9wbd+ya/11xQ=;
+	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=AJhqmpFbp2DA6FfgJHLRaRkwGWd9vGgsjInhexcdniixiwnJ/BIIownwXKQsS1z5SM5azdnsV7nxGj6yX2Wk9EX5REeMe6GBaWhI4IZUabnxWXruEisSpEl9/wQmUcT5ftwbhoz2DMtEYYMcAPH2DG3TTQAoJZYTkOQjKIiydQ0=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com; dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b=odNfLET5; arc=none smtp.client-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.b="E+paFzA4"
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id CD28540E021A;
-	Sat, 26 Sep 2026 00:14:34 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id K_hbUdk3ZPi9; Sat, 26 Sep 2026 00:14:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1790381663; bh=kg/8ZgQCi85uSKI6WRZVpIc2E5Nt0smTNBdvE67Bz2s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=E+paFzA49qxeUCCgFvu/rsgT5WYRCslhp9zrW8XyCE0rQv72t05ZjLsku60OMigfv
-	 rbFKzm5mHuB+jqkzTJC91DUZ4NiIvb8cxFhzPfzmOj1eTySpGNcKa5OefC79Xi4pAM
-	 oPaTPBq8rHnspQsVNj4lslbaNeGv0sLfHCh4mhZ6ZzfNCcr9gDTA/e9iNltIvTWDRN
-	 Q5zXyl1xp2r0yCm+l2fDtTmt6znNauKOnE5s8oCQhS5zqbF0Paba5b59BeRU0iQrxD
-	 RZEHseIwcR6q5EfNJl9G3A7GZMxoELhU1em8luFMG9oiYSs9pa27WX13+pqrL6xk0k
-	 T/zMfhRdJWklkGNYixo/oD2Qurg69x8Ir9MhsUmTfmrohkUtT98MaHmHby2V6NWisr
-	 0pY/UnBucHxXr3w7jhskSa93+pJzaslsqK1uud2Fqn5h418jrffCKyviRuAUMGh4H5
-	 nKOfsraY6cdIiL/DbqvKhAjP3ajB8UOmWAizcwsDl8dmJdm/7SzJKZYH4pmAduoO3n
-	 QemJZ5HXsz/mif/+zLoY0CVNLuBYTIoBmTkYlI0bJQR7AXsCy9JkLtb5njo51IoejR
-	 brgcvaYtOe7hw1QMZIms/HYRY+d3wwqrHLcMMIkJ4emDaFkApRMcTPbEZIK7hSp/Cw
-	 GKDk0aB1vwLaTGhMTisNLFco=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 7A88940E00E7;
-	Sat, 26 Sep 2026 00:14:12 +0000 (UTC)
-Date: Fri, 25 Sep 2026 17:14:08 -0700
-From: Borislav Petkov <bp@alien8.de>
-To: x86@kernel.org
-Cc: Andrei Vagin <avagin@gmail.com>, Andrei Vagin <avagin@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	"Chang S. Bae" <chang.seok.bae@intel.com>,
-	linux-kernel@vger.kernel.org, criu@lists.linux.dev,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	"H. Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH 6/7] x86/fpu: Pre-fault only required size of xstate
- buffer
-Message-ID: <20260926001408.GBarcOUHft7plcljAO@fat_crate.local>
-References: <20260924210121.87032-1-avagin@google.com>
- <20260924210121.87032-7-avagin@google.com>
- <20260925040215.GAarXyR6cUzn9OH4ZD@fat_crate.local>
- <CANaxB-yxzmDr3K4qQ+f-pVyUOjn8jKJeEydR7adi5N+_TiFHZg@mail.gmail.com>
- <20260925191608.GAarbIeDRVdrWMczbx@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.b="odNfLET5"
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c9ade8cfe1so1979450b6e.0
+        for <criu@lists.linux.dev>; Tue, 29 Sep 2026 16:26:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20251104; t=1790724385; x=1791329185; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=st0YkXN12FtAQZuzndZdHnlJpw+XRRoOUg1nK/46Ke8=;
+        b=odNfLET5ctyaCd8T6tZfzxzJTlBMy5thb7APZEyZKUdvGRExhR/eP0JURZLkoex8As
+         BY92x6yKg6fDOP+R1ifqk/UNjYveYCGPfiE/wFLuHQ1IR4B+EynW/n99rSzmjErnDkTj
+         wrNVWk5nohy975XG/yH3bgvxmGHCStJG5t6EuycKdv0E1j5aGY/KdXTj6lABa3IxIjSW
+         K9kyqk87ogwOpUiYEz5mvRs+F9YQuCQqBsAwzSlvR273Z9xWkYtqBZsiXvKw9mm6XLpN
+         fyXm3wFJpGXCbwYfxEBlsU1Ive/pQxOVFQXKbwAFTPhwB4tbxss4IVRtJzey+2ZANyYi
+         3RLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1790724385; x=1791329185;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=st0YkXN12FtAQZuzndZdHnlJpw+XRRoOUg1nK/46Ke8=;
+        b=00KJVKTSSfIGIXf7TCrElcZeJOk97Ve6ioh5rQfJQn3D+DQApWk2DxvWZverfgndS8
+         Ji2cbIvvHma92EjBrx6Qm51w0ImETExW/mSx2OTT7fAA/8+JtunaJKc2SiCZpvK2O3sm
+         wpKCwikalx7DLU63PnWXF6Yos5bAFYaORS+kBdC4bwzJrx8YwGpvGvMPJPxF97tnqtrD
+         +yploqGy6qKzN96ejVMNEukdkZqV4tI9wX5acRjp+VDaSaZf0OO8Wo15+C1q0yT8O7si
+         zw2IcAO4aiB64zgORxVpfMcKJi7nJEW9P0ab/iqZ8Jek3L3QAuHkIBr89n5qUM9xP1hc
+         r4bA==
+X-Forwarded-Encrypted: i=1; AKwUvBzghMixqgJg8jsZK+VJ0pnp1nYhH8oD9FsW5hD1Lxc/jF+EwhN6CVNFdD4bAUIq+iHZA773@lists.linux.dev
+X-Gm-Message-State: AFuF++mTSnRZl5EiqwdfiJ76bx3aEsCSnVMvG5fr7UGAfxblAhDc0lFs
+	cUeVl4QY6Wq+0Z5mngcRXReKiMFFXOOhcY1wDcp+QilrEjG+KI6fWwhc9/LLx63m/eMnzwpDBNT
+	k+7nqog==
+X-Received: from iobr11.prod.google.com ([2002:a05:6602:a18b:b0:9c7:32fe:9e50])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:6903:b0:4b3:7baa:f944
+ with SMTP id 5614622812f47-4edd2756f15mr2883096b6e.2.1790724384916; Tue, 29
+ Sep 2026 16:26:24 -0700 (PDT)
+Date: Tue, 29 Sep 2026 23:26:19 +0000
 Precedence: bulk
 X-Mailing-List: criu@lists.linux.dev
 List-Id: <criu.lists.linux.dev>
 List-Subscribe: <mailto:criu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:criu+unsubscribe@lists.linux.dev>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20260925191608.GAarbIeDRVdrWMczbx@fat_crate.local>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.0.rc1.315.gc6ed9934b7-goog
+Message-ID: <20260929232621.3745312-1-avagin@google.com>
+Subject: [PATCH 0/2] x86/fpu: Allow restoring signal frames with larger xstate_size
+From: Andrei Vagin <avagin@google.com>
+To: Borislav Petkov <bp@alien8.de>, "Chang S. Bae" <chang.seok.bae@intel.com>
+Cc: linux-kernel@vger.kernel.org, criu@lists.linux.dev, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Andrei Vagin <avagin@google.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Sep 25, 2026 at 12:16:08PM -0700, Borislav Petkov wrote:
-> On Fri, Sep 25, 2026 at 09:51:03AM -0700, Andrei Vagin wrote:
-> > I've sent v8.1, which is based on tip/fpu. In this version, I moved the
-> > xstate_calculate_size prototype to arch/x86/include/asm/fpu/xstate.h.
-> > This matches b84c96283684 to avoid the same problem when tip/x86/fpu and
-> > tip/perf/core will be merged.
-> 
-> Thanks, makes sense.
-> 
-> Lemme queue them and see what conflicts I get.
+When a process is checkpointed on one machine and restored on another
+(e.g., via CRIU during container/process migration), any signal frame on
+its stack carries the xstate layout of the source CPU.
 
-Ok, this is for my tip folks: merging this into tip/master gives a wrong merge
-resolution, see below.
+Commit fd14edd82077 ("x86/fpu: Pre-fault only required size of xstate
+buffer") enabled restoring signal frames created on CPUs with a smaller
+xstate_size than the destination host's default. However,
+check_xstate_in_sigframe() still enforces that a signal frame's
+xstate_size must not exceed the current task's fpstate->user_size.
 
-The proper merge should be to drop one of the prototypes.
+This restriction prevents migrating a process from a CPU with more
+enabled xstate features to a CPU with fewer features, even when the
+process has not actively used any of the unsupported features. Because
+the actual set of active features is recorded in the XSAVE header
+(XSTATE_BV) and validated during restoration, a larger xstate_size is
+safe to restore as long as all active features are present in the
+intersection of frame and task features and the buffer is large enough
+for them.
 
-HTH.
+Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: "Chang S. Bae" <chang.seok.bae@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: "H. Peter Anvin" <hpa@zytor.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
 
-commit c59a5d54d06d4a025f925b0b3b4c63f2b81d75e7 (HEAD -> refs/heads/test-merge)
-Merge: a14fcf2723cc 391cac638edd
-Author: Borislav Petkov (AMD) <bp@alien8.de>
-Date:   Fri Sep 25 17:11:39 2026 -0700
+Andrei Vagin (2):
+  x86/fpu: Allow restoring signal frames with larger xstate_size
+  selftests/x86: Check restoring FPU state with larger xstate_size
 
-    Merge branch 'tip-x86-fpu' into test-merge
-    
-    * tip-x86-fpu:
-      selftests/x86: Add tests for signal frame FPU portability
-      x86/fpu: Pre-fault only required size of xstate buffer
-      x86/fpu: Fix potential underflow in xstate_calculate_size()
-      x86/fpu: Document reasoning of FX-only fallback
-      x86/fpu: Extract restore_from_ia32_fxstate() and clean up fpu__restore_sig()
-      x86/fpu: Clean up and rename variables in signal frame handling
-      x86/fpu: Document signal frame layout and portability
-      xor: Add AVX-512 optimized xor_gen()
-      xor: Remove redundant X86_FEATURE_OSXSAVE check
-      lib/crc: x86: Stop using cpu_has_xfeatures()
-      lib/crypto: x86: Stop using cpu_has_xfeatures()
-      crypto: x86 - Stop using cpu_has_xfeatures()
-      um: Check for missing AVX and AVX-512 xstate bits
-      x86/fpu: Check for missing AVX and AVX-512 xstate bits
-
-diff --cc arch/x86/include/asm/fpu/xstate.h
-index 19dec5f0b1c7,33343e5d54b0..25308312cd78
---- a/arch/x86/include/asm/fpu/xstate.h
-+++ b/arch/x86/include/asm/fpu/xstate.h
-@@@ -110,10 -110,9 +110,12 @@@ int xfeature_size(int xfeature_nr)
-  
-  void xsaves(struct xregs_state *xsave, u64 mask);
-  void xrstors(struct xregs_state *xsave, u64 mask);
- +void xsaves_nmi(struct xregs_state *xsave, u64 mask);
- +
- +unsigned int xstate_calculate_size(u64 xfeatures, bool compacted);
-  
-+ unsigned int xstate_calculate_size(u64 xfeatures, bool compacted);
-+ 
-  int xfd_enable_feature(u64 xfd_err);
-  
-  #ifdef CONFIG_X86_64
-
-
-> 
-> -- 
-> Regards/Gruss,
->     Boris.
-> 
-> https://people.kernel.org/tglx/notes-about-netiquette
+ Documentation/arch/x86/xstate.rst                  |  10 +-
+ arch/x86/kernel/fpu/signal.c                       |  31 +++++-
+ .../selftests/x86/sigframe_fpu_portability.c       | 118 +++++++++++++++++++--
+ 3 files changed, 143 insertions(+), 16 deletions(-)
 
 -- 
-Regards/Gruss,
-    Boris.
+2.55.0.1082.g2b9226bbc0-goog
 
-https://people.kernel.org/tglx/notes-about-netiquette
